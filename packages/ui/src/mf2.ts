@@ -179,7 +179,11 @@ export function photoOf(value: Mf2Value): Mf2Photo | undefined {
 export function contentOf(entry: Mf2Item): { html?: string; text: string } | undefined {
   const content = first(entry, 'content');
   if (content === undefined) return undefined;
-  if (typeof content === 'object' && 'html' in content) return { html: content.html, text: content.value };
+  if (typeof content === 'object' && 'html' in content) {
+    // Microsub likes and reposts often carry an empty content object.
+    if (!content.html.trim() && !content.value?.trim()) return undefined;
+    return { html: content.html, text: content.value };
+  }
   const value = text(content);
   return value ? { text: value } : undefined;
 }
