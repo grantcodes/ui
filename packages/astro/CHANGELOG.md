@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/grantcodes/ui/compare/astro-v1.5.0...astro-v1.6.0) (2026-11-29)
+
+
+### Features
+
+* **astro:** EntryHeader renders its default slot as the header meta line ([73162c1](https://github.com/grantcodes/ui/commit/73162c16dfedc259c8af9b1ee03f416bd1872014))
+* EntryHeader meta line; fix empty content and header author u-url ([a5aa635](https://github.com/grantcodes/ui/commit/a5aa635488ac69a105083fc24dd385fad91501dd))
+
 ## [1.5.0](https://github.com/grantcodes/ui/compare/astro-v1.4.2...astro-v1.5.0) (2026-11-28)
 
 

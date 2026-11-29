@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.4.0](https://github.com/grantcodes/ui/compare/ui-v4.3.0...ui-v4.4.0) (2026-11-29)
+
+
+### Features
+
+* EntryHeader meta line; fix empty content and header author u-url ([a5aa635](https://github.com/grantcodes/ui/commit/a5aa635488ac69a105083fc24dd385fad91501dd))
+* **ui:** EntryHeader renders its children as the header meta line ([71e7bd4](https://github.com/grantcodes/ui/commit/71e7bd4dce73a2ea2d496c9dec74821b2b6634b6))
+
+
+### Bug Fixes
+
+* **ui:** drop empty content and keep the header author's u-url ([aadd16e](https://github.com/grantcodes/ui/commit/aadd16e13cd411f7de75f2a97036216924ca112b))
+
 ## [4.3.0](https://github.com/grantcodes/ui/compare/ui-v4.2.2...ui-v4.3.0) (2026-11-28)
 
 
