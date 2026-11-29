@@ -11,7 +11,11 @@
 .badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--g-spacing-xs);
+  /* A single character makes a square, so counts in a column share one size. */
+  min-inline-size: 2em;
+  min-block-size: 2em;
   padding-inline: 0.625em;
   padding-block: 0.375em;
   border-radius: var(--g-border-radius-md);
@@ -65,7 +69,13 @@
 }
 
 .badge__content {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
+  /* Text-box trimming only applies to block containers, not flex containers. */
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.badge__content ::slotted(grantcodes-icon) {
+  display: inline-block;
+  /* Centres the icon on the cap height of the trimmed text. */
+  vertical-align: calc(0.5cap - 0.5em);
 }
