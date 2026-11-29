@@ -45,6 +45,7 @@ export {
   EntryMedia,
   EntryResponses,
   Post,
+  type CitationActions,
   type PostProps,
 } from './components/post/post.react.js';
 export { PostContent } from './components/post/post-content.react.js';

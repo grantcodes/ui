@@ -156,6 +156,21 @@ describe('React Post mf2 output', () => {
     assert.match(html, /<grantcodes-post-header>.*Grace Hopper/);
   });
 
+  it('puts citationActions in the embedded citation footer, keeping its mf2', () => {
+    const html = renderToStaticMarkup(
+      createElement(Post, {
+        entry: fixtures.reply,
+        options: { sanitize },
+        citationActions: (citation, context) =>
+          createElement('button', { type: 'button' }, `Like ${context.type} ${citation.properties.url?.[0]}`),
+      }),
+    );
+    assert.match(html, /<div slot="footer"><button type="button">Like reply https:\/\/grace.example\/posts\/compilers<\/button><\/div>/);
+    assert.equal(html.match(/<button/g)?.length, 1, 'only the citation gets the actions');
+    const [cite] = parse(html).properties['in-reply-to'] as any[];
+    assert.deepEqual(cite.type, ['h-cite']);
+  });
+
   it('lets a section be replaced or left out', () => {
     const html = renderToStaticMarkup(
       createElement(Post, {
