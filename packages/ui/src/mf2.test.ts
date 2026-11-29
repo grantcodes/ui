@@ -11,6 +11,7 @@ import {
   jf2ToMf2,
   type Mf2Item,
   photoOf,
+  placeOf,
 } from './mf2.js';
 
 const entry = (properties: Mf2Item['properties']): Mf2Item => ({ type: ['h-entry'], properties });
@@ -46,6 +47,18 @@ describe('mf2 helpers', () => {
     assert.equal(actionLabel(rsvp), 'RSVPed');
     assert.equal(actionLabel(entry({ 'repost-of': ['https://a.example/'] })), 'Reposted');
     assert.equal(actionLabel(entry({ content: ['Hi'] })), 'Posted');
+  });
+
+  it('reads places with their type and coordinates', () => {
+    assert.deepEqual(placeOf('Plymouth'), { name: 'Plymouth' });
+    assert.deepEqual(placeOf({ type: ['h-geo'], properties: { latitude: ['50.37'], longitude: ['-4.14'] } }), {
+      type: 'h-geo',
+      name: undefined,
+      url: undefined,
+      latitude: '50.37',
+      longitude: '-4.14',
+    });
+    assert.equal(placeOf({ type: ['h-card'], properties: {} }), undefined);
   });
 
   it('reads photos with alt text and recorded dimensions', () => {
