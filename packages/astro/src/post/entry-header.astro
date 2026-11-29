@@ -1,5 +1,6 @@
 ---
 // The entry's author (`p-author h-card`) beside their avatar; nothing when the entry has no author.
+// The default slot renders as the header's meta line under the name.
 import { GrantCodesAvatar } from '@grantcodes/ui/components/avatar/index.js'
 import { GrantCodesPostHeader } from '@grantcodes/ui/components/post/post-header.js'
 import { authorOf, type Mf2Item, type PostOptions } from '@grantcodes/ui/mf2'
@@ -20,5 +21,6 @@ const Name = author?.url ? 'a' : 'span'
       <span class="p-name">{author.name}</span>
       {author.photo && <data class="u-photo" value={author.photo} />}
     </Name>
+    {Astro.slots.has('default') && <span slot="meta"><slot /></span>}
   </GrantCodesPostHeader>
 )}

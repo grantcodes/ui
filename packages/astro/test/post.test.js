@@ -59,12 +59,14 @@ function buildFixture() {
   for (const [name, entry] of Object.entries(pages)) {
     const slots =
       name === 'overrides'
-        ? '<p slot="media" class="custom-media">Gallery</p><button slot="actions" type="button">Like</button>'
+        ? '<p slot="media" class="custom-media">Gallery</p><button slot="actions" type="button">Like</button>' +
+          `<EntryHeader slot="header" entry={${entry}}><a href="/source/1">View in feed</a></EntryHeader>`
         : '';
     fs.writeFileSync(
       path.join(directory, 'src', 'pages', `${name}.astro`),
       `---
 import Post from '${post}';
+import EntryHeader from '${pathToFileURL(path.join(directory, 'src', 'post', 'entry-header.astro')).href}';
 import * as fixtures from '${fixtures}';
 import { jf2ToMf2 } from '@grantcodes/ui/mf2';
 const sanitize = (html) => html.replace(/<script[\\s\\S]*?<\\/script>/gi, '');
@@ -164,6 +166,9 @@ describe('@grantcodes/astro Post mf2 output', () => {
   it('replaces sections through named slots and puts actions in the card footer', () => {
     assert.doesNotMatch(html('overrides'), /<img class="u-photo"/);
     assert.match(html('overrides'), /class="custom-media"/);
+    // EntryHeader's children become the header's meta line; the author h-card stays.
+    assert.match(html('overrides'), /<span slot="meta">\s*<a href="\/source\/1">View in feed<\/a>/);
+    assert.equal(parse('overrides').properties.author[0].properties.name[0], 'Ada Lovelace');
     assert.match(html('overrides'), /<div slot="footer">\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
   });
 });
