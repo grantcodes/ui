@@ -106,6 +106,7 @@ describe('jf2ToMf2', () => {
     assert.deepEqual(mf2.properties['like-of'], ['https://c.example/']);
     assert.deepEqual(authorOf(mf2), { name: 'Ada', url: 'https://ada.example/', photo: 'https://ada.example/me.jpg' });
     assert.deepEqual(contentOf(mf2), { html: '<p>Hi</p>', text: 'Hi' });
+    assert.equal(contentOf(jf2ToMf2({ type: 'entry', content: { html: '', text: ' ' } })), undefined);
 
     const [reply] = contextsOf(mf2);
     assert.equal(reply.url, 'https://b.example/post');

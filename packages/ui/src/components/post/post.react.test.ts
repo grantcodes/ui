@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { jf2ToMf2, type Mf2Item, type PostOptions } from '../../mf2.js';
 import * as fixtures from '../../test-utils/mf2-fixtures.js';
-import { EntryFooter, Post } from './post.react.js';
+import { EntryFooter, EntryHeader, Post } from './post.react.js';
 
 const sanitize = (html: string) => html.replace(/<script[\s\S]*?<\/script>/gi, '');
 
@@ -25,6 +25,7 @@ describe('React Post mf2 output', () => {
     const { author, url, published, content, category, syndication } = item.properties as any;
     assert.equal(author[0].properties.name[0], 'Ada Lovelace');
     assert.equal(author[0].properties.photo[0], 'https://ada.example/me.jpg');
+    assert.deepEqual(author[0].properties.url, ['https://ada.example/']);
     assert.deepEqual(url, ['https://ada.example/notes/1']);
     assert.deepEqual(published, ['2026-01-08T12:00:00Z']);
     assert.equal(content[0].html, '<p>A short note about the <b>harbour</b>.</p>');
@@ -107,6 +108,21 @@ describe('React Post mf2 output', () => {
     const footer = (entry: Mf2Item) => renderToStaticMarkup(createElement(EntryFooter, { entry, options: { author } }));
     assert.match(footer(fixtures.repost), /class="p-author h-card" href="https:\/\/grant.codes\/">Grant/);
     assert.doesNotMatch(footer(fixtures.note), /Grant/);
+  });
+
+  it("renders EntryHeader's children as the header meta line", () => {
+    const html = renderToStaticMarkup(
+      createElement(EntryHeader, { entry: fixtures.note }, createElement('a', { href: '/source/1' }, 'View in feed')),
+    );
+    assert.match(html, /<span slot="meta"><a href="\/source\/1">View in feed<\/a><\/span>/);
+    assert.match(html, /class="p-author h-card"/);
+  });
+
+  it('drops empty content, as Microsub likes and reposts carry', () => {
+    const entry = { ...fixtures.like, properties: { ...fixtures.like.properties, content: [{ html: '', value: '' }] } };
+    const html = render(entry);
+    assert.doesNotMatch(html, /e-content|grantcodes-post-content/);
+    assert.equal(parse(html).properties.content, undefined);
   });
 
   it('keeps a hidden author h-card for parsers with hideAuthor', () => {

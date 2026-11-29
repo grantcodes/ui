@@ -54,9 +54,9 @@ const hiddenAuthor = (author: Mf2Author) =>
 
 /**
  * The entry's author (`p-author h-card`) beside their avatar; nothing when the entry has no author,
- * and only a hidden h-card with `hideAuthor`.
+ * and only a hidden h-card with `hideAuthor`. Children render as the meta line under the name.
  */
-export function EntryHeader({ entry, options = {} }: EntryProps) {
+export function EntryHeader({ entry, options = {}, children }: EntryProps & { children?: ReactNode }) {
   const author = authorOf(entry);
   if (!author) return null;
   if (options.hideAuthor) return hiddenAuthor(author);
@@ -68,8 +68,11 @@ export function EntryHeader({ entry, options = {} }: EntryProps) {
       author.url ? 'a' : 'span',
       { className: 'p-author h-card', href: author.url },
       h('span', { className: 'p-name' }, author.name),
+      // The explicit u-photo blocks the implied u-url, so state it.
+      author.url ? h('data', { className: 'u-url', value: author.url }) : null,
       author.photo ? h('data', { className: 'u-photo', value: author.photo }) : null,
     ),
+    children ? h('span', { slot: 'meta' }, children) : null,
   );
 }
 
