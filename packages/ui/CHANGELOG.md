@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.6.0](https://github.com/grantcodes/ui/compare/ui-v4.5.0...ui-v4.6.0) (2026-11-29)
+
+
+### Features
+
+* **ui:** citationActions for embedded citations ([793bcd5](https://github.com/grantcodes/ui/commit/793bcd5dd261427630b33510da3f1a7c6b6161c0))
+* **ui:** citationActions for embedded citations in the React Post ([af60ad4](https://github.com/grantcodes/ui/commit/af60ad428620b09224f60fe752f72c75f60168b6))
+
+
+### Bug Fixes
+
+* **ui:** equal-size centred single-character badges ([a0a68df](https://github.com/grantcodes/ui/commit/a0a68dfae51c0594ba903c5971d3d6ce5246a962))
+* **ui:** equal-size centred single-character badges ([3579ee1](https://github.com/grantcodes/ui/commit/3579ee17177b01666198dbd3b1c726698cf82777))
+
 ## [4.5.0](https://github.com/grantcodes/ui/compare/ui-v4.4.0...ui-v4.5.0) (2026-11-29)
 
 
