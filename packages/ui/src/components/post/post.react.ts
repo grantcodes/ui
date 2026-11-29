@@ -41,8 +41,11 @@ const published = (entry: Mf2Item, options: PostOptions) => {
   return h('time', { className: 'dt-published', dateTime: iso }, (options.formatDate ?? formatRelativeDate)(iso));
 };
 
-/** The entry's author (`p-author h-card`) beside their avatar; nothing when the entry has no author. */
-export function EntryHeader({ entry }: EntryProps) {
+/**
+ * The entry's author (`p-author h-card`) beside their avatar; nothing when the entry has no author.
+ * Children render as the header's meta line under the name.
+ */
+export function EntryHeader({ entry, children }: EntryProps & { children?: ReactNode }) {
   const author = authorOf(entry);
   if (!author) return null;
   return h(
@@ -55,6 +58,7 @@ export function EntryHeader({ entry }: EntryProps) {
       h('span', { className: 'p-name' }, author.name),
       author.photo ? h('data', { className: 'u-photo', value: author.photo }) : null,
     ),
+    children ? h('span', { slot: 'meta' }, children) : null,
   );
 }
 

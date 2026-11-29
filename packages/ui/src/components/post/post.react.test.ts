@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { jf2ToMf2, type Mf2Item, type PostOptions } from '../../mf2.js';
 import * as fixtures from '../../test-utils/mf2-fixtures.js';
-import { EntryFooter, Post } from './post.react.js';
+import { EntryFooter, EntryHeader, Post } from './post.react.js';
 
 const sanitize = (html: string) => html.replace(/<script[\s\S]*?<\/script>/gi, '');
 
@@ -107,6 +107,14 @@ describe('React Post mf2 output', () => {
     const footer = (entry: Mf2Item) => renderToStaticMarkup(createElement(EntryFooter, { entry, options: { author } }));
     assert.match(footer(fixtures.repost), /class="p-author h-card" href="https:\/\/grant.codes\/">Grant/);
     assert.doesNotMatch(footer(fixtures.note), /Grant/);
+  });
+
+  it("renders EntryHeader's children as the header meta line", () => {
+    const html = renderToStaticMarkup(
+      createElement(EntryHeader, { entry: fixtures.note }, createElement('a', { href: '/source/1' }, 'View in feed')),
+    );
+    assert.match(html, /<span slot="meta"><a href="\/source\/1">View in feed<\/a><\/span>/);
+    assert.match(html, /class="p-author h-card"/);
   });
 
   it('lets a section be replaced or left out', () => {

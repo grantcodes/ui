@@ -30,7 +30,7 @@ import { jf2ToMf2 } from '@grantcodes/ui/mf2'
   - `categoryHref(name)`: without it categories render as text.
   - `author`: footer `h-card` for entries without an author.
   - `headingLevel`: for an article's `p-name`; default 2.
-- **Sections:** `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` — each takes `{ entry, options }` and can be used alone.
+- **Sections:** `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` — each takes `{ entry, options }` and can be used alone. `EntryHeader` children (React) or its default slot (Astro) render as the meta line under the author name; `EntryContent` children render after the content.
 - **Replacing a section:** Astro uses a named slot of the same name (`header`, `contexts`, `media`, `content`, `details`, `responses`, `footer`). React uses a prop of the same name; `null` leaves the section out. To leave a section out in Astro, compose the `Entry*` sections yourself.
 - **Actions:** the `actions` slot/prop goes in the card footer after the post footer. React's `EntryFooter` already carries `slot="footer"`; give a replacement footer the same slot.
 - **Flat:** `flat` drops the card frame.
