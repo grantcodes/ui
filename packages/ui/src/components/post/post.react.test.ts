@@ -80,6 +80,15 @@ describe('React Post mf2 output', () => {
     assert.match(render(fixtures.like), /Liked <a class="u-url"/);
   });
 
+  it('renders check-in and location coordinates', () => {
+    const props = parse(render(fixtures.checkin)).properties as any;
+    assert.deepEqual(props.checkin[0].type, ['h-card']);
+    assert.deepEqual(props.checkin[0].properties.latitude, ['50.37']);
+    assert.deepEqual(props.checkin[0].properties.longitude, ['-4.14']);
+    assert.deepEqual(props.location[0].type, ['h-geo']);
+    assert.deepEqual(props.location[0].properties.latitude, ['50.37']);
+  });
+
   it('renders event times and location', () => {
     const props = parse(render(fixtures.event)).properties as any;
     assert.deepEqual(props.start, ['2026-02-01T18:00:00Z']);

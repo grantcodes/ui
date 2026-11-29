@@ -166,6 +166,33 @@ export function authorOf(entry: Mf2Item): Mf2Author | undefined {
   return { name, url, photo: urlOf(first(author, 'photo')) || undefined };
 }
 
+/** A `location` or `checkin` value: its microformat type (when embedded), name, URL and coordinates. */
+export interface Mf2Place {
+  /** `h-card`, `h-adr` or `h-geo` for an embedded item; undefined for plain text. */
+  type?: string;
+  name?: string;
+  url?: string;
+  latitude?: string;
+  longitude?: string;
+}
+
+/** A `location` or `checkin` value as a place; undefined when it has neither a name nor coordinates. */
+export function placeOf(value: Mf2Value | undefined): Mf2Place | undefined {
+  if (value === undefined) return undefined;
+  if (!isItem(value)) {
+    const name = text(value);
+    return name ? { name } : undefined;
+  }
+  const place: Mf2Place = {
+    type: value.type[0] ?? 'h-card',
+    name: text(first(value, 'name')) || value.value || undefined,
+    url: urlOf(first(value, 'url')) || undefined,
+    latitude: text(first(value, 'latitude')) || undefined,
+    longitude: text(first(value, 'longitude')) || undefined,
+  };
+  return place.name || (place.latitude && place.longitude) ? place : undefined;
+}
+
 /** A `u-photo` value as an image source, alt text and (when the publisher recorded them) dimensions. */
 export function photoOf(value: Mf2Value): Mf2Photo | undefined {
   const src = urlOf(value);

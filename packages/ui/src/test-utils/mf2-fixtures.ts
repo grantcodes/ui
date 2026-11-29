@@ -130,6 +130,23 @@ export const event: Mf2Item = {
   },
 };
 
+export const checkin: Mf2Item = {
+  type: ['h-entry'],
+  properties: {
+    author: [ada],
+    url: ['https://ada.example/checkins/1'],
+    published: ['2026-01-09T14:00:00Z'],
+    checkin: [
+      {
+        type: ['h-card'],
+        properties: { name: ['The Harbour Inn'], url: ['https://harbour.example/'], latitude: ['50.37'], longitude: ['-4.14'] },
+      },
+    ],
+    location: [{ type: ['h-geo'], properties: { latitude: ['50.37'], longitude: ['-4.14'] } }],
+    content: ['A pint by the water.'],
+  },
+};
+
 export const withResponses: Mf2Item = {
   type: ['h-entry'],
   properties: {

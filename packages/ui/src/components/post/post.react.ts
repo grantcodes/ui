@@ -15,12 +15,12 @@ import {
   hostOf,
   hasTitle,
   isArticle,
-  isItem,
   type Mf2Author,
   type Mf2Item,
   mediaColumns,
   type PostOptions,
   photoOf,
+  placeOf,
   responsesOf,
   text,
   urlOf,
@@ -185,20 +185,20 @@ export function EntryDetails({ entry }: EntryProps) {
   const end = text(first(entry, 'end'));
   const rsvp = text(first(entry, 'rsvp'));
   const place = (property: 'location' | 'checkin') => {
-    const value = first(entry, property);
-    if (value === undefined) return null;
-    const name = text(value);
-    const url = urlOf(value);
-    if (!name) return null;
-    const isCard = isItem(value);
+    const found = placeOf(first(entry, property));
+    if (!found) return null;
+    const { type, name, url, latitude, longitude } = found;
+    const coordinates = latitude && longitude ? `${latitude}, ${longitude}` : '';
     return h(
       'p',
       { key: property },
       'At ',
       h(
         url ? 'a' : 'span',
-        { className: `p-${property}${isCard ? ' h-card' : ''}`, href: url || undefined },
-        isCard ? h('span', { className: 'p-name' }, name) : name,
+        { className: type ? `p-${property} ${type}` : `p-${property}`, href: url },
+        type && name ? h('span', { className: 'p-name' }, name) : (name ?? coordinates),
+        type && latitude ? h('data', { className: 'p-latitude', value: latitude }) : null,
+        type && longitude ? h('data', { className: 'p-longitude', value: longitude }) : null,
       ),
     );
   };
