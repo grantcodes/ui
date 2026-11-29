@@ -25,6 +25,7 @@ describe('React Post mf2 output', () => {
     const { author, url, published, content, category, syndication } = item.properties as any;
     assert.equal(author[0].properties.name[0], 'Ada Lovelace');
     assert.equal(author[0].properties.photo[0], 'https://ada.example/me.jpg');
+    assert.deepEqual(author[0].properties.url, ['https://ada.example/']);
     assert.deepEqual(url, ['https://ada.example/notes/1']);
     assert.deepEqual(published, ['2026-01-08T12:00:00Z']);
     assert.equal(content[0].html, '<p>A short note about the <b>harbour</b>.</p>');
@@ -115,6 +116,35 @@ describe('React Post mf2 output', () => {
     );
     assert.match(html, /<span slot="meta"><a href="\/source\/1">View in feed<\/a><\/span>/);
     assert.match(html, /class="p-author h-card"/);
+  });
+
+  it('drops empty content, as Microsub likes and reposts carry', () => {
+    const entry = { ...fixtures.like, properties: { ...fixtures.like.properties, content: [{ html: '', value: '' }] } };
+    const html = render(entry);
+    assert.doesNotMatch(html, /e-content|grantcodes-post-content/);
+    assert.equal(parse(html).properties.content, undefined);
+  });
+
+  it('keeps a hidden author h-card for parsers with hideAuthor', () => {
+    const author = { name: 'Grant', url: 'https://grant.codes/', photo: 'https://grant.codes/me.jpg' };
+    for (const [entry, expected] of [
+      [fixtures.note, { name: ['Ada Lovelace'], url: ['https://ada.example/'], photo: ['https://ada.example/me.jpg'] }],
+      [fixtures.repost, { name: ['Grant'], url: ['https://grant.codes/'], photo: ['https://grant.codes/me.jpg'] }],
+    ] as const) {
+      const html = render(entry, { author, hideAuthor: true });
+      assert.equal(html.match(/p-author h-card/g)?.length, 1);
+      assert.match(html, /<span class="p-author h-card" hidden="">/);
+      assert.doesNotMatch(html, /<grantcodes-post-header|<grantcodes-avatar|>by </);
+      assert.deepEqual((parse(html).properties.author[0] as any).properties, expected);
+    }
+  });
+
+  it('shows a citation author with hideAuthor', () => {
+    const html = render(fixtures.reply, { hideAuthor: true });
+    const item = parse(html).properties as any;
+    assert.equal(item.author[0].properties.name[0], 'Ada Lovelace');
+    assert.equal(item['in-reply-to'][0].properties.author[0].properties.name[0], 'Grace Hopper');
+    assert.match(html, /<grantcodes-post-header>.*Grace Hopper/);
   });
 
   it('lets a section be replaced or left out', () => {
