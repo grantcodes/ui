@@ -33,7 +33,7 @@ import { jf2ToMf2 } from '@grantcodes/ui/mf2'
   - `headingLevel`: for an article's `p-name`; default 2.
 - **Sections:** `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` — each takes `{ entry, options }` and can be used alone. `EntryHeader` children (React) or its default slot (Astro) render as the meta line under the author name; `EntryContent` children render after the content.
 - **Replacing a section:** Astro uses a named slot of the same name (`header`, `contexts`, `media`, `content`, `details`, `responses`, `footer`). React uses a prop of the same name; `null` leaves the section out. To leave a section out in Astro, compose the `Entry*` sections yourself.
-- **Actions:** the `actions` slot/prop goes in the card footer after the post footer. React's `EntryFooter` already carries `slot="footer"`; give a replacement footer the same slot.
+- **Actions:** the `actions` slot/prop goes in the card footer after the post footer. React's `EntryFooter` already carries `slot="footer"`; give a replacement footer the same slot. React only: `citationActions(citation, context)` puts controls in each embedded citation's footer (e.g. like or reply on the post a repost points at).
 - **Flat:** `flat` drops the card frame.
 - **Citations:** embedded citations (a context property holding an `h-cite`) render as nested compact `h-cite` posts.
 - **jf2:** `jf2ToMf2()` converts Microsub items, turning `refs`/`references` into citations.

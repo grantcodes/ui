@@ -16,6 +16,7 @@ import {
   hasTitle,
   isArticle,
   type Mf2Author,
+  type Mf2Context,
   type Mf2Item,
   mediaColumns,
   type PostOptions,
@@ -76,16 +77,27 @@ export function EntryHeader({ entry, options = {}, children }: EntryProps & { ch
   );
 }
 
-/** One band per page the entry responds to; embedded citations render as compact `h-cite` posts. */
-export function EntryContexts({ entry, options = {} }: EntryProps): ReactNode {
+/** Controls for an embedded citation, e.g. like or reply on the post a repost points at. */
+export type CitationActions = (citation: Mf2Item, context: Mf2Context) => ReactNode;
+
+/**
+ * One band per page the entry responds to; embedded citations render as compact `h-cite` posts,
+ * with `citationActions` in their footer.
+ */
+export function EntryContexts({
+  entry,
+  options = {},
+  citationActions,
+}: EntryProps & { citationActions?: CitationActions }): ReactNode {
   const contexts = contextsOf(entry);
   if (!contexts.length) return null;
   const rsvp = text(first(entry, 'rsvp'));
   return h(
     Fragment,
     null,
-    contexts.map(({ type, property, url, citation }, index): ReactNode =>
-      h(
+    contexts.map((context, index): ReactNode => {
+      const { type, property, url, citation } = context;
+      return h(
         'grantcodes-post-context',
         { key: `${property}-${url}`, type },
         type === 'rsvp' && index === contexts.findIndex((context) => context.type === 'rsvp')
@@ -97,11 +109,17 @@ export function EntryContexts({ entry, options = {} }: EntryProps): ReactNode {
           ? h(
               'div',
               { slot: 'citation' },
-              h(Post, { entry: citation, className: `u-${property} h-cite`, options: citationOptions(options) }),
+              h(Post, {
+                entry: citation,
+                className: `u-${property} h-cite`,
+                options: citationOptions(options),
+                actions: citationActions?.(citation, context),
+                citationActions,
+              }),
             )
           : null,
-      ),
-    ),
+      );
+    }),
   );
 }
 
@@ -380,6 +398,8 @@ export interface PostProps extends EntryProps {
   footer?: ReactNode;
   /** Controls (like, reply, …) placed in the card's footer after the post's own footer. */
   actions?: ReactNode;
+  /** Controls for each embedded citation (the post a reply, like or repost points at), in its footer. */
+  citationActions?: CitationActions;
 }
 
 const section = (override: ReactNode | undefined, fallback: ReactNode) => (override === undefined ? fallback : override);
@@ -396,7 +416,7 @@ export function Post(props: PostProps): ReactNode {
       // The card only detects its footer slot on the client; set it so server-rendered HTML shows it.
       { flat: flat || undefined, hasFooter: props.footer !== null || Boolean(actions) || undefined },
       section(props.header, h(EntryHeader, entryProps)),
-      section(props.contexts, h(EntryContexts, entryProps)),
+      section(props.contexts, h(EntryContexts, { ...entryProps, citationActions: props.citationActions })),
       section(props.media, h(EntryMedia, entryProps)),
       section(props.content, h(EntryContent, entryProps)),
       section(props.details, h(EntryDetails, entryProps)),
