@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.5.0](https://github.com/grantcodes/ui/compare/ui-v4.4.0...ui-v4.5.0) (2026-11-29)
+
+
+### Features
+
+* check-in and location coordinates in post mf2 ([8f3a4d6](https://github.com/grantcodes/ui/commit/8f3a4d6cc91982303d4eee04f681153ad3a95703))
+* **ui:** output check-in and location coordinates as mf2 ([32928c6](https://github.com/grantcodes/ui/commit/32928c6b4839c5502203451bb47e85effe1bffa3))
+
 ## [4.4.0](https://github.com/grantcodes/ui/compare/ui-v4.3.0...ui-v4.4.0) (2026-11-29)
 
 
