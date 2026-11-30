@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.1](https://github.com/grantcodes/ui/compare/astro-v1.6.0...astro-v1.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **astro:** load hydration support for server-rendered elements on non-island pages ([0300b63](https://github.com/grantcodes/ui/commit/0300b639abdf654186d4afd3e1c6543f23f49dce))
+* **astro:** load hydration support for server-rendered elements on non-island pages ([8f671d4](https://github.com/grantcodes/ui/commit/8f671d45f1c53b71591ef8c45bef5dd863eacc88))
+
 ## [1.6.0](https://github.com/grantcodes/ui/compare/astro-v1.5.0...astro-v1.6.0) (2026-11-29)
 
 
