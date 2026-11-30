@@ -12,6 +12,8 @@
 
 :host(:not([data-compact])) {
   flex: 0 0 var(--sidebar-width);
+  /* Wide nowrap content would otherwise raise the automatic minimum above the width. */
+  min-inline-size: 0;
 }
 
 :host([data-compact]) {

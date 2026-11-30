@@ -207,6 +207,8 @@
 }
 
 .button > span {
+  /* Lets a constrained button shrink the label so slotted content can truncate. */
+  min-inline-size: 0;
   line-height: var(--_button-label-line-height, inherit);
   text-box-edge: cap alphabetic;
   text-box-trim: var(--_button-label-trim, trim-both);

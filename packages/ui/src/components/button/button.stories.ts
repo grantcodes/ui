@@ -177,6 +177,35 @@ export const StartAndEnd = {
 };
 
 /**
+ * A width-constrained button shrinks its label, so slotted content can truncate
+ * itself while the end slot stays inside the button.
+ */
+export const LongLabel = {
+  render: () => html`
+    <grantcodes-button
+      href="/channels/long"
+      size="lg"
+      style="display: grid; grid-template-columns: minmax(0, 1fr); inline-size: 16rem"
+    >
+      <span style="display: block; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap"
+        >A really quite long channel name that overflows the button</span
+      >
+      <span slot="end">12</span>
+    </grantcodes-button>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = getButton(canvasElement);
+    await button.updateComplete;
+    const inner = innerButton(button).getBoundingClientRect();
+    const name = button.querySelector<HTMLElement>('span:not([slot])')!;
+    const end = button.querySelector<HTMLElement>('[slot="end"]')!.getBoundingClientRect();
+    await expect(inner.right).toBeLessThanOrEqual(button.getBoundingClientRect().right);
+    await expect(end.right).toBeLessThanOrEqual(inner.right);
+    await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
+  },
+};
+
+/**
  * Small size, with a smaller icon gap.
  */
 export const Small = {
