@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.2](https://github.com/grantcodes/ui/compare/ui-v4.6.1...ui-v4.6.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ui:** let grantcodes-button take focus from script ([fe10e7a](https://github.com/grantcodes/ui/commit/fe10e7a28855553cd616b384c6012a4c137f14ef))
+* **ui:** let grantcodes-button take focus from script ([8614606](https://github.com/grantcodes/ui/commit/8614606101959b30892e961707ee7509b651f885))
+
 ## [4.6.1](https://github.com/grantcodes/ui/compare/ui-v4.6.0...ui-v4.6.1) (2026-11-30)
 
 
