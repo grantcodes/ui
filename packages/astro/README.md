@@ -11,7 +11,7 @@ Consumer agent guidance is bundled in the [`grantcodes-design-system` skill](htt
 
 - **Lit SSR** with Declarative Shadow DOM (`<template shadowrootmode="open">`)
 - **Automatic Vite configuration** — CSS import attributes, `ssr.noExternal`, `optimizeDeps.exclude`
-- **Automatic hydration support** for `client:*` directives
+- **Automatic hydration support** for `client:*` directives and for server-rendered elements registered by a page `<script>`
 - **Content blocks and schemas exported from `@grantcodes/astro/blocks`**
 - **Config conflict detection and warnings**
 
@@ -72,6 +72,8 @@ Components render on the server by default. Choose a `client:*` directive only w
 In most cases, start with no directive and only add a `client:*` directive when the component truly needs it.
 
 Lowercase tags such as `<grantcodes-button>` are never server-rendered by the integration, even when the element is registered on the server. They stay plain HTML and upgrade in the browser once a client `<script>` imports the register file.
+
+A constructor rendered without a directive can still be registered by a plain `<script>` on the page (for example `import '@grantcodes/ui/components/card/card.js'`). The integration loads hydration support in a `<head>` module on every page, so the element hydrates its server-rendered shadow root instead of rendering a second copy. A register import in your own `<head>` script can run before it: import `@grantcodes/astro/hydration-support` first in that script.
 
 #### Directive decision matrix
 
@@ -222,7 +224,7 @@ Migrating from `@semantic-ui/astro-lit`? See [MIGRATION.md](./MIGRATION.md).
 When initialized, the integration performs these actions:
 
 1. **Registers Lit SSR renderer** via `addRenderer()` — tells Astro to use `@grantcodes/astro/server` for SSR and `@grantcodes/astro/client` for hydration
-2. **Injects hydration support** via `injectScript('before-hydration', ...)` — imports `@lit-labs/ssr-client/lit-element-hydrate-support.js`
+2. **Injects hydration support** via `injectScript('page', ...)` for page scripts and `injectScript('before-hydration', ...)` for islands — imports `@lit-labs/ssr-client/lit-element-hydrate-support.js`
 3. **Applies Vite config** via `updateConfig()` — registers `cssImportAttributes` plugin, sets `ssr.noExternal`, sets `optimizeDeps.exclude`
 4. **Warns about conflicting config** via `astro:config:done` hook — detects `resolve.noExternal` duplication and warns
 

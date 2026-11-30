@@ -34,13 +34,13 @@ jobs:
       - run: pnpm lint
         name: Lint
 
-      - run: pnpm test
-        name: Test
-
       - run: >-
           pnpm --filter @grantcodes/ui exec playwright install
           --with-deps chromium
-        name: Install browser for component tests
+        name: Install browser for component and hydration tests
+
+      - run: pnpm test
+        name: Test
 
       - run: pnpm --filter @grantcodes/ui test:storybook
         name: Test component interactions in Chromium
