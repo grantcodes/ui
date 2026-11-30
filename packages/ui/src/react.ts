@@ -27,6 +27,7 @@ export { Gallery } from './components/gallery/gallery.react.js';
 export { GalleryImage } from './components/gallery/gallery-image.react.js';
 export { Hero } from './components/hero/hero.react.js';
 export { Icon } from './components/icon/icon.react.js';
+export { List, ListItem } from './components/list/list.react.js';
 export { Loading } from './components/loading/loading.react.js';
 export { LogoCloud } from './components/logo-cloud/logo-cloud.react.js';
 export { MapEmbed } from './components/map/map.react.js';

@@ -1,0 +1,21 @@
+:where(dl) {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: var(--g-spacing-xs) var(--g-spacing-lg);
+  margin: 0;
+}
+
+/* HTML allows <div> groups inside <dl>; let their terms join the grid. */
+:where(dl > div) {
+  display: contents;
+}
+
+:where(dt) {
+  grid-column: 1;
+  font-weight: var(--g-typography-font-weight-bold);
+}
+
+:where(dd) {
+  grid-column: 2;
+  margin: 0;
+}

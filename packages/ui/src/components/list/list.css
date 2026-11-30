@@ -1,0 +1,12 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+:host(:not([plain])) ::slotted(:not(:last-child)) {
+  border-block-end: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+}
+
+:host([plain]) {
+  gap: var(--g-spacing-2xs);
+}
