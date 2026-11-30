@@ -98,6 +98,7 @@ declare namespace astroHTML.JSX {
     previousHref?: string;
     "primary-action"?: string;
     primaryAction?: string;
+    rel?: unknown;
     reverse?: boolean;
     role?: string;
     "secondary-action"?: string;
@@ -113,7 +114,7 @@ declare namespace astroHTML.JSX {
     style?: string | Record<string, unknown>;
     subtitle?: string;
     tabindex?: number | string;
-    target?: string;
+    target?: string | unknown;
     text?: string;
     theme?: string;
     thumbnail?: string;
@@ -466,6 +467,8 @@ declare module "@grantcodes/ui/components/list/index.js" {
   export interface ListItemProps {
     current?: boolean;
     href?: unknown;
+    rel?: unknown;
+    target?: unknown;
   }
 
   export function GrantCodesListItem(props: ListItemProps & import("astro").AstroBuiltinAttributes): any;

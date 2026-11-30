@@ -4254,6 +4254,35 @@
               },
               "description": "Makes the whole row a link. Controls in other slots stay operable.",
               "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the row link, e.g. `noopener`.",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the row link, e.g. `_blank`.",
+              "attribute": "target"
             }
           ],
           "attributes": [
@@ -4273,6 +4302,22 @@
               },
               "description": "Makes the whole row a link. Controls in other slots stay operable.",
               "fieldName": "href"
+            },
+            {
+              "name": "rel",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Relationship of the row link, e.g. `noopener`.",
+              "fieldName": "rel"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Where to open the row link, e.g. `_blank`.",
+              "fieldName": "target"
             }
           ],
           "superclass": {
