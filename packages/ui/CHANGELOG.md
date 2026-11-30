@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.7.0](https://github.com/grantcodes/ui/compare/ui-v4.6.2...ui-v4.7.0) (2026-11-30)
+
+
+### Features
+
+* **ui:** add list component and base table, dl and kbd styles ([48a0231](https://github.com/grantcodes/ui/commit/48a0231d8afce82a2bf6c29197f924307158b640))
+* **ui:** add list component and base table, dl and kbd styles ([5d0e210](https://github.com/grantcodes/ui/commit/5d0e210686e6059bc1dc71e81fa029460ea09357))
+
+
+### Bug Fixes
+
+* **ui:** keep icon-only buttons square ([ec1b336](https://github.com/grantcodes/ui/commit/ec1b33600db17bd5fa67e831ae99dd6345b62fbb))
+
 ## [4.6.2](https://github.com/grantcodes/ui/compare/ui-v4.6.1...ui-v4.6.2) (2026-11-30)
 
 
