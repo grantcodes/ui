@@ -13,6 +13,10 @@ import listItemStyles from './list-item.css' with { type: 'css' };
 export class GrantCodesListItem extends LitElement {
   declare current: boolean;
   declare href: string | undefined;
+  declare rel: string | undefined;
+  declare target: string | undefined;
+
+  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   static styles = [listItemStyles];
 
@@ -22,6 +26,16 @@ export class GrantCodesListItem extends LitElement {
      * @type {string}
      */
     href: { type: String },
+    /**
+     * Where to open the row link, e.g. `_blank`.
+     * @type {string}
+     */
+    target: { type: String },
+    /**
+     * Relationship of the row link, e.g. `noopener`.
+     * @type {string}
+     */
+    rel: { type: String },
     /**
      * Marks the item as the current page and highlights it.
      * @type {boolean}
@@ -43,7 +57,7 @@ export class GrantCodesListItem extends LitElement {
       'item--current': this.current,
     });
     const title = this.href
-      ? html`<a part="link" class="item__link" href=${this.href} aria-current=${this.current ? 'page' : nothing}><slot></slot></a>`
+      ? html`<a part="link" class="item__link" href=${this.href} target=${this.target ?? nothing} rel=${this.rel ?? nothing} aria-current=${this.current ? 'page' : nothing}><slot></slot></a>`
       : html`<slot></slot>`;
 
     return html`

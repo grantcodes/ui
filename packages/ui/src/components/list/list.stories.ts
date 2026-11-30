@@ -88,6 +88,10 @@ export const Navigation = {
 
     await expect(link).toHaveAttribute('aria-current', 'page');
     await expect(link).toHaveAttribute('href', '#bcn');
+
+    current.focus();
+    await expect(current.shadowRoot.activeElement).toBe(link);
+    link.blur();
   },
 };
 

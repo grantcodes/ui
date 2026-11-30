@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { afterEach, describe, it } from 'node:test';
 import { cleanup, fixture } from '../../test-utils/index.js';
-import './list.js';
+import { GrantCodesListItem } from './list.js';
 
 describe('List Item Component', () => {
   let element: any;
@@ -29,5 +29,22 @@ describe('List Item Component', () => {
     const link = element.shadowRoot.querySelector('a');
 
     assert.strictEqual(link.getAttribute('aria-current'), 'page');
+  });
+
+  it('passes target and rel to the row link', async () => {
+    element = await fixture('grantcodes-list-item', {
+      href: 'https://example.com',
+      target: '_blank',
+      rel: 'noopener',
+    });
+    const link = element.shadowRoot.querySelector('a');
+
+    assert.strictEqual(link.getAttribute('target'), '_blank');
+    assert.strictEqual(link.getAttribute('rel'), 'noopener');
+  });
+
+  it('delegates focus to the row link', () => {
+    // happy-dom ignores delegatesFocus; the Navigation story play test covers it in Chromium.
+    assert.strictEqual(GrantCodesListItem.shadowRootOptions.delegatesFocus, true);
   });
 });
