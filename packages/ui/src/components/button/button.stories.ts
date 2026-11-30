@@ -30,6 +30,17 @@ const innerButton = (host: GrantCodesButton): HTMLElement => {
   return element;
 };
 
+/** Focusing the host from script lands on the native control and shows the focus ring. */
+const expectScriptFocus = async (host: GrantCodesButton, localName: string) => {
+  await host.updateComplete;
+  host.focus();
+  const inner = innerButton(host);
+  await expect(inner.localName).toBe(localName);
+  await expect(host.shadowRoot?.activeElement).toBe(inner);
+  await expect(inner.matches(':focus-visible')).toBe(true);
+  inner.blur();
+};
+
 const getIcon = (host: GrantCodesButton): Element => {
   const icon = host.querySelector('grantcodes-icon');
   if (!icon) throw new Error('Expected a grantcodes-icon');
@@ -87,6 +98,7 @@ export const Button = {
     for (const slot of slots) slot.style.display = 'none';
     await expect(inner.getBoundingClientRect().width).toBe(width);
     for (const slot of slots) slot.style.removeProperty('display');
+    await expectScriptFocus(button, 'button');
   },
 };
 
@@ -239,6 +251,13 @@ export const OutlineDanger = {
  */
 export const Disabled = {
   args: { disabled: true },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = getButton(canvasElement);
+    await button.updateComplete;
+    button.focus();
+    await expect(button.shadowRoot?.activeElement).toBeNull();
+    await expect(document.activeElement).not.toBe(button);
+  },
 };
 
 /**
@@ -247,6 +266,9 @@ export const Disabled = {
  */
 export const AsLink = {
   args: { href: 'https://example.com', label: 'Link button' },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await expectScriptFocus(getButton(canvasElement), 'a');
+  },
 };
 
 /**

@@ -25,6 +25,9 @@ export class GrantCodesButton extends LitElement {
   declare value: string;
   declare variant: 'solid' | 'outline' | 'ghost';
 
+  // host.focus() reaches the native control, so consumers never reach into the shadow root.
+  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+
   static styles = [focusRingStyles, buttonStyles];
 
   static formAssociated = true;

@@ -77,6 +77,11 @@ describe('Button Component', () => {
     assert.ok(!clicked, 'Click event should not fire when disabled');
   });
 
+  it('delegates focus to the native control', () => {
+    // happy-dom ignores delegatesFocus; focus behaviour is covered by the Button, AsLink and Disabled story play tests in Chromium.
+    assert.strictEqual(GrantCodesButton.shadowRootOptions.delegatesFocus, true);
+  });
+
   it('should support different button types', async () => {
     const types = ['button', 'submit', 'reset'];
 
