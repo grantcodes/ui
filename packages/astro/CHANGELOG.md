@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0](https://github.com/grantcodes/ui/compare/astro-v1.6.1...astro-v1.7.0) (2026-11-30)
+
+
+### Features
+
+* **ui:** add list component and base table, dl and kbd styles ([48a0231](https://github.com/grantcodes/ui/commit/48a0231d8afce82a2bf6c29197f924307158b640))
+* **ui:** add list component and base table, dl and kbd styles ([5d0e210](https://github.com/grantcodes/ui/commit/5d0e210686e6059bc1dc71e81fa029460ea09357))
+
 ## [1.6.1](https://github.com/grantcodes/ui/compare/astro-v1.6.0...astro-v1.6.1) (2026-11-30)
 
 
