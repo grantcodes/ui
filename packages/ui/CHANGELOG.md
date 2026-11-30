@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.1](https://github.com/grantcodes/ui/compare/ui-v4.6.0...ui-v4.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ui:** let sidebar and button labels shrink for long text ([f708fbc](https://github.com/grantcodes/ui/commit/f708fbc87be6c4898244941accaf8439cbb37062))
+* **ui:** let sidebar and button labels shrink for long text ([df8226d](https://github.com/grantcodes/ui/commit/df8226d98f53aeb8d4e1583767cb91687943496b))
+
 ## [4.6.0](https://github.com/grantcodes/ui/compare/ui-v4.5.0...ui-v4.6.0) (2026-11-29)
 
 
