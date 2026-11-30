@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/grantcodes/ui/compare/astro-v1.7.0...astro-v1.7.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ui:** let list items open links in new tabs and take focus ([a85bf3d](https://github.com/grantcodes/ui/commit/a85bf3df319a4a1fa5aea999cc0e93f759f6cf7e))
+* **ui:** let list items open links in new tabs and take focus ([6e5ee31](https://github.com/grantcodes/ui/commit/6e5ee3150381dae33de2afc314ad6793711be41e))
+
 ## [1.7.0](https://github.com/grantcodes/ui/compare/astro-v1.6.1...astro-v1.7.0) (2026-11-30)
 
 
