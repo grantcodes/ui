@@ -106,6 +106,34 @@ export const Controlled = {
   },
 };
 
+/** Wide nowrap content truncates instead of widening the sidebar past `--sidebar-width`. */
+export const LongLabel = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const sidebar = canvasElement.querySelector<GrantCodesSidebar>('grantcodes-sidebar')!;
+    const link = sidebar.querySelector('a')!;
+    await sidebar.updateComplete;
+    await expect(sidebar.getBoundingClientRect().width).toBeCloseTo(
+      Number.parseFloat(getComputedStyle(sidebar).flexBasis),
+      1,
+    );
+    await expect(link.scrollWidth).toBeGreaterThan(link.clientWidth);
+  },
+  render: () => html`
+    <div style="display: flex; height: 16rem;">
+      <grantcodes-sidebar aria-label="Navigation" style="--sidebar-breakpoint: 0px">
+        <nav slot="content">
+          <a
+            href="/#long"
+            style="display: block; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap"
+            >A really quite long channel name that overflows the sidebar</a
+          >
+        </nav>
+      </grantcodes-sidebar>
+      <main style="flex: 1; padding: 2rem"><h1>Fixed sidebar width</h1></main>
+    </div>
+  `,
+};
+
 export const LongContent = {
   render: () => html`
     <div style="display: flex; height: 24rem;">
