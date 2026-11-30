@@ -11,7 +11,7 @@ export default defineConfig({
 });
 ```
 
-The integration supplies the Lit renderer, before-hydration support, Vite CSS import-attribute transform, `ssr.noExternal`, and `optimizeDeps.exclude`. Do not add duplicate manual config.
+The integration supplies the Lit renderer, Lit hydration support (for islands and on every page), Vite CSS import-attribute transform, `ssr.noExternal`, and `optimizeDeps.exclude`. Do not add duplicate manual config.
 
 Only an explicit `theme` option injects the matching UI theme stylesheet. Bare `ui()` does not inject theme CSS. Import base.css yourself if you want global/native styles:
 
@@ -47,7 +47,7 @@ A lowercase `<grantcodes-button>` tag is ordinary custom-element markup; importi
 
 | Choice | When |
 | --- | --- |
-| Constructor, no directive | Static SSR output; no client lifecycle or event listeners |
+| Constructor, no directive | Static SSR output; no client lifecycle or event listeners. A body `<script>` that imports the register file hydrates it without a duplicate render; in a `<head>` script, import `@grantcodes/astro/hydration-support` first |
 | Constructor + client:load | SSR plus immediate browser interaction |
 | Constructor + client:visible | SSR plus interaction deferred until visible |
 | Constructor + client:only | Browser-only behaviour that cannot SSR; no initial SSR content |

@@ -32,6 +32,9 @@ export default function integration(options?: UiOptions): AstroIntegration {
 				if (options?.theme) {
 					injectScript("page-ssr", `import '${theme.stylesheetImport}';`);
 				}
+				// `page` covers elements registered by plain page scripts: its <head> module runs before them.
+				// Islands keep `before-hydration`, since an island can load before the page module runs.
+				injectScript("page", "import '@grantcodes/astro/hydration-support';");
 				injectScript("before-hydration", "import '@grantcodes/astro/hydration-support';");
 				addRenderer({
 					name: "@grantcodes/astro",
