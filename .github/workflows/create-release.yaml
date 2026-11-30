@@ -67,6 +67,16 @@ jobs:
             steps.release.outputs.releases_created
           }}
 
+      - run: >-
+          pnpm --filter @grantcodes/ui exec playwright install
+          --with-deps chromium
+        name: Install browser for component and hydration tests
+        if: >-
+          ${{
+            github.event_name == 'workflow_dispatch' ||
+            steps.release.outputs.releases_created
+          }}
+
       - run: pnpm test
         name: Run tests
         if: >-
