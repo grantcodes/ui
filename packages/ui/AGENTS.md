@@ -16,6 +16,8 @@ A personal web components library built with Lit, featuring a custom design syst
 - `pnpm build:lib` runs `cem` + `tsc` + `copy:assets` + `test:cem`; the last step verifies published manifest paths, declaration files, registration references, and the dialog metadata contract.
 - `pnpm dev` / `pnpm storybook` generate the CEM before starting Storybook and the CEM watcher. `pnpm watch` runs the CEM, TypeScript, and asset watchers together.
 - Unit tests run as TypeScript via Node type stripping plus the `src/test-utils/register-js-to-ts.mjs` resolver hook: `NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --import @lit-labs/ssr-dom-shim/register-css-hook.js --test --test-concurrency=1 'src/**/*.test.ts'`.
+- happy-dom ignores `delegatesFocus` and `:focus-visible` heuristics; test focus behaviour in story play functions (Chromium via `test:storybook`), not `*.test.ts`.
+- `pnpm test:storybook` needs built tokens: run `pnpm build:style-dictionary` first in a fresh worktree (CI does); without them layout play tests fail with 0px padding.
 
 ## Browser Support
 
