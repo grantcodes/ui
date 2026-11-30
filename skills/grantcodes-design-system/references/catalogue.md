@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (54 public; 55 registered including one internal)
+## UI components (56 public; 57 registered including one internal)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -33,6 +33,8 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-gallery-image` | `components/gallery/index.js` | [Media](ui-media.md) | Caption/alt |
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Renders h1 |
 | `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Slotted SVG only |
+| `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
+| `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | start/description/end slots; `href`, `current` |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | JSON logos |
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | OSM iframe; React `MapEmbed` |
@@ -103,4 +105,4 @@ There is no `Cards items` prop despite stale README text; use `cards`. There is 
 
 ## Choosing beyond this catalogue
 
-No Input, Select, Checkbox, Radio, Switch, Combobox, Menu (standalone), Slider, Table, or Tabs navigation wrapper exists. Use native HTML with FormField and semantic tokens. For no-fit custom UI, compose primitives rather than assuming an icon or property name.
+No Input, Select, Checkbox, Radio, Switch, Combobox, Menu (standalone), Slider, Table, or Tabs navigation wrapper exists; native tables, `<dl>` and `<kbd>` are styled by base.css (see [List](ui-list.md)). Use native HTML with FormField and semantic tokens. For no-fit custom UI, compose primitives rather than assuming an icon or property name.

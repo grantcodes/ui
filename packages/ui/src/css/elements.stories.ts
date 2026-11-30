@@ -89,6 +89,33 @@ export const Radio = {
   render: () => html`<input type="radio" />`,
 };
 
+export const Table = {
+  render: () => html`<table>
+    <caption>Keyboard shortcuts</caption>
+    <thead>
+      <tr><th scope="col">Action</th><th scope="col">Keys</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Open new post editor</th><td><kbd><kbd>Ctrl</kbd>+<kbd>N</kbd></kbd></td></tr>
+      <tr><th scope="row">Next channel</th><td><kbd>J</kbd> <kbd>↓</kbd> <kbd>Space</kbd></td></tr>
+      <tr><th scope="row">Previous channel</th><td><kbd>K</kbd> <kbd>↑</kbd></td></tr>
+    </tbody>
+  </table>`,
+};
+
+export const Keyboard = {
+  render: () =>
+    html`<p>Press <kbd>?</kbd> for help, or <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></kbd> to search.</p>`,
+};
+
+export const DescriptionList = {
+  render: () => html`<dl>
+    <dt>Feed</dt><dd>aaronparecki.com</dd>
+    <dt>Updated</dt><dd>10 minutes ago</dd>
+    <div><dt>Delivery</dt><dd>Live updates</dd></div>
+  </dl>`,
+};
+
 export const DetailsSummary = {
   args: {
     exclusive: false,

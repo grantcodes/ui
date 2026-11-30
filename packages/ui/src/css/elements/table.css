@@ -1,0 +1,49 @@
+:where(table) {
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(caption) {
+  caption-side: top;
+  padding-block-end: var(--g-spacing-sm);
+  font: var(--g-typography-body-sm-font);
+  color: var(--g-color-content-subtle);
+  text-align: start;
+}
+
+:where(th, td) {
+  padding: var(--g-spacing-sm) var(--g-spacing-md);
+  text-align: start;
+  vertical-align: baseline;
+  border-block-end: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+}
+
+/* Flush outer cells so the table lines up with surrounding text. */
+:where(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+:where(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+:where(th) {
+  font-weight: var(--g-typography-font-weight-bold);
+}
+
+:where(thead th) {
+  font: var(--g-typography-body-sm-font);
+  font-weight: var(--g-typography-font-weight-bold);
+  color: var(--g-color-content-subtle);
+  vertical-align: bottom;
+  border-block-end-color: var(--g-color-border-default);
+}
+
+:where(tbody:last-child tr:last-child) > :where(th, td) {
+  border-block-end: 0;
+}
+
+:where(tfoot) :where(th, td) {
+  border-block-start: var(--g-border-width-sm) solid var(--g-color-border-default);
+  border-block-end: 0;
+}

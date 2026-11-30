@@ -65,7 +65,7 @@ declare namespace astroHTML.JSX {
     help?: unknown;
     hidden?: boolean | string;
     "hours-label"?: string;
-    href?: string;
+    href?: string | unknown;
     id?: string;
     index?: number;
     initials?: string;
@@ -92,6 +92,7 @@ declare namespace astroHTML.JSX {
     "past-message"?: string;
     placeholder?: string;
     placement?: string | unknown;
+    plain?: boolean;
     position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
     "previous-href"?: string;
     previousHref?: string;
@@ -452,6 +453,25 @@ declare module "@grantcodes/ui/components/icon/index.js" {
   export function GrantCodesIcon(props: IconProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesIcon };
+}
+
+declare module "@grantcodes/ui/components/list/index.js" {
+
+  export interface ListProps {
+    plain?: boolean;
+  }
+
+  export function GrantCodesList(props: ListProps & import("astro").AstroBuiltinAttributes): any;
+
+  export interface ListItemProps {
+    current?: boolean;
+    href?: unknown;
+  }
+
+  export function GrantCodesListItem(props: ListItemProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesList };
+  export { GrantCodesListItem };
 }
 
 declare module "@grantcodes/ui/components/loading/index.js" {

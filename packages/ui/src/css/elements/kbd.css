@@ -1,0 +1,35 @@
+/* A <kbd> of nested <kbd>s is a key combination: only the individual keys get a keycap. */
+:where(kbd:not(:has(kbd))) {
+  display: inline-block;
+  box-sizing: border-box;
+  /* Single characters render as square keys. */
+  min-inline-size: calc(1.6em + 2 * var(--g-border-width-sm));
+  padding: 0.3em 0.45em;
+  font-size: 0.8em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--g-color-content-default);
+  background-color: var(--g-color-background-subtle);
+  border: var(--g-border-width-sm) solid var(--g-color-border-default);
+  border-radius: calc(2 * var(--g-border-radius-sm));
+  /* A shadow ledge, not a thicker bottom border, so the label stays vertically centred. */
+  box-shadow: 0 var(--g-border-width-sm) 0 var(--g-color-border-default);
+}
+
+/* Trimming to the cap height centres the label optically rather than on the line box. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(kbd:not(:has(kbd))) {
+    min-inline-size: calc(1cap + 0.9em + 2 * var(--g-border-width-sm));
+    padding-block: 0.45em;
+    line-height: normal;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+:where(kbd:has(kbd)) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  white-space: nowrap;
+}

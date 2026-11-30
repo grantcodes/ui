@@ -14,6 +14,7 @@ export * from './components/form-field/index.js';
 export * from './components/gallery/index.js';
 export * from './components/hero/index.js';
 export * from './components/icon/index.js';
+export * from './components/list/index.js';
 export * from './components/loading/index.js';
 export * from './components/logo-cloud/index.js';
 export * from './components/map/index.js';

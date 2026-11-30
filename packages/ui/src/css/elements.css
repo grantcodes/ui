@@ -1,4 +1,7 @@
 @import "./elements/a.css";
+@import "./elements/dl.css";
+@import "./elements/kbd.css";
+@import "./elements/table.css";
 @import "./elements/media/image.css";
 @import "./elements/forms/button.css";
 @import "./elements/forms/input.css";

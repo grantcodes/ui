@@ -35,6 +35,8 @@ const expectedComponentCss = [
   'gallery/gallery.css',
   'hero/hero.css',
   'icon/icon.css',
+  'list/list.css',
+  'list/list-item.css',
   'loading/loading.css',
   'logo-cloud/logo-cloud.css',
   'media-text/media-text.css',
