@@ -177,10 +177,13 @@
   padding-inline-end: var(--_button-icon-padding-inline);
 }
 
+/* Borders snap to device pixels but the min-block-size calc does not, so pin the square. */
 :host(:has(> grantcodes-icon:is(:not([slot]), [slot=""]))) .button {
   --_button-label-line-height: 0;
   --_button-label-trim: none;
   padding-inline: var(--_button-padding-block);
+  aspect-ratio: 1;
+  justify-content: center;
 }
 
 /* Chromium needs the implicit scope root to query the host's light DOM. */
@@ -197,6 +200,8 @@
     --_button-label-line-height: 0;
     --_button-label-trim: none;
     padding-inline: var(--_button-padding-block);
+    aspect-ratio: 1;
+    justify-content: center;
   }
 }
 
