@@ -20,7 +20,7 @@
     "astro": "^7.4.12",
     "astro-seo": "^1.2.0",
     "lit": "^3.3.3",
-    "marked": "^18.2.0"
+    "marked": "^18.3.0"
   },
   "devDependencies": {
     "@grantcodes/commit": "^2.0.0"
