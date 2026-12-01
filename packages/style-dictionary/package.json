@@ -57,10 +57,10 @@
 	"homepage": "https://github.com/grantcodes/ui#readme",
 	"license": "MIT",
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
+		"@biomejs/biome": "2.6.9",
 		"@grantcodes/commit": "^2.0.0",
 		"minimist": "^1.2.8",
-		"npm-run-all2": "^9.0.4",
+		"npm-run-all2": "^9.1.0",
 		"style-dictionary": "^5.8.0"
 	},
 	"dependencies": {
