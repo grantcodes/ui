@@ -8,7 +8,7 @@
 | Astro | 7.3.5 | Packed external consumer build passes |
 | `@lit-labs/ssr` | 4.1.0 | SSR diagnostics and Declarative Shadow DOM tests pass |
 
-Verification uses Node 24 and pnpm 11.27.1. The Astro 7.3.5 endpoint is a tested endpoint, not a maximum supported version.
+Verification uses Node 26 and pnpm 12.15.0. The Astro 7.3.5 endpoint is a tested endpoint, not a maximum supported version.
 
 ## Package availability
 
