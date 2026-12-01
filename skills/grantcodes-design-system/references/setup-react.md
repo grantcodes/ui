@@ -28,7 +28,7 @@ The example prevents submission only to demonstrate wiring; connect the consumer
 
 Exports from `@grantcodes/ui/react`:
 
-Accordion, AppBar, NavLink, Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, ButtonGroup, Card, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, DropdownItem, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, GalleryImage, Hero, Icon, Loading, LogoCloud, MapEmbed, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tab, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
+Accordion, AppBar, NavLink, Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, ButtonGroup, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, DropdownItem, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, GalleryImage, Hero, Icon, Loading, LogoCloud, MapEmbed, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tab, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
 
 Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` (plain React components, not wrappers); see [Posts](ui-post.md).
 
@@ -41,6 +41,8 @@ Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `E
 | Wrapper | React prop | DOM event / detail |
 | --- | --- | --- |
 | AppBar | onMenuToggle | menu-toggle / { open } |
+| ChatComposer | onChatSubmit, onChatStop | chat-submit / CustomEvent<{ content: string }>; chat-stop / no payload |
+| ChatThread | onChatRetry | chat-retry / no payload |
 | Dialog | onToggle | toggle / CustomEvent<{ open: boolean }>; every open and close, including Escape and light-dismiss |
 | Dropdown | onToggle | toggle / { open }; trigger click only, not every state change |
 | DropdownItem | onSelect | select / no payload |
@@ -48,7 +50,7 @@ Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `E
 | Sidebar | onDrawerToggle | drawer-toggle / CustomEvent<{ open: boolean }>, cancelable |
 | Toast | onDismiss | dismiss / no payload; component removes itself |
 
-Only Dialog, Popover and Sidebar explicitly type their custom-event details. Other mapped callbacks are Event-typed; narrow/cast a CustomEvent before reading detail. Dialog has no `onOpenChange`, `onClose` or `onDismiss`; use `onToggle`. Notice has no dismiss event. Do not invent wrapper callbacks.
+Only ChatComposer, Dialog, Popover and Sidebar explicitly type their custom-event details. Other mapped callbacks are Event-typed; narrow/cast a CustomEvent before reading detail. Dialog has no `onOpenChange`, `onClose` or `onDismiss`; use `onToggle`. Notice has no dismiss event. Do not invent wrapper callbacks.
 
 Pass booleans as booleans: `<Dialog dismissible={false} />`. Properties such as `primaryAction`, `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
 

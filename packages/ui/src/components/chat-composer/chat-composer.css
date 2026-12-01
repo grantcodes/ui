@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  border-block-start: var(--g-border-width-sm) solid var(--g-color-border-default);
+  background: var(--g-color-background-default);
+}
+
+form {
+  display: flex;
+  gap: var(--g-spacing-sm);
+  align-items: end;
+  padding: var(--g-spacing-sm) var(--g-spacing-md);
+}
+
+/* One line is exactly a button's height (1em label + padding + border); it grows from there, the buttons don't. */
+textarea {
+  box-sizing: border-box;
+  flex: 1;
+  field-sizing: content;
+  max-block-size: 10rem;
+  padding-block: calc(var(--g-spacing-sm) - (1lh - 1em) / 2);
+  padding-inline: var(--g-spacing-md);
+  border: var(--g-border-width-md) solid var(--g-form-color-border-default);
+  border-radius: var(--g-border-radius-md);
+  font: var(--g-typography-body-sm-font);
+  font-size: var(--g-typography-font-size-sm);
+  resize: none;
+  color: var(--g-form-color-content-default);
+  background: var(--g-form-color-background-default);
+  accent-color: var(--g-form-input-accent-color-default);
+  transition-property: color, background-color, border-color, outline;
+}
+
+textarea:hover {
+  border-color: var(--g-form-color-border-hover);
+  color: var(--g-form-color-content-hover);
+  background: var(--g-form-color-background-hover);
+}
+
+textarea:focus {
+  border-color: var(--g-form-color-border-focus);
+  color: var(--g-form-color-content-focus);
+  background: var(--g-form-color-background-focus);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.actions {
+  display: flex;
+  gap: var(--g-spacing-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  textarea {
+    transition: none;
+  }
+}

@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  line-height: var(--g-typography-body-line-height);
+  overflow-wrap: anywhere;
+}
+
+.block:first-child > :first-child {
+  margin-block-start: 0;
+}
+
+.block:last-child > :last-child {
+  margin-block-end: 0;
+}
+
+p,
+ul,
+ol,
+pre,
+table,
+blockquote {
+  margin-block: var(--g-spacing-sm);
+}
+
+ul,
+ol {
+  padding-inline-start: var(--g-spacing-lg);
+}
+
+pre,
+table {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+pre {
+  padding: var(--g-spacing-sm) var(--g-spacing-md);
+  border-radius: var(--g-border-radius-md);
+  background: color-mix(in oklab, currentColor 8%, transparent);
+  font-size: var(--g-typography-font-size-xs);
+  line-height: var(--g-typography-body-sm-line-height);
+}
+
+code {
+  font-family: var(--g-typography-font-family-mono);
+  font-size: 0.9em;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+table {
+  display: block;
+  border-collapse: collapse;
+  font-size: var(--g-typography-font-size-sm);
+}
+
+th,
+td {
+  padding: var(--g-spacing-xs) var(--g-spacing-sm);
+  border: var(--g-border-width-sm) solid var(--g-color-border-default);
+  text-align: start;
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--g-spacing-md);
+  border-inline-start: var(--g-border-width-lg) solid var(--g-color-border-default);
+  color: var(--g-color-content-subtle);
+}
+
+/* Page link styles don't reach into shadow DOM, so links use the link tokens directly. */
+a {
+  color: var(--g-link-color-content-default);
+  text-decoration: underline;
+  transition:
+    color var(--g-animation-move-quick),
+    opacity var(--g-animation-move-quick);
+}
+
+a:visited {
+  color: var(--g-link-color-content-visited);
+  opacity: 0.6;
+}
+
+a:hover,
+a:focus-visible {
+  opacity: 1;
+  color: var(--g-link-color-content-hover);
+  text-decoration: underline wavy;
+}
+
+a:active {
+  color: var(--g-link-color-content-active);
+}
+
+.streaming :is(p, li, h1, h2, h3, h4, h5, h6, td):last-child::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 1em;
+  margin-inline-start: var(--g-spacing-2xs);
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret 1s steps(2, jump-none) infinite;
+}
+
+@keyframes caret {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+
+  .streaming :is(p, li, h1, h2, h3, h4, h5, h6, td):last-child::after {
+    animation: none;
+  }
+}

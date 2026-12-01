@@ -25,7 +25,11 @@ declare namespace astroHTML.JSX {
     "aria-expanded"?: unknown;
     "aria-haspopup"?: unknown;
     "aria-pressed"?: unknown;
+    "assistant-name"?: string;
+    assistantName?: string;
+    atLatest?: boolean;
     avatar?: string;
+    busy?: boolean;
     button?: string;
     "button-label"?: string;
     buttonLabel?: string;
@@ -79,6 +83,8 @@ declare namespace astroHTML.JSX {
     lng?: string;
     logos?: string;
     media?: string;
+    message?: unknown;
+    messages?: unknown[];
     method?: 'get' | 'post';
     "minutes-label"?: string;
     name?: string;
@@ -99,27 +105,33 @@ declare namespace astroHTML.JSX {
     "primary-action"?: string;
     primaryAction?: string;
     rel?: unknown;
+    renderPart?: unknown;
     reverse?: boolean;
     role?: string;
     "secondary-action"?: string;
     secondaryAction?: string;
     "seconds-label"?: string;
     segments?: unknown[];
+    selected?: string;
     separator?: string;
     "show-seconds"?: boolean;
     size?: string | 'sm' | 'md' | 'lg';
     slot?: string;
     src?: string;
+    state?: unknown;
     sticky?: boolean;
+    streaming?: boolean;
     style?: string | Record<string, unknown>;
     subtitle?: string;
     tabindex?: number | string;
     target?: string | unknown;
     text?: string;
     theme?: string;
+    threads?: unknown[];
     thumbnail?: string;
     tiers?: string;
     title?: string;
+    tool?: unknown;
     transparent?: boolean;
     type?: string;
     value?: string;
@@ -256,6 +268,96 @@ declare module "@grantcodes/ui/components/card/index.js" {
   export function GrantCodesCard(props: CardProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesCard };
+}
+
+declare module "@grantcodes/ui/components/chat-composer/index.js" {
+
+  export interface ChatComposerProps {
+    busy?: boolean;
+    placeholder?: string;
+  }
+
+  export function GrantCodesChatComposer(props: ChatComposerProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatComposer };
+}
+
+declare module "@grantcodes/ui/components/chat-markdown/index.js" {
+
+  export interface ChatMarkdownProps {
+    streaming?: boolean;
+    text?: string;
+  }
+
+  export function GrantCodesChatMarkdown(props: ChatMarkdownProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatMarkdown };
+}
+
+declare module "@grantcodes/ui/components/chat-message/index.js" {
+
+  export interface ChatMessageProps {
+    assistantName?: string;
+    "assistant-name"?: string;
+    message?: unknown;
+    renderPart?: unknown;
+  }
+
+  export function GrantCodesChatMessage(props: ChatMessageProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatMessage };
+}
+
+declare module "@grantcodes/ui/components/chat-reasoning/index.js" {
+
+  export interface ChatReasoningProps {
+    streaming?: boolean;
+    text?: string;
+  }
+
+  export function GrantCodesChatReasoning(props: ChatReasoningProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatReasoning };
+}
+
+declare module "@grantcodes/ui/components/chat-thread-list/index.js" {
+
+  export interface ChatThreadListProps {
+    href?: unknown;
+    selected?: string;
+    threads?: unknown[];
+  }
+
+  export function GrantCodesChatThreadList(props: ChatThreadListProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatThreadList };
+}
+
+declare module "@grantcodes/ui/components/chat-thread/index.js" {
+
+  export interface ChatThreadProps {
+    assistantName?: string;
+    "assistant-name"?: string;
+    atLatest?: boolean;
+    messages?: unknown[];
+    renderPart?: unknown;
+    state?: unknown;
+  }
+
+  export function GrantCodesChatThread(props: ChatThreadProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatThread };
+}
+
+declare module "@grantcodes/ui/components/chat-tool/index.js" {
+
+  export interface ChatToolProps {
+    tool?: unknown;
+  }
+
+  export function GrantCodesChatTool(props: ChatToolProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesChatTool };
 }
 
 declare module "@grantcodes/ui/components/code-preview/index.js" {
