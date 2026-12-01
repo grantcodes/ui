@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.8.0](https://github.com/grantcodes/ui/compare/ui-v4.7.1...ui-v4.8.0) (2026-12-01)
+
+
+### Features
+
+* **ui:** add chat components and @grantcodes/ui/chat ([c79386f](https://github.com/grantcodes/ui/commit/c79386f4c61aa95a0ec0e5e587a3bf0165eed233))
+* **ui:** add chat components and @grantcodes/ui/chat ([7746af3](https://github.com/grantcodes/ui/commit/7746af3e6257acf6048e7c67f04922dddfeac1b3)), closes [#172](https://github.com/grantcodes/ui/issues/172)
+
 ## [4.7.1](https://github.com/grantcodes/ui/compare/ui-v4.7.0...ui-v4.7.1) (2026-11-30)
 
 
