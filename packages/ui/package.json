@@ -20,6 +20,10 @@
       "types": "./dist/main.d.ts",
       "import": "./dist/main.js"
     },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js"
@@ -79,7 +83,7 @@
     "fix:lint": "npx @biomejs/biome format --write src",
     "lint": "npx @biomejs/biome lint src",
     "test:unit": "NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --import @lit-labs/ssr-dom-shim/register-css-hook.js --test --test-concurrency=1 'src/**/*.test.ts'",
-    "test:storybook": "vitest run --project=storybook src/components/avatar src/components/badge src/components/button/ src/components/button-group src/components/dialog src/components/dropdown src/components/popover src/components/sidebar",
+    "test:storybook": "vitest run --project=storybook src/components/avatar src/components/badge src/components/button/ src/components/button-group src/components/chat-composer src/components/chat-markdown src/components/chat-thread src/components/dialog src/components/dropdown src/components/popover src/components/sidebar",
     "test:cem": "node scripts/validate-cem.mjs",
     "test:types": "tsc -p test/types",
     "test": "run-s build:lib lint test:types test:unit"
@@ -88,9 +92,12 @@
   "dependencies": {
     "@grantcodes/style-dictionary": "workspace:^",
     "@lit/react": "^1.0.8",
+    "dompurify": "^3.5.0",
     "lit": "^3.3.3",
     "lucide-react": "^1.84.0",
     "lucide-static": "^1.84.0",
+    "marked": "^18.3.0",
+    "remend": "^1.5.1",
     "shiki": "^4.6.0"
   },
   "devDependencies": {

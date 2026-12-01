@@ -1586,6 +1586,1164 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/chat-composer/chat-composer.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The message field with Send and, while a reply is busy, Stop. Enter sends; Shift+Enter adds a\nnewline; IME composition is left alone.",
+          "name": "GrantCodesChatComposer",
+          "members": [
+            {
+              "kind": "field",
+              "name": "busy",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a reply is in progress: Send is disabled and Stop is shown.",
+              "default": "false",
+              "attribute": "busy"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleSubmit",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "SubmitEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder and accessible name of the field.",
+              "default": "'Message…'",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "chat-stop",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When Stop is pressed."
+            },
+            {
+              "name": "chat-submit",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When a non-empty message is sent; `detail.content` is the text."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether a reply is in progress: Send is disabled and Stop is shown.",
+              "default": "false",
+              "fieldName": "busy"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "description": "Placeholder and accessible name of the field.",
+              "default": "'Message…'",
+              "fieldName": "placeholder"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-composer",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatComposer",
+          "declaration": {
+            "name": "GrantCodesChatComposer",
+            "module": "dist/components/chat-composer/chat-composer.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-composer/chat-composer.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-composer/chat-composer.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatComposer",
+            "module": "dist/components/chat-composer/chat-composer.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-composer",
+          "declaration": {
+            "name": "GrantCodesChatComposer",
+            "module": "dist/components/chat-composer/chat-composer.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-composer/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-composer/chat-composer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-markdown/chat-markdown.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Sanitised Markdown that renders cleanly while it streams in, with a caret at the end while\nstreaming. Only the last block re-renders as text arrives.",
+          "name": "GrantCodesChatMarkdown",
+          "members": [
+            {
+              "kind": "field",
+              "name": "renderer",
+              "privacy": "private",
+              "default": "new StreamingMarkdown()"
+            },
+            {
+              "kind": "field",
+              "name": "streaming",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether more text is still arriving: the last block is repaired and shows a caret.",
+              "default": "false",
+              "attribute": "streaming"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source.",
+              "default": "''",
+              "attribute": "text"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether more text is still arriving: the last block is repaired and shows a caret.",
+              "default": "false",
+              "fieldName": "streaming"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Markdown source.",
+              "default": "''",
+              "fieldName": "text"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-markdown",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatMarkdown",
+          "declaration": {
+            "name": "GrantCodesChatMarkdown",
+            "module": "dist/components/chat-markdown/chat-markdown.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-markdown/chat-markdown.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-markdown/chat-markdown.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatMarkdown",
+            "module": "dist/components/chat-markdown/chat-markdown.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-markdown",
+          "declaration": {
+            "name": "GrantCodesChatMarkdown",
+            "module": "dist/components/chat-markdown/chat-markdown.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-markdown/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-markdown/chat-markdown.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-markdown/markdown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-markdown/markdown.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "markdownBlocks",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Split Markdown into top-level blocks (raw source of each `marked` token)."
+        },
+        {
+          "kind": "function",
+          "name": "renderBlock",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "source",
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Renders streamed Markdown block by block: finished blocks are rendered once and cached;\nthe last block of a streaming text is repaired with `remend` and re-rendered each time.",
+          "name": "StreamingMarkdown",
+          "members": [
+            {
+              "kind": "field",
+              "name": "cache",
+              "privacy": "private",
+              "default": "new Map<string, string>()"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "markdownBlocks",
+          "declaration": {
+            "name": "markdownBlocks",
+            "module": "dist/components/chat-markdown/markdown.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "renderBlock",
+          "declaration": {
+            "name": "renderBlock",
+            "module": "dist/components/chat-markdown/markdown.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "StreamingMarkdown",
+          "declaration": {
+            "name": "StreamingMarkdown",
+            "module": "dist/components/chat-markdown/markdown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-message/chat-message.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One chat message. Assistant replies render Markdown, a collapsed activity block for reasoning\nand tool calls, and a status note when the reply did not finish.",
+          "name": "GrantCodesChatMessage",
+          "cssProperties": [
+            {
+              "description": "Background of assistant replies.",
+              "name": "--g-chat-message-assistant-background",
+              "default": "var(--g-color-background-subtle)"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "assistantName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of assistant replies.",
+              "default": "'Assistant'",
+              "attribute": "assistant-name"
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "privacy": "public",
+              "type": {
+                "text": "ChatMessage | null"
+              },
+              "description": "The message to render.",
+              "default": "null",
+              "attribute": "message"
+            },
+            {
+              "kind": "method",
+              "name": "renderActivity",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "activity",
+                  "type": {
+                    "text": "Activity"
+                  }
+                },
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "ChatMessage"
+                  }
+                }
+              ],
+              "description": "One Reasoning block (its passages joined) and one row of tool chips."
+            },
+            {
+              "kind": "method",
+              "name": "renderOne",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "part",
+                  "type": {
+                    "text": "ChatPart"
+                  }
+                },
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "ChatMessage"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "renderPart",
+              "privacy": "public",
+              "type": {
+                "text": "PartRenderer | undefined"
+              },
+              "description": "Custom rendering for parts, e.g. `data` parts."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "assistant-name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of assistant replies.",
+              "default": "'Assistant'",
+              "fieldName": "assistantName"
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "ChatMessage | null"
+              },
+              "description": "The message to render.",
+              "default": "null",
+              "fieldName": "message"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-message",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatMessage",
+          "declaration": {
+            "name": "GrantCodesChatMessage",
+            "module": "dist/components/chat-message/chat-message.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-message/chat-message.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-message/chat-message.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatMessage",
+            "module": "dist/components/chat-message/chat-message.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-message",
+          "declaration": {
+            "name": "GrantCodesChatMessage",
+            "module": "dist/components/chat-message/chat-message.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-message/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-message/chat-message.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-reasoning/chat-reasoning.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The agent's reasoning: collapsed (with a shimmering \"Thinking…\" while it streams) until opened.",
+          "name": "GrantCodesChatReasoning",
+          "members": [
+            {
+              "kind": "field",
+              "name": "streaming",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the reasoning is still arriving; the summary reads \"Thinking…\".",
+              "default": "false",
+              "attribute": "streaming"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Reasoning text, as Markdown.",
+              "default": "''",
+              "attribute": "text"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the reasoning is still arriving; the summary reads \"Thinking…\".",
+              "default": "false",
+              "fieldName": "streaming"
+            },
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "Reasoning text, as Markdown.",
+              "default": "''",
+              "fieldName": "text"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-reasoning",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatReasoning",
+          "declaration": {
+            "name": "GrantCodesChatReasoning",
+            "module": "dist/components/chat-reasoning/chat-reasoning.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-reasoning/chat-reasoning.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-reasoning/chat-reasoning.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatReasoning",
+            "module": "dist/components/chat-reasoning/chat-reasoning.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-reasoning",
+          "declaration": {
+            "name": "GrantCodesChatReasoning",
+            "module": "dist/components/chat-reasoning/chat-reasoning.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-reasoning/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-reasoning/chat-reasoning.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread-list/chat-thread-list.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Past conversations as links; `href` builds each thread's URL. Emits nothing: navigation is the app's.",
+          "name": "GrantCodesChatThreadList",
+          "members": [
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "(id: string) => string"
+              },
+              "description": "Builds a thread's link; defaults to `?thread=<id>`."
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Id of the open conversation, marked `aria-current=\"page\"`.",
+              "default": "''",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "threads",
+              "privacy": "public",
+              "type": {
+                "text": "ChatThreadSummary[]"
+              },
+              "description": "Conversations, newest first.",
+              "default": "[]",
+              "attribute": "threads"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "description": "Id of the open conversation, marked `aria-current=\"page\"`.",
+              "default": "''",
+              "fieldName": "selected"
+            },
+            {
+              "name": "threads",
+              "type": {
+                "text": "ChatThreadSummary[]"
+              },
+              "description": "Conversations, newest first.",
+              "default": "[]",
+              "fieldName": "threads"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-thread-list",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatThreadList",
+          "declaration": {
+            "name": "GrantCodesChatThreadList",
+            "module": "dist/components/chat-thread-list/chat-thread-list.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread-list/chat-thread-list.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-thread-list/chat-thread-list.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatThreadList",
+            "module": "dist/components/chat-thread-list/chat-thread-list.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-thread-list",
+          "declaration": {
+            "name": "GrantCodesChatThreadList",
+            "module": "dist/components/chat-thread-list/chat-thread-list.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread-list/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-thread-list/chat-thread-list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread/chat-thread.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The conversation: follows new content only while the reader is near the bottom.",
+          "name": "GrantCodesChatThread",
+          "slots": [
+            {
+              "description": "Shown while there are no messages.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "assistantName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of assistant replies.",
+              "default": "'Assistant'",
+              "attribute": "assistant-name"
+            },
+            {
+              "kind": "field",
+              "name": "atLatest",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "atLatest"
+            },
+            {
+              "kind": "method",
+              "name": "handleScroll",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "Only scrolling *up* leaves the bottom. Content growing after our own scroll also makes the\ndistance to the bottom large, but must not stop the view following the reply."
+            },
+            {
+              "kind": "field",
+              "name": "lastScrollTop",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "messages",
+              "privacy": "public",
+              "type": {
+                "text": "ChatMessage[]"
+              },
+              "description": "The conversation, oldest first.",
+              "default": "[]",
+              "attribute": "messages"
+            },
+            {
+              "kind": "method",
+              "name": "observe",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "renderPart",
+              "privacy": "public",
+              "type": {
+                "text": "PartRenderer | undefined"
+              },
+              "description": "Custom rendering for parts, e.g. `data` parts."
+            },
+            {
+              "kind": "field",
+              "name": "resize",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private",
+              "description": "Messages finish laying out after this element updates (Markdown renders in child elements),\nand a thread inside a closed popover has no height at all. Following size changes instead of\nupdates keeps the view at the bottom in both cases. Created on first update, so SSR never\nneeds `ResizeObserver`."
+            },
+            {
+              "kind": "method",
+              "name": "retry",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "scrollToLatest",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "privacy": "public",
+              "type": {
+                "text": "ChatState"
+              },
+              "description": "The controller state; `error` and `stopped` show Retry.",
+              "default": "'idle'",
+              "attribute": "state"
+            }
+          ],
+          "events": [
+            {
+              "name": "chat-retry",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When Retry is pressed after an error or a stop."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "assistant-name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Accessible name of assistant replies.",
+              "default": "'Assistant'",
+              "fieldName": "assistantName"
+            },
+            {
+              "name": "atLatest",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "atLatest"
+            },
+            {
+              "name": "messages",
+              "type": {
+                "text": "ChatMessage[]"
+              },
+              "description": "The conversation, oldest first.",
+              "default": "[]",
+              "fieldName": "messages"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "ChatState"
+              },
+              "description": "The controller state; `error` and `stopped` show Retry.",
+              "default": "'idle'",
+              "fieldName": "state"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-thread",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatThread",
+          "declaration": {
+            "name": "GrantCodesChatThread",
+            "module": "dist/components/chat-thread/chat-thread.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread/chat-thread.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-thread/chat-thread.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatThread",
+            "module": "dist/components/chat-thread/chat-thread.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-thread",
+          "declaration": {
+            "name": "GrantCodesChatThread",
+            "module": "dist/components/chat-thread/chat-thread.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-thread/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-thread/chat-thread.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-tool/chat-tool.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A compact chip for one tool call; input and output expand on demand. Chips sit in a wrapping row.",
+          "name": "GrantCodesChatTool",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tool",
+              "privacy": "public",
+              "type": {
+                "text": "ToolPart | null"
+              },
+              "description": "The tool part to show. Not `part`: that name is HTMLElement's `part` attribute.",
+              "default": "null",
+              "attribute": "tool"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tool",
+              "type": {
+                "text": "ToolPart | null"
+              },
+              "description": "The tool part to show. Not `part`: that name is HTMLElement's `part` attribute.",
+              "default": "null",
+              "fieldName": "tool"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-chat-tool",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesChatTool",
+          "declaration": {
+            "name": "GrantCodesChatTool",
+            "module": "dist/components/chat-tool/chat-tool.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-tool/chat-tool.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-tool/chat-tool.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesChatTool",
+            "module": "dist/components/chat-tool/chat-tool.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-chat-tool",
+          "declaration": {
+            "name": "GrantCodesChatTool",
+            "module": "dist/components/chat-tool/chat-tool.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/chat-tool/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/chat-tool/chat-tool.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/code-preview/code-preview.component.js",
       "declarations": [
         {

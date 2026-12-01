@@ -140,6 +140,45 @@ describe('package.json exports', () => {
     });
   });
 
+  describe('chat export', () => {
+    it('loads on a server without a DOM', async () => {
+      assert.equal(typeof globalThis.document, 'undefined');
+      const chat = await import('@grantcodes/ui/chat');
+      for (const name of [
+        'userMessage',
+        'assistantMessage',
+        'messageText',
+        'applyChatEvent',
+        'reduceChatEvents',
+        'groupActivity',
+        'ChatController',
+        'readSSE',
+        'chatEventsToSSE',
+        'readChatEventStream',
+        'openAIToChatEvents',
+        'parseArgs',
+      ]) {
+        assert.equal(typeof chat[name as keyof typeof chat], 'function', name);
+      }
+    });
+
+    it('bundles no components, Lit or Markdown dependencies', async () => {
+      const result = await build({
+        stdin: { contents: "export * from '@grantcodes/ui/chat';", resolveDir: pkgRoot },
+        bundle: true,
+        write: false,
+        metafile: true,
+        format: 'esm',
+        platform: 'neutral',
+      });
+      const inputs = Object.keys(result.metafile.inputs).filter((name) => name !== '<stdin>');
+      assert.ok(
+        inputs.every((name) => name.includes('dist/chat')),
+        inputs.join('\n'),
+      );
+    });
+  });
+
   describe('existing exports preserved', () => {
     it('has root export (.)', () => {
       assert.ok(exports['.'], 'Missing root export');

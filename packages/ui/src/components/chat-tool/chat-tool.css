@@ -1,0 +1,87 @@
+:host {
+  display: inline-block;
+  max-inline-size: 100%;
+  font-size: var(--g-typography-font-size-xs);
+}
+
+.tool {
+  border: var(--g-border-width-sm) solid var(--g-color-border-default);
+  border-radius: var(--g-border-radius-md);
+  background: var(--g-color-background-default);
+  color: var(--g-color-content-default);
+}
+
+summary,
+.head {
+  display: flex;
+  gap: var(--g-spacing-xs);
+  align-items: center;
+  padding: var(--g-spacing-2xs) var(--g-spacing-sm);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-inline-size: 28ch;
+}
+
+.dot {
+  flex: none;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: 50%;
+  background: var(--g-color-content-subtle);
+}
+
+.dot--running {
+  background: var(--g-color-content-primary);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.dot--complete {
+  background: var(--g-color-content-utility-success);
+}
+
+.dot--error,
+.dot--denied {
+  background: var(--g-color-content-utility-error);
+}
+
+.dot--approval-requested {
+  background: var(--g-color-content-utility-warning);
+}
+
+pre {
+  margin: 0;
+  padding: var(--g-spacing-xs) var(--g-spacing-sm);
+  max-block-size: 16rem;
+  overflow: auto;
+  border-block-start: var(--g-border-width-sm) solid var(--g-color-border-default);
+  white-space: pre-wrap;
+  font-family: var(--g-typography-font-family-mono);
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot--running {
+    animation: none;
+  }
+}

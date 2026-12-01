@@ -17,6 +17,7 @@ Object.assign(globalThis, {
   customElements: window.customElements,
   CustomEvent: window.CustomEvent,
   Event: window.Event,
+  ResizeObserver: window.ResizeObserver,
 });
 
 // Polyfill requestAnimationFrame for test environment

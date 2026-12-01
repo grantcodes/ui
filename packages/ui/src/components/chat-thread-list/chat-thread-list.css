@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+ul {
+  display: grid;
+  gap: var(--g-spacing-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The neutral ghost-button recipe as a full-width two-line row
+   (grantcodes-button's inner link can't be stretched or left-aligned from outside). */
+a {
+  --_tint: var(--g-button-neutral-color-background);
+  display: grid;
+  gap: var(--g-spacing-2xs);
+  padding: var(--g-spacing-sm);
+  border-radius: var(--g-border-radius-md);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--g-animation-fade-quick) var(--g-animation-ease);
+}
+
+a:hover,
+a:focus-visible {
+  background: rgb(from var(--_tint) r g b / 0.2);
+}
+
+a:active {
+  background: rgb(from var(--_tint) r g b / 0.25);
+}
+
+a:focus-visible {
+  outline: var(--g-border-width-lg) solid var(--g-color-border-primary);
+  outline-offset: var(--g-spacing-2xs);
+}
+
+a[aria-current="page"] {
+  background: rgb(from var(--_tint) r g b / 0.15);
+  font-weight: 600;
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+time {
+  font-size: var(--g-typography-font-size-xs);
+  font-weight: 400;
+  color: var(--g-color-content-subtle);
+}
+
+p {
+  margin: 0;
+  padding: var(--g-spacing-sm);
+  color: var(--g-color-content-subtle);
+  font-size: var(--g-typography-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}

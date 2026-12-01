@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  font-size: var(--g-typography-font-size-sm);
+  color: var(--g-color-content-subtle);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  inline-size: fit-content;
+}
+
+grantcodes-chat-markdown {
+  margin-block-start: var(--g-spacing-xs);
+  padding-inline-start: var(--g-spacing-sm);
+  border-inline-start: var(--g-border-width-md) solid var(--g-color-border-default);
+}
+
+/* A light sweep across "Thinking…" while the model reasons. Not currentColor: it is transparent here. */
+.shimmer {
+  --_base: var(--g-color-content-subtle);
+  background:
+    linear-gradient(90deg, var(--_base) 40%, var(--g-color-content-default) 50%, var(--_base) 60%) 0
+    0 / 300% 100% text;
+  color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+    color: inherit;
+    background: none;
+  }
+}

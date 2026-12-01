@@ -135,6 +135,12 @@ Named imports from `@grantcodes/ui/icons/react` allow ESM bundlers to remove unu
 icons. This entry is separate from `@grantcodes/ui/react` to avoid name collisions
 such as `Icon`, `Menu`, and `Map`. The static SVG entry remains unchanged.
 
+### Chat
+
+`@grantcodes/ui/chat` is a DOM-free chat core (events, reducer, controller, SSE and
+OpenAI stream helpers) that also runs on a server; the `grantcodes-chat-*` components
+render it. See [the chat kit guide](src/chat/README.md).
+
 ## Creating a new component
 
 To create a new component run `npm run generate`. Uses plop.js for scaffolding.

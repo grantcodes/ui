@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (56 public; 57 registered including one internal)
+## UI components (63 public; 64 registered including one internal)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -17,6 +17,13 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Action or link |
 | `grantcodes-button-group` | `components/button-group/button-group.js` | [Actions](ui-actions.md) | Not a toolbar |
 | `grantcodes-card` | `components/card/card.js` | [Layout](ui-layout.md) | Header/default/footer slots; `flat` |
+| `grantcodes-chat-composer` | `components/chat-composer/chat-composer.js` | [Chat](ui-chat.md) | Enter sends; `busy` shows Stop |
+| `grantcodes-chat-markdown` | `components/chat-markdown/chat-markdown.js` | [Chat](ui-chat.md) | Sanitised streaming Markdown |
+| `grantcodes-chat-message` | `components/chat-message/chat-message.js` | [Chat](ui-chat.md) | One message; `renderPart` |
+| `grantcodes-chat-reasoning` | `components/chat-reasoning/chat-reasoning.js` | [Chat](ui-chat.md) | Collapsed reasoning |
+| `grantcodes-chat-thread` | `components/chat-thread/chat-thread.js` | [Chat](ui-chat.md) | Conversation; follow-scroll, Retry |
+| `grantcodes-chat-thread-list` | `components/chat-thread-list/chat-thread-list.js` | [Chat](ui-chat.md) | Past conversations as links |
+| `grantcodes-chat-tool` | `components/chat-tool/chat-tool.js` | [Chat](ui-chat.md) | Tool-call chip |
 | `grantcodes-code-preview` | `components/code-preview/code-preview.js` | [Media](ui-media.md) | Escaped text, Shiki |
 | `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Width/padding wrapper |
 | `grantcodes-countdown` | `components/countdown/countdown.js` | [Content](ui-content.md) | Client timestamp display |
