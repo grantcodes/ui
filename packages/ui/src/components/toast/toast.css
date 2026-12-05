@@ -122,8 +122,16 @@
   block-size: 1.5rem;
 }
 
-/* Toast content */
+/* A host `white-space: pre-wrap` must not render template or SVG markup whitespace. */
+.toast__icon,
+.toast__close {
+  white-space: normal;
+}
+
+/* Toast content: flex skips the template's whitespace-only text. */
 .toast__content {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-inline-size: 0;
 }

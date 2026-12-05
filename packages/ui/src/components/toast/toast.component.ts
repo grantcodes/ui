@@ -171,10 +171,10 @@ export class GrantCodesToast extends LitElement {
       [`toast--${this.position}`]: true,
     });
 
-    return html`
-			<div class="toast-frame ${this._removing ? 'toast-frame--closing' : ''}">
-			<div class="toast-frame__inner">
-			<div
+    // No whitespace between the frames or around the slot: a host `white-space: pre-wrap` would render it.
+    return html`<div class="toast-frame ${this._removing ? 'toast-frame--closing' : ''}"
+			><div class="toast-frame__inner"
+			><div
 				class=${classes}
 				role=${announcedByContainer ? nothing : role}
 				@mouseenter=${this._pauseDismiss}
@@ -186,16 +186,13 @@ export class GrantCodesToast extends LitElement {
 
 				<div class="toast__content">
 					${this.title ? html`<div class="toast__title">${this.title}</div>` : ''}
-					<div class="toast__message">
-						<slot></slot>
-					</div>
+					<div class="toast__message"><slot></slot></div>
 				</div>
 
 				${this._renderDismissButton()}
-			</div>
-			</div>
-			</div>
-		`;
+			</div
+			></div
+			></div>`;
   }
 }
 
