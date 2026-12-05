@@ -1,5 +1,5 @@
-/* Gallery host only (gallery.css is shared with grantcodes-gallery-image).
-   Cancels a surrounding card's padding so the gallery runs edge to edge; --g-card-padding is unset
+/* Host styles for full-bleed content (gallery, map).
+   Cancels a surrounding card's padding so the host runs edge to edge; --g-card-padding is unset
    outside a card, so this is a no-op there. Slotted footer siblings don't count as first/last. */
 :host {
   margin-inline: calc(-1 * var(--g-card-padding, 0px));
