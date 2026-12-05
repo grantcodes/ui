@@ -44,7 +44,16 @@
   font-size: calc(var(--g-typography-body-default-line-height) * 1em);
 }
 
+/* A host `white-space: pre-wrap` must not render template or SVG markup whitespace. */
+.notice__icon,
+.notice__close {
+  white-space: normal;
+}
+
+/* Flex skips the template's whitespace-only text, while the slotted text keeps the host's white-space. */
 .notice__content {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
 }
 

@@ -1,5 +1,6 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit/static-html.js';
+import { expect } from 'storybook/test';
 
 const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-notice');
 
@@ -94,6 +95,50 @@ export const NoTitle = {
     variant: 'info',
     title: '',
     text: 'This is a notice without a title, just the content message.',
+  },
+};
+
+/**
+ * Multi-line text: `white-space: pre-wrap` on the notice keeps the text's line breaks
+ * without adding blank lines around the title, text or dismiss button.
+ */
+export const PreWrap = {
+  args: {
+    variant: 'warning',
+    title: 'Question',
+    text: 'Line one\nLine two',
+    dismissable: true,
+  },
+  render: (args: any) => html`
+		<grantcodes-notice
+			variant=${args.variant}
+			title=${args.title}
+			?dismissable=${args.dismissable}
+			style="white-space: pre-wrap"
+		>${args.text}</grantcodes-notice>
+	`,
+  play: async ({ canvasElement }: any) => {
+    const notice = canvasElement.querySelector('grantcodes-notice');
+    const box = (selector: string) =>
+      notice.shadowRoot.querySelector(selector).getBoundingClientRect();
+    const content = box('.notice__content');
+    const title = box('.notice__title');
+    const text = box('.notice__content p');
+    const lines = document.createRange();
+    lines.selectNodeContents(
+      [...notice.childNodes].find((node: Node) => node.nodeType === Node.TEXT_NODE),
+    );
+
+    const lineTops = new Set([...lines.getClientRects()].map((rect) => Math.round(rect.top)));
+
+    await expect(lineTops.size).toBe(2);
+    await expect(box('.notice').top).toBe(notice.getBoundingClientRect().top);
+    await expect(box('.notice').bottom).toBe(notice.getBoundingClientRect().bottom);
+    await expect(title.top).toBe(content.top);
+    await expect(text.top).toBe(title.bottom);
+    await expect(content.bottom).toBe(text.bottom);
+    await expect(box('.notice__close svg').top).toBeLessThan(title.bottom);
+    await expect(box('.notice__icon svg').top).toBeLessThan(title.bottom);
   },
 };
 

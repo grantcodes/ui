@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { expect } from 'storybook/test';
 import './toast.js';
 
 const meta = {
@@ -98,6 +99,45 @@ export const NonDismissible = {
     duration: 0,
     title: 'Loading',
     text: 'Please wait while we process your request...',
+  },
+};
+
+/**
+ * Multi-line text: `white-space: pre-wrap` on the toast keeps the text's line breaks
+ * without adding blank lines around the title, text or dismiss button.
+ */
+export const PreWrap = {
+  render: () => html`
+		<grantcodes-toast-container position="top-right">
+			<grantcodes-toast
+				variant="warning"
+				title="Question"
+				duration="0"
+				style="white-space: pre-wrap"
+			>${'Line one\nLine two'}</grantcodes-toast>
+		</grantcodes-toast-container>
+	`,
+  play: async ({ canvasElement }: any) => {
+    const toast = canvasElement.querySelector('grantcodes-toast');
+    const box = (selector: string) =>
+      toast.shadowRoot.querySelector(selector).getBoundingClientRect();
+    const content = box('.toast__content');
+    const title = box('.toast__title');
+    const text = box('.toast__message');
+    const lines = document.createRange();
+    lines.selectNodeContents(
+      [...toast.childNodes].find((node: Node) => node.nodeType === Node.TEXT_NODE),
+    );
+    const lineTops = new Set([...lines.getClientRects()].map((rect) => Math.round(rect.top)));
+
+    await expect(lineTops.size).toBe(2);
+    await expect(box('.toast').top).toBe(toast.getBoundingClientRect().top);
+    await expect(box('.toast').bottom).toBe(toast.getBoundingClientRect().bottom);
+    await expect(title.top).toBe(content.top);
+    await expect(text.top - title.bottom).toBeLessThan(title.height);
+    await expect(content.bottom).toBe(text.bottom);
+    await expect(box('.toast__close svg').top).toBeLessThan(title.bottom);
+    await expect(box('.toast__icon svg').top).toBeLessThan(title.bottom);
   },
 };
 

@@ -125,6 +125,15 @@ describe('Notice Component', () => {
     );
   });
 
+  it('should render no text around the notice, which a host pre-wrap would show', async () => {
+    element = await fixture('grantcodes-notice', { title: 'Question', dismissable: true });
+
+    const rootText = [...element.shadowRoot.childNodes]
+      .filter((node: Node) => node.nodeType === element.TEXT_NODE)
+      .map((node: Node) => node.textContent);
+    assert.deepStrictEqual(rootText, [], 'The shadow root should hold only the notice');
+  });
+
   it('should remove element when dismissed', async () => {
     element = await fixture('grantcodes-notice', {
       dismissable: true,

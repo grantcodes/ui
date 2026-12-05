@@ -71,8 +71,8 @@ export class GrantCodesNotice extends LitElement {
       [`notice--${this.variant}`]: true,
     });
 
-    return html`
-			<aside class=${classes}>
+    // No whitespace outside <aside>: a host `white-space: pre-wrap` would render it.
+    return html`<aside class=${classes}>
 				<grantcodes-icon class="notice__icon">${unsafeHTML(icon)}</grantcodes-icon>
 
 				<div class="notice__content">
@@ -81,7 +81,6 @@ export class GrantCodesNotice extends LitElement {
 				</div>
 
 				${this.renderDismiss()}
-			</aside>
-		`;
+			</aside>`;
   }
 }

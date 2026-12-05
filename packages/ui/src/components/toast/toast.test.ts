@@ -56,6 +56,17 @@ describe('Toast Component', () => {
     assert.strictEqual(title.textContent, 'Test Title', 'Title text should match');
   });
 
+  it('should render no template text outside flex containers, which a host pre-wrap would show', async () => {
+    element = await fixture('grantcodes-toast', { title: 'Question' });
+
+    const root = element.shadowRoot;
+    const text = [root, root.querySelector('.toast-frame__inner'), root.querySelector('.toast__message')]
+      .flatMap((parent: ParentNode) => [...parent.childNodes])
+      .filter((node: Node) => node.nodeType === element.TEXT_NODE)
+      .map((node: Node) => node.textContent);
+    assert.deepStrictEqual(text, []);
+  });
+
   it('should not render title when not provided', async () => {
     element = await fixture('grantcodes-toast');
 
