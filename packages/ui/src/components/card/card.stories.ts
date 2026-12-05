@@ -6,6 +6,7 @@ const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-car
 import './card.js';
 import '../button-group/button-group.js';
 import '../button/button.js';
+import '../map/map.js';
 
 const meta = {
   title: 'Components/Card',
@@ -42,6 +43,15 @@ export const CardWithWideImage = {
       <h3 slot="header">Card with a wide image</h3>
       <img src="https://placehold.co/1200x400" width="1200" height="400" alt="" />
       <p>The reset caps the image at the card's width and keeps its aspect ratio.</p>
+    </grantcodes-card>`,
+};
+
+/** A map runs edge to edge inside a card and drops its own border and radius. */
+export const CardWithMap = {
+  render: () =>
+    html`<grantcodes-card style="max-inline-size: 480px;">
+      <p>Checked in at Granollers.</p>
+      <grantcodes-map lat="41.6083" lng="2.2875" zoom="15" label="Map of Granollers" height="14rem"></grantcodes-map>
     </grantcodes-card>`,
 };
 

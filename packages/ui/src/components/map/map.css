@@ -10,8 +10,9 @@
 
 .map {
   position: relative;
-  border: 1px solid var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md, 0.5rem);
+  /* Inside a card (--g-card-padding > 0) the map runs edge to edge, so its own frame collapses to 0. */
+  border: max(0px, 1px - 999 * var(--g-card-padding, 0px)) solid var(--g-color-border-default);
+  border-radius: max(0px, var(--g-border-radius-md, 0.5rem) - 999 * var(--g-card-padding, 0px));
   overflow: hidden;
 }
 

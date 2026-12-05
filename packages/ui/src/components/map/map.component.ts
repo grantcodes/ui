@@ -1,4 +1,5 @@
 import { html, LitElement, nothing } from 'lit';
+import cardBleedStyles from '../../lib/styles/card-bleed.css' with { type: 'css' };
 import mapStyles from './map.css' with { type: 'css' };
 
 export class GrantCodesMap extends LitElement {
@@ -9,7 +10,7 @@ export class GrantCodesMap extends LitElement {
   declare lng: string;
   declare zoom: number;
 
-  static styles = [mapStyles];
+  static styles = [mapStyles, cardBleedStyles];
 
   static properties = {
     /**

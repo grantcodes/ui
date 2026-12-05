@@ -1,10 +1,10 @@
 import { LitElement, nothing } from 'lit';
 import { html } from 'lit/static-html.js';
-import galleryBleedStyles from './gallery-bleed.css' with { type: 'css' };
+import cardBleedStyles from '../../lib/styles/card-bleed.css' with { type: 'css' };
 import galleryStyles from './gallery.css' with { type: 'css' };
 
 export class GrantCodesGallery extends LitElement {
-  static styles = [galleryStyles, galleryBleedStyles];
+  static styles = [galleryStyles, cardBleedStyles];
 
   declare variant: string;
 
