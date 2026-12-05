@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.8.1](https://github.com/grantcodes/ui/compare/ui-v4.8.0...ui-v4.8.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **ui:** don't render notice and toast template whitespace under host pre-wrap ([52ca621](https://github.com/grantcodes/ui/commit/52ca621e3cf64d17f1c916ecf814f7ccc6d7aaef))
+* **ui:** don't render notice and toast template whitespace under host pre-wrap ([35f8179](https://github.com/grantcodes/ui/commit/35f8179bfeb3619100460abad857d65f65b78383))
+
 ## [4.8.0](https://github.com/grantcodes/ui/compare/ui-v4.7.1...ui-v4.8.0) (2026-12-01)
 
 
