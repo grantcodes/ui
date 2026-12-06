@@ -140,6 +140,40 @@ describe('package.json exports', () => {
     });
   });
 
+  describe('map', () => {
+    it('keeps MapLibre out of the React barrel, in a dynamically imported chunk', async () => {
+      const result = await build({
+        stdin: { contents: "export * from '@grantcodes/ui/react';", resolveDir: pkgRoot },
+        bundle: true,
+        splitting: true,
+        outdir: 'out',
+        write: false,
+        metafile: true,
+        format: 'esm',
+        platform: 'browser',
+        external: ['*.css', 'react', 'react-dom'],
+      });
+      const outputs = result.metafile.outputs;
+      const entry = Object.keys(outputs).find((name) => outputs[name]?.entryPoint);
+      const staticGraph = new Set<string>();
+      const visit = (name: string) => {
+        if (staticGraph.has(name)) return;
+        staticGraph.add(name);
+        for (const imported of outputs[name]?.imports ?? []) {
+          if (imported.kind === 'import-statement' && !imported.external) visit(imported.path);
+        }
+      };
+      assert.ok(entry);
+      visit(entry);
+      const bundles = (names: string[]) =>
+        names.some((name) =>
+          Object.keys(outputs[name]?.inputs ?? {}).some((input) => input.includes('maplibre-gl')),
+        );
+      assert.equal(bundles([...staticGraph]), false, 'maplibre-gl is in the static import graph');
+      assert.equal(bundles(Object.keys(outputs)), true, 'maplibre-gl is in a lazy chunk');
+    });
+  });
+
   describe('chat export', () => {
     it('loads on a server without a DOM', async () => {
       assert.equal(typeof globalThis.document, 'undefined');

@@ -16,18 +16,20 @@
   overflow: hidden;
 }
 
-.map__iframe {
-  display: block;
-  vertical-align: top;
-  width: 100%;
+/* Keeps its height while the map is unloaded off-screen, so nothing shifts. */
+.map__canvas {
   height: var(--map-height, 21rem);
-  border: 0;
+  background: var(--g-color-background-subtle);
+}
+
+/* Tiles only: markers sit outside the canvas and keep their colours. */
+.map__canvas .maplibregl-canvas {
   filter: var(--g-map-filter, none);
 }
 
 /* reset.css sets --g-map-filter for the .dark/.light overrides. */
 @media (prefers-color-scheme: dark) {
-  .map__iframe {
+  .map__canvas .maplibregl-canvas {
     filter: var(--g-map-filter, brightness(0.8) contrast(1.1));
   }
 }

@@ -38,6 +38,7 @@ export { List, ListItem } from './components/list/list.react.js';
 export { Loading } from './components/loading/loading.react.js';
 export { LogoCloud } from './components/logo-cloud/logo-cloud.react.js';
 export { MapEmbed } from './components/map/map.react.js';
+export { MapMarker } from './components/map/map-marker.react.js';
 export { MediaText } from './components/media-text/media-text.react.js';
 export { MenuToggle } from './components/menu-toggle/menu-toggle.react.js';
 export { Newsletter } from './components/newsletter/newsletter.react.js';

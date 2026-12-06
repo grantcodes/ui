@@ -96,13 +96,20 @@ Properties title/text, media JSON object { src, alt?, kind?: image|video, width?
 
 ## Map
 
-Import `@grantcodes/ui/components/map/map.js`; React: **MapEmbed**.
+Import `@grantcodes/ui/components/map/map.js` and `map-marker.js` for markers, or `components/map/index.js` for both; React: **MapEmbed**, **MapMarker**.
 
 ```html
 <grantcodes-map lat="51.5" lng="-0.12" zoom="14" label="Workshop location" directions-url="https://www.openstreetmap.org/" height="20rem"></grantcodes-map>
+
+<grantcodes-map label="Check-ins" cooperative-gestures>
+  <grantcodes-map-marker lat="41.61" lng="2.29"><button type="button" aria-label="Ada">…</button></grantcodes-map-marker>
+  <grantcodes-map-marker lat="41.39" lng="2.17">…</grantcodes-map-marker>
+</grantcodes-map>
 ```
 
-lat/lng are strings, zoom defaults 14 (use 1–18), label defaults Map, height accepts CSS length. `directions-url` is also the literal JS property name, not directionsUrl (Astro translates its own camelCase prop). Without coordinates renders nothing. Uses a lazy OpenStreetMap iframe and external directions link; consider consent/CSP and provide a textual address/link alternative. Not a programmable map SDK. Slotted directly into a `grantcodes-card`, it runs edge to edge and drops its own border and radius (it reads `--g-card-padding`, like the gallery). Browser APIs require client-only handling in Astro. Hooks: `--g-map-filter` (dims the map by default under `prefers-color-scheme: dark`; reset.css sets it for `.dark`/`.light`), plus `--g-color-border-default`, `--g-border-radius-md`.
+lat/lng are strings, zoom defaults 14 (use 1–19), label (default Map) names the map region, height accepts CSS length. `directions-url` is also the literal JS property name, not directionsUrl (Astro translates its own camelCase prop). `cooperative-gestures` (property `cooperativeGestures`, off by default) lets the page scroll over the map: Ctrl/⌘ + scroll zooms and touch needs two fingers; turn it on for maps inside scrolling feeds. Renders OpenStreetMap raster tiles with MapLibre GL, loaded with a dynamic `import()` only when the element nears the viewport, and removed again when it is far off-screen (browsers cap live WebGL contexts at about 16); the reserved height stays, so nothing shifts. Without coordinates and without markers renders nothing. With no markers, MapLibre's default pin marks lat/lng. Changing lat/lng/zoom later eases the view. The compact OSM attribution is required by the licence: it shows expanded, then collapses to an (i) button on first interaction or after five seconds. Tiles come from tile.openstreetmap.org: consider consent/CSP (`img-src`/`connect-src` for the tiles, `worker-src blob:`) and provide a textual address/link alternative.
+
+`grantcodes-map-marker` (lat, lng, any content) must be a direct child of `grantcodes-map`. It stays in the light DOM (MapLibre positions a slot assigned to it), so React keeps ownership and its events, focus and `grantcodes-popover`s work. Markers added, removed or moved are tracked. Without lat/lng on the map, the view fits all markers with padding, stopping at zoom 12 for a single marker, and re-fits when the set of markers changes. Slotted directly into a `grantcodes-card`, it runs edge to edge and drops its own border and radius (it reads `--g-card-padding`, like the gallery). Browser APIs require client-only handling in Astro. Hooks: `--g-map-filter` (applied to the tile canvas only, not markers; dims the tiles by default under `prefers-color-scheme: dark`; reset.css sets it for `.dark`/`.light`), plus `--g-color-border-default`, `--g-border-radius-md`.
 
 ## Countdown
 
