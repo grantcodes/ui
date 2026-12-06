@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.9.0](https://github.com/grantcodes/ui/compare/ui-v4.8.0...ui-v4.9.0) (2026-12-06)
+
+
+### Features
+
+* **ui:** run grantcodes-map edge to edge inside a card ([3d42ee4](https://github.com/grantcodes/ui/commit/3d42ee40ee16f648f6f9b7e0661fd5c385c68843))
+* **ui:** run grantcodes-map edge to edge inside a card ([58ae6c3](https://github.com/grantcodes/ui/commit/58ae6c3c493fa0a37570a2f7c3689a34f2c683e9))
+
+
+### Bug Fixes
+
+* **ui:** don't render notice and toast template whitespace under host pre-wrap ([52ca621](https://github.com/grantcodes/ui/commit/52ca621e3cf64d17f1c916ecf814f7ccc6d7aaef))
+* **ui:** don't render notice and toast template whitespace under host pre-wrap ([35f8179](https://github.com/grantcodes/ui/commit/35f8179bfeb3619100460abad857d65f65b78383))
+
 ## [4.8.0](https://github.com/grantcodes/ui/compare/ui-v4.7.1...ui-v4.8.0) (2026-12-01)
 
 
