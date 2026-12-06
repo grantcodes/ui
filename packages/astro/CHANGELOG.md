@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.0](https://github.com/grantcodes/ui/compare/astro-v1.8.0...astro-v1.9.0) (2026-12-06)
+
+
+### Features
+
+* **ui:** render grantcodes-map with MapLibre, add cooperative gestures and markers ([69ee837](https://github.com/grantcodes/ui/commit/69ee83753c2d04c76f14eeed76875960e7962e35))
+* **ui:** render grantcodes-map with MapLibre, add cooperative gestures and markers ([1285290](https://github.com/grantcodes/ui/commit/128529035509f3e932e131c3327f0fb3a6ce091d))
+
 ## [1.8.0](https://github.com/grantcodes/ui/compare/astro-v1.7.1...astro-v1.8.0) (2026-12-01)
 
 
