@@ -5840,6 +5840,120 @@
             "name": "*",
             "module": "dist/components/map/map.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/map/map-marker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/map/map-marker.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content pinned at a coordinate on its parent `grantcodes-map`. It stays in the light DOM, so its content keeps its events.",
+          "name": "GrantCodesMapMarker",
+          "slots": [
+            {
+              "description": "The marker content, for example an avatar button.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "lat",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latitude of the marker.",
+              "attribute": "lat",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "lng",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Longitude of the marker.",
+              "attribute": "lng",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "lat",
+              "type": {
+                "text": "string"
+              },
+              "description": "Latitude of the marker.",
+              "fieldName": "lat"
+            },
+            {
+              "name": "lng",
+              "type": {
+                "text": "string"
+              },
+              "description": "Longitude of the marker.",
+              "fieldName": "lng"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-map-marker",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesMapMarker",
+          "declaration": {
+            "name": "GrantCodesMapMarker",
+            "module": "dist/components/map/map-marker.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/map/map-marker.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/map/map-marker.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesMapMarker",
+            "module": "dist/components/map/map-marker.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-map-marker",
+          "declaration": {
+            "name": "GrantCodesMapMarker",
+            "module": "dist/components/map/map-marker.component.js"
+          }
         }
       ]
     },
@@ -5849,8 +5963,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "An OpenStreetMap map rendered with MapLibre, created only while the element is near the viewport.",
           "name": "GrantCodesMap",
+          "slots": [
+            {
+              "description": "`grantcodes-map-marker` elements, placed at their coordinates.",
+              "name": ""
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -5862,36 +5982,6 @@
             },
             {
               "kind": "field",
-              "name": "_embedUrl",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "_getBoundingBox",
-              "parameters": [
-                {
-                  "name": "lat",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "lng",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "zoom",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "Calculate a bounding box around a point for the given zoom level."
-            },
-            {
-              "kind": "field",
               "name": "'directions-url'",
               "privacy": "public",
               "type": {
@@ -5899,6 +5989,58 @@
               },
               "description": "URL for a \"Get directions\" link below the map.",
               "attribute": "directions-url"
+            },
+            {
+              "kind": "field",
+              "name": "attributionTimer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "center",
+              "type": {
+                "text": "LngLat | undefined"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "container",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "cooperativeGestures",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the page scroll over the map: Ctrl/⌘ + scroll zooms and touch needs two fingers.",
+              "default": "false",
+              "attribute": "cooperative-gestures"
+            },
+            {
+              "kind": "method",
+              "name": "createMap",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "defaultMarker",
+              "type": {
+                "text": "Marker | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "destroyMap",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -5918,7 +6060,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible label for the map iframe.",
+              "description": "Accessible name of the map region.",
               "default": "'Map'",
               "attribute": "label"
             },
@@ -5929,7 +6071,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Latitude coordinate.",
+              "description": "Latitude coordinate of the map centre. Without `lat`/`lng`, the map fits its markers.",
               "default": "''",
               "attribute": "lat"
             },
@@ -5940,9 +6082,117 @@
               "type": {
                 "text": "string"
               },
-              "description": "Longitude coordinate.",
+              "description": "Longitude coordinate of the map centre.",
               "default": "''",
               "attribute": "lng"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "map",
+              "type": {
+                "text": "MapLibreMap | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "maplibregl",
+              "type": {
+                "text": "MapLibreBundle['maplibregl'] | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "markerBounds",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "markerCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "method",
+              "name": "markerElements",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "nearViewport",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "observers",
+              "type": {
+                "text": "{ disconnect(): void }[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "placed",
+              "privacy": "private",
+              "default": "new Map<Element, Marker>()"
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }"
+            },
+            {
+              "kind": "method",
+              "name": "syncDefaultMarker",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "map",
+                  "type": {
+                    "text": "MapLibreMap"
+                  }
+                },
+                {
+                  "name": "maplibregl",
+                  "type": {
+                    "text": "MapLibreBundle['maplibregl']"
+                  }
+                }
+              ],
+              "description": "MapLibre's own marker at `lat`/`lng`, shown only while there are no custom markers."
+            },
+            {
+              "kind": "method",
+              "name": "syncMarkers",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "fit",
+                  "default": "true"
+                }
+              ]
             },
             {
               "kind": "field",
@@ -5951,12 +6201,21 @@
               "type": {
                 "text": "number"
               },
-              "description": "Map zoom level (1-18).",
+              "description": "Map zoom level (1-19).",
               "default": "14",
               "attribute": "zoom"
             }
           ],
           "attributes": [
+            {
+              "name": "cooperative-gestures",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Lets the page scroll over the map: Ctrl/⌘ + scroll zooms and touch needs two fingers.",
+              "default": "false",
+              "fieldName": "cooperativeGestures"
+            },
             {
               "name": "directions-url",
               "type": {
@@ -5979,7 +6238,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Accessible label for the map iframe.",
+              "description": "Accessible name of the map region.",
               "default": "'Map'",
               "fieldName": "label"
             },
@@ -5988,7 +6247,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Latitude coordinate.",
+              "description": "Latitude coordinate of the map centre. Without `lat`/`lng`, the map fits its markers.",
               "default": "''",
               "fieldName": "lat"
             },
@@ -5997,7 +6256,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Longitude coordinate.",
+              "description": "Longitude coordinate of the map centre.",
               "default": "''",
               "fieldName": "lng"
             },
@@ -6006,7 +6265,7 @@
               "type": {
                 "text": "number"
               },
-              "description": "Map zoom level (1-18).",
+              "description": "Map zoom level (1-19).",
               "default": "14",
               "fieldName": "zoom"
             }
@@ -6057,6 +6316,35 @@
           "declaration": {
             "name": "GrantCodesMap",
             "module": "dist/components/map/map.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/map/maplibre.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "maplibregl",
+          "default": "( 'Map' in maplibreExports ? maplibreExports : (maplibreExports as { default?: unknown }).default )"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "maplibregl",
+          "declaration": {
+            "name": "maplibregl",
+            "module": "dist/components/map/maplibre.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "styles",
+          "declaration": {
+            "name": "styles",
+            "module": "dist/components/map/maplibre.js"
           }
         }
       ]

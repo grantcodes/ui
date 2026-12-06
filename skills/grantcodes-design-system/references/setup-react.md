@@ -28,13 +28,13 @@ The example prevents submission only to demonstrate wiring; connect the consumer
 
 Exports from `@grantcodes/ui/react`:
 
-Accordion, AppBar, NavLink, Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, ButtonGroup, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, DropdownItem, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, GalleryImage, Hero, Icon, Loading, LogoCloud, MapEmbed, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tab, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
+Accordion, AppBar, NavLink, Avatar, Badge, Breadcrumb, BreadcrumbItem, Button, ButtonGroup, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, DropdownItem, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, GalleryImage, Hero, Icon, Loading, LogoCloud, MapEmbed, MapMarker, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tab, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
 
 Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` (plain React components, not wrappers); see [Posts](ui-post.md).
 
 `TabsButton` is also exported but is an internal Tabs companion; do not compose it yourself. There is **no AccordionItem React wrapper**. For React disclosures prefer native `details/summary`, or explicitly integrate the registered custom component with appropriate JSX typing; do not invent an export.
 
-`MapEmbed`, not `Map`, is the map wrapper. SVG components come from `@grantcodes/ui/icons/react` (Lucide React); `@grantcodes/ui/icons` contains SVG **strings**. Icon has no `name` lookup property.
+`MapEmbed`, not `Map`, is the map wrapper; `MapMarker` children pin content on it. SVG components come from `@grantcodes/ui/icons/react` (Lucide React); `@grantcodes/ui/icons` contains SVG **strings**. Icon has no `name` lookup property.
 
 ## Custom event mappings
 
@@ -52,7 +52,7 @@ Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `E
 
 Only ChatComposer, Dialog, Popover and Sidebar explicitly type their custom-event details. Other mapped callbacks are Event-typed; narrow/cast a CustomEvent before reading detail. Dialog has no `onOpenChange`, `onClose` or `onDismiss`; use `onToggle`. Notice has no dismiss event. Do not invent wrapper callbacks.
 
-Pass booleans as booleans: `<Dialog dismissible={false} />`. Properties such as `primaryAction`, `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
+Pass booleans as booleans: `<Dialog dismissible={false} />`. Properties such as `primaryAction`, `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url` and `cooperativeGestures`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
 
 Keep React state synchronized with self-removing Toasts via `onDismiss`, and controlled Dialogs via `onToggle` (`event.detail.open`), which also fires on Escape, light-dismiss and the close button. Native slots use `slot="header"` on children.
 

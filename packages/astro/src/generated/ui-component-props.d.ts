@@ -43,6 +43,8 @@ declare namespace astroHTML.JSX {
     containerId?: string;
     controlled?: boolean;
     controlsElement?: unknown;
+    "cooperative-gestures"?: boolean;
+    cooperativeGestures?: boolean;
     cta?: string;
     current?: boolean;
     "days-label"?: string;
@@ -606,6 +608,8 @@ declare module "@grantcodes/ui/components/map/index.js" {
 
   export interface MapProps {
     "directions-url"?: string;
+    cooperativeGestures?: boolean;
+    "cooperative-gestures"?: boolean;
     height?: string;
     label?: string;
     lat?: string;
@@ -615,7 +619,15 @@ declare module "@grantcodes/ui/components/map/index.js" {
 
   export function GrantCodesMap(props: MapProps & import("astro").AstroBuiltinAttributes): any;
 
+  export interface MapMarkerProps {
+    lat?: string;
+    lng?: string;
+  }
+
+  export function GrantCodesMapMarker(props: MapMarkerProps & import("astro").AstroBuiltinAttributes): any;
+
   export { GrantCodesMap };
+  export { GrantCodesMapMarker };
 }
 
 declare module "@grantcodes/ui/components/media-text/index.js" {

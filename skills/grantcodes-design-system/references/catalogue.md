@@ -44,7 +44,8 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | start/description/end slots; `href`, `current` |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | JSON logos |
-| `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | OSM iframe; edge to edge in a card; React `MapEmbed` |
+| `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `cooperative-gestures`; edge to edge in a card; React `MapEmbed` |
+| `grantcodes-map-marker` | `components/map/map-marker.js` | [Content](ui-content.md) | Light-DOM content pinned at lat/lng; fit-to-markers; React `MapMarker` |
 | `grantcodes-menu-toggle` | `components/menu-toggle/menu-toggle.js` | [Navigation](ui-navigation.md) | Controlled animated menu button |
 | `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | JSON media/cta |
 | `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | Native email form |
