@@ -60,7 +60,7 @@
     "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "colorjs.io": "^0.7.1",
-    "marked": "^18.3.0",
+    "marked": "^18.4.0",
     "parse5": "^8.1.1",
     "satori": "^0.63.2"
   },
@@ -69,9 +69,9 @@
     "lit": "^3.2.0"
   },
   "devDependencies": {
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "microformats-parser": "^2.0.6",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "tsx": "^4.23.15"
   }
 }

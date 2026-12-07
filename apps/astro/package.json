@@ -10,17 +10,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@astrojs/starlight": "^0.43.2",
     "@grantcodes/astro": "workspace:*",
     "@grantcodes/style-dictionary": "workspace:*",
     "@grantcodes/ui": "workspace:*",
     "@sveltia/cms": "^0.267.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-seo": "^1.2.0",
     "lit": "^3.3.3",
-    "marked": "^18.3.0"
+    "marked": "^18.4.0"
   },
   "devDependencies": {
     "@grantcodes/commit": "^2.0.0"
