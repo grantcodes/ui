@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/grantcodes/ui/compare/astro-v1.11.0...astro-v1.12.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** badge size option ([c9a0679](https://github.com/grantcodes/ui/commit/c9a067956537ff2a471b0b9d08ec5f26cd283f52))
+
 ## [1.11.0](https://github.com/grantcodes/ui/compare/astro-v1.10.0...astro-v1.11.0) (2026-12-09)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.13.0](https://github.com/grantcodes/ui/compare/ui-v4.12.0...ui-v4.13.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** badge size option ([c9a0679](https://github.com/grantcodes/ui/commit/c9a067956537ff2a471b0b9d08ec5f26cd283f52))
+* **ui:** badge size option ([3113261](https://github.com/grantcodes/ui/commit/31132615ab2b48ea32773b356315d930b21a0212))
+
 ## [4.12.0](https://github.com/grantcodes/ui/compare/ui-v4.11.0...ui-v4.12.0) (2026-12-09)
 
 
