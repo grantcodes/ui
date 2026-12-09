@@ -2,7 +2,7 @@ import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit/static-html.js';
 import { nothing } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { expect } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import { ArrowRight, Heart } from '../../icons.js';
 import type { GrantCodesButton } from './button.component.js';
 import './button.js';
@@ -276,4 +276,42 @@ export const AsLink = {
  */
 export const Submit = {
   args: { type: 'submit', label: 'Submit' },
+};
+
+/**
+ * Enter in a field submits the form once, with the button as submitter, like a native default button.
+ */
+export const ImplicitSubmission = {
+  render: () => html`
+    <form>
+      <input name="query" aria-label="Query" />
+      <grantcodes-button type="submit" name="action" value="search">Search</grantcodes-button>
+    </form>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const form = canvasElement.querySelector('form')!;
+    await getButton(canvasElement).updateComplete;
+    const submissions: (FormDataEntryValue | null)[] = [];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submissions.push(new FormData(form).get('action'));
+    });
+    await userEvent.type(form.querySelector('input')!, 'lit{Enter}');
+    await expect(submissions).toEqual(['search']);
+  },
+};
+
+/**
+ * `block` stretches the button to the inline size of its container.
+ */
+export const Block = {
+  args: { block: true, label: 'Save changes' },
+  render: (args: StoryArgs) => html`<div style="inline-size: 20rem">${meta.render(args)}</div>`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = getButton(canvasElement);
+    await button.updateComplete;
+    await expect(innerButton(button).getBoundingClientRect().width).toBe(
+      button.parentElement!.getBoundingClientRect().width,
+    );
+  },
 };

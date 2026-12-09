@@ -423,3 +423,81 @@ describe('FACE Infrastructure', () => {
     });
   });
 });
+
+describe('Implicit submission', () => {
+  let form: any;
+
+  afterEach(() => {
+    cleanup(form);
+  });
+
+  const setup = async (markup: string) => {
+    form = document.createElement('form');
+    form.innerHTML = markup;
+    document.body.append(form);
+    const button = form.querySelector('grantcodes-button');
+    await button.updateComplete;
+    // happy-dom has no ElementInternals and leaves form-associated custom elements out of form.elements.
+    const values: (string | null)[] = [];
+    button.internals = { form, setFormValue: (value: string | null) => values.push(value) };
+    Object.defineProperty(form, 'elements', {
+      value: [...form.querySelectorAll('input, textarea, button, grantcodes-button')],
+    });
+    const submissions: (string | null | undefined)[] = [];
+    form.addEventListener('submit', (event: Event) => {
+      event.preventDefault();
+      submissions.push(values.at(-1));
+    });
+    return submissions;
+  };
+
+  const pressEnter = (selector: string, init: KeyboardEventInit = {}) => {
+    const event = new window.KeyboardEvent('keydown', {
+      key: 'Enter',
+      bubbles: true,
+      cancelable: true,
+      ...init,
+    });
+    form.querySelector(selector).dispatchEvent(event);
+    return event;
+  };
+
+  it('submits once with its name and value when Enter is pressed in a field', async () => {
+    const submissions = await setup(
+      '<input name="a"><input type="email"><grantcodes-button type="submit" name="action" value="send">Send</grantcodes-button>',
+    );
+    const event = pressEnter('input');
+    assert.deepStrictEqual(submissions, ['send']);
+    assert.strictEqual(event.defaultPrevented, true, "Stops the browser's submitter-less submission");
+  });
+
+  it('does not submit when the default button is disabled', async () => {
+    const submissions = await setup(
+      '<input name="a"><grantcodes-button type="submit" disabled>Send</grantcodes-button>',
+    );
+    pressEnter('input');
+    assert.deepStrictEqual(submissions, []);
+  });
+
+  for (const [name, selector, init] of [
+    ['in a textarea', 'textarea', {}],
+    ['while composing', 'input', { isComposing: true }],
+  ] as const) {
+    it(`does not submit on Enter ${name}`, async () => {
+      const submissions = await setup(
+        '<input name="a"><textarea></textarea><grantcodes-button type="submit">Send</grantcodes-button>',
+      );
+      pressEnter(selector, init);
+      assert.deepStrictEqual(submissions, []);
+    });
+  }
+
+  it('leaves a form with a native submit button to the browser, so it submits once', async () => {
+    const submissions = await setup(
+      '<input name="a"><grantcodes-button type="submit">Send</grantcodes-button><button>Native</button>',
+    );
+    const event = pressEnter('input');
+    assert.deepStrictEqual(submissions, []);
+    assert.strictEqual(event.defaultPrevented, false);
+  });
+});

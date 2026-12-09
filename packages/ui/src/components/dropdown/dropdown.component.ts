@@ -1,4 +1,4 @@
-import { html, LitElement, type PropertyValues } from 'lit';
+import { html, LitElement, type PropertyValues, type ReactiveElement } from 'lit';
 import dropdownStyles from './dropdown.css' with { type: 'css' };
 
 const CONTROL_SELECTOR = 'button, a, input, select, textarea';
@@ -56,9 +56,14 @@ export class GrantCodesDropdown extends LitElement {
     return [...new Set(items ?? [])].filter((item) => !item.disabled);
   }
 
-  _syncTrigger() {
+  async _syncTrigger() {
     const triggerSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
-    const slotted = triggerSlot?.assignedElements({ flatten: true })[0] as HTMLElement | undefined;
+    const firstSlotted = () =>
+      triggerSlot?.assignedElements({ flatten: true })[0] as HTMLElement | undefined;
+    const slotted = firstSlotted();
+    // A slotted Lit element renders its control after this update; probing earlier would tag the host as a second button.
+    await (slotted as Partial<ReactiveElement> | undefined)?.updateComplete;
+    if (slotted !== firstSlotted()) return;
     const trigger = slotted?.shadowRoot?.querySelector<HTMLElement>(CONTROL_SELECTOR) ?? slotted;
     if (!trigger) return;
     this._triggerElement = trigger;
@@ -71,7 +76,7 @@ export class GrantCodesDropdown extends LitElement {
   }
 
   updated(changedProperties: PropertyValues) {
-    this._syncTrigger();
+    void this._syncTrigger();
     if (!changedProperties.has('open')) return;
     const menu = this.renderRoot.querySelector<HTMLElement>('.dropdown__menu');
     // The trigger as source keeps clicks on it from light-dismissing the menu.
