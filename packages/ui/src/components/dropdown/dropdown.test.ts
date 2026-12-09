@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { afterEach, describe, it } from 'node:test';
 import { cleanup, click, fixture } from '../../test-utils/index.js';
 import './dropdown.js';
+import '../button/button.js';
 
 describe('Dropdown Component', () => {
   let element: any;
@@ -151,6 +152,34 @@ describe('Dropdown Component', () => {
 
     assert.strictEqual(element.open, false, 'Escape should close the menu');
     assert.strictEqual(document.activeElement, trigger, 'Escape should restore trigger focus');
+  });
+
+  it('uses the control inside a slotted grantcodes-button as the only trigger tab stop', async () => {
+    element = await fixture('grantcodes-dropdown');
+    const host = document.createElement('grantcodes-button');
+    host.slot = 'trigger';
+    host.textContent = 'Account';
+    const item = document.createElement('grantcodes-dropdown-item');
+    item.slot = 'menu';
+    item.textContent = 'Profile';
+    element.append(host, item);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const control = host.shadowRoot!.querySelector('button')!;
+    assert.strictEqual(host.hasAttribute('role'), false, 'The host must not become a second button');
+    assert.strictEqual(host.hasAttribute('tabindex'), false, 'The host must not become a tab stop');
+    assert.strictEqual(control.getAttribute('aria-haspopup'), 'menu');
+    assert.strictEqual(control.getAttribute('aria-expanded'), 'false');
+
+    // happy-dom does not carry composed events through slots; the Dropdown story covers Enter and ArrowDown.
+    element.open = true;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.strictEqual(control.getAttribute('aria-expanded'), 'true');
+
+    item.dispatchEvent(new window.KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.strictEqual(element.open, false, 'Escape should close the menu');
+    assert.strictEqual(control.getAttribute('aria-expanded'), 'false');
   });
 });
 

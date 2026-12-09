@@ -36,6 +36,9 @@ export function Consumer() {
       <Button size="sm" color="danger" variant="ghost">
         Delete
       </Button>
+      <Button block type="submit">
+        Save
+      </Button>
       {/* @ts-expect-error size is a closed union */}
       <Button size="xl" />
       {/* @ts-expect-error variant is a closed union */}

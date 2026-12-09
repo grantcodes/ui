@@ -29,6 +29,7 @@ declare namespace astroHTML.JSX {
     assistantName?: string;
     atLatest?: boolean;
     avatar?: string;
+    block?: boolean;
     busy?: boolean;
     button?: string;
     "button-label"?: string;
@@ -239,6 +240,7 @@ declare module "@grantcodes/ui/components/button-group/index.js" {
 declare module "@grantcodes/ui/components/button/index.js" {
 
   export interface ButtonProps {
+    block?: boolean;
     color?: 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
     disabled?: boolean;
     form?: string;

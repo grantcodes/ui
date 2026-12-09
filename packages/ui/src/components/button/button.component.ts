@@ -2,6 +2,26 @@ import { html, LitElement, nothing } from 'lit';
 import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
 import buttonStyles from './button.css' with { type: 'css' };
 
+// Input types where Enter submits the form (HTML "fields that block implicit submission").
+const IMPLICIT_SUBMISSION_TYPES = new Set([
+  'text',
+  'search',
+  'url',
+  'tel',
+  'email',
+  'password',
+  'date',
+  'month',
+  'week',
+  'time',
+  'datetime-local',
+  'number',
+]);
+
+const isNativeSubmitter = (element: Element) =>
+  (element.localName === 'button' || element.localName === 'input') &&
+  (element as HTMLButtonElement | HTMLInputElement).type === 'submit';
+
 /**
  * Host `aria-expanded`, `aria-pressed`, `aria-haspopup` and `aria-current` are forwarded to the native control; IDREFs such as `aria-controls` cannot cross the shadow boundary.
  *
@@ -15,6 +35,7 @@ export class GrantCodesButton extends LitElement {
   declare _ariaHasPopup: string | null;
   declare _ariaPressed: string | null;
   declare _fieldsetDisabled: boolean;
+  declare block: boolean;
   declare color: 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
   declare disabled: boolean;
   declare href: string;
@@ -41,6 +62,7 @@ export class GrantCodesButton extends LitElement {
     size: { type: String, reflect: true },
     variant: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    block: { type: Boolean, reflect: true },
     form: { type: String, reflect: true },
     // The host has no role, so ARIA state written on it only reaches assistive tech on the native control.
     _ariaExpanded: { type: String, attribute: 'aria-expanded' },
@@ -62,6 +84,8 @@ export class GrantCodesButton extends LitElement {
     this.size = 'md';
     /** @type {'solid' | 'outline' | 'ghost'} */
     this.variant = 'solid';
+    /** Fills the inline size of its container. */
+    this.block = false;
     // Do NOT set form="" — an empty form attribute overrides ancestor form association
     this._fieldsetDisabled = false;
 
@@ -78,11 +102,14 @@ export class GrantCodesButton extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.addEventListener('click', this._handleFormClick);
+    // On the document, so a framework's root listener (React) has already had its chance to preventDefault().
+    document.addEventListener('keydown', this._handleImplicitSubmission);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('click', this._handleFormClick);
+    document.removeEventListener('keydown', this._handleImplicitSubmission);
   }
 
   _handleFormClick(_e: Event) {
@@ -93,19 +120,47 @@ export class GrantCodesButton extends LitElement {
 
     const t = this.type.toLowerCase();
     if (t === 'submit') {
-      // Like a native submitter, name/value joins only the submission this button starts;
-      // requestSubmit() builds the form data synchronously.
-      this.internals.setFormValue(this.name ? this.value : null);
-      try {
-        this.internals.form.requestSubmit();
-      } finally {
-        this.internals.setFormValue(null);
-      }
+      this._submit(this.internals);
     } else if (t === 'reset') {
       this.internals.form.reset();
     }
     // type === "button" or any other value: no form action (default no-op)
   }
+
+  _submit(internals: ElementInternals) {
+    // Like a native submitter, name/value joins only the submission this button starts;
+    // requestSubmit() builds the form data synchronously.
+    internals.setFormValue(this.name ? this.value : null);
+    try {
+      internals.form?.requestSubmit();
+    } finally {
+      internals.setFormValue(null);
+    }
+  }
+
+  // Browsers only use a native submit button as a form's default button, so Enter in a field acts for this one.
+  _handleImplicitSubmission = (e: KeyboardEvent) => {
+    const internals = this.internals;
+    if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing || !internals?.form) return;
+    const form = internals.form;
+    const field = e.composedPath()[0] as HTMLInputElement;
+    if (field.localName !== 'input' || field.form !== form) return;
+    if (!IMPLICIT_SUBMISSION_TYPES.has(field.type)) return;
+
+    const elements = Array.from(form.elements);
+    if (elements.some(isNativeSubmitter) || form.querySelector('input[type="image" i]')) return;
+    const defaultButton = elements.find(
+      (element) =>
+        element instanceof GrantCodesButton &&
+        !element.href &&
+        element.type.toLowerCase() === 'submit',
+    );
+    if (defaultButton !== this) return;
+
+    // Also stops the browser's own submission of a single-field form, which would lack the submitter.
+    e.preventDefault();
+    if (!this.disabled && !this._fieldsetDisabled) this._submit(internals);
+  };
 
   formDisabledCallback(disabled: boolean) {
     this._fieldsetDisabled = disabled;

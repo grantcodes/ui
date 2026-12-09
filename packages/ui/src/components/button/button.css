@@ -137,6 +137,11 @@
   opacity: 0.8;
 }
 
+:host([block]) .button {
+  inline-size: 100%;
+  justify-content: center;
+}
+
 /* Size variants */
 :host .button {
   --_button-padding-block: var(--g-spacing-sm);

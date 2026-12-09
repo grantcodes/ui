@@ -1142,6 +1142,34 @@
             },
             {
               "kind": "field",
+              "name": "_handleImplicitSubmission"
+            },
+            {
+              "kind": "method",
+              "name": "_submit",
+              "parameters": [
+                {
+                  "name": "internals",
+                  "type": {
+                    "text": "ElementInternals"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "block",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fills the inline size of its container.",
+              "default": "false",
+              "attribute": "block",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "color",
               "privacy": "public",
               "type": {
@@ -1300,6 +1328,15 @@
                 "text": "string | null"
               },
               "fieldName": "_ariaPressed"
+            },
+            {
+              "name": "block",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fills the inline size of its container.",
+              "default": "false",
+              "fieldName": "block"
             },
             {
               "name": "color",

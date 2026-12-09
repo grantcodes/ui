@@ -28,8 +28,13 @@ export const Dropdown = {
     const dropdown = canvasElement.querySelector('grantcodes-dropdown') as HTMLElement;
     // The menu's native popover toggle must not reach host listeners as a detail-less `toggle`.
     const toggles: unknown[] = [];
-    dropdown.addEventListener('toggle', (event) => toggles.push((event as CustomEvent).detail));
-    const trigger = dropdown.querySelector('grantcodes-button')?.shadowRoot?.querySelector('button');
+    dropdown.addEventListener('toggle', (event: Event) => toggles.push((event as CustomEvent).detail));
+    const host = dropdown.querySelector('grantcodes-button') as HTMLElement;
+    const trigger = host.shadowRoot?.querySelector('button');
+    // The inner control is the trigger, so the host must not add a second tab stop or button role.
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-haspopup', 'menu'));
+    await expect(host).not.toHaveAttribute('role');
+    await expect(host).not.toHaveAttribute('tabindex');
     await userEvent.click(trigger as HTMLButtonElement);
     await waitFor(() => expect(document.activeElement?.textContent).toBe('Profile'));
     await userEvent.keyboard('{Escape}');
@@ -38,6 +43,16 @@ export const Dropdown = {
     await waitFor(() => expect(dropdown).toHaveAttribute('open'));
     await userEvent.click(trigger as HTMLButtonElement);
     await waitFor(() => expect(dropdown).not.toHaveAttribute('open'));
+
+    for (const key of ['{Enter}', '{ArrowDown}']) {
+      (trigger as HTMLButtonElement).focus();
+      await userEvent.keyboard(key);
+      await waitFor(() => expect(document.activeElement?.textContent).toBe('Profile'));
+      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(dropdown).not.toHaveAttribute('open'));
+      await expect(host.shadowRoot?.activeElement).toBe(trigger);
+    }
     await expect(toggles.every((detail) => typeof (detail as { open?: unknown })?.open === 'boolean')).toBe(true);
   },
 };
