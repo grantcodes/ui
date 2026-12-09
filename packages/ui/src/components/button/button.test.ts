@@ -39,6 +39,16 @@ describe('Button Component', () => {
     );
   });
 
+  it('is not round by default and reflects round to the host attribute', async () => {
+    element = await fixture('grantcodes-button');
+    assert.strictEqual(element.round, false);
+    assert.ok(!element.hasAttribute('round'));
+
+    element.round = true;
+    await element.updateComplete;
+    assert.ok(element.hasAttribute('round'));
+  });
+
   it('should be disabled when disabled property is set', async () => {
     element = await fixture('grantcodes-button', {
       disabled: true,

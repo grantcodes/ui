@@ -1,7 +1,31 @@
 import { html } from 'lit';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { expect, waitFor } from 'storybook/test';
+import { User } from '../../icons.js';
+import type { GrantCodesButton } from '../button/button.component.js';
+import type { GrantCodesDropdown } from '../dropdown/dropdown.component.js';
 import './app-bar.js';
 import './nav-link.js';
 import '../button/button.js';
+import '../dropdown/dropdown.js';
+import '../icon/icon.js';
+
+/** Resolves a colour or colour token to its computed sRGB value, so colour spaces compare equal. */
+const resolveColor = (root: HTMLElement, color: string) => {
+  const probe = document.createElement('span');
+  const value = color.startsWith('--') ? `var(${color})` : color;
+  probe.style.color = `color-mix(in srgb, ${value} 100%, transparent)`;
+  root.append(probe);
+  const resolved = getComputedStyle(probe).color;
+  probe.remove();
+  return resolved;
+};
+
+const computed = (
+  root: HTMLElement,
+  element: Element,
+  property: 'backgroundColor' | 'color' | 'outlineColor',
+) => resolveColor(root, getComputedStyle(element)[property]);
 
 const meta = {
   title: 'Components/App Bar',
@@ -99,6 +123,71 @@ export const Transparent = {
 			</grantcodes-app-bar>
 		</div>
 	`,
+};
+
+/**
+ * `color="primary"` fills the bar with the theme primary. Logo, nav links, neutral
+ * buttons, the menu toggle and focus rings use the knockout colour; menus opened from
+ * the bar keep the surface colours.
+ */
+export const Primary = {
+  render: () => html`
+		<grantcodes-app-bar color="primary">
+			<a slot="logo" href="/">MyApp</a>
+			<div slot="nav">
+				<grantcodes-nav-link><a href="/">Home</a></grantcodes-nav-link>
+				<grantcodes-nav-link><a href="/about">About</a></grantcodes-nav-link>
+			</div>
+			<div slot="actions">
+				<grantcodes-dropdown placement="bottom-end">
+					<grantcodes-button slot="trigger" variant="ghost" color="neutral">
+						<grantcodes-icon role="img" aria-label="Account menu">${unsafeHTML(User)}</grantcodes-icon>
+					</grantcodes-button>
+					<div slot="menu">
+						<grantcodes-dropdown-item>Account</grantcodes-dropdown-item>
+						<grantcodes-dropdown-item>Sign out</grantcodes-dropdown-item>
+					</div>
+				</grantcodes-dropdown>
+			</div>
+		</grantcodes-app-bar>
+	`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const bar = canvasElement.querySelector('grantcodes-app-bar')!;
+    const button = bar.querySelector<GrantCodesButton>('grantcodes-button')!;
+    const dropdown = bar.querySelector<GrantCodesDropdown>('grantcodes-dropdown')!;
+    await button.updateComplete;
+    const primary = resolveColor(canvasElement, '--g-color-primary-500');
+    const knockout = resolveColor(canvasElement, '--g-color-content-primary-knockout');
+    const shadow = bar.shadowRoot!;
+    const inner = button.shadowRoot!.querySelector<HTMLElement>('.button')!;
+
+    await expect(computed(canvasElement, shadow.querySelector('.app-bar')!, 'backgroundColor')).toBe(primary);
+    await expect(computed(canvasElement, bar.querySelector('a[slot="logo"]')!, 'color')).toBe(knockout);
+    await expect(computed(canvasElement, bar.querySelector('grantcodes-nav-link a')!, 'color')).toBe(knockout);
+    await expect(computed(canvasElement, inner, 'color')).toBe(knockout);
+    const toggle = shadow.querySelector('grantcodes-menu-toggle')!.shadowRoot!.querySelector('button')!;
+    await expect(computed(canvasElement, toggle, 'color')).toBe(knockout);
+
+    button.focus();
+    await expect(inner.matches(':focus-visible')).toBe(true);
+    // The focus ring transitions its colour in.
+    await Promise.all(inner.getAnimations().map((animation) => animation.finished));
+    await expect(computed(canvasElement, inner, 'outlineColor')).toBe(knockout);
+    inner.blur();
+
+    dropdown.open = true;
+    const menu = dropdown.shadowRoot!.querySelector('.dropdown__menu')!;
+    await waitFor(() => expect(menu.matches(':popover-open')).toBe(true));
+    await expect(computed(canvasElement, menu, 'backgroundColor')).toBe(
+      resolveColor(canvasElement, '--g-color-background-default'),
+    );
+    await expect(computed(canvasElement, menu, 'color')).toBe(
+      resolveColor(canvasElement, '--g-color-content-default'),
+    );
+    // Menu items, buttons and focus rings fall back to their normal tokens.
+    await expect(getComputedStyle(menu).getPropertyValue('--_surface-content')).toBe('');
+    dropdown.open = false;
+  },
 };
 
 /**

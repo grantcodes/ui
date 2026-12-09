@@ -8,13 +8,16 @@
 
 .focus-ring:focus-visible,
 :host(.focus-ring):focus-visible {
-  outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
+  /* --_surface-content is set by coloured surfaces such as a primary app bar. */
+  outline: var(--g-focus-ring-width-default) solid
+    var(--_surface-content, var(--g-focus-ring-color-default));
 }
 
 @media (prefers-contrast: more) {
   .focus-ring:focus-visible,
   :host(.focus-ring):focus-visible {
-    outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-contrast);
+    outline: var(--g-focus-ring-width-default) solid
+      var(--_surface-content, var(--g-focus-ring-color-contrast));
     box-shadow: 0 0 0
       calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
       var(--g-focus-ring-color-contrast-shadow);

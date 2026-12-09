@@ -23,7 +23,9 @@
   min-inline-size: 12rem;
   padding-inline: 0;
   padding-block: var(--g-spacing-sm);
-  color: inherit;
+  /* Not inherited, so a panel opened from a coloured app bar keeps the surface colours. */
+  --_surface-content: initial;
+  color: var(--g-color-content-default);
   background-color: var(--g-color-background-default);
   border: 1px solid var(--g-color-border-default);
   border-radius: var(--g-border-radius-md);

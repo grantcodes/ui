@@ -8,12 +8,14 @@ export class GrantCodesAppBar extends LitElement {
   declare _mobileMenuOpen: boolean;
   declare _navPresence: SlotPresenceController;
   declare _resizeObserver: null | ResizeObserver;
+  declare color: 'default' | 'primary';
   declare sticky: boolean;
   declare transparent: boolean;
 
   static styles = [appBarStyles];
 
   static properties = {
+    color: { type: String, reflect: true },
     sticky: { type: Boolean, reflect: true },
     transparent: { type: Boolean, reflect: true },
     _mobileMenuOpen: { type: Boolean, state: true },
@@ -22,6 +24,12 @@ export class GrantCodesAppBar extends LitElement {
 
   constructor() {
     super();
+
+    /**
+     * Bar colour: `primary` fills it with the theme primary and knockout content
+     * @type {'default' | 'primary'}
+     */
+    this.color = 'default';
 
     /**
      * Whether the app bar is sticky

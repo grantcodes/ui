@@ -18,9 +18,10 @@
   --_button-base: var(--g-button-secondary-color-background);
   --_button-border: var(--g-button-secondary-color-border);
 }
+/* A coloured surface such as a primary app bar sets --_surface-content. */
 :host([color="neutral"]) {
-  --_button-base: var(--g-button-neutral-color-background);
-  --_button-border: var(--g-button-neutral-color-border);
+  --_button-base: var(--_surface-content, var(--g-button-neutral-color-background));
+  --_button-border: var(--_surface-content, var(--g-button-neutral-color-border));
 }
 :host([color="danger"]) {
   --_button-base: var(--g-button-danger-color-background);
@@ -135,6 +136,11 @@
   cursor: not-allowed;
   filter: grayscale(70%);
   opacity: 0.8;
+}
+
+:host([round]) {
+  --_button-border-radius-start: calc(infinity * 1px);
+  --_button-border-radius-end: calc(infinity * 1px);
 }
 
 :host([block]) .button {

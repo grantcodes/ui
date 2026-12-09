@@ -37,6 +37,15 @@ describe('App Bar Component', () => {
     assert.strictEqual(element.transparent, false, 'Should not be transparent by default');
   });
 
+  it('uses the default colour and reflects primary to the host attribute', async () => {
+    element = await fixture('grantcodes-app-bar');
+    assert.strictEqual(element.color, 'default');
+
+    element.color = 'primary';
+    await element.updateComplete;
+    assert.strictEqual(element.getAttribute('color'), 'primary');
+  });
+
   it('should render header element', async () => {
     element = await fixture('grantcodes-app-bar');
     const header = element.shadowRoot.querySelector('header');

@@ -41,6 +41,7 @@ export class GrantCodesButton extends LitElement {
   declare href: string;
   declare internals: ElementInternals | null;
   declare name: string;
+  declare round: boolean;
   declare size: 'sm' | 'md' | 'lg';
   declare type: string;
   declare value: string;
@@ -63,6 +64,7 @@ export class GrantCodesButton extends LitElement {
     variant: { type: String, reflect: true },
     disabled: { type: Boolean, reflect: true },
     block: { type: Boolean, reflect: true },
+    round: { type: Boolean, reflect: true },
     form: { type: String, reflect: true },
     // The host has no role, so ARIA state written on it only reaches assistive tech on the native control.
     _ariaExpanded: { type: String, attribute: 'aria-expanded' },
@@ -86,6 +88,8 @@ export class GrantCodesButton extends LitElement {
     this.variant = 'solid';
     /** Fills the inline size of its container. */
     this.block = false;
+    /** Fully rounded ends; an icon-only button is a circle. */
+    this.round = false;
     // Do NOT set form="" — an empty form attribute overrides ancestor form association
     this._fieldsetDisabled = false;
 
