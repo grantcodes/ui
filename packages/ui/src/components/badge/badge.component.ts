@@ -4,11 +4,13 @@ import { html } from 'lit/static-html.js';
 import badgeStyles from './badge.css' with { type: 'css' };
 
 export class GrantCodesBadge extends LitElement {
+  declare size: 'sm' | 'md';
   declare variant: string;
 
   static styles = [badgeStyles];
 
   static properties = {
+    size: { type: String, reflect: true },
     variant: { type: String },
   };
 
@@ -20,6 +22,8 @@ export class GrantCodesBadge extends LitElement {
      * @type {'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral'}
      */
     this.variant = 'neutral';
+    /** @type {'sm' | 'md'} */
+    this.size = 'md';
   }
 
   render() {

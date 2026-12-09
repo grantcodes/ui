@@ -200,6 +200,7 @@ declare module "@grantcodes/ui/components/avatar/index.js" {
 declare module "@grantcodes/ui/components/badge/index.js" {
 
   export interface BadgeProps {
+    size?: 'sm' | 'md';
     variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral';
   }
 
