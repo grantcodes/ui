@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.0](https://github.com/grantcodes/ui/compare/astro-v1.9.0...astro-v1.10.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([68e482a](https://github.com/grantcodes/ui/commit/68e482a3b2a17843dd2754d530af7b7b7cbd18b1))
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([8abaa90](https://github.com/grantcodes/ui/commit/8abaa90cf751b0a342dad061c2e207a84f5c9dea))
+
 ## [1.9.0](https://github.com/grantcodes/ui/compare/astro-v1.8.0...astro-v1.9.0) (2026-12-06)
 
 

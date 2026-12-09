@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.11.0](https://github.com/grantcodes/ui/compare/ui-v4.10.0...ui-v4.11.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([68e482a](https://github.com/grantcodes/ui/commit/68e482a3b2a17843dd2754d530af7b7b7cbd18b1))
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([8abaa90](https://github.com/grantcodes/ui/commit/8abaa90cf751b0a342dad061c2e207a84f5c9dea))
+
 ## [4.10.0](https://github.com/grantcodes/ui/compare/ui-v4.9.0...ui-v4.10.0) (2026-12-06)
 
 
