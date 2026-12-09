@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { expect } from 'storybook/test';
 
 // This default export determines where your story goes in the story list
 const meta = {
@@ -59,15 +60,25 @@ export const Label = {
   render: ({ text }: any) => html`<label>${text}</label>`,
 };
 
+/** Single selects show only the library chevron; a multi-select keeps its native list box. */
 export const Select = {
   args: {},
-  render: () => html`<select>
-    <option value="1">Option 1</option>
-    <option value="2">Option 2</option>
-    <option value="3">Option 3</option>
-    <option value="4">Option 4</option>
-    <option value="5">Option 5</option>
-  </select>`,
+  render: () => html`<select aria-label="Single">
+      <option value="1">Option 1</option>
+      <option value="2">Option 2</option>
+      <option value="3">Option 3</option>
+      <option value="4">Option 4</option>
+      <option value="5">Option 5</option>
+    </select>
+    <select aria-label="Multiple" multiple>
+      <option value="1">Option 1</option>
+      <option value="2">Option 2</option>
+    </select>`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const [single, multiple] = canvasElement.querySelectorAll('select');
+    await expect(getComputedStyle(single).appearance).toBe('none');
+    await expect(getComputedStyle(multiple).appearance).not.toBe('none');
+  },
 };
 
 export const Textarea = {
