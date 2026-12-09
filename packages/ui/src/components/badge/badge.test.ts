@@ -21,6 +21,15 @@ describe('Badge Component', () => {
     assert.strictEqual(element.variant, 'neutral', 'Default variant should be neutral');
   });
 
+  it('reflects size, defaulting to md', async () => {
+    element = await fixture('grantcodes-badge');
+    assert.strictEqual(element.getAttribute('size'), 'md');
+
+    element.size = 'sm';
+    await element.updateComplete;
+    assert.strictEqual(element.getAttribute('size'), 'sm');
+  });
+
   // it("should have outline style by default", async () => {
   // 	element = await fixture("grantcodes-badge");
   // 	assert.strictEqual(element.style, "outline", "Default style should be outline");

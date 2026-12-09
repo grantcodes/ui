@@ -31,6 +31,12 @@
     color 0.2s ease;
 }
 
+/* One step below 2xs on the theme's type scale; em-based padding and min size follow. */
+:host([size="sm"]) .badge {
+  font-size: calc(var(--g-typography-font-size-2xs) * pow(var(--g-typography-font-scale-default), -0.5));
+  border-radius: var(--g-border-radius-sm);
+}
+
 /* Soft style variants */
 .badge--primary {
   background-color: var(--g-color-primary-200);

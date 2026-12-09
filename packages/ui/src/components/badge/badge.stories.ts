@@ -7,15 +7,20 @@ const meta = {
   component: 'grantcodes-badge',
   args: {
     variant: 'neutral',
+    size: 'md',
   },
   argTypes: {
+    size: {
+      control: 'inline-radio',
+      options: ['sm', 'md'],
+    },
     variant: {
       control: 'select',
       options: ['primary', 'success', 'warning', 'error', 'info', 'neutral'],
     },
   },
   render: (args: any) => html`
-		<grantcodes-badge variant=${args.variant} style=${args.style}>
+		<grantcodes-badge variant=${args.variant} size=${args.size} style=${args.style}>
 			Badge
 		</grantcodes-badge>
 	`,
@@ -50,6 +55,39 @@ export const Success = {
 export const Warning = {
   args: {
     variant: 'warning',
+  },
+};
+
+/**
+ * `size="sm"` is one step down the type scale for dense lists and inline
+ * summaries; a single character stays square.
+ */
+export const Sizes = {
+  render: () => html`
+		<div style="display: grid; grid-template-columns: repeat(2, max-content); gap: 0.5rem 1rem; align-items: center">
+			${['primary', 'success', 'warning', 'error', 'info', 'neutral'].map(
+        (variant) => html`
+					<grantcodes-badge variant=${variant}>${variant}</grantcodes-badge>
+					<grantcodes-badge variant=${variant} size="sm">${variant}</grantcodes-badge>
+				`,
+      )}
+			<grantcodes-badge>4</grantcodes-badge>
+			<grantcodes-badge size="sm">4</grantcodes-badge>
+		</div>
+	`,
+  play: async ({ canvasElement }: any) => {
+    const badges = [...canvasElement.querySelectorAll('grantcodes-badge')];
+    await Promise.all(badges.map((badge: any) => badge.updateComplete));
+    const [md, sm] = badges.slice(-2).map((badge: any) => badge.shadowRoot.querySelector('.badge'));
+    const mdBox = md.getBoundingClientRect();
+    const smBox = sm.getBoundingClientRect();
+
+    await expect(badges[0]).toHaveAttribute('size', 'md');
+    await expect(Number.parseFloat(getComputedStyle(sm).fontSize)).toBeLessThan(
+      Number.parseFloat(getComputedStyle(md).fontSize),
+    );
+    await expect(smBox.height).toBeLessThan(mdBox.height);
+    await expect(smBox.width).toBe(smBox.height);
   },
 };
 
