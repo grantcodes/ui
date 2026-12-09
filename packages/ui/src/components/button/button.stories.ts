@@ -302,6 +302,38 @@ export const ImplicitSubmission = {
 };
 
 /**
+ * `round` gives the button fully rounded ends; icon-only buttons become circles at every
+ * size, in link mode too.
+ */
+export const Round = {
+  render: () => html`
+    <div style="display: flex; gap: var(--g-spacing-sm); align-items: center">
+      ${(['sm', 'md', 'lg'] as const).map(
+        (size) => html`<grantcodes-button round size=${size} variant="outline" color="neutral">
+          <grantcodes-icon role="img" aria-label="Like">${unsafeHTML(Heart)}</grantcodes-icon>
+        </grantcodes-button>`,
+      )}
+      <grantcodes-button round href="#round">
+        <grantcodes-icon role="img" aria-label="Next">${unsafeHTML(ArrowRight)}</grantcodes-icon>
+      </grantcodes-button>
+      <grantcodes-button round>Rounded label</grantcodes-button>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const buttons = [...canvasElement.querySelectorAll<GrantCodesButton>('grantcodes-button')];
+    await Promise.all(buttons.map((button) => button.updateComplete));
+    for (const button of buttons) {
+      const inner = innerButton(button);
+      const radius = Number.parseFloat(getComputedStyle(inner).borderStartStartRadius);
+      await expect(radius).toBeGreaterThanOrEqual(inner.offsetHeight / 2);
+      if (button.querySelector(':scope > grantcodes-icon')) {
+        await expect(inner.offsetWidth).toBe(inner.offsetHeight);
+      }
+    }
+  },
+};
+
+/**
  * `block` stretches the button to the inline size of its container.
  */
 export const Block = {

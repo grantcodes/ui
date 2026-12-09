@@ -38,7 +38,7 @@ declare namespace astroHTML.JSX {
     center?: boolean;
     class?: string;
     collapsible?: boolean;
-    color?: 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
+    color?: 'default' | 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
     columns?: number;
     company?: string;
     containerId?: string;
@@ -111,6 +111,7 @@ declare namespace astroHTML.JSX {
     renderPart?: unknown;
     reverse?: boolean;
     role?: string;
+    round?: boolean;
     "secondary-action"?: string;
     secondaryAction?: string;
     "seconds-label"?: string;
@@ -171,6 +172,7 @@ declare module "@grantcodes/ui/components/accordion/index.js" {
 declare module "@grantcodes/ui/components/app-bar/index.js" {
 
   export interface AppBarProps {
+    color?: 'default' | 'primary';
     sticky?: boolean;
     transparent?: boolean;
   }
@@ -246,6 +248,7 @@ declare module "@grantcodes/ui/components/button/index.js" {
     form?: string;
     href?: string;
     name?: string;
+    round?: boolean;
     size?: 'sm' | 'md' | 'lg';
     type?: string;
     value?: string;

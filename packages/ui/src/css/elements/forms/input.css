@@ -59,6 +59,11 @@
   resize: vertical;
 }
 
+/* The chevron below replaces the native arrow; multi-selects keep their native list box. */
+:where(select:not([multiple])) {
+  appearance: none;
+}
+
 :where(input, textarea, select):where(select) {
   position: relative;
   cursor: pointer;

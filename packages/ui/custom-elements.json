@@ -269,6 +269,18 @@
             },
             {
               "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "'default' | 'primary'"
+              },
+              "description": "Bar colour: `primary` fills it with the theme primary and knockout content",
+              "default": "'default'",
+              "attribute": "color",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "sticky",
               "privacy": "public",
               "type": {
@@ -318,6 +330,15 @@
               "description": "Mobile menu open state",
               "default": "false",
               "fieldName": "_mobileMenuOpen"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "'default' | 'primary'"
+              },
+              "description": "Bar colour: `primary` fills it with the theme primary and knockout content",
+              "default": "'default'",
+              "fieldName": "color"
             },
             {
               "name": "sticky",
@@ -1250,6 +1271,18 @@
             },
             {
               "kind": "field",
+              "name": "round",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fully rounded ends; an icon-only button is a circle.",
+              "default": "false",
+              "attribute": "round",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "shadowRootOptions",
               "type": {
                 "text": "object"
@@ -1376,6 +1409,15 @@
               },
               "default": "''",
               "fieldName": "name"
+            },
+            {
+              "name": "round",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Fully rounded ends; an icon-only button is a circle.",
+              "default": "false",
+              "fieldName": "round"
             },
             {
               "name": "size",

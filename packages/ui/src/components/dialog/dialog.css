@@ -91,6 +91,8 @@
 
 .dialog__dismiss {
   position: absolute;
+  /* Stays above the positioned content. */
+  z-index: 1;
   inset-block-start: var(--g-spacing-xs);
   inset-inline-end: var(--g-spacing-xs);
 }
@@ -103,6 +105,9 @@
   padding: var(--g-spacing-md);
   flex: 1 1 auto;
   min-block-size: 0;
+  /* Contains absolutely positioned content, such as form-field's visually hidden labels, which
+     would otherwise overflow the dialog and give it a second scrollbar. */
+  position: relative;
   overflow-y: auto;
   overscroll-behavior: contain;
 }

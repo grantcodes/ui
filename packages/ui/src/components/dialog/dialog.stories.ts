@@ -1,11 +1,14 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit/static-html.js';
+import { expect } from 'storybook/test';
+import type { GrantCodesDialog } from './dialog.component.js';
 
 const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-dialog');
 
 import './dialog.js';
 import '../button/button.js';
 import '../button-group/button-group.js';
+import '../form-field/form-field.js';
 
 const meta = {
   title: 'Components/Dialog',
@@ -59,5 +62,30 @@ export const LongContent = {
       { length: 30 },
       (_, index) => html`<p>Long dialog content paragraph ${index + 1}.</p>`,
     )}`,
+  },
+};
+
+/**
+ * A form taller than the viewport scrolls inside the content area only. Form fields add
+ * absolutely positioned, visually hidden labels, which the content contains.
+ */
+export const TallForm = {
+  args: {
+    content: html`<form style="display: flex; flex-direction: column; gap: var(--g-spacing-md)">
+      ${Array.from(
+        { length: 12 },
+        (_, index) => html`<grantcodes-form-field label="Field ${index + 1}">
+          <input id="tall-form-field-${index + 1}" type="text" />
+        </grantcodes-form-field>`,
+      )}
+    </form>`,
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const host = canvasElement.querySelector<GrantCodesDialog>('grantcodes-dialog')!;
+    await host.updateComplete;
+    const dialog = host.shadowRoot!.querySelector('dialog')!;
+    const content = host.shadowRoot!.querySelector('.dialog__content')!;
+    await expect(content.scrollHeight).toBeGreaterThan(content.clientHeight);
+    await expect(dialog.scrollHeight).toBe(dialog.clientHeight);
   },
 };

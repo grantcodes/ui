@@ -9,11 +9,22 @@
   container-type: inline-size;
   container-name: app-bar;
   z-index: 1000;
+  --_app-bar-surface: var(--g-color-background-default);
+  --_app-bar-border: var(--g-color-border-subtle);
+}
+
+/* --_surface-content recolours nav links, neutral buttons and focus rings inside the bar;
+   dropdown and popover panels reset it so their content keeps the surface colours. */
+:host([color="primary"]) {
+  --_app-bar-surface: var(--g-color-primary-500);
+  --_app-bar-border: var(--_app-bar-surface);
+  --_surface-content: var(--g-color-content-primary-knockout);
+  color: var(--_surface-content);
 }
 
 .app-bar {
-  background-color: var(--g-color-background-default);
-  border-block-end: 1px solid var(--g-color-border-subtle);
+  background-color: var(--_app-bar-surface);
+  border-block-end: 1px solid var(--_app-bar-border);
   position: relative;
 }
 
@@ -72,8 +83,8 @@
     inset-inline: 0;
     inset-block-start: 100%;
     z-index: 99;
-    background-color: var(--g-color-background-default);
-    border-block-end: 1px solid var(--g-color-border-subtle);
+    background-color: var(--_app-bar-surface);
+    border-block-end: 1px solid var(--_app-bar-border);
     padding-block: var(--g-spacing-md);
     padding-inline: var(--g-spacing-md);
     box-shadow: var(--g-box-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.12));
@@ -149,9 +160,17 @@
 
 /* Slotted content styling */
 ::slotted(a[slot="logo"]) {
-  color: var(--g-color-content-default) !important;
+  color: var(--_surface-content, var(--g-color-content-default)) !important;
   text-decoration: none !important;
   font: var(--g-typography-body-sm-font);
+}
+
+:host([color="primary"]) .app-bar__menu-button::part(button) {
+  color: inherit;
+}
+
+:host([color="primary"]) .app-bar__menu-button::part(button):hover {
+  background-color: color-mix(in srgb, currentColor 15%, transparent);
 }
 
 ::slotted(ul),
