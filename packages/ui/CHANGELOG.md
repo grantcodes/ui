@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.12.0](https://github.com/grantcodes/ui/compare/ui-v4.11.0...ui-v4.12.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** primary app bar colour and round buttons ([babc56c](https://github.com/grantcodes/ui/commit/babc56cb58ceff3cef40661680b49bce6ed1999f))
+* **ui:** primary app bar, round buttons; fix dialog scroll and select arrow ([466ebbd](https://github.com/grantcodes/ui/commit/466ebbd95fc5544e03a19c6ca372e6352f06f4eb))
+
+
+### Bug Fixes
+
+* **ui:** scroll only dialog content and drop the native select arrow ([f2ad91c](https://github.com/grantcodes/ui/commit/f2ad91cdae07f197061e04bd7633bab878838481))
+
 ## [4.11.0](https://github.com/grantcodes/ui/compare/ui-v4.10.0...ui-v4.11.0) (2026-12-09)
 
 

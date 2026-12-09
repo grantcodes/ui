@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.0](https://github.com/grantcodes/ui/compare/astro-v1.10.0...astro-v1.11.0) (2026-12-09)
+
+
+### Features
+
+* **ui:** primary app bar colour and round buttons ([babc56c](https://github.com/grantcodes/ui/commit/babc56cb58ceff3cef40661680b49bce6ed1999f))
+* **ui:** primary app bar, round buttons; fix dialog scroll and select arrow ([466ebbd](https://github.com/grantcodes/ui/commit/466ebbd95fc5544e03a19c6ca372e6352f06f4eb))
+
 ## [1.10.0](https://github.com/grantcodes/ui/compare/astro-v1.9.0...astro-v1.10.0) (2026-12-09)
 
 
