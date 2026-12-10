@@ -1,26 +1,26 @@
 {
   "typography": {
     "font-family": {
-      "heading": { "value": "{ref.typography.font-family.quicksand}" },
-      "body": { "value": "{ref.typography.font-family.quicksand}" }
+      "heading": { "value": "{ref.typography.font-family.allo}" },
+      "body": { "value": "{ref.typography.font-family.allo}" }
     },
     "h1": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "h2": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "h3": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "h4": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "h5": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "h6": {
-      "font-weight": { "value": "{typography.font-weight.bold}" }
+      "font-weight": { "value": "{typography.font-weight.extrabold}" }
     },
     "body-lg": {
       "font-weight": { "value": "{typography.font-weight.semibold}" }

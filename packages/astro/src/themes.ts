@@ -21,7 +21,7 @@ import {
   GColorContentDefault as GColorContentDefaultTodomap,
   GTypographyBodyFontWeight as GTypographyBodyFontWeightTodomap,
   GTypographyH1FontWeight as GTypographyH1FontWeightTodomap,
-  GRefTypographyFontFamilyQuicksand,
+  GRefTypographyFontFamilyAllo,
 } from '@grantcodes/style-dictionary/todomap/js'
 import {
   GColorBackgroundDefault as GColorBackgroundDefaultWireframe,
@@ -89,11 +89,11 @@ const THEME_DEFINITIONS: Record<UiThemeName, ThemeDefinition> = {
   },
   todomap: {
     stylesheetImport: '@grantcodes/ui/styles/themes/todomap.css',
-    fontName: firstFontFamily(GRefTypographyFontFamilyQuicksand),
-    titleFontName: firstFontFamily(GRefTypographyFontFamilyQuicksand),
-    bodyFontName: firstFontFamily(GRefTypographyFontFamilyQuicksand),
-    titleFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/quicksand-bold.woff'),
-    bodyFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/quicksand-regular.woff'),
+    fontName: firstFontFamily(GRefTypographyFontFamilyAllo),
+    titleFontName: firstFontFamily(GRefTypographyFontFamilyAllo),
+    bodyFontName: firstFontFamily(GRefTypographyFontFamilyAllo),
+    titleFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/allo-extra-bold.woff'),
+    bodyFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/allo-semi-bold.woff'),
     titleFontWeight: GTypographyH1FontWeightTodomap,
     bodyFontWeight: GTypographyBodyFontWeightTodomap,
     foregroundColor: GColorContentDefaultTodomap,

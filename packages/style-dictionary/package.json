@@ -24,6 +24,7 @@
 		"./grantina/json": "./dist/json/grantina/tokens.json",
 		"./assets/fonts/greycliff": "./assets/fonts/greycliff.css",
 		"./assets/fonts/quicksand": "./assets/fonts/quicksand.css",
+		"./assets/fonts/allo": "./assets/fonts/allo.css",
 		"./assets/fonts/grantina": "./assets/fonts/grantina.css"
 	},
 	"types": {
