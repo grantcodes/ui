@@ -21,7 +21,7 @@ Patterns that make a page read as generated or templated. Each one is fine when 
 
 | Tell | Instead |
 | --- | --- |
-| All-caps tracked eyebrow above every heading (Cta `eyebrow`, LogoCloud `title`) | Delete it; let the heading speak |
+| All-caps tracked eyebrow above every heading | Delete it; let the heading speak (the library has no eyebrow option) |
 | One word in a heading coloured, italic, or gradient | Emphasis by size or weight of the whole line |
 | Gradient text, decorative glass/blur, glowing halos | Flat semantic surfaces |
 | Cards inside cards; every element in a rounded box | Group by spacing first; one level of container |

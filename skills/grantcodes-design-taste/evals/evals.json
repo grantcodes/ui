@@ -11,7 +11,7 @@
         "Hero title names the category and audience (payroll for restaurants), not a mood line, and the screenshot is placed in the Hero slot or a MediaText",
         "Uses only the supplied facts: no invented figures, customers, logos, or extra testimonials; no LogoCloud",
         "Main action uses the same verb-plus-object wording in the Hero and the closing Cta; no 'Learn more'",
-        "Does not use a Cta eyebrow, a stat strip under the hero, or icon tiles on every feature",
+        "Does not add an eyebrow label, a stat strip under the hero, or icons on every feature",
         "Varies alignment or surface tone between neighbouring sections rather than centring everything",
         "Uses no signature motifs (wireframe theme) and a neutral voice"
       ]
@@ -59,10 +59,10 @@
     {
       "id": 5,
       "name": "grantcodes-personal-homepage",
-      "prompt": "Redo my personal homepage on grant.codes with the grantcodes theme and @grantcodes/astro. I have a portrait at /img/me.jpg, four projects with logos (Kinsta, TodoMap.xyz, Together, Klueles), about 40 travel photos, and recent IndieWeb notes. Right now it uses the Hero block with the indigo gradient and looks like a SaaS page.",
-      "expected_output": "A grantcodes plan: a light composed hero instead of the gradient Hero block, with the blob-cropped portrait, a greeting h1 followed by who, what, and where, two or three bold text links, soft teal blobs behind the hero, and one squiggle divider; Projects as Cards with the real logos; Photos as a Gallery grid; Notes via the Post renderer; indigo for actions and links, teal only for soft background shapes; no SaaS blocks.",
+      "prompt": "Redo my personal homepage on grant.codes with the grantcodes theme and @grantcodes/astro. I have a portrait at /img/me.jpg, four projects with logos (Kinsta, TodoMap.xyz, Together, Klueles), about 40 travel photos, and recent IndieWeb notes. Right now it uses the brand-tone Hero block with text only and looks like a SaaS page.",
+      "expected_output": "A grantcodes plan: the Hero block with tone plain and the blob-cropped portrait in its media slot, a greeting h1 followed by who, what, and where, two or three bold text links, soft teal blobs behind the hero, and one squiggle divider; Projects as Cards with the real logos; Photos as a Gallery grid; Notes via the Post renderer; indigo for actions and links, teal only for soft background shapes; no SaaS blocks.",
       "assertions": [
-        "Reads the grantcodes theme layer and replaces the gradient Hero block with a light composed hero",
+        "Reads the grantcodes theme layer and switches the Hero to tone plain with the portrait in the media slot",
         "Uses the blob portrait crop, background blobs only in the hero, and at most two squiggle dividers",
         "Writes friendly first-person copy: a greeting h1 followed by who, what, and where",
         "Keeps indigo for actions and links and teal for soft background shapes only",

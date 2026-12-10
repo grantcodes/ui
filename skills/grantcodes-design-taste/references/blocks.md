@@ -2,15 +2,18 @@
 
 Design guidance per Astro block and its matching UI component. Props and data shapes live in the `grantcodes-design-system` skill; only design-relevant options are named here.
 
+Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter, MediaText) share edges, padding and heading scale, and take `align` (`start` default, `center`) and `tone` (`page` default, `raised`, `brand`). Use those two options to build the rhythm described in [page composition](page-composition.md) rather than wrapping blocks in custom backgrounds.
+
 ## Hero
 
 - **Use** once per page, as the page introduction. It renders the h1.
-- **Fill** the default slot with the subject: a product screenshot, a photograph, a short demo. A text-only Hero should be `size="sm"` or `md`; `lg` with only text becomes a large empty brand-coloured field.
-- **Size:** `sm` for inner pages (about, pricing, blog index), `md` for most landings, `lg` only when slotted media fills it.
+- **Fill** the `media` slot with the subject: a product screenshot, a photograph, a short demo. It sits beside the text on wide screens. A text-only Hero should be `size="sm"` or `md`; `lg` with only text becomes a large empty field.
+- **Size:** `sm` for inner pages (about, pricing, blog index), `md` for most landings, `lg` only when media fills it.
+- **Tone:** `brand` (default) is a flat brand surface, the page's one bold band; `plain` sits on the page background for a light, type-led or portrait hero.
 - **Align:** left by default; `center` only for a one-line statement with one action.
 - **Copy:** the title names what it is and for whom; the subtitle adds one concrete fact; the button is a verb plus object.
-- The block always paints the brand gradient today. For a light hero (the grantcodes personal hero with a blob portrait, the grantina type-led hero), compose a section with Container, an h1, and the theme's [signatures](signatures.md) instead.
-- The Astro `image` prop is lazy and decorative. For a meaningful or above-the-fold image, slot your own `<img>` with alt text and eager loading.
+- For the grantcodes personal hero, use `tone="plain"` with the blob-cropped portrait in the `media` slot and the theme's [signatures](signatures.md) around it.
+- The Astro `image` prop is decorative (`alt=""`). For meaningful media, pass your own `<img slot="media">` with alt text.
 
 ## MediaText
 
@@ -22,7 +25,7 @@ Design guidance per Astro block and its matching UI component. Props and data sh
 ## FeatureList
 
 - **Use** for three to six secondary, parallel capabilities. More than six belongs in a list or table; one belongs in MediaText.
-- **Icons:** leave `icon` out unless each icon makes distinct items faster to scan. The current icon style is a round tile, which reads as a template when every item has one.
+- **Icons:** leave `icon` out unless each icon makes distinct items faster to scan. Icons render as plain glyphs above the title; six identical-weight icons still read as a template.
 - **Columns** should divide the item count: 3 → 3, 4 → 2 or 4, 6 → 3 or 2. A lone item on the last row looks unfinished.
 - Item titles are nouns that name the capability ("Offline sync"), descriptions say what it does in one sentence.
 
@@ -46,7 +49,7 @@ Design guidance per Astro block and its matching UI component. Props and data sh
 ## LogoCloud
 
 - Only real customers or partners you have permission to show, as same-weight monochrome SVGs.
-- Leave `title` out or make it a plain sentence; it renders as an all-caps label. Five or six logos fit one row; a single logo wrapping onto a second row looks accidental.
+- Leave `title` out or make it a plain sentence ("Used by teams at"). Five or six logos fit one row; a single logo wrapping onto a second row looks accidental.
 
 ## Pricing
 
@@ -58,13 +61,13 @@ Design guidance per Astro block and its matching UI component. Props and data sh
 ## Cta
 
 - One closing call to action per page, using the same action wording as the hero.
-- Leave `eyebrow` empty; it renders as an all-caps label above the heading.
-- `align="left"` when the page is left-aligned; `center` for a single-statement close.
+- Start-aligned by default; `align="center"` only for a single-statement close.
+- `tone="brand"` makes it the page's bold closing band; skip it when the hero is already brand-toned and close by.
 
 ## Newsletter
 
 - Only when there is regular content to send. Say what arrives and how often in `text`; keep `disclaimer` factual.
-- It uses the brand tone; do not place it next to another brand-tone section.
+- It defaults to the brand tone; do not place it next to another brand-tone section, or set `tone="raised"`.
 
 ## Text
 

@@ -12,7 +12,11 @@ Import `@grantcodes/ui/components/hero/hero.js`; React: Hero.
 <grantcodes-hero title="Build together" subtitle="Tools for local teams" button="Explore" href="/projects" size="md" center></grantcodes-hero>
 ```
 
-Properties title/subtitle/button/href, size sm/md/lg (md), center false. CTA appears only with both button and href. Default slot accepts extra media/content; no image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+Properties title/subtitle/button/href, size sm/md/lg (md), center false, tone brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+
+## Section blocks
+
+Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaText share one section layout: the same container edges, `--g-spacing-3xl` vertical padding, an h2 at `--g-typography-h3-font` and a `--g-typography-body-lg-font` lead. `align="start|center"` (default start; MediaText has none) places the header; `tone="page|raised|brand"` sets the surface (page is transparent, raised `--g-color-background-default`, brand `--g-color-background-primary-knockout` with knockout text; Newsletter defaults to brand). Cards inside a brand section keep their own colours.
 
 ## Cta
 
@@ -22,7 +26,7 @@ Import `@grantcodes/ui/components/cta/cta.js`; React: Cta.
 <grantcodes-cta title="Join the project" text="Help your neighbourhood" primary-action='{"label":"Join","href":"/join"}' align="center"></grantcodes-cta>
 ```
 
-Properties eyebrow/title/text, primaryAction/secondaryAction JSON strings (attributes primary-action/secondary-action), align left/center (center). Action shape { label, href }. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: `--g-color-background-subtle`, `--g-color-content-default`, `--g-color-content-primary`, `--g-spacing-3xl`.
+Properties title/text, primaryAction/secondaryAction JSON strings (attributes primary-action/secondary-action), align start/center (start), tone. There is no eyebrow. The secondary action follows the section's text colour. Action shape { label, href }. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
 
 ## FeatureList
 
@@ -32,7 +36,7 @@ Import `@grantcodes/ui/components/feature-list/feature-list.js`; React: FeatureL
 <grantcodes-feature-list title="Included" items='[{"title":"Private projects","description":"Invite your team","icon":"lock","href":"/privacy"}]' columns="3"></grantcodes-feature-list>
 ```
 
-Properties title/subtitle, items JSON array of { title, description?, icon?, href? }, columns (3 default; choose 1–4). Icon resolves a bundled Lucide kebab-case name; unknown names render no icon. This is not Icon's API. Optional section h2 and item h3; provide meaningful headings/link text. Alternatives: plain list or Cards for richer content. Tokens: `--g-color-content-primary`, `--g-color-background-primary`, `--g-spacing-xl`, `--g-typography-h5-font`.
+Properties title/subtitle, items JSON array of { title, description?, icon?, href? }, columns (3 default; choose 1–4). Icon resolves a bundled Lucide kebab-case name; unknown names render no icon. This is not Icon's API. Optional section h2 and item h3; provide meaningful headings/link text. Alternatives: plain list or Cards for richer content. The icon renders as a plain glyph in `--g-color-content-primary`, not a tile. Plus section attributes and tokens.
 
 ## Stats
 
@@ -42,7 +46,7 @@ Import `@grantcodes/ui/components/stats/stats.js`; React: Stats.
 <grantcodes-stats title="Our impact" items='[{"label":"Projects","value":"42","context":"This year"}]' columns="4"></grantcodes-stats>
 ```
 
-Properties title, items JSON array of { label, value, context? }, columns (4 default; choose 1–6). Value is display text, not a calculated number. Pair every value with a meaningful label/context. Alternative: SplitBar for proportions, table for comparisons. Tokens: `--g-color-background-subtle`, `--g-color-content-primary`, `--g-typography-h2-font`, `--g-spacing-xl`.
+Properties title, items JSON array of { label, value, context? }, columns (4 default; choose 1–6). Value is display text, not a calculated number. Pair every value with a meaningful label/context. Alternative: SplitBar for proportions, table for comparisons. Values use `--g-typography-h3-font`. Plus section attributes and tokens.
 
 ## LogoCloud
 
@@ -52,7 +56,7 @@ Import `@grantcodes/ui/components/logo-cloud/logo-cloud.js`; React: LogoCloud.
 <grantcodes-logo-cloud title="Partners" logos='[{"name":"Example","src":"/example.svg","alt":"Example","href":"/partners/example"}]'></grantcodes-logo-cloud>
 ```
 
-Properties title and logos JSON array of { name, src, alt?, href? }. Name labels linked logos; alt falls back to name. Check image rights and useful accessible names. Alternative: Gallery for photos/captions. Tokens: `--g-color-border-default`, `--g-color-content-subtle`, `--g-spacing-lg`.
+Properties title and logos JSON array of { name, src, alt?, href? }. Name labels linked logos; alt falls back to name. Check image rights and useful accessible names. Alternative: Gallery for photos/captions. The title is a sentence-case label in `--g-color-content-subtle`. Plus section attributes and tokens.
 
 ## Testimonials
 
@@ -62,7 +66,7 @@ Import `@grantcodes/ui/components/testimonials/testimonials.js`; React: Testimon
 <grantcodes-testimonials title="From our community" items='[{"quote":"Easy to collaborate","name":"Ada","company":"Example"}]' layout="cards"></grantcodes-testimonials>
 ```
 
-Properties title, items JSON array { quote, name, role?, company?, avatar? }, layout cards/list (cards). Composes Card and Person. Keep attribution meaningful and quotes as text; no HTML injection. Alternative: native blockquote for a bespoke testimonial. Tokens: `--g-color-content-default`, `--g-typography-h3-font`, `--g-spacing-xl`.
+Properties title, items JSON array { quote, name, role?, company?, avatar? }, layout cards/list (cards). Composes Card and Person. Keep attribution meaningful and quotes as text; no HTML injection. Alternative: native blockquote for a bespoke testimonial. The quote sits in the card body at `--g-typography-body-lg-font`. Plus section attributes and tokens.
 
 ## Pricing
 
@@ -72,7 +76,7 @@ Import `@grantcodes/ui/components/pricing/pricing.js`; React: Pricing.
 <grantcodes-pricing title="Plans" tiers='[{"name":"Community","price":"Free","features":[{"text":"Shared projects","included":true}],"cta":{"label":"Start","href":"/join"},"highlighted":false}]'></grantcodes-pricing>
 ```
 
-Properties title/subtitle and tiers JSON array: { name, price, period?, description?, features: [{ text, included }], cta: { label, href }, highlighted? }. Include cta and explicit included booleans; raw UI data does not apply Astro schema defaults. Textual “Not included” accompanies excluded features. No billing/toggle/checkout logic. Alternative: table for detailed comparisons. Tokens: `--g-color-border-primary`, `--g-color-background-subtle`, `--g-color-content-primary`, `--g-box-shadow-lg`.
+Properties title/subtitle and tiers JSON array: { name, price, period?, description?, features: [{ text, included }], cta: { label, href }, highlighted? }. Include cta and explicit included booleans; raw UI data does not apply Astro schema defaults. Textual “Not included” accompanies excluded features. No billing/toggle/checkout logic. Alternative: table for detailed comparisons. A highlighted tier gets a heavier `--g-color-border-primary` border; excluded features show a minus icon. Plus section attributes and tokens.
 
 ## Newsletter
 
@@ -82,7 +86,7 @@ Import `@grantcodes/ui/components/newsletter/newsletter.js`; React: Newsletter.
 <grantcodes-newsletter title="Stay informed" action="/subscribe" method="post" button-label="Subscribe" disclaimer="Unsubscribe at any time."></grantcodes-newsletter>
 ```
 
-Properties title/text/action, method get/post (post), placeholder (“Your email address”), buttonLabel (“Subscribe”, attribute button-label), disclaimer. Contains a labelled required native email control named email and native submit button. Supply a real endpoint with server validation/abuse protection; this is not a subscription service. Alternative: FormField composition for custom fields or consent. Tokens: `--g-color-background-primary-knockout`, `--g-color-content-knockout`, `--g-button-color-background`, `--g-button-color-border`.
+Properties title/text/action, method get/post (post), placeholder (“Your email address”), buttonLabel (“Subscribe”, attribute button-label), disclaimer. Contains a labelled required native email control named email and native submit button. Supply a real endpoint with server validation/abuse protection; this is not a subscription service. Alternative: FormField composition for custom fields or consent. Defaults to `tone="brand"`. Tokens: `--g-button-color-background`, `--g-button-color-border`, plus section attributes and tokens.
 
 ## MediaText
 
@@ -92,7 +96,7 @@ Import `@grantcodes/ui/components/media-text/media-text.js`; React: MediaText.
 <grantcodes-media-text title="Our space" text="Room to build together" media='{"src":"/space.jpg","alt":"Workshop benches","width":800,"height":600,"loading":"lazy"}'></grantcodes-media-text>
 ```
 
-Properties title/text, media JSON object { src, alt?, kind?: image|video, width?, height?, poster?, loading? }, reverse false, cta JSON { label, href }. Image loading defaults eager. Video has controls and an accessible label from alt, but there is no caption-track prop/slot; use native video composition when captions are needed. Alternative: Hero for the page introduction. Tokens: `--g-border-radius-md`, `--g-color-content-default`, `--g-color-content-subtle`, `--g-spacing-3xl`.
+Properties title/text, media JSON object { src, alt?, kind?: image|video, width?, height?, poster?, loading? }, reverse false, cta JSON { label, href }. Image loading defaults eager. Video has controls and an accessible label from alt, but there is no caption-track prop/slot; use native video composition when captions are needed. Alternative: Hero for the page introduction. `tone` only (no align); media and text stack below a 48rem container. Tokens: `--g-border-radius-md` plus section tokens.
 
 ## Map
 

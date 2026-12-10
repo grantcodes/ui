@@ -28,16 +28,16 @@ Then check: does each section answer a question the visitor has at that point? D
 
 ## Surface tones
 
-Use semantic tokens only; at most two tone changes per screen.
+Section blocks take these as `tone="page|raised|brand"` (Hero: `brand|plain`). Custom sections use the same semantic tokens. At most two tone changes per screen.
 
 | Tone | Background / text | Use for |
 | --- | --- | --- |
 | page | `--g-color-background-subtle` / `--g-color-content-default` | most sections; the page background |
 | raised | `--g-color-background-default` | a quiet band that separates proof or pricing from what surrounds it |
-| strong | `--g-color-background-strong` | rare, high-contrast feature band |
+| strong | `--g-color-background-strong` | rare, high-contrast band in custom sections (no block tone) |
 | brand | `--g-color-background-primary-knockout` / `--g-color-content-primary-knockout` | the one bold band: hero or a closing call to action |
 
-Some blocks paint their own surface: Hero and Newsletter use the brand tone; Cta and Stats use the page tone. Never put two brand-tone sections next to each other, and use at most two per page. A Newsletter directly before a brand footer or after a Hero reads as one block.
+Defaults: Hero and Newsletter are brand; every other section block is page. Never put two brand-tone sections next to each other, and use at most two per page. A Newsletter directly before a brand footer or after a brand Hero reads as one block: give one of them another tone.
 
 ## Edges and widths
 

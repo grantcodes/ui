@@ -25,5 +25,5 @@ Use `font: var(--g-typography-…-font)` shorthands so size, weight, line height
 - **Emphasis** comes from weight or size, not colour on a single word, italics on a whole quote, or gradient text.
 - **Case:** sentence case for headings, buttons, and labels. No all-caps labels; if a label must be small, use the meta role.
 - **Secondary text on coloured surfaces** uses that surface's content token (for example `--g-color-content-primary-knockout`), never a grey that loses contrast.
-- **Numbers** in tables and stats use `font-variant-numeric: tabular-nums`.
+- **Numbers** in tables and columns of figures use `font-variant-numeric: tabular-nums`. Display numbers (stats, prices) keep proportional figures: Greycliff's tabular digits space out badly at large sizes.
 - **Length** of headings: two to eight words. A five-line hero heading at desktop width means the heading is too long or the container too narrow.

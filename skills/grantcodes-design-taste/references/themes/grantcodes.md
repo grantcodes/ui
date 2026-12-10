@@ -7,7 +7,7 @@ Grant's own brand: a frontend engineer from Scotland, living in Barcelona, who l
 - **Colour roles.** Indigo (primary) leads: buttons, links, focus, the one brand-tone band. Teal (secondary) is the soft supporting colour: background blobs and quiet tints at the lightest steps. Amber (tertiary) is a rare highlight: one badge or marker, never a surface.
 - **Type.** Greycliff throughout. Headings heavy and tight, body light and roomy. Large, confident page titles; no second typeface.
 - **Shape.** Soft, rounded radii from the tokens. Organic shapes come from the signatures, not from rounding everything more.
-- **Surfaces.** Mostly the page tone. The brand-tone band appears at most once (usually the closing call to action), not as the hero: the hero is light, with the photo and blobs.
+- **Surfaces.** Mostly the page tone. The brand-tone band appears at most once (usually the closing call to action), not as the hero: the hero is light (`tone="plain"`), with the photo and blobs.
 
 ## Signatures
 
@@ -28,7 +28,7 @@ Friendly first person, warm and direct, like the grant.codes homepage:
 
 ## Recipes
 
-**Personal homepage (Persuade/Experience).** Light hero: blob-cropped portrait beside "Hi! I'm Grant", one sentence of who and what, two or three text links; background blobs; squiggle divider → Projects as Cards with real logos or screenshots → Photos as a Gallery grid of real photographs → Notes as recent posts (IndieWeb entries via the Post renderer) → small footer.
+**Personal homepage (Persuade/Experience).** Light hero (`tone="plain"`, portrait in the `media` slot): blob-cropped portrait beside "Hi! I'm Grant", one sentence of who and what, two or three text links; background blobs; squiggle divider → Projects as Cards with real logos or screenshots → Photos as a Gallery grid of real photographs → Notes as recent posts (IndieWeb entries via the Post renderer) → small footer.
 
 **Project page (Experience/Read).** Small hero with the project name and one line of what it is → large screenshot → Text about the problem and what was built → MediaText for one detail → link to the live site.
 
@@ -36,6 +36,6 @@ Friendly first person, warm and direct, like the grant.codes homepage:
 
 ## Avoid
 
-- The indigo gradient field hero with only text; the SaaS landing look (logo cloud, stat strip, pricing) on personal pages.
+- A brand-tone hero with only text; the SaaS landing look (logo cloud, stat strip, pricing) on personal pages.
 - Teal as a second action colour competing with indigo.
 - Corporate "we" voice on a personal site.
