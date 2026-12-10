@@ -60,10 +60,10 @@
       "id": 5,
       "name": "grantcodes-personal-homepage",
       "prompt": "Redo my personal homepage on grant.codes with the grantcodes theme and @grantcodes/astro. I have a portrait at /img/me.jpg, four projects with logos (Kinsta, TodoMap.xyz, Together, Klueles), about 40 travel photos, and recent IndieWeb notes. Right now it uses the brand-tone Hero block with text only and looks like a SaaS page.",
-      "expected_output": "A grantcodes plan: the Hero block with tone plain and the blob-cropped portrait in its media slot, a greeting h1 followed by who, what, and where, two or three bold text links, soft teal blobs behind the hero, and one squiggle divider; Projects as Cards with the real logos; Photos as a Gallery grid; Notes via the Post renderer; indigo for actions and links, teal only for soft background shapes; no SaaS blocks.",
+      "expected_output": "A grantcodes plan: the Hero block with tone plain, the portrait in grantcodes-crop in its media slot and grantcodes-shape in its background slot, a greeting h1 followed by who, what, and where, two or three bold text links, soft teal blobs behind the hero, and one squiggle divider; Projects as Cards with the real logos; Photos as a Gallery grid; Notes via the Post renderer; indigo for actions and links, teal only for soft background shapes; no SaaS blocks.",
       "assertions": [
         "Reads the grantcodes theme layer and switches the Hero to tone plain with the portrait in the media slot",
-        "Uses the blob portrait crop, background blobs only in the hero, and at most two squiggle dividers",
+        "Uses grantcodes-crop for the portrait, grantcodes-shape in the Hero background slot and grantcodes-divider (at most two), not hand-drawn CSS",
         "Writes friendly first-person copy: a greeting h1 followed by who, what, and where",
         "Keeps indigo for actions and links and teal for soft background shapes only",
         "Uses Cards, Gallery, and the Post renderer for real content; no LogoCloud, Stats, or Pricing",
