@@ -9,7 +9,7 @@
   /* At most --columns tracks, dropping to fewer when a track would be under 8rem. */
   grid-template-columns: repeat(
     auto-fill,
-    minmax(max(8rem, (100% - (var(--columns, 4) - 1) * var(--g-spacing-xl)) / var(--columns, 4)), 1fr)
+    minmax(max(min(8rem, 100%), (100% - (var(--columns, 4) - 1) * var(--g-spacing-xl)) / var(--columns, 4)), 1fr)
   );
   gap: var(--g-spacing-xl);
   padding: 0;

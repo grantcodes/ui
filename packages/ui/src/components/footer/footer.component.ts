@@ -25,7 +25,7 @@ export class GrantCodesFooter extends LitElement {
   render() {
     return html`
 			<footer class="footer">
-				<grantcodes-container align="wide">
+				<grantcodes-container>
 					<div class="footer__columns" style="--footer-columns: ${this.columns}">
 						<slot></slot>
 					</div>

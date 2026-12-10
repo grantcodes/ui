@@ -262,7 +262,7 @@ export const Default = {
     <div style="padding-block: var(--g-spacing-2xl);">
       <grantcodes-container>
         <h2>More from the blog</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--g-spacing-lg);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--g-spacing-lg);">
           ${relatedPosts.map(
             (post: any) => html`
               <grantcodes-card>
