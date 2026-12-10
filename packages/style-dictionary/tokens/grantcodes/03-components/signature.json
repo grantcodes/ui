@@ -1,0 +1,17 @@
+{
+  "divider": {
+    "color": {
+      "value": "{color.content.primary}"
+    }
+  },
+  "shape": {
+    "color": {
+      "value": "light-dark(color-mix(in oklab, {color.secondary.200} 40%, transparent), color-mix(in oklab, {color.secondary.700} 30%, transparent))"
+    }
+  },
+  "crop": {
+    "radius": {
+      "value": "{ref.shape.crop.radius}"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "ref": {
+    "shape": {
+      "divider": {
+        "mask": {
+          "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E\")"
+        },
+        "mask-size": {
+          "value": "16px 8px"
+        },
+        "mask-repeat": {
+          "value": "repeat-x"
+        },
+        "width": {
+          "value": "8rem"
+        },
+        "height": {
+          "value": "0.5rem"
+        }
+      },
+      "background": {
+        "mask": {
+          "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cpath d='M950 0C1090-10 1220 90 1210 240C1200 390 1080 470 940 460C800 450 700 360 710 220C720 80 820 10 950 0Z'/%3E%3Cpath d='M1100 400C1180 390 1240 450 1230 520C1220 590 1150 620 1080 600C1010 580 990 520 1010 460C1030 410 1060 404 1100 400Z'/%3E%3C/svg%3E\")"
+        },
+        "display": {
+          "value": "block"
+        }
+      },
+      "crop": {
+        "radius": {
+          "value": "63% 37% 54% 46% / 55% 48% 52% 45%"
+        },
+        "aspect-ratio": {
+          "value": "1"
+        }
+      }
+    }
+  }
+}

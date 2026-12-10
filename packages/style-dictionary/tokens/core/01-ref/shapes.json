@@ -1,0 +1,36 @@
+{
+  "ref": {
+    "shape": {
+      "divider": {
+        "mask": {
+          "value": "none"
+        },
+        "mask-size": {
+          "value": "100% 100%"
+        },
+        "mask-repeat": {
+          "value": "no-repeat"
+        },
+        "width": {
+          "value": "100%"
+        },
+        "height": {
+          "value": "1px"
+        }
+      },
+      "background": {
+        "mask": {
+          "value": "none"
+        },
+        "display": {
+          "value": "none"
+        }
+      },
+      "crop": {
+        "aspect-ratio": {
+          "value": "auto"
+        }
+      }
+    }
+  }
+}
