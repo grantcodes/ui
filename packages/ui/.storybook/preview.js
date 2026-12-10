@@ -41,27 +41,6 @@ const applyColorScheme = (scheme) => {
 	// "auto" = no class, lets @media (prefers-color-scheme) take effect
 };
 
-// Testing aid for Allo (todomap): change --allo-roundness on <html> (0-100) in the inspector. @font-face
-// descriptors can't read var(), so each frame copies the variable into an override face; a later
-// @font-face with the same descriptors wins over the one in allo.css.
-const ALLO_URL = new URL("../../style-dictionary/assets/fonts/allo-variable.woff2", import.meta.url).href;
-let appliedRoundness;
-const syncRoundness = () => {
-	const roundness = getComputedStyle(document.documentElement).getPropertyValue("--allo-roundness").trim();
-	if (roundness !== appliedRoundness) {
-		appliedRoundness = roundness;
-		document.getElementById("allo-roundness")?.remove();
-		if (roundness) {
-			const style = document.createElement("style");
-			style.id = "allo-roundness";
-			style.textContent = `@font-face { font-family: Allo; font-style: normal; font-weight: 100 900; font-display: swap; font-variation-settings: "ROND" ${roundness}; src: url("${ALLO_URL}") format("woff2"); }`;
-			document.head.append(style);
-		}
-	}
-	requestAnimationFrame(syncRoundness);
-};
-if (typeof window !== "undefined") requestAnimationFrame(syncRoundness);
-
 const preview = {
 	parameters: {
 		layout: "padded",
