@@ -1,6 +1,6 @@
 # Tokens, themes, and colour scheme
 
-Use tokens alone when no component is needed. Four themes exist: `grantcodes` (Greycliff), `todomap` (Quicksand), `wireframe` (system fonts), and `grantina` (Albert Sans, Vidaloka, Pinyon Script).
+Use tokens alone when no component is needed. Four themes exist: `grantcodes` (Greycliff), `todomap` (Allo), `wireframe` (system fonts), and `grantina` (Albert Sans, Vidaloka, Pinyon Script).
 
 ## Tokens only
 
@@ -19,7 +19,7 @@ Use tokens alone when no component is needed. Four themes exist: `grantcodes` (G
 }
 ```
 
-Replace the theme segment to use another theme. Do not import all themes together: each defines root tokens, so later CSS wins. Font entrypoints are `@grantcodes/style-dictionary/assets/fonts/greycliff`, `.../quicksand`, and `.../grantina`; wireframe needs none. Font loading is separate from token definitions.
+Replace the theme segment to use another theme. Do not import all themes together: each defines root tokens, so later CSS wins. Font entrypoints are `@grantcodes/style-dictionary/assets/fonts/greycliff`, `.../allo` (todomap; `.../quicksand` remains for older setups), and `.../grantina`; wireframe needs none. Font loading is separate from token definitions.
 
 Each theme exports `/<theme>/css` (tokens), `/<theme>/css/theme` (generated component theme rules), `/<theme>/js` (named constants), and `/<theme>/json` (token data). These suffixes belong to `@grantcodes/style-dictionary`, not UI. JS values can be CSS expressions such as `light-dark(...)`, not pre-resolved browser colours.
 
