@@ -4,32 +4,9 @@
       "heading": { "value": "{ref.typography.font-family.allo}" },
       "body": { "value": "{ref.typography.font-family.allo}" }
     },
-    "h1": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "h2": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "h3": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "h4": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "h5": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "h6": {
-      "font-weight": { "value": "{typography.font-weight.extrabold}" }
-    },
-    "body-lg": {
-      "font-weight": { "value": "{typography.font-weight.semibold}" }
-    },
-    "body": {
-      "font-weight": { "value": "{typography.font-weight.semibold}" }
-    },
-    "body-sm": {
-      "font-weight": { "value": "{typography.font-weight.semibold}" }
+    "font-weight": {
+      "normal": { "value": 500 },
+      "heavy": { "value": 800 }
     }
   }
 }

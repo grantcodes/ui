@@ -7,7 +7,7 @@ Design tokens and theming system for the UI packages. Built with Style Dictionar
 Four themes are available:
 
 - **grantcodes** - Default theme with Greycliff font
-- **todomap** - Theme with the Allo font (variable, roundness 75)
+- **todomap** - Theme with the Allo font (roundness 65; body 500, headings 800)
 - **wireframe** - Minimal theme with system fonts
 - **grantina** - Variant with custom role palette and component styling
 

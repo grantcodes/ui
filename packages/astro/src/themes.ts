@@ -93,7 +93,7 @@ const THEME_DEFINITIONS: Record<UiThemeName, ThemeDefinition> = {
     titleFontName: firstFontFamily(GRefTypographyFontFamilyAllo),
     bodyFontName: firstFontFamily(GRefTypographyFontFamilyAllo),
     titleFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/allo-extra-bold.woff'),
-    bodyFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/allo-semi-bold.woff'),
+    bodyFontFile: resolveFontPath('@grantcodes/style-dictionary/assets/fonts/allo-medium.woff'),
     titleFontWeight: GTypographyH1FontWeightTodomap,
     bodyFontWeight: GTypographyBodyFontWeightTodomap,
     foregroundColor: GColorContentDefaultTodomap,

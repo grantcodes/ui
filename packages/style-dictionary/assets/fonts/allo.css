@@ -1,13 +1,10 @@
-/* Allo 1.2.4 by Josh Puckett (SIL OFL 1.1, see allo-OFL.txt): the variable font with its weight (100-900) and
-   roundness (ROND 0-100) axes, optical size fixed at 14, Latin and Latin Extended only. Roundness is set here,
-   on the face: a font-variation-settings property would be reset by every `font:` shorthand. Browsers without
-   the descriptor fall back to Allo's default (50). allo-semi-bold.woff and allo-extra-bold.woff are static
-   cuts at ROND 75 for OG images, which need static files. */
+/* Allo 1.2.4 by Josh Puckett (SIL OFL 1.1, see allo-OFL.txt): the variable font cut to roundness 65 and
+   optical size 14, weight 100-900 still variable, Latin and Latin Extended only. allo-medium.woff and
+   allo-extra-bold.woff are static cuts of the same for OG images, which need static files. */
 @font-face {
   font-family: Allo;
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  font-variation-settings: "ROND" 75;
   src: url('./allo-variable.woff2') format('woff2');
 }
