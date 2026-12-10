@@ -1,0 +1,10 @@
+/* The host is the shape: a block in the shape colour, cut by the theme's mask, behind its positioned parent. */
+:host {
+  display: var(--g-shape-display);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--g-shape-color);
+  mask: var(--g-shape-mask) right center / cover no-repeat;
+}

@@ -20,8 +20,10 @@ export { ChatTool } from './components/chat-tool/chat-tool.react.js';
 export { CodePreview } from './components/code-preview/code-preview.react.js';
 export { Container } from './components/container/container.react.js';
 export { Countdown } from './components/countdown/countdown.react.js';
+export { Crop } from './components/crop/crop.react.js';
 export { Cta } from './components/cta/cta.react.js';
 export { Dialog } from './components/dialog/dialog.react.js';
+export { Divider } from './components/divider/divider.react.js';
 export {
   Dropdown,
   DropdownItem,
@@ -65,6 +67,7 @@ export { PostResponses } from './components/post/post-responses.react.js';
 export { PostTitle } from './components/post/post-title.react.js';
 export { Person } from './components/person/person.react.js';
 export { Pricing } from './components/pricing/pricing.react.js';
+export { Shape } from './components/shape/shape.react.js';
 export { Sidebar } from './components/sidebar/sidebar.react.js';
 export { SidebarToggle } from './components/sidebar/sidebar-toggle.react.js';
 export { Stats } from './components/stats/stats.react.js';

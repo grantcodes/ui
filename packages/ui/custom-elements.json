@@ -3443,6 +3443,86 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/crop/crop.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Crops slotted media to the theme's signature shape: a blob, an arch, a map pin or a rounded rectangle.",
+          "name": "GrantCodesCrop",
+          "slots": [
+            {
+              "description": "An image, picture or video. Give it alt text when it carries meaning.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-crop",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesCrop",
+          "declaration": {
+            "name": "GrantCodesCrop",
+            "module": "dist/components/crop/crop.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/crop/crop.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/crop/crop.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesCrop",
+            "module": "dist/components/crop/crop.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-crop",
+          "declaration": {
+            "name": "GrantCodesCrop",
+            "module": "dist/components/crop/crop.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/crop/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/crop/crop.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/cta/cta.component.js",
       "declarations": [
         {
@@ -3890,6 +3970,80 @@
           "declaration": {
             "name": "*",
             "module": "dist/components/dialog/dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/divider/divider.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Decorative divider in the theme's signature shape: a squiggle, a rule with a diamond, a dotted route or a plain line. It has no content, so assistive technology skips it.",
+          "name": "GrantCodesDivider",
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-divider",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesDivider",
+          "declaration": {
+            "name": "GrantCodesDivider",
+            "module": "dist/components/divider/divider.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/divider/divider.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/divider/divider.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesDivider",
+            "module": "dist/components/divider/divider.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-divider",
+          "declaration": {
+            "name": "GrantCodesDivider",
+            "module": "dist/components/divider/divider.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/divider/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/divider/divider.js"
           }
         }
       ]
@@ -5259,6 +5413,10 @@
             {
               "description": "Extra content below the text, such as a second action.",
               "name": ""
+            },
+            {
+              "description": "Decorative shapes behind the content, such as grantcodes-shape.",
+              "name": "background"
             },
             {
               "description": "An image, screenshot or video shown beside the text on wide screens.",
@@ -8737,6 +8895,80 @@
           "declaration": {
             "name": "GrantCodesPricing",
             "module": "dist/components/pricing/pricing.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/shape/shape.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/shape.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Decorative background shape for the theme (blobs, map contours, or nothing). It fills its nearest positioned ancestor behind the content, so place it inside an element with `position: relative` and `isolation: isolate`, or in Hero's `background` slot.",
+          "name": "GrantCodesShape",
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-shape",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesShape",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/shape.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/shape/shape.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-shape",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.component.js"
           }
         }
       ]

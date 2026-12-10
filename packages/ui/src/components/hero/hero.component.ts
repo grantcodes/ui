@@ -7,6 +7,7 @@ import '../container/container.js';
 /**
  * @slot - Extra content below the text, such as a second action.
  * @slot media - An image, screenshot or video shown beside the text on wide screens.
+ * @slot background - Decorative shapes behind the content, such as grantcodes-shape.
  */
 export class GrantCodesHero extends LitElement {
   declare button: string;
@@ -76,6 +77,7 @@ export class GrantCodesHero extends LitElement {
   render() {
     return html`
 			<section class="hero${this._hasMedia ? ' hero--media' : ''}">
+				<slot name="background"></slot>
 				<grantcodes-container>
 					<div class="hero__grid">
 						<div class="hero__content">

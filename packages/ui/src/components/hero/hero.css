@@ -30,6 +30,9 @@
   padding-block: var(--g-spacing-2xl);
   background: var(--_hero-background);
   color: var(--_hero-content);
+  /* Contains slotted background shapes behind the content. */
+  position: relative;
+  isolation: isolate;
 }
 
 .hero__grid {
@@ -73,6 +76,10 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
+}
+
+/* Plain media gets the default radius; grantcodes-crop brings its own shape. */
+::slotted(:is(img, video, picture)[slot="media"]) {
   border-radius: var(--g-border-radius-md);
 }
 
