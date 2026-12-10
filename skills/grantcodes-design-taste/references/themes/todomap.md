@@ -4,8 +4,8 @@ A playful app for making lists of places you want to visit. Playful on the outsi
 
 ## Look
 
-- **Colour roles.** Pink-red (primary) for actions, pins, and the route signature; the cool secondary for quiet tints and map contours. The brand band is the bright pink with white text: below AA for body text by choice, so keep text on it short and in the theme's medium weight.
-- **Type.** Quicksand throughout: rounded and friendly, medium (500) for body text and bold (700) for headings, because the light strokes thin out on colour. Keep headings short; Quicksand gets wobbly when long headings wrap.
+- **Colour roles.** Pink-red (primary) for actions, pins, and the route signature; the cool secondary for quiet tints and map contours. The brand band is the bright pink with white text: below AA for body text by choice, so keep text on it short and in the theme's semibold weight.
+- **Type.** Quicksand throughout: rounded and friendly, semibold (600) for body text and bold (700, the variable font's maximum) for headings, because the light strokes thin out on colour. Keep headings short; Quicksand gets wobbly when long headings wrap.
 - **Shape.** Pill radii come from the theme. Use pills for buttons, badges, and chips; cards and panels keep their own radius so not everything becomes a capsule.
 
 ## Signatures
