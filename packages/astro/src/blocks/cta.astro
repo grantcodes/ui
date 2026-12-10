@@ -7,22 +7,23 @@ interface Action {
 }
 
 interface Props {
-  eyebrow?: string
   title: string
   text?: string
   primaryAction?: Action
   secondaryAction?: Action
-  align?: 'left' | 'center'
+  /** `left` is the old spelling of `start`. */
+  align?: 'start' | 'center' | 'left'
+  tone?: 'page' | 'raised' | 'brand'
 }
 
-const { eyebrow, title, text, primaryAction, secondaryAction, align = 'center' } = Astro.props
+const { title, text, primaryAction, secondaryAction, align, tone } = Astro.props
 ---
 
 <GrantCodesCta
-  eyebrow={eyebrow}
   title={title}
   text={text}
   primary-action={primaryAction ? JSON.stringify(primaryAction) : undefined}
   secondary-action={secondaryAction ? JSON.stringify(secondaryAction) : undefined}
-  align={align}
+  align={align === 'left' ? 'start' : align}
+  tone={tone}
 ></GrantCodesCta>

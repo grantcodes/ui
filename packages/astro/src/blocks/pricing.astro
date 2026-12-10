@@ -20,13 +20,17 @@ interface Props {
   title?: string
   subtitle?: string
   tiers: PricingTier[]
+  align?: 'start' | 'center'
+  tone?: 'page' | 'raised' | 'brand'
 }
 
-const { title, subtitle, tiers } = Astro.props
+const { title, subtitle, tiers, align, tone } = Astro.props
 ---
 
 <GrantCodesPricing
   title={title}
   subtitle={subtitle}
   tiers={JSON.stringify(tiers)}
+  align={align}
+  tone={tone}
 ></GrantCodesPricing>

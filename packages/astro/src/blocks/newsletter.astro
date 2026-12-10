@@ -9,6 +9,8 @@ interface Props {
   placeholder?: string
   buttonLabel?: string
   disclaimer?: string
+  align?: 'start' | 'center'
+  tone?: 'page' | 'raised' | 'brand'
 }
 
 const {
@@ -19,6 +21,8 @@ const {
   placeholder = 'Your email address',
   buttonLabel = 'Subscribe',
   disclaimer,
+  align,
+  tone,
 } = Astro.props
 ---
 
@@ -30,4 +34,6 @@ const {
   placeholder={placeholder}
   button-label={buttonLabel}
   disclaimer={disclaimer}
+  align={align}
+  tone={tone}
 ></GrantCodesNewsletter>

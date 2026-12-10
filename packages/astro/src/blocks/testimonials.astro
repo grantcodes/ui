@@ -13,13 +13,17 @@ interface Props {
   title?: string
   items: TestimonialItem[]
   layout?: 'cards' | 'list'
+  align?: 'start' | 'center'
+  tone?: 'page' | 'raised' | 'brand'
 }
 
-const { title, items, layout = 'cards' } = Astro.props
+const { title, items, layout = 'cards', align, tone } = Astro.props
 ---
 
 <GrantCodesTestimonials
   title={title}
   items={JSON.stringify(items)}
   layout={layout}
+  align={align}
+  tone={tone}
 ></GrantCodesTestimonials>
