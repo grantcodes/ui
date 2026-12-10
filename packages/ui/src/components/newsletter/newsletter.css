@@ -4,6 +4,12 @@
   box-sizing: border-box;
 }
 
+/* Matches grantcodes-button: inverts on a brand surface. */
+:host {
+  --_newsletter-action: var(--_surface-action, var(--g-button-color-background));
+  --_newsletter-action-border: var(--_surface-action, var(--g-button-color-border));
+}
+
 .newsletter__body {
   margin-block-end: 0;
 }
@@ -65,15 +71,15 @@
   padding-block: var(--g-spacing-sm);
   padding-inline: var(--g-spacing-md);
   font: var(--g-typography-body-sm-font);
-  color: contrast-color(var(--g-button-color-background));
-  border: var(--g-border-width-md) solid var(--g-button-color-border);
+  color: contrast-color(var(--_newsletter-action));
+  border: var(--g-border-width-md) solid var(--_newsletter-action-border);
   border-radius: var(--g-border-radius-md);
-  background: var(--g-button-color-background);
+  background: var(--_newsletter-action);
   cursor: pointer;
 }
 
 .newsletter__submit:hover {
-  background: color-mix(in oklab, var(--g-button-color-background), white 10%);
+  background: color-mix(in oklab, var(--_newsletter-action), white 10%);
 }
 
 .newsletter__submit:focus-visible {

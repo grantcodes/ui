@@ -24,6 +24,7 @@
   background: var(--g-color-background-default);
   color: var(--g-color-content-default);
   --_surface-content: initial;
+  --_surface-action: initial;
 }
 
 /* One clear pick: a heavier primary border, same surface as the other tiers. */

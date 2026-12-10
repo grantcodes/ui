@@ -15,8 +15,9 @@
   --_section-background: var(--g-color-background-primary-knockout);
   --_section-content: var(--g-color-content-primary-knockout);
   --_section-content-subtle: var(--g-color-content-primary-knockout);
-  /* Recolours neutral/ghost buttons and focus rings on the brand surface. */
+  /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
   --_surface-content: var(--g-color-content-primary-knockout);
+  --_surface-action: var(--g-color-content-primary-knockout);
 }
 
 .section {

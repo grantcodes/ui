@@ -9,14 +9,16 @@
   container-type: inline-size;
   --_hero-background: var(--g-color-background-primary-knockout);
   --_hero-content: var(--g-color-content-primary-knockout);
-  /* Recolours neutral/ghost buttons and focus rings on the brand surface. */
+  /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
   --_surface-content: var(--g-color-content-primary-knockout);
+  --_surface-action: var(--g-color-content-primary-knockout);
 }
 
 :host([tone="plain"]) {
   --_hero-background: transparent;
   --_hero-content: var(--g-color-content-default);
   --_surface-content: initial;
+  --_surface-action: initial;
 }
 
 .hero {
