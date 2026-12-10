@@ -69,7 +69,7 @@ export const Default = {
 			subtitle="Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software."
 			button="See our work"
 			href="/work"
-			size="lg"
+			tone="plain"
 		></grantcodes-hero>
 
 		<grantcodes-feature-list
@@ -80,19 +80,16 @@ export const Default = {
           title: 'Product design',
           description:
             'UX research, interaction design, and visual design from concept to delivery.',
-          icon: 'pen-tool',
         },
         {
           title: 'Web development',
           description:
             'Fast, accessible front-ends built with modern tooling and a focus on longevity.',
-          icon: 'code',
         },
         {
           title: 'Brand identity',
           description:
             'Naming, logo, and visual language for startups that want to stand out from day one.',
-          icon: 'layers',
         },
       ])}
 		></grantcodes-feature-list>
@@ -100,14 +97,14 @@ export const Default = {
 		<grantcodes-media-text
 			title="We start by understanding the problem, not the brief"
 			text="Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts."
-			media=${JSON.stringify({ src: 'https://placehold.co/640x480?text=Discovery+Workshop', alt: 'A team working through a discovery workshop on a whiteboard', kind: 'image' })}
+			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-workshop/960/720', alt: 'A team working through a discovery workshop on a whiteboard', kind: 'image' })}
 			cta=${JSON.stringify({ label: 'Our process', href: '/process' })}
 		></grantcodes-media-text>
 
 		<grantcodes-media-text
 			title="Design and engineering working side by side"
 			text="We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs."
-			media=${JSON.stringify({ src: 'https://placehold.co/640x480?text=Design+%26+Eng', alt: 'Designers and engineers collaborating on a project', kind: 'image' })}
+			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-team/960/720', alt: 'Designers and engineers collaborating on a project', kind: 'image' })}
 			cta=${JSON.stringify({ label: 'How we work', href: '/about' })}
 			reverse
 		></grantcodes-media-text>
@@ -115,13 +112,14 @@ export const Default = {
 		<grantcodes-media-text
 			title="We ship, then we stick around"
 			text="Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team."
-			media=${JSON.stringify({ src: 'https://placehold.co/640x480?text=Ongoing+Support', alt: 'A chart showing continuous product iteration over time', kind: 'image' })}
+			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-support/960/720', alt: 'A chart showing continuous product iteration over time', kind: 'image' })}
 			cta=${JSON.stringify({ label: 'Engagement options', href: '/services' })}
 		></grantcodes-media-text>
 
 		<grantcodes-testimonials
 			title="From our clients"
 			layout="list"
+			tone="raised"
 			items=${JSON.stringify([
         {
           quote:
@@ -143,12 +141,11 @@ export const Default = {
 		></grantcodes-testimonials>
 
 		<grantcodes-cta
-			eyebrow="Let's talk"
 			title="Have a project in mind?"
 			text="We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it."
 			primary-action=${JSON.stringify({ label: 'Start a conversation', href: '/contact' })}
 			secondary-action=${JSON.stringify({ label: 'See case studies', href: '/work' })}
-			align="center"
+			tone="brand"
 		></grantcodes-cta>
 
 		<grantcodes-footer columns="3">

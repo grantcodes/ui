@@ -73,11 +73,36 @@ export const Small = {
 };
 
 /**
- * Large hero with no CTA.
+ * Plain tone — the page background instead of the brand surface, for a light, type-led hero.
  */
-export const Large = {
+export const Plain = {
   args: {
-    title: 'Welcome',
-    size: 'lg',
+    title: 'Hi! I\u2019m Grant',
+    subtitle:
+      'I\u2019m a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites.',
+    tone: 'plain',
   },
+};
+
+/**
+ * Media in the `media` slot sits beside the text on wide screens and below it on narrow ones.
+ */
+export const WithMedia = {
+  render: () => html`
+		<grantcodes-hero
+			title="Project tracking for small dev teams"
+			subtitle="Tasks, docs and deploys in one place, from \u20ac4 per person a month."
+			button="Start a free trial"
+			href="/signup"
+			size="lg"
+		>
+			<img
+				slot="media"
+				src="https://picsum.photos/seed/grantcodes-hero/1200/900"
+				alt="A laptop on a desk showing a task board"
+				width="1200"
+				height="900"
+			/>
+		</grantcodes-hero>
+	`,
 };

@@ -19,38 +19,37 @@ const meta = {
 export default meta;
 
 /**
- * Default centered CTA with primary and secondary actions.
+ * Start-aligned CTA with primary and secondary actions.
  */
 export const Default = {
   args: {
-    eyebrow: 'Get started today',
-    title: 'Build something remarkable',
-    text: 'A personal web component library with a custom design system, ready for your next project.',
-    'primary-action': JSON.stringify({ label: 'Get started', href: '/docs' }),
-    'secondary-action': JSON.stringify({ label: 'Learn more', href: '/about' }),
+    title: 'Start building with Grantcodes',
+    text: 'Install the components, pick a theme and ship your first page today.',
+    primaryAction: JSON.stringify({ label: 'Read the setup guide', href: '/docs' }),
+    secondaryAction: JSON.stringify({ label: 'Browse components', href: '/components' }),
+  },
+};
+
+/**
+ * Centred — for a single short statement with one action.
+ */
+export const Centered = {
+  args: {
+    title: 'Say hello',
+    primaryAction: JSON.stringify({ label: 'Send me an email', href: 'mailto:hello@example.com' }),
     align: 'center',
   },
 };
 
 /**
- * Left-aligned CTA, no secondary action.
+ * Brand tone — the one bold band on a page, usually the closing call to action.
  */
-export const LeftAligned = {
+export const BrandTone = {
   args: {
-    title: 'Ready to ship?',
-    text: 'Deploy your components today with zero configuration.',
-    'primary-action': JSON.stringify({ label: 'Deploy now', href: '/deploy' }),
-    align: 'left',
-  },
-};
-
-/**
- * Minimal CTA — title only with a single action.
- */
-export const Minimal = {
-  args: {
-    title: 'Join the community',
-    'primary-action': JSON.stringify({ label: 'Sign up', href: '/signup' }),
-    align: 'center',
+    title: 'Start building with Grantcodes',
+    text: 'Install the components, pick a theme and ship your first page today.',
+    primaryAction: JSON.stringify({ label: 'Read the setup guide', href: '/docs' }),
+    secondaryAction: JSON.stringify({ label: 'Browse components', href: '/components' }),
+    tone: 'brand',
   },
 };
