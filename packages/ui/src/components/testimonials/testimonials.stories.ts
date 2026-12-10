@@ -1,4 +1,5 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { expect } from 'storybook/test';
 import './testimonials.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-testimonials');
@@ -62,6 +63,13 @@ export const List = {
     title: 'Customer stories',
     items: sampleItems,
     layout: 'list',
+  },
+  play: async ({ canvasElement }: any) => {
+    const list = canvasElement
+      .querySelector('grantcodes-testimonials')
+      .shadowRoot.querySelector('.testimonials__grid--list');
+    // Auto inline margins in the container's flex column used to shrink the list to 0px.
+    await expect(list.getBoundingClientRect().width).toBeGreaterThan(300);
   },
 };
 

@@ -32,6 +32,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--g-spacing-xl);
+  inline-size: 100%;
   max-width: 65ch;
   margin: 0 auto;
   padding: 0;
