@@ -3465,23 +3465,12 @@
               "name": "align",
               "privacy": "public",
               "type": {
-                "text": "'left' | 'center'"
+                "text": "'start' | 'center'"
               },
-              "description": "Text alignment of the block.",
-              "default": "'center'",
+              "description": "Alignment of the heading, text and actions.",
+              "default": "'start'",
               "attribute": "align",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "eyebrow",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Small label shown above the title.",
-              "default": "''",
-              "attribute": "eyebrow"
             },
             {
               "kind": "field",
@@ -3526,26 +3515,29 @@
               "description": "Main heading text.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
             {
               "name": "align",
               "type": {
-                "text": "'left' | 'center'"
+                "text": "'start' | 'center'"
               },
-              "description": "Text alignment of the block.",
-              "default": "'center'",
+              "description": "Alignment of the heading, text and actions.",
+              "default": "'start'",
               "fieldName": "align"
-            },
-            {
-              "name": "eyebrow",
-              "type": {
-                "text": "string"
-              },
-              "description": "Small label shown above the title.",
-              "default": "''",
-              "fieldName": "eyebrow"
             },
             {
               "name": "primary-action",
@@ -3582,6 +3574,15 @@
               "description": "Main heading text.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -4358,6 +4359,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "privacy": "public",
               "type": {
@@ -4399,9 +4412,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "columns",
               "type": {
@@ -4437,6 +4471,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -5212,7 +5255,27 @@
           "kind": "class",
           "description": "",
           "name": "GrantCodesHero",
+          "slots": [
+            {
+              "description": "Extra content below the text, such as a second action.",
+              "name": ""
+            },
+            {
+              "description": "An image, screenshot or video shown beside the text on wide screens.",
+              "name": "media"
+            }
+          ],
           "members": [
+            {
+              "kind": "field",
+              "name": "_hasMedia",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_hasMedia"
+            },
             {
               "kind": "field",
               "name": "button",
@@ -5280,9 +5343,29 @@
               "description": "Main heading text.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'brand' | 'plain'"
+              },
+              "description": "Surface: a flat brand colour, or the plain page background.",
+              "default": "'brand'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "_hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_hasMedia"
+            },
             {
               "name": "button",
               "type": {
@@ -5336,6 +5419,15 @@
               "description": "Main heading text.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'brand' | 'plain'"
+              },
+              "description": "Surface: a flat brand colour, or the plain page background.",
+              "default": "'brand'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -5875,6 +5967,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the label and logo row.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "logos",
               "privacy": "public",
               "type": {
@@ -5894,9 +5998,30 @@
               "description": "Optional label shown above the logos.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the label and logo row.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "logos",
               "type": {
@@ -5914,6 +6039,15 @@
               "description": "Optional label shown above the logos.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -6576,6 +6710,18 @@
               "description": "Section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -6623,6 +6769,15 @@
               "description": "Section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -6840,6 +6995,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading, text and form.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "buttonLabel",
               "privacy": "public",
               "type": {
@@ -6903,6 +7070,18 @@
               "description": "Section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'brand'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -6914,6 +7093,15 @@
               "description": "Form action URL.",
               "default": "''",
               "fieldName": "action"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading, text and form.",
+              "default": "'start'",
+              "fieldName": "align"
             },
             {
               "name": "button-label",
@@ -6968,6 +7156,15 @@
               "description": "Section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'brand'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -8391,6 +8588,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "subtitle",
               "privacy": "public",
               "type": {
@@ -8421,9 +8630,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "subtitle",
               "type": {
@@ -8450,6 +8680,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -9163,6 +9402,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and stat items.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "privacy": "public",
               "type": {
@@ -9193,9 +9444,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and stat items.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "columns",
               "type": {
@@ -9222,6 +9494,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
@@ -9898,6 +10179,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the section heading.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "items",
               "privacy": "public",
               "type": {
@@ -9929,9 +10222,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "tone",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the section heading.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "items",
               "type": {
@@ -9958,6 +10272,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "tone"
             }
           ],
           "superclass": {
