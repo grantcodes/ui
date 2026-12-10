@@ -41,8 +41,10 @@ export class GrantCodesButton extends LitElement {
   declare href: string;
   declare internals: ElementInternals | null;
   declare name: string;
+  declare rel: string;
   declare round: boolean;
   declare size: 'sm' | 'md' | 'lg';
+  declare target: string;
   declare type: string;
   declare value: string;
   declare variant: 'solid' | 'outline' | 'ghost';
@@ -56,6 +58,8 @@ export class GrantCodesButton extends LitElement {
 
   static properties = {
     href: { type: String },
+    target: { type: String },
+    rel: { type: String },
     type: { type: String },
     name: { type: String },
     value: { type: String },
@@ -77,6 +81,10 @@ export class GrantCodesButton extends LitElement {
     super();
 
     this.href = '';
+    /** Link mode only. */
+    this.target = '';
+    /** Link mode only; defaults to `noopener noreferrer` when `target="_blank"`. */
+    this.rel = '';
     this.type = 'button';
     this.name = '';
     this.value = '';
@@ -187,11 +195,14 @@ export class GrantCodesButton extends LitElement {
     `;
 
     if (this.href) {
+      const rel = this.rel || (this.target === '_blank' ? 'noopener noreferrer' : '');
       // A link cannot be disabled natively: drop href and expose the disabled state instead.
       return html`
         <a
           class="button focus-ring"
           href=${disabled ? nothing : this.href}
+          target=${this.target || nothing}
+          rel=${rel || nothing}
           role=${disabled ? 'link' : nothing}
           aria-disabled=${disabled ? 'true' : nothing}
           aria-expanded=${ariaExpanded}

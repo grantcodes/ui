@@ -107,7 +107,7 @@ declare namespace astroHTML.JSX {
     previousHref?: string;
     "primary-action"?: string;
     primaryAction?: string;
-    rel?: unknown;
+    rel?: string | unknown;
     renderPart?: unknown;
     reverse?: boolean;
     role?: string;
@@ -249,8 +249,10 @@ declare module "@grantcodes/ui/components/button/index.js" {
     form?: string;
     href?: string;
     name?: string;
+    rel?: string;
     round?: boolean;
     size?: 'sm' | 'md' | 'lg';
+    target?: string;
     type?: string;
     value?: string;
     variant?: 'solid' | 'outline' | 'ghost';
