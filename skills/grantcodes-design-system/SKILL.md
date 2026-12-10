@@ -27,6 +27,7 @@ These references describe UI 2.18.0, style-dictionary 1.11.1, and Astro integrat
 | Astro site | `ui()` plus chosen blocks or UI constructors | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
 | Individual / grouped actions | Button / ButtonGroup | Anchors navigate; ButtonGroup is not a toolbar or segmented selector | [Actions](references/ui-actions.md) |
 | Site navigation | AppBar, Sidebar, Breadcrumb, Pagination, Footer | Native nav/anchors for custom routing | [Catalogue](references/catalogue.md) |
+| Theme divider, photo crop, background shape | Divider, Crop, Shape | Decorative only; design rules in `grantcodes-design-taste` | [Signatures](references/ui-signatures.md) |
 | Brief explanation | Tooltip | No interactive content; use Popover instead | [Tooltip](references/ui-tooltip.md) |
 | Interactive anchored panel | Popover | Dropdown for action menus; Dialog for modal tasks | [Popover](references/ui-popover.md) |
 | Action menu | Dropdown + DropdownItem | Not a select/combobox or general form panel | [Dropdown](references/ui-dropdown.md) |

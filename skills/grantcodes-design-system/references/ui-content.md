@@ -12,7 +12,7 @@ Import `@grantcodes/ui/components/hero/hero.js`; React: Hero.
 <grantcodes-hero title="Build together" subtitle="Tools for local teams" button="Explore" href="/projects" size="md" center></grantcodes-hero>
 ```
 
-Properties title/subtitle/button/href, size sm/md/lg (md), center false, tone brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+Properties title/subtitle/button/href, size sm/md/lg (md), center false, tone brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text; the `background` slot holds decorative shapes such as grantcodes-shape behind everything. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
 
 ## Section blocks
 

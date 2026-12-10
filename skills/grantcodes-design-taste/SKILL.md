@@ -49,7 +49,7 @@ Every Grantcodes project shares one designer's taste: Grant's. The base is the s
 | Need | Reference |
 | --- | --- |
 | Theme personality, colour roles, voice, signatures | [themes](references/themes/grantcodes.md) (one file per theme) |
-| Signature slots and how to draw them | [signatures](references/signatures.md) |
+| Signature slots, components and rules | [signatures](references/signatures.md) |
 | Mode, density, loudness | [modes](references/modes.md) |
 | Section order, rhythm, recipes | [page composition](references/page-composition.md) |
 | When to use and skip each block | [blocks](references/blocks.md) |
