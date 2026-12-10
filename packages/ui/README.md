@@ -1,6 +1,6 @@
 # grant.codes UI
 
-A personal component system. Consumer agent guidance lives in the [`grantcodes-design-system` skill](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-system); install it with `npx skills add grantcodes/ui --skill grantcodes-design-system`.
+A personal component system. Consumer agent guidance lives in the [`grantcodes-design-system` skill](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-system); install it with `npx skills add grantcodes/ui --skill grantcodes-design-system`. Design direction for pages built with it (section choice, rhythm, copy) is in [`grantcodes-design-taste`](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-taste): `npx skills add grantcodes/ui --skill grantcodes-design-taste`.
 
 Components are built with Lit web components using CSS modules for styles with theming provided by my custom style dictionary.
 

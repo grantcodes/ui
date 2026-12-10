@@ -13,6 +13,8 @@ description: Choose, integrate, style, and troubleshoot @grantcodes/style-dictio
 4. Implement with the documented imports, data shapes, slots, and native controls. Preserve the consumer's theme and accessibility requirements.
 5. Verify using the consumer's existing checks and, for interactive changes, keyboard/focus and actual browser behaviour. Report what was verified and any version mismatch; do not run library-maintainer commands.
 
+For which sections a page needs, their order, spacing rhythm, copy, and avoiding templated layouts, also load the `grantcodes-design-taste` skill; this skill covers only the API.
+
 These references describe UI 2.18.0, style-dictionary 1.11.1, and Astro integration 0.3.0 source contracts. Older published installations may differ. Installed exports, types, and implementation take precedence over these snapshots; do not silently upgrade to make an example work. No monorepo checkout is required.
 
 ## Choose by need
