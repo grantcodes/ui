@@ -5,10 +5,10 @@
         "value": "light-dark({ref.color.neutral.900}, {ref.color.neutral.100})"
       },
       "subtle": {
-        "value": "light-dark({ref.color.neutral.500}, {ref.color.neutral.400})"
+        "value": "light-dark({ref.color.neutral.700}, {ref.color.neutral.400})"
       },
       "primary": {
-        "value": "light-dark({color.primary.600}, {color.primary.300})"
+        "value": "light-dark({color.primary.700}, {color.primary.300})"
       },
       "primary-hover": {
         "value": "light-dark({color.primary.900}, {color.primary.100})"
