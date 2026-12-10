@@ -3,6 +3,33 @@
     "font-family": {
       "heading": { "value": "{ref.typography.font-family.quicksand}" },
       "body": { "value": "{ref.typography.font-family.quicksand}" }
+    },
+    "h1": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "h2": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "h3": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "h4": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "h5": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "h6": {
+      "font-weight": { "value": "{typography.font-weight.bold}" }
+    },
+    "body-lg": {
+      "font-weight": { "value": "{typography.font-weight.medium}" }
+    },
+    "body": {
+      "font-weight": { "value": "{typography.font-weight.medium}" }
+    },
+    "body-sm": {
+      "font-weight": { "value": "{typography.font-weight.medium}" }
     }
   }
 }
