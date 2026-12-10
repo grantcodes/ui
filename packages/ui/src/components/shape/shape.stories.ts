@@ -28,6 +28,6 @@ export const InHero = {
 				<img src="https://i.pravatar.cc/640?img=12" alt="Portrait of Grant" width="640" height="640" />
 			</grantcodes-crop>
 		</grantcodes-hero>
-		<grantcodes-divider style="margin-block: var(--g-spacing-xl);"></grantcodes-divider>
+		<grantcodes-divider></grantcodes-divider>
 	`,
 };

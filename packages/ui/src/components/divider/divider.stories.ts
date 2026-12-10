@@ -15,7 +15,7 @@ export default meta;
 export const Default = {
   render: () => html`
 		<p>Hi! I'm Grant. I make fun, accessible, sustainable websites.</p>
-		<grantcodes-divider style="margin-block: var(--g-spacing-xl);"></grantcodes-divider>
+		<grantcodes-divider></grantcodes-divider>
 		<p>Here's what I've been working on lately.</p>
 	`,
 };
