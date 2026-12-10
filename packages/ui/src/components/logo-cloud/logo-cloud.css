@@ -4,39 +4,38 @@
   box-sizing: border-box;
 }
 
-:host {
-  display: block;
-}
-
 .logo-cloud {
   padding-block: var(--g-spacing-2xl);
-  border-top: 1px solid var(--g-color-border-default);
-  border-bottom: 1px solid var(--g-color-border-default);
 }
 
 .logo-cloud__title {
-  margin: 0 0 var(--g-spacing-xl);
-  font: var(--g-typography-body-sm-font);
-  text-transform: uppercase;
+  margin: 0 0 var(--g-spacing-lg);
+  font: var(--g-typography-body-font);
+  color: var(--_section-content-subtle);
+}
+
+:host([align="center"]) .logo-cloud__title {
   text-align: center;
-  color: var(--g-color-content-subtle);
 }
 
 .logo-cloud__grid {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--g-spacing-lg) var(--g-spacing-2xl);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
+:host([align="center"]) .logo-cloud__grid {
+  justify-content: center;
+}
+
 .logo-cloud__link {
   display: block;
   opacity: 0.7;
-  transition: opacity 0.2s;
+  transition: opacity var(--g-animation-fade-quick) var(--g-animation-ease);
 }
 
 .logo-cloud__link:hover {
@@ -50,7 +49,7 @@
   max-inline-size: 140px;
   object-fit: contain;
   filter: grayscale(1);
-  transition: filter 0.2s;
+  transition: filter var(--g-animation-fade-quick) var(--g-animation-ease);
 }
 
 .logo-cloud__link:hover .logo-cloud__logo {
@@ -59,4 +58,11 @@
 
 .logo-cloud__item:not(:has(.logo-cloud__link)) .logo-cloud__logo {
   filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-cloud__link,
+  .logo-cloud__logo {
+    transition: none;
+  }
 }

@@ -4,22 +4,6 @@
   box-sizing: border-box;
 }
 
-:host {
-  display: block;
-}
-
-.stats {
-  padding-block: var(--g-spacing-3xl);
-  background: var(--g-color-background-subtle);
-}
-
-.stats__title {
-  margin: 0 0 var(--g-spacing-xl);
-  font: var(--g-typography-h3-font);
-  text-align: center;
-  color: var(--g-color-content-default);
-}
-
 .stats__grid {
   display: grid;
   /* At most --columns tracks, dropping to fewer when a track would be under 8rem. */
@@ -31,6 +15,9 @@
   padding: 0;
   margin: 0;
   list-style: none;
+}
+
+:host([align="center"]) .stats__grid {
   text-align: center;
 }
 
@@ -41,18 +28,18 @@
 }
 
 .stats__value {
-  font: var(--g-typography-h2-font);
+  font: var(--g-typography-h3-font);
   white-space: nowrap;
   line-height: 1;
-  color: var(--g-color-content-primary, #7c3aed);
+  color: var(--_section-content);
 }
 
 .stats__label {
   font: var(--g-typography-h5-font);
-  color: var(--g-color-content-default);
+  color: var(--_section-content);
 }
 
 .stats__context {
   font: var(--g-typography-body-sm-font);
-  color: var(--g-color-content-subtle);
+  color: var(--_section-content-subtle);
 }

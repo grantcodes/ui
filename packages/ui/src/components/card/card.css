@@ -21,6 +21,9 @@
   flex-direction: column;
   justify-content: flex-start;
   overflow: hidden;
+  /* A card is its own surface: reset colours a brand-tone section or app bar sets around it. */
+  --_surface-content: initial;
+  color: var(--g-color-content-default);
   background: var(--g-color-background-default);
   border-style: solid;
   border-width: var(--g-border-width-sm);

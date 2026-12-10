@@ -1,0 +1,54 @@
+/* Shared layout for section blocks: surface tone, vertical rhythm, header alignment and heading roles.
+   Hosts reflect `tone` (page | raised | brand) and `align` (start | center). */
+:host {
+  display: block;
+  --_section-background: transparent;
+  --_section-content: var(--g-color-content-default);
+  --_section-content-subtle: var(--g-color-content-subtle);
+}
+
+:host([tone="raised"]) {
+  --_section-background: var(--g-color-background-default);
+}
+
+:host([tone="brand"]) {
+  --_section-background: var(--g-color-background-primary-knockout);
+  --_section-content: var(--g-color-content-primary-knockout);
+  --_section-content-subtle: var(--g-color-content-primary-knockout);
+  /* Recolours neutral/ghost buttons and focus rings on the brand surface. */
+  --_surface-content: var(--g-color-content-primary-knockout);
+}
+
+.section {
+  padding-block: var(--g-spacing-3xl);
+  background: var(--_section-background);
+  color: var(--_section-content);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g-spacing-sm);
+  max-inline-size: 60ch;
+  margin-block-end: var(--g-spacing-2xl);
+}
+
+:host([align="center"]) .section__header {
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section__title {
+  margin: 0;
+  font: var(--g-typography-h3-font);
+  color: var(--_section-content);
+  text-wrap: balance;
+}
+
+.section__lead {
+  margin: 0;
+  font: var(--g-typography-body-lg-font);
+  color: var(--_section-content-subtle);
+  text-wrap: pretty;
+}
