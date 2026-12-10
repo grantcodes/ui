@@ -106,8 +106,8 @@ export const Default = {
     </grantcodes-app-bar>
 
     <!-- Article header -->
-    <grantcodes-container>
-      <div style="max-inline-size: 48rem; margin-inline: auto;">
+    <grantcodes-container align="prose">
+      <div>
         <grantcodes-breadcrumb style="margin-block: var(--g-spacing-lg);">
           <grantcodes-breadcrumb-item href="/">Home</grantcodes-breadcrumb-item>
           <grantcodes-breadcrumb-item href="/blog">Blog</grantcodes-breadcrumb-item>
@@ -123,7 +123,7 @@ export const Default = {
             Shipping faster with async-first teams
           </h1>
 
-          <p style="var(--g-typography-body-lg);">
+          <p style="font: var(--g-typography-body-lg-font);">
             How we restructured communication to remove the hidden cost of
             synchronous coordination — and what we shipped as a result.
           </p>
@@ -147,11 +147,11 @@ export const Default = {
     </grantcodes-container>
 
     <!-- Featured image -->
-    <grantcodes-container align="wide" nopad>
+    <grantcodes-container>
       <img
         src="https://placehold.co/1200x500?text=Featured+Image"
         alt="An abstract illustration of async communication flows"
-        style="display: block; width: 100%; height: auto; border-radius: var(--g-border-radius-md);"
+        style="display: block; width: 100%; height: auto; margin-block: var(--g-spacing-xl); border-radius: var(--g-border-radius-md);"
       />
     </grantcodes-container>
 
