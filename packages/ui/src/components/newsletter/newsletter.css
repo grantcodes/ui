@@ -71,6 +71,7 @@
   padding-block: var(--g-spacing-sm);
   padding-inline: var(--g-spacing-md);
   font: var(--g-typography-body-sm-font);
+  font-weight: var(--g-button-font-weight);
   color: contrast-color(var(--_newsletter-action));
   border: var(--g-border-width-md) solid var(--_newsletter-action-border);
   border-radius: var(--g-border-radius-md);

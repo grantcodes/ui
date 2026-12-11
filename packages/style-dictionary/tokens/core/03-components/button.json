@@ -1,5 +1,8 @@
 {
   "button": {
+    "font-weight": {
+      "value": "{typography.body-sm.font-weight}"
+    },
     "color": {
       "background": {
         "value": "{color.primary.500}"

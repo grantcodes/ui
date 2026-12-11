@@ -110,6 +110,7 @@
   );
   border-end-end-radius: var(--_button-border-radius-end-end, var(--_button-border-radius-end));
   font: var(--g-typography-body-sm-font);
+  font-weight: var(--g-button-font-weight);
   text-decoration: none;
   text-align: center;
   transition-property: color, border-color, background-color, outline;
