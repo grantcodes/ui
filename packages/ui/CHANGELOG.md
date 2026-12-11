@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.14.0](https://github.com/grantcodes/ui/compare/ui-v4.13.0...ui-v4.14.0) (2026-12-11)
+
+
+### Features
+
+* **ui:** support target and rel on Button links ([7d0355e](https://github.com/grantcodes/ui/commit/7d0355e6c4f05895827d343d3f555baeb1ca76d5))
+* **ui:** support target and rel on Button links ([e771b7c](https://github.com/grantcodes/ui/commit/e771b7cc256ef703d9050f1c5ebae4474f5f7c84))
+
 ## [4.13.0](https://github.com/grantcodes/ui/compare/ui-v4.12.0...ui-v4.13.0) (2026-12-09)
 
 
