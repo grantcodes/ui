@@ -12,14 +12,12 @@ import '../components/list/list.js';
 import '../components/shape/shape.js';
 
 /**
- * grant.codes rebuilt with the library: the grantcodes theme's personal homepage recipe from the
- * design-taste skill. A light hero with a blob portrait and background blobs, one squiggle divider, then
- * projects, photos and notes from the real site.
+ * A personal homepage: a plain hero with a cropped portrait and background shape, one divider, then
+ * projects, photos and notes. The crop, shape and divider take their form from whichever theme is selected.
  */
 const meta = {
-  title: 'Pages/Personal Homepage (grantcodes)',
+  title: 'Pages/Personal Homepage',
   parameters: { layout: 'fullscreen' },
-  globals: { theme: 'grantcodes' },
 };
 
 export default meta;

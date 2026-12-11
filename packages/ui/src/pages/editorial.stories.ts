@@ -9,13 +9,12 @@ import '../components/hero/hero.js';
 import '../components/media-text/media-text.js';
 
 /**
- * The grantina theme's editorial page: type-led, generous space, an arched portrait, the hairline divider
- * with a diamond, and a closing text link rather than a button band.
+ * An editorial essay page: type-led, generous space, a cropped photo, one divider and a closing text link
+ * rather than a button band.
  */
 const meta = {
-  title: 'Pages/Editorial (grantina)',
+  title: 'Pages/Editorial',
   parameters: { layout: 'fullscreen' },
-  globals: { theme: 'grantina' },
 };
 
 export default meta;

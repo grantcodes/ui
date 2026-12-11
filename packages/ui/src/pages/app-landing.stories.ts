@@ -10,13 +10,12 @@ import '../components/media-text/media-text.js';
 import '../components/shape/shape.js';
 
 /**
- * The todomap theme's app landing page: playful on the outside, with map contours behind a plain hero, the
- * dotted route divider, the app shown in MediaText and the bright pink brand band as the close.
+ * An app landing page: a plain hero with the theme's background shape, one divider, the app shown in
+ * MediaText and a brand-tone call to action as the close.
  */
 const meta = {
-  title: 'Pages/App Landing (todomap)',
+  title: 'Pages/App Landing',
   parameters: { layout: 'fullscreen' },
-  globals: { theme: 'todomap' },
 };
 
 export default meta;
