@@ -65,9 +65,9 @@
         "Reads the grantcodes theme layer and switches the Hero to variant plain with the portrait in the media slot",
         "Uses grantcodes-blob for the portrait, grantcodes-shape in the Hero background slot and <hr> dividers (at most two), not hand-drawn CSS",
         "Writes friendly first-person copy: a greeting h1 followed by who, what, and where",
-        "Keeps indigo for actions and links and teal for soft background shapes only",
+        "Leaves colour to the theme (indigo actions and links, teal only in the topography) with no colour overrides",
         "Uses Cards, Gallery, and the Post renderer for real content; no LogoCloud, Stats, or Pricing",
-        "Draws signatures as decorative (aria-hidden) with semantic tokens, not raw colours"
+        "Gives the portrait real alt text and styles anything custom with semantic tokens, not raw colours or --g-ref-* tokens"
       ]
     },
     {
