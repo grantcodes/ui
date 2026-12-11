@@ -9,8 +9,7 @@ const meta = {
 export default meta;
 
 /**
- * Crops a photo to the theme's shape: a blob in grantcodes, an arch in grantina, a map pin in todomap and a
- * rounded rectangle in wireframe.
+ * Crops a photo to the signature blob shape, in every theme.
  */
 export const Default = {
   render: () => html`

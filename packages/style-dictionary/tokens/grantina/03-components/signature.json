@@ -1,12 +1,7 @@
 {
-  "divider": {
+  "shape": {
     "color": {
-      "value": "{color.content.primary}"
-    }
-  },
-  "crop": {
-    "radius": {
-      "value": "{ref.shape.crop.radius}"
+      "value": "{color.primary.500}"
     }
   }
 }

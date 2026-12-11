@@ -3447,7 +3447,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Crops slotted media to the theme's signature shape: a blob, an arch, a map pin or a rounded rectangle.",
+          "description": "Crops slotted media to the signature blob shape (`--g-crop-radius`, `--g-crop-aspect-ratio`).",
           "name": "GrantCodesCrop",
           "slots": [
             {
@@ -3980,7 +3980,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Decorative divider in the theme's signature shape: a squiggle, a rule with a diamond, a dotted route or a plain line. It has no content, so assistive technology skips it.",
+          "description": "Decorative divider in the theme's signature shape: a squiggle, a rule with a diamond (grantina) or a plain line (wireframe). It has no content, so assistive technology skips it.",
           "name": "GrantCodesDivider",
           "members": [],
           "superclass": {
@@ -8920,7 +8920,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Decorative background shape for the theme (blobs, map contours, or nothing). It fills its nearest positioned ancestor behind the content, so place it inside an element with `position: relative` and `isolation: isolate`, or in Hero's `background` slot.",
+          "description": "Decorative topography behind content: six nested contour rings anchored top-right, filled or outlined\nper theme. It fills its nearest positioned ancestor behind the content, so place it inside an element\nwith `position: relative` and `isolation: isolate`, or in Hero's `background` slot.",
           "name": "GrantCodesShape",
           "members": [],
           "superclass": {

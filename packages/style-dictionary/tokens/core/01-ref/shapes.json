@@ -3,32 +3,38 @@
     "shape": {
       "divider": {
         "mask": {
-          "value": "none"
+          "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 4 Q4 0 8 4 T16 4' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E\")"
         },
         "mask-size": {
-          "value": "100% 100%"
+          "value": "16px 8px"
         },
         "mask-repeat": {
-          "value": "no-repeat"
+          "value": "repeat-x"
         },
         "width": {
-          "value": "100%"
+          "value": "8rem"
         },
         "height": {
-          "value": "1px"
+          "value": "0.5rem"
         }
       },
       "background": {
-        "mask": {
-          "value": "none"
-        },
         "display": {
-          "value": "none"
+          "value": "block"
+        },
+        "fill-opacity": {
+          "value": "0.14"
+        },
+        "stroke-width": {
+          "value": "0"
         }
       },
       "crop": {
+        "radius": {
+          "value": "63% 37% 54% 46% / 55% 48% 52% 45%"
+        },
         "aspect-ratio": {
-          "value": "auto"
+          "value": "1"
         }
       }
     }

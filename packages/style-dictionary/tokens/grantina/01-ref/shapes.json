@@ -5,6 +5,12 @@
         "mask": {
           "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'%3E%3Cpath d='M0 6H88M112 6H200' stroke='black'/%3E%3Cpath d='M100 0L106 6L100 12L94 6Z'/%3E%3C/svg%3E\")"
         },
+        "mask-size": {
+          "value": "100% 100%"
+        },
+        "mask-repeat": {
+          "value": "no-repeat"
+        },
         "width": {
           "value": "12rem"
         },
@@ -12,12 +18,9 @@
           "value": "0.75rem"
         }
       },
-      "crop": {
-        "radius": {
-          "value": "9999px 9999px 0 0"
-        },
-        "aspect-ratio": {
-          "value": "3 / 4"
+      "background": {
+        "fill-opacity": {
+          "value": "0.1"
         }
       }
     }

@@ -13,8 +13,8 @@ const meta = {
 export default meta;
 
 /**
- * The theme's background shape in a Hero's `background` slot: soft blobs in grantcodes, map contours in
- * todomap, nothing in grantina and wireframe. Together with Crop it makes the personal hero.
+ * The topography background in a Hero's `background` slot: filled tints in grantcodes and grantina,
+ * outlined contours in todomap, nothing in wireframe. Together with Crop it makes the personal hero.
  */
 export const InHero = {
   render: () => html`

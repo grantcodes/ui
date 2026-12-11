@@ -1,10 +1,46 @@
-/* The host is the shape: a block in the shape colour, cut by the theme's mask, behind its positioned parent. */
+/* Fills the positioned parent behind its content; the rings sit in the top-right corner. */
 :host {
   display: var(--g-shape-display);
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  background-color: var(--g-shape-color);
-  mask: var(--g-shape-mask) right center / cover no-repeat;
+}
+
+svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: min(48rem, 90%);
+  block-size: auto;
+}
+
+/* Translucent fills stack, so each inner ring reads a step stronger, like the grant.codes topography. */
+path {
+  fill: var(--g-shape-color);
+  fill-opacity: var(--g-shape-fill-opacity);
+  stroke: var(--g-shape-color);
+  stroke-width: var(--g-shape-stroke-width);
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  path {
+    transform-origin: 100% 0;
+    animation: shape-ring-enter 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  path:nth-child(2) { animation-delay: 80ms; }
+  path:nth-child(3) { animation-delay: 160ms; }
+  path:nth-child(4) { animation-delay: 240ms; }
+  path:nth-child(5) { animation-delay: 320ms; }
+  path:nth-child(6) { animation-delay: 400ms; }
+}
+
+@keyframes shape-ring-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }

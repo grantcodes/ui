@@ -16,23 +16,26 @@
       "value": "{ref.shape.divider.height}"
     },
     "color": {
-      "value": "{color.border.default}"
+      "value": "{color.content.primary}"
     }
   },
   "shape": {
-    "mask": {
-      "value": "{ref.shape.background.mask}"
-    },
     "display": {
       "value": "{ref.shape.background.display}"
     },
     "color": {
-      "value": "{color.background.default}"
+      "value": "{color.secondary.400}"
+    },
+    "fill-opacity": {
+      "value": "{ref.shape.background.fill-opacity}"
+    },
+    "stroke-width": {
+      "value": "{ref.shape.background.stroke-width}"
     }
   },
   "crop": {
     "radius": {
-      "value": "{border.radius.md}"
+      "value": "{ref.shape.crop.radius}"
     },
     "aspect-ratio": {
       "value": "{ref.shape.crop.aspect-ratio}"

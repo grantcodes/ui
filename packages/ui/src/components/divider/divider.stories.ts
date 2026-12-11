@@ -9,8 +9,8 @@ const meta = {
 export default meta;
 
 /**
- * The theme's signature divider. Switch themes in the toolbar: a squiggle in grantcodes, a rule with a
- * diamond in grantina, a dotted route in todomap and a plain line in wireframe.
+ * The theme's signature divider. Switch themes in the toolbar: a squiggle in grantcodes and todomap, a rule
+ * with a diamond in grantina and a plain line in wireframe.
  */
 export const Default = {
   render: () => html`

@@ -2,7 +2,7 @@ import { html, LitElement } from 'lit';
 import cropStyles from './crop.css' with { type: 'css' };
 
 /**
- * Crops slotted media to the theme's signature shape: a blob, an arch, a map pin or a rounded rectangle.
+ * Crops slotted media to the signature blob shape (`--g-crop-radius`, `--g-crop-aspect-ratio`).
  *
  * @slot - An image, picture or video. Give it alt text when it carries meaning.
  */
