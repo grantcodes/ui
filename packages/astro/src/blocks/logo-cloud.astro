@@ -11,12 +11,16 @@ interface LogoItem {
 interface Props {
   title?: string
   logos: LogoItem[]
+  align?: 'start' | 'center'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, logos } = Astro.props
+const { title, logos, align, variant } = Astro.props
 ---
 
 <GrantCodesLogoCloud
   title={title}
   logos={JSON.stringify(logos)}
+  align={align}
+  variant={variant}
 ></GrantCodesLogoCloud>

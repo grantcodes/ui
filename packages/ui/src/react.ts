@@ -3,6 +3,7 @@ export { AppBar } from './components/app-bar/app-bar.react.js';
 export { NavLink } from './components/app-bar/nav-link.react.js';
 export { Avatar } from './components/avatar/avatar.react.js';
 export { Badge } from './components/badge/badge.react.js';
+export { Blob } from './components/blob/blob.react.js';
 export {
   Breadcrumb,
   BreadcrumbItem,
@@ -65,6 +66,7 @@ export { PostResponses } from './components/post/post-responses.react.js';
 export { PostTitle } from './components/post/post-title.react.js';
 export { Person } from './components/person/person.react.js';
 export { Pricing } from './components/pricing/pricing.react.js';
+export { Shape } from './components/shape/shape.react.js';
 export { Sidebar } from './components/sidebar/sidebar.react.js';
 export { SidebarToggle } from './components/sidebar/sidebar-toggle.react.js';
 export { Stats } from './components/stats/stats.react.js';

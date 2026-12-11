@@ -1,0 +1,8 @@
+{
+  "button": {
+    "font-weight": {
+      "comment": "Bold labels hold up on the bright pink, which is below AA for regular-weight text.",
+      "value": "{typography.font-weight.bold}"
+    }
+  }
+}

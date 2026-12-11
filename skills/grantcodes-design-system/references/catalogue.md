@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (63 public; 64 registered including one internal)
+## UI components (65 public; 66 registered including one internal)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Wraps a native anchor |
 | `grantcodes-avatar` | `components/avatar/avatar.js` | [Media](ui-media.md) | Image or initials |
 | `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Compact status |
+| `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Generated blob crop |
 | `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Defines item too |
 | `grantcodes-breadcrumb-item` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | `current` renders text |
 | `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Action or link |
@@ -60,6 +61,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-post-responses` | `components/post/post-responses.js` | [Posts](ui-post.md) | Likes/comments group |
 | `grantcodes-post-title` | `components/post/post-title.js` | [Posts](ui-post.md) | Card-sized heading; `level` |
 | `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | JSON tiers |
+| `grantcodes-shape` | `components/shape/shape.js` | [Signatures](ui-signatures.md) | Theme background shape, decorative |
 | `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Responsive drawer |
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |
 | `grantcodes-split-bar` | `components/split-bar/split-bar.js` | [SplitBar](ui-split-bar.md) | Array segments |

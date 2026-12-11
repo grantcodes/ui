@@ -1,5 +1,6 @@
 export * from './components/accordion/index.js';
 export * from './components/avatar/index.js';
+export * from './components/blob/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';
 export * from './components/card/index.js';
@@ -35,6 +36,7 @@ export * from './components/person/index.js';
 export * from './components/post/index.js';
 export * from './components/pricing/index.js';
 export * from './components/stats/index.js';
+export * from './components/shape/index.js';
 export * from './components/sidebar/index.js';
 export * from './components/split-bar/index.js';
 export * from './components/tabs/index.js';

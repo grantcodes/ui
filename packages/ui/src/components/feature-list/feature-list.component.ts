@@ -1,6 +1,7 @@
 import { html, LitElement } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import * as icons from 'lucide-static';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import featureListStyles from './feature-list.css' with { type: 'css' };
 import '../icon/icon.js';
 import '../container/container.js';
@@ -13,11 +14,13 @@ interface FeatureItem {
 }
 
 export class GrantCodesFeatureList extends LitElement {
+  declare align: 'start' | 'center';
   declare columns: number;
   declare items: string;
   declare subtitle: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [featureListStyles];
+  static styles = [sectionStyles, featureListStyles];
 
   static properties = {
     /**
@@ -40,6 +43,16 @@ export class GrantCodesFeatureList extends LitElement {
      * @type {number}
      */
     columns: { type: Number },
+    /**
+     * Alignment of the heading and subtitle.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -48,6 +61,8 @@ export class GrantCodesFeatureList extends LitElement {
     this.subtitle = '';
     this.items = '[]';
     this.columns = 3;
+    this.align = 'start';
+    this.variant = 'page';
   }
 
   get _items(): FeatureItem[] {
@@ -78,10 +93,16 @@ export class GrantCodesFeatureList extends LitElement {
   render() {
     const items = this._items;
     return html`
-			<section class="feature-list">
+			<section class="section feature-list">
 				<grantcodes-container>
-					${this.title ? html`<h2 class="feature-list__title">${this.title}</h2>` : null}
-					${this.subtitle ? html`<p class="feature-list__subtitle">${this.subtitle}</p>` : null}
+					${
+            this.title || this.subtitle
+              ? html`<div class="section__header">
+									${this.title ? html`<h2 class="section__title">${this.title}</h2>` : null}
+									${this.subtitle ? html`<p class="section__lead">${this.subtitle}</p>` : null}
+								</div>`
+              : null
+          }
 					<ul
 						class="feature-list__grid"
 						style="--columns: ${this.columns}"

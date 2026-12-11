@@ -106,8 +106,8 @@ export const Default = {
     </grantcodes-app-bar>
 
     <!-- Article header -->
-    <grantcodes-container>
-      <div style="max-inline-size: 48rem; margin-inline: auto;">
+    <grantcodes-container align="prose">
+      <div>
         <grantcodes-breadcrumb style="margin-block: var(--g-spacing-lg);">
           <grantcodes-breadcrumb-item href="/">Home</grantcodes-breadcrumb-item>
           <grantcodes-breadcrumb-item href="/blog">Blog</grantcodes-breadcrumb-item>
@@ -123,13 +123,13 @@ export const Default = {
             Shipping faster with async-first teams
           </h1>
 
-          <p style="var(--g-typography-body-lg);">
+          <p style="font: var(--g-typography-body-lg-font);">
             How we restructured communication to remove the hidden cost of
             synchronous coordination — and what we shipped as a result.
           </p>
 
           <div
-            style="display: flex; align-items: center; gap: var(--g-spacing-sm); padding-block: var(--g-spacing-md); border-block: 1px solid var(--g-color-border-default);"
+            style="display: flex; align-items: center; gap: var(--g-spacing-sm);"
           >
             <grantcodes-person
               name="Sam Torres"
@@ -146,12 +146,16 @@ export const Default = {
       </div>
     </grantcodes-container>
 
+    <hr />
+
     <!-- Featured image -->
-    <grantcodes-container align="wide" nopad>
+    <grantcodes-container>
       <img
-        src="https://placehold.co/1200x500?text=Featured+Image"
-        alt="An abstract illustration of async communication flows"
-        style="display: block; width: 100%; height: auto; border-radius: var(--g-border-radius-md);"
+        src="https://picsum.photos/seed/flowbase-async/1200/500"
+        alt="A quiet desk by a window with a laptop and a notebook"
+        width="1200"
+        height="500"
+        style="display: block; width: 100%; height: auto; margin-block-end: var(--g-spacing-xl); border-radius: var(--g-border-radius-md);"
       />
     </grantcodes-container>
 
@@ -262,7 +266,7 @@ export const Default = {
     <div style="padding-block: var(--g-spacing-2xl);">
       <grantcodes-container>
         <h2>More from the blog</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--g-spacing-lg);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--g-spacing-lg);">
           ${relatedPosts.map(
             (post: any) => html`
               <grantcodes-card>

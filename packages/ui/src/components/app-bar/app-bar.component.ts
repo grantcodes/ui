@@ -2,6 +2,7 @@ import { html, LitElement, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
 import appBarStyles from './app-bar.css' with { type: 'css' };
+import '../container/container.js';
 
 export class GrantCodesAppBar extends LitElement {
   declare _hasNav: boolean;
@@ -126,6 +127,7 @@ export class GrantCodesAppBar extends LitElement {
 
     return html`
 			<header class="app-bar">
+				<grantcodes-container>
 				<div class="app-bar__bar">
 					<div class="app-bar__logo">
 						<slot name="logo"></slot>
@@ -159,6 +161,7 @@ export class GrantCodesAppBar extends LitElement {
 							: nothing
 					}
 				</div>
+				</grantcodes-container>
 
 				<!-- Mobile overlay backdrop -->
 				${

@@ -10,9 +10,10 @@ interface Props {
   href?: string
   size?: 'sm' | 'md' | 'lg'
   center?: boolean
+  variant?: 'brand' | 'plain'
 }
 
-const { title, subtitle, image, id, button, href, size, center } = Astro.props
+const { title, subtitle, image, id, button, href, size, center, variant } = Astro.props
 ---
 
 <GrantCodesHero
@@ -23,15 +24,11 @@ const { title, subtitle, image, id, button, href, size, center } = Astro.props
   href={href}
   size={size}
   center={center ? true : undefined}
+  variant={variant}
 >
-  {image && <img src={image} alt="" loading="lazy" class="hero__image" />}
+  {image && <img slot="media" src={image} alt="" />}
+  {/* Astro treats slot="…" children as named slots, so these must be forwarded or they are dropped. */}
+  <slot name="media" slot="media" />
+  <slot name="background" slot="background" />
   <slot />
 </GrantCodesHero>
-
-<style>
-  .hero__image {
-    display: block;
-    max-inline-size: 100%;
-    block-size: auto;
-  }
-</style>

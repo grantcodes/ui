@@ -1,4 +1,5 @@
 import { html, LitElement } from 'lit';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import statsStyles from './stats.css' with { type: 'css' };
 import '../container/container.js';
 
@@ -9,10 +10,12 @@ interface StatItem {
 }
 
 export class GrantCodesStats extends LitElement {
+  declare align: 'start' | 'center';
   declare columns: number;
   declare items: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [statsStyles];
+  static styles = [sectionStyles, statsStyles];
 
   static properties = {
     /**
@@ -30,6 +33,16 @@ export class GrantCodesStats extends LitElement {
      * @type {number}
      */
     columns: { type: Number },
+    /**
+     * Alignment of the heading and stat items.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -37,6 +50,8 @@ export class GrantCodesStats extends LitElement {
     this.title = '';
     this.items = '[]';
     this.columns = 4;
+    this.align = 'start';
+    this.variant = 'page';
   }
 
   get _items(): StatItem[] {
@@ -50,9 +65,13 @@ export class GrantCodesStats extends LitElement {
   render() {
     const items = this._items;
     return html`
-			<section class="stats">
+			<section class="section stats">
 				<grantcodes-container>
-					${this.title ? html`<h2 class="stats__title">${this.title}</h2>` : null}
+					${
+            this.title
+              ? html`<div class="section__header"><h2 class="section__title">${this.title}</h2></div>`
+              : null
+          }
 					<ul
 						class="stats__grid"
 						style="--columns: ${this.columns}"

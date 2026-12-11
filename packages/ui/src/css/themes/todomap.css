@@ -1,6 +1,6 @@
 @import "@grantcodes/style-dictionary/todomap/css";
 @import "@grantcodes/style-dictionary/todomap/css/theme";
-@import "@grantcodes/style-dictionary/assets/fonts/quicksand";
+@import "@grantcodes/style-dictionary/assets/fonts/allo";
 
 html.todomap {
   font-family: var(--g-typography-font-family-body);

@@ -1,4 +1,5 @@
 import { html, LitElement } from 'lit';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import logoCloudStyles from './logo-cloud.css' with { type: 'css' };
 import '../container/container.js';
 
@@ -10,9 +11,11 @@ interface LogoItem {
 }
 
 export class GrantCodesLogoCloud extends LitElement {
+  declare align: 'start' | 'center';
   declare logos: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [logoCloudStyles];
+  static styles = [sectionStyles, logoCloudStyles];
 
   static properties = {
     /**
@@ -25,12 +28,24 @@ export class GrantCodesLogoCloud extends LitElement {
      * @type {string}
      */
     logos: { type: String },
+    /**
+     * Alignment of the label and logo row.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
     super();
     this.title = '';
     this.logos = '[]';
+    this.align = 'start';
+    this.variant = 'page';
   }
 
   get _logos(): LogoItem[] {
@@ -44,7 +59,7 @@ export class GrantCodesLogoCloud extends LitElement {
   render() {
     const logos = this._logos;
     return html`
-			<section class="logo-cloud">
+			<section class="section logo-cloud">
 				<grantcodes-container>
 					${this.title ? html`<p class="logo-cloud__title">${this.title}</p>` : null}
 					<ul class="logo-cloud__grid" role="list">

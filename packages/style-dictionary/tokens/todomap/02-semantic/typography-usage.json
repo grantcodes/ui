@@ -1,8 +1,12 @@
 {
   "typography": {
     "font-family": {
-      "heading": { "value": "{ref.typography.font-family.quicksand}" },
-      "body": { "value": "{ref.typography.font-family.quicksand}" }
+      "heading": { "value": "{ref.typography.font-family.allo}" },
+      "body": { "value": "{ref.typography.font-family.allo}" }
+    },
+    "font-weight": {
+      "normal": { "value": 500 },
+      "heavy": { "value": 800 }
     }
   }
 }

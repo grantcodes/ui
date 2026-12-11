@@ -1,0 +1,84 @@
+/* Fills the positioned parent behind its content; the rings sit in the chosen corner. */
+:host {
+  display: var(--g-shape-display);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  /* Each ring is cropped to its own reach (--_extent), so inner rings are small layers. */
+  inline-size: calc(min(60rem, 100%) * var(--_extent, 1));
+  block-size: auto;
+  /* The corner the rings radiate from, so they grow and stretch from it. */
+  transform-origin: right top;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shape-ring-enter 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--_enter-delay, 0s) both;
+  }
+}
+
+:host([corner="top-left"]) svg {
+  inset-inline: 0 auto;
+  transform-origin: left top;
+}
+
+:host([corner="bottom-left"]) svg {
+  inset-block: auto 0;
+  inset-inline: 0 auto;
+  transform-origin: left bottom;
+}
+
+:host([corner="bottom-right"]) svg {
+  inset-block: auto 0;
+  transform-origin: right bottom;
+}
+
+/* Translucent fills stack, so each inner ring reads a step stronger, like the grant.codes topography. */
+.ring__fill {
+  fill: var(--g-shape-color);
+  fill-opacity: var(--g-shape-fill-opacity);
+}
+
+/* Only the curve is outlined, never the straight edges that close the fill back to the corner. */
+.ring__line {
+  fill: none;
+  stroke: var(--g-shape-color);
+  stroke-width: var(--g-shape-stroke-width);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Only opacity, scale and transform animate, on one layer per ring, so both run on the compositor
+   with no repaints. Stretching from the corner keeps the ring ends on the edges; uneven drift durations
+   keep neighbours out of step. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Per-ring timings as custom properties, so the animation shorthands below never reset them. */
+  svg:nth-child(2) { --_enter-delay: 80ms; --_drift-duration: 23s; --_drift-delay: -9s; }
+  svg:nth-child(3) { --_enter-delay: 160ms; --_drift-duration: 37s; --_drift-delay: -21s; }
+  svg:nth-child(4) { --_enter-delay: 240ms; --_drift-duration: 29s; --_drift-delay: -4s; }
+  svg:nth-child(5) { --_enter-delay: 320ms; --_drift-duration: 41s; --_drift-delay: -30s; }
+  svg:nth-child(6) { --_enter-delay: 400ms; --_drift-duration: 19s; --_drift-delay: -12s; }
+
+  :host([animated]) svg {
+    animation:
+      shape-ring-enter 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--_enter-delay, 0s) both,
+      shape-ring-drift var(--_drift-duration, 31s) ease-in-out var(--_drift-delay, 0s) infinite alternate;
+  }
+}
+
+@keyframes shape-ring-drift {
+  from { transform: scale(1.04, 0.96); }
+  to { transform: scale(0.96, 1.04); }
+}
+
+@keyframes shape-ring-enter {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ref": {
+    "shape": {
+      "background": {
+        "fill-opacity": {
+          "value": "0"
+        },
+        "stroke-width": {
+          "value": "1.5px"
+        }
+      }
+    }
+  }
+}

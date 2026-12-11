@@ -10,9 +10,11 @@
 }
 
 /* Color variants */
+/* A brand-coloured surface (hero, brand-variant section) sets --_surface-action so primary buttons
+   invert instead of disappearing into it; cards and panels reset it. */
 :host {
-  --_button-base: var(--g-button-color-background);
-  --_button-border: var(--g-button-color-border);
+  --_button-base: var(--_surface-action, var(--g-button-color-background));
+  --_button-border: var(--_surface-action, var(--g-button-color-border));
 }
 :host([color="secondary"]) {
   --_button-base: var(--g-button-secondary-color-background);
@@ -108,6 +110,7 @@
   );
   border-end-end-radius: var(--_button-border-radius-end-end, var(--_button-border-radius-end));
   font: var(--g-typography-body-sm-font);
+  font-weight: var(--g-button-font-weight);
   text-decoration: none;
   text-align: center;
   transition-property: color, border-color, background-color, outline;

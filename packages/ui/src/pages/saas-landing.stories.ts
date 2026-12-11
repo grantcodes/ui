@@ -3,6 +3,7 @@ import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
 import '../components/hero/hero.js';
+import '../components/shape/shape.js';
 import '../components/logo-cloud/logo-cloud.js';
 import '../components/feature-list/feature-list.js';
 import '../components/stats/stats.js';
@@ -85,48 +86,60 @@ export const Default = {
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
-			title="Ship faster without the chaos"
-			subtitle="Flowbase brings your team's tasks, docs, and deploys into one calm, focused workspace. No more tab-switching. No more dropped balls."
+			title="Project tracking for small dev teams"
+			subtitle="Flowbase brings your team's tasks, docs, and deploys into one workspace. Free for up to 3 people."
 			button="Start for free"
 			href="/signup"
 			size="lg"
-		></grantcodes-hero>
+			variant="plain"
+		>
+			<grantcodes-shape slot="background"></grantcodes-shape>
+			<img
+				slot="media"
+				src="https://picsum.photos/seed/flowbase-board/1200/900"
+				alt="A team's task board in Flowbase"
+				width="1200"
+				height="900"
+			/>
+		</grantcodes-hero>
 
 		<grantcodes-logo-cloud
-			title="Trusted by teams at"
+			title="Used by teams at"
 			logos=${JSON.stringify([
         {
           name: 'Vercel',
-          src: 'https://placehold.co/120x40?text=Vercel',
+          src: 'https://cdn.simpleicons.org/vercel',
           alt: 'Vercel',
         },
         {
           name: 'Linear',
-          src: 'https://placehold.co/120x40?text=Linear',
+          src: 'https://cdn.simpleicons.org/linear',
           alt: 'Linear',
         },
         {
           name: 'Stripe',
-          src: 'https://placehold.co/120x40?text=Stripe',
+          src: 'https://cdn.simpleicons.org/stripe',
           alt: 'Stripe',
         },
         {
           name: 'Notion',
-          src: 'https://placehold.co/120x40?text=Notion',
+          src: 'https://cdn.simpleicons.org/notion',
           alt: 'Notion',
         },
         {
           name: 'Figma',
-          src: 'https://placehold.co/120x40?text=Figma',
+          src: 'https://cdn.simpleicons.org/figma',
           alt: 'Figma',
         },
         {
           name: 'Loom',
-          src: 'https://placehold.co/120x40?text=Loom',
+          src: 'https://cdn.simpleicons.org/loom',
           alt: 'Loom',
         },
       ])}
 		></grantcodes-logo-cloud>
+
+		<hr />
 
 		<grantcodes-feature-list
 			title="Everything your team needs"
@@ -175,6 +188,7 @@ export const Default = {
 		<grantcodes-stats
 			title="Built for teams that care about output"
 			columns="4"
+			variant="raised"
 			items=${JSON.stringify([
         {
           value: '12×',

@@ -45,10 +45,7 @@
   display: flex;
   align-items: center;
   gap: var(--g-spacing-lg);
-  padding-inline: var(--g-spacing-md);
   padding-block: var(--g-spacing-md);
-  max-inline-size: 1400px;
-  margin-inline: auto;
 }
 
 /* Logo */
@@ -74,6 +71,10 @@
 }
 
 @container app-bar (width < 768px) {
+  .app-bar__bar {
+    gap: var(--g-spacing-sm);
+  }
+
   /* Mobile menu — full-width panel below the app bar. */
   .app-bar__nav--open {
     display: flex;
@@ -113,6 +114,25 @@
     .app-bar__overlay--visible {
       animation: overlay-fade 0.2s ease-out;
     }
+  }
+}
+
+/* Phones: logo and menu button share the first row, actions take a full-width second row,
+   so two actions never push the bar wider than the screen. */
+@container app-bar (width < 480px) {
+  .app-bar__bar {
+    flex-wrap: wrap;
+  }
+
+  .app-bar__menu-button {
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  .app-bar__actions {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline-start: 0;
   }
 }
 

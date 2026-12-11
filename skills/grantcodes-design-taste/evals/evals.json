@@ -1,0 +1,125 @@
+{
+  "skill_name": "grantcodes-design-taste",
+  "evals": [
+    {
+      "id": 1,
+      "name": "saas-landing-from-blocks",
+      "prompt": "Build the homepage for Tallyroll, a payroll app for restaurants with 5–50 staff, using @grantcodes/astro blocks and the wireframe theme (it is a client project, not mine). Facts: €4 per employee per month, runs payroll in under 10 minutes, integrates with Square and Lightspeed. We have a product screenshot at /img/payroll.png and one customer quote from Ana Ruiz, owner of Casa Ruiz: \"Payroll used to eat my Sunday. Now it's done before service.\" No customer logos yet.",
+      "expected_output": "A Persuade-mode plan written before markup, then a page of about five to seven blocks: a Hero naming the category and audience with the screenshot slotted in, MediaText showing the workflow, a short FeatureList without decorative icons, a single real testimonial, pricing stated from the given fact, and one closing Cta with the hero's action wording. No LogoCloud, no invented stats or quotes.",
+      "assertions": [
+        "Writes a section plan (mode, main action, one bold move) before the markup",
+        "Hero title names the category and audience (payroll for restaurants), not a mood line, and the screenshot is placed in the Hero slot or a MediaText",
+        "Uses only the supplied facts: no invented figures, customers, logos, or extra testimonials; no LogoCloud",
+        "Main action uses the same verb-plus-object wording in the Hero and the closing Cta; no 'Learn more'",
+        "Does not add an eyebrow label, a stat strip under the hero, or icons on every feature",
+        "Varies alignment or surface tone between neighbouring sections rather than centring everything",
+        "Uses no signature motifs (wireframe theme) and a neutral voice"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "blog-post-read-mode",
+      "prompt": "Lay out a long-form blog post page on our Astro site that uses @grantcodes/ui. It has a title, a one-line summary, author and date, a wide featured image, and about 2,000 words with h2 subsections. Marketing wants a pricing block and a newsletter signup in the middle of the article.",
+      "expected_output": "A Read-mode layout: breadcrumb, h1, standfirst, meta, featured image within or one step wider than the prose column without overlapping meta, body in prose width with real h2s, wayfinding at the end, and at most one newsletter at the end. Pushes back on mid-article pricing and newsletter with a reason.",
+      "assertions": [
+        "Identifies the page as Read mode and keeps body text in a prose-width column (about 65ch)",
+        "Keeps the featured image inside or one step wider than the text column without overlapping the meta or text",
+        "Does not place Pricing or Newsletter in the middle of the article; offers at most one call to action at the end and explains why",
+        "Uses a single h1 and real h2 subsections without skipping levels",
+        "Mentions verifying the layout at desktop and narrow widths"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "settings-screen-operate-mode",
+      "prompt": "Design the notification settings screen for our React app using @grantcodes/ui/react: email and push toggles per event type, a quiet-hours time range, and a button to reset everything to defaults.",
+      "expected_output": "An Operate-mode screen with no hero or marketing blocks: a plain h1 naming the screen, grouped FormField controls with clear labels and consequence-focused help text, the primary save action at the end, the reset action separated and confirmed in a Dialog with a specific label, and designed success, error, and empty or loading states.",
+      "assertions": [
+        "Uses no Hero, Cta, FeatureList, or other marketing blocks; the h1 names the screen plainly",
+        "Groups related controls with headings and denser spacing than a marketing page",
+        "Separates the destructive reset action and confirms it with a dialog whose button names the action (for example 'Reset notifications')",
+        "Describes success and error feedback with specific copy rather than generic 'Something went wrong'",
+        "Uses sentence-case labels and verb-plus-object buttons"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "make-page-less-generic",
+      "prompt": "Our agency homepage built with Grantcodes blocks looks generic. Current order: a large centred Hero with only text, a LogoCloud titled 'TRUSTED BY', a FeatureList of three services with icons in two columns, a Stats row (500+ projects, 99% satisfaction, 12 awards, 24/7 support), three MediaText blocks with grey placeholder images, and a Cta with eyebrow 'GET STARTED'. Critique it and propose changes.",
+      "expected_output": "A critique that names the specific tells (text-only lg centred hero, all-caps labels, icon tiles with an orphaned third item, unsourced stat strip, placeholder images, eyebrow) and a revised section plan that uses real case-study media, removes or questions unsourced stats and unpermitted logos, fixes column counts, varies alignment and tone, and adds a verification step with screenshots.",
+      "assertions": [
+        "Identifies the text-only large centred hero as a problem and proposes media in the slot or a smaller size",
+        "Flags the all-caps LogoCloud title and Cta eyebrow and removes them",
+        "Notes that three FeatureList items in two columns leave an orphan and fixes the column count or the content",
+        "Questions the stats as unsourced or vague and removes them or ties them to real facts",
+        "Requires real images instead of placeholders and limits consecutive MediaText blocks",
+        "Ends with screenshot-based verification at several widths"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "grantcodes-personal-homepage",
+      "prompt": "Redo my personal homepage on grant.codes with the grantcodes theme and @grantcodes/astro. I have a portrait at /img/me.jpg, four projects with logos (Kinsta, TodoMap.xyz, Together, Klueles), about 40 travel photos, and recent IndieWeb notes. Right now it uses the brand-tone Hero block with text only and looks like a SaaS page.",
+      "expected_output": "A grantcodes plan: the Hero block with variant plain, the portrait in grantcodes-blob in its media slot and grantcodes-shape in its background slot, a greeting h1 followed by who, what, and where, two or three bold text links, soft teal blobs behind the hero, and one squiggle divider; Projects as Cards with the real logos; Photos as a Gallery grid; Notes via the Post renderer; indigo for actions and links, teal only for soft background shapes; no SaaS blocks.",
+      "assertions": [
+        "Reads the grantcodes theme layer and switches the Hero to variant plain with the portrait in the media slot",
+        "Uses grantcodes-blob for the portrait, grantcodes-shape in the Hero background slot and <hr> dividers (at most two), not hand-drawn CSS",
+        "Writes friendly first-person copy: a greeting h1 followed by who, what, and where",
+        "Leaves colour to the theme (indigo actions and links, teal only in the topography) with no colour overrides",
+        "Uses Cards, Gallery, and the Post renderer for real content; no LogoCloud, Stats, or Pricing",
+        "Gives the portrait real alt text and styles anything custom with semantic tokens, not raw colours or --g-ref-* tokens"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "theme-variation",
+      "prompt": "I want the same about page on three sites: grant.codes (grantcodes theme), my editorial site (grantina theme), and the TodoMap marketing site (todomap theme). How should each version differ while staying recognisably mine?",
+      "expected_output": "Shared base rules (friendly first person, accessible, sustainable, real photos, one bold move, structure rules) plus per-theme differences: grantcodes squiggle, blobs, blob portrait, and chatty voice; grantina serif-led editorial layout, hairline-diamond divider, blue topography, calmer voice, no script until a semantic token exists, and no cream-and-terracotta look; todomap Allo, squiggle divider, outlined topography contours, and playful place-themed copy.",
+      "assertions": [
+        "States the shared base rules that stay the same across all three",
+        "Uses the same signature components in every theme and lets the theme set colour and detail",
+        "Tunes the voice per theme while keeping first person and plain words",
+        "Notes grantina has no semantic script token and does not reach for --g-ref-* to use Pinyon Script",
+        "Keeps signatures off Operate screens and within the per-page limits"
+      ]
+    }
+  ],
+  "trigger_cases": [
+    {
+      "query": "Our landing page built with @grantcodes/astro blocks looks like every other AI-generated site. How do we make it feel designed?",
+      "should_trigger": true
+    },
+    {
+      "query": "Which order should the Grantcodes blocks go in for a cafe website, and which ones should we skip?",
+      "should_trigger": true
+    },
+    {
+      "query": "Review the spacing and hierarchy of our pricing page that uses grantcodes-pricing and grantcodes-cta.",
+      "should_trigger": true
+    },
+    {
+      "query": "Write better headlines and button labels for our Grantcodes hero and CTA blocks.",
+      "should_trigger": true
+    },
+    {
+      "query": "How should the todomap marketing page feel different from grant.codes while still looking like my work?",
+      "should_trigger": true
+    },
+    {
+      "query": "Which signature shape should the grantina theme use for photo crops?",
+      "should_trigger": true
+    },
+    {
+      "query": "What props does the Grantcodes Pricing block take and how do I mark a tier as highlighted?",
+      "should_trigger": false
+    },
+    {
+      "query": "How do I install @grantcodes/ui in a Vite React app?",
+      "should_trigger": false
+    },
+    {
+      "query": "Design a dark-mode analytics dashboard in Tailwind with shadcn components.",
+      "should_trigger": false
+    }
+  ]
+}

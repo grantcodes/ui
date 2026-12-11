@@ -1,0 +1,7 @@
+{
+  "shape": {
+    "color": {
+      "value": "light-dark({color.secondary.300}, {color.secondary.700})"
+    }
+  }
+}

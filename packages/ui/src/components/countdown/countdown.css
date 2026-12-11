@@ -48,8 +48,6 @@
   overflow-wrap: anywhere;
   font-size: var(--g-typography-body-sm-font-size, 0.875rem);
   color: var(--g-color-content-subtle);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .countdown__past {

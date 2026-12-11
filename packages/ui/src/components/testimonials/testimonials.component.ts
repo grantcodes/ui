@@ -1,4 +1,5 @@
 import { html, LitElement } from 'lit';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import testimonialsStyles from './testimonials.css' with { type: 'css' };
 import '../card/card.js';
 import '../person/person.js';
@@ -13,10 +14,12 @@ interface TestimonialItem {
 }
 
 export class GrantCodesTestimonials extends LitElement {
+  declare align: 'start' | 'center';
   declare items: string;
   declare layout: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [testimonialsStyles];
+  static styles = [sectionStyles, testimonialsStyles];
 
   static properties = {
     /**
@@ -34,6 +37,16 @@ export class GrantCodesTestimonials extends LitElement {
      * @type {'cards' | 'list'}
      */
     layout: { type: String, reflect: true },
+    /**
+     * Alignment of the section heading.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -41,6 +54,8 @@ export class GrantCodesTestimonials extends LitElement {
     this.title = '';
     this.items = '[]';
     this.layout = 'cards';
+    this.align = 'start';
+    this.variant = 'page';
   }
 
   get _items(): TestimonialItem[] {
@@ -54,9 +69,13 @@ export class GrantCodesTestimonials extends LitElement {
   render() {
     const items = this._items;
     return html`
-			<section class="testimonials">
+			<section class="section testimonials">
 				<grantcodes-container>
-					${this.title ? html`<h2 class="testimonials__title">${this.title}</h2>` : null}
+					${
+            this.title
+              ? html`<div class="section__header"><h2 class="section__title">${this.title}</h2></div>`
+              : null
+          }
 					<ul
 						class="testimonials__grid testimonials__grid--${this.layout}"
 						role="list"
@@ -65,7 +84,7 @@ export class GrantCodesTestimonials extends LitElement {
               (item) => html`
 								<li class="testimonials__item">
 									<grantcodes-card>
-										<blockquote class="testimonials__quote" slot="header">
+										<blockquote class="testimonials__quote">
 											<p class="testimonials__text">
 												&ldquo;${item.quote}&rdquo;
 											</p>

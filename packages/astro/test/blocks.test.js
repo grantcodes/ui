@@ -34,16 +34,24 @@ function buildFixture() {
     path.join(directory, 'src', 'pages', 'index.astro'),
     `---
 import Gallery from '${fileUrl(directory, 'src', 'blocks', 'gallery.astro')}';
+import Hero from '${fileUrl(directory, 'src', 'blocks', 'hero.astro')}';
 import Newsletter from '${fileUrl(directory, 'src', 'blocks', 'newsletter.astro')}';
 import BlockRenderer from '${fileUrl(directory, 'src', 'blocks', 'renderer.astro')}';
 import { blockSchema } from '${fileUrl(directory, 'src', 'blocks', 'schemas', 'index.ts')}';
 const gallery = blockSchema.parse({ type: 'gallery', filmstrip: true, images: [{ src: '/renderer.jpg', alt: 'Renderer image', caption: 'Renderer caption' }] });
 const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg' });
+const cta = blockSchema.parse({ type: 'cta', title: 'Legacy CTA', align: 'left', variant: 'brand' });
 ---
 <Gallery filmstrip images={[{ src: '/direct.jpg', alt: 'Direct image', caption: 'Direct caption' }]} />
 <Newsletter title="Subscribe" action="/subscribe" />
+<Hero title="Slotted hero" variant="plain">
+  <grantcodes-shape slot="background" seed="7"></grantcodes-shape>
+  <grantcodes-blob slot="media"><img src="/me.jpg" alt="Portrait of Grant" /></grantcodes-blob>
+  <p>Hero body</p>
+</Hero>
 <BlockRenderer block={gallery} />
 <BlockRenderer block={hero} />
+<BlockRenderer block={cta} />
 `,
   );
 
@@ -75,7 +83,22 @@ describe('@grantcodes/astro blocks', () => {
     const html = getFixtureHtml();
 
     assert.match(html, /<grantcodes-hero[^>]*id="schema-hero"/);
-    assert.match(html, /<img[^>]*src="\/hero.jpg"[^>]*alt=""/);
+    assert.match(html, /<img(?=[^>]*slot="media")(?=[^>]*alt="")[^>]*src="\/hero.jpg"/);
+  });
+
+  it('passes media and background children through the hero block', () => {
+    const html = getFixtureHtml();
+
+    assert.match(html, /<grantcodes-blob[^>]*slot="media"[^>]*>\s*<img[^>]*alt="Portrait of Grant"/);
+    assert.match(html, /<grantcodes-shape[^>]*slot="background"/);
+    assert.match(html, /Hero body/);
+  });
+
+  it('maps the old cta align="left" to start and passes the section variant through', () => {
+    const html = getFixtureHtml();
+
+    assert.match(html, /<grantcodes-cta[^>]*align="start"/);
+    assert.match(html, /<grantcodes-cta[^>]*variant="brand"/);
   });
 
   it('renders a native newsletter submit button for SSR', () => {

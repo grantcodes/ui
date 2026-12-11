@@ -11,13 +11,17 @@ interface Props {
   title?: string
   items: StatItem[]
   columns?: number
+  align?: 'start' | 'center'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, items, columns = 4 } = Astro.props
+const { title, items, columns = 4, align, variant } = Astro.props
 ---
 
 <GrantCodesStats
   title={title}
   items={JSON.stringify(items)}
   columns={columns}
+  align={align}
+  variant={variant}
 ></GrantCodesStats>

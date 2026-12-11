@@ -1,6 +1,10 @@
 import { html, LitElement } from 'lit';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { Check, Minus } from 'lucide-static';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import pricingStyles from './pricing.css' with { type: 'css' };
 import '../button/button.js';
+import '../icon/icon.js';
 import '../container/container.js';
 
 interface PricingFeature {
@@ -19,10 +23,12 @@ interface PricingTier {
 }
 
 export class GrantCodesPricing extends LitElement {
+  declare align: 'start' | 'center';
   declare subtitle: string;
   declare tiers: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [pricingStyles];
+  static styles = [sectionStyles, pricingStyles];
 
   static properties = {
     /**
@@ -41,6 +47,16 @@ export class GrantCodesPricing extends LitElement {
      * @type {string}
      */
     tiers: { type: String },
+    /**
+     * Alignment of the heading and subtitle.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -48,6 +64,8 @@ export class GrantCodesPricing extends LitElement {
     this.title = '';
     this.subtitle = '';
     this.tiers = '[]';
+    this.align = 'start';
+    this.variant = 'page';
   }
 
   get _tiers(): PricingTier[] {
@@ -61,10 +79,16 @@ export class GrantCodesPricing extends LitElement {
   render() {
     const tiers = this._tiers;
     return html`
-			<section class="pricing">
+			<section class="section pricing">
 				<grantcodes-container>
-					${this.title ? html`<h2 class="pricing__title">${this.title}</h2>` : null}
-					${this.subtitle ? html`<p class="pricing__subtitle">${this.subtitle}</p>` : null}
+					${
+            this.title || this.subtitle
+              ? html`<div class="section__header">
+									${this.title ? html`<h2 class="section__title">${this.title}</h2>` : null}
+									${this.subtitle ? html`<p class="section__lead">${this.subtitle}</p>` : null}
+								</div>`
+              : null
+          }
 					<ul class="pricing__grid" role="list">
 						${tiers.map(
               (tier) => html`
@@ -99,12 +123,9 @@ export class GrantCodesPricing extends LitElement {
                             feature.included ? '' : ' pricing__feature--excluded'
                           }"
 												>
-													<span
-														class="pricing__feature-icon"
-														aria-hidden="true"
+													<grantcodes-icon class="pricing__feature-icon" aria-hidden="true"
+														>${unsafeHTML(feature.included ? Check : Minus)}</grantcodes-icon
 													>
-														${feature.included ? '✓' : '✗'}
-													</span>
 												${feature.text}
 												${feature.included ? null : html`<span class="pricing__feature-status">Not included</span>`}
 												</li>

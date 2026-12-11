@@ -19,8 +19,9 @@ declare namespace astroHTML.JSX {
   interface IntrinsicAttributes {
     action?: string;
     active?: boolean;
-    align?: string | 'left' | 'center';
+    align?: string | 'start' | 'center';
     alt?: string;
+    animated?: boolean;
     "aria-current"?: unknown;
     "aria-expanded"?: unknown;
     "aria-haspopup"?: unknown;
@@ -46,6 +47,7 @@ declare namespace astroHTML.JSX {
     controlsElement?: unknown;
     "cooperative-gestures"?: boolean;
     cooperativeGestures?: boolean;
+    corner?: unknown;
     cta?: string;
     current?: boolean;
     "days-label"?: string;
@@ -59,7 +61,6 @@ declare namespace astroHTML.JSX {
     duration?: number;
     error?: unknown;
     expanded?: boolean;
-    eyebrow?: string;
     flat?: boolean;
     for?: string;
     form?: string;
@@ -115,6 +116,7 @@ declare namespace astroHTML.JSX {
     "secondary-action"?: string;
     secondaryAction?: string;
     "seconds-label"?: string;
+    seed?: unknown;
     segments?: unknown[];
     selected?: string;
     separator?: string;
@@ -139,7 +141,7 @@ declare namespace astroHTML.JSX {
     transparent?: boolean;
     type?: string;
     value?: string;
-    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | string;
+    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain';
     width?: number;
     zoom?: number;
   }
@@ -207,6 +209,18 @@ declare module "@grantcodes/ui/components/badge/index.js" {
   export function GrantCodesBadge(props: BadgeProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesBadge };
+}
+
+declare module "@grantcodes/ui/components/blob/index.js" {
+
+  export interface BlobProps {
+    animated?: boolean;
+    seed?: unknown;
+  }
+
+  export function GrantCodesBlob(props: BlobProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesBlob };
 }
 
 declare module "@grantcodes/ui/components/breadcrumb/index.js" {
@@ -414,14 +428,14 @@ declare module "@grantcodes/ui/components/countdown/index.js" {
 declare module "@grantcodes/ui/components/cta/index.js" {
 
   export interface CtaProps {
-    align?: 'left' | 'center';
-    eyebrow?: string;
+    align?: 'start' | 'center';
     primaryAction?: string;
     "primary-action"?: string;
     secondaryAction?: string;
     "secondary-action"?: string;
     text?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesCta(props: CtaProps & import("astro").AstroBuiltinAttributes): any;
@@ -475,10 +489,12 @@ declare module "@grantcodes/ui/components/dropzone/index.js" {
 declare module "@grantcodes/ui/components/feature-list/index.js" {
 
   export interface FeatureListProps {
+    align?: 'start' | 'center';
     columns?: number;
     items?: string;
     subtitle?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesFeatureList(props: FeatureListProps & import("astro").AstroBuiltinAttributes): any;
@@ -550,6 +566,7 @@ declare module "@grantcodes/ui/components/hero/index.js" {
     size?: string;
     subtitle?: string;
     title?: string;
+    variant?: 'brand' | 'plain';
   }
 
   export function GrantCodesHero(props: HeroProps & import("astro").AstroBuiltinAttributes): any;
@@ -603,8 +620,10 @@ declare module "@grantcodes/ui/components/loading/index.js" {
 declare module "@grantcodes/ui/components/logo-cloud/index.js" {
 
   export interface LogoCloudProps {
+    align?: 'start' | 'center';
     logos?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesLogoCloud(props: LogoCloudProps & import("astro").AstroBuiltinAttributes): any;
@@ -646,6 +665,7 @@ declare module "@grantcodes/ui/components/media-text/index.js" {
     reverse?: boolean;
     text?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesMediaText(props: MediaTextProps & import("astro").AstroBuiltinAttributes): any;
@@ -669,6 +689,7 @@ declare module "@grantcodes/ui/components/newsletter/index.js" {
 
   export interface NewsletterProps {
     action?: string;
+    align?: 'start' | 'center';
     buttonLabel?: string;
     "button-label"?: string;
     disclaimer?: string;
@@ -676,6 +697,7 @@ declare module "@grantcodes/ui/components/newsletter/index.js" {
     placeholder?: string;
     text?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesNewsletter(props: NewsletterProps & import("astro").AstroBuiltinAttributes): any;
@@ -790,14 +812,29 @@ declare module "@grantcodes/ui/components/post/index.js" {
 declare module "@grantcodes/ui/components/pricing/index.js" {
 
   export interface PricingProps {
+    align?: 'start' | 'center';
     subtitle?: string;
     tiers?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesPricing(props: PricingProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesPricing };
+}
+
+declare module "@grantcodes/ui/components/shape/index.js" {
+
+  export interface ShapeProps {
+    animated?: boolean;
+    corner?: unknown;
+    seed?: unknown;
+  }
+
+  export function GrantCodesShape(props: ShapeProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesShape };
 }
 
 declare module "@grantcodes/ui/components/sidebar/index.js" {
@@ -833,9 +870,11 @@ declare module "@grantcodes/ui/components/split-bar/index.js" {
 declare module "@grantcodes/ui/components/stats/index.js" {
 
   export interface StatsProps {
+    align?: 'start' | 'center';
     columns?: number;
     items?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesStats(props: StatsProps & import("astro").AstroBuiltinAttributes): any;
@@ -877,9 +916,11 @@ declare module "@grantcodes/ui/components/tabs/index.js" {
 declare module "@grantcodes/ui/components/testimonials/index.js" {
 
   export interface TestimonialsProps {
+    align?: 'start' | 'center';
     items?: string;
     layout?: string;
     title?: string;
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesTestimonials(props: TestimonialsProps & import("astro").AstroBuiltinAttributes): any;

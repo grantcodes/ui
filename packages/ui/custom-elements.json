@@ -801,6 +801,144 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/blob/blob.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Crops slotted media to an organic blob, a different one on every page load unless `seed` is set.\nServer-rendered and unhydrated blobs fall back to one fixed blob shape.",
+          "name": "GrantCodesBlob",
+          "slots": [
+            {
+              "description": "An image, picture or video. Give it alt text when it carries meaning.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "_seed",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "_seed"
+            },
+            {
+              "kind": "field",
+              "name": "animated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Slowly turns the outline back and forth while the media stays upright, so the crop shifts shape.\nOff under reduced motion.",
+              "default": "false",
+              "attribute": "animated",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Fixed seed for the same blob on every load, for example in screenshots or server-rendered pages.",
+              "attribute": "seed"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "_seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "fieldName": "_seed"
+            },
+            {
+              "name": "animated",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Slowly turns the outline back and forth while the media stays upright, so the crop shifts shape.\nOff under reduced motion.",
+              "default": "false",
+              "fieldName": "animated"
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Fixed seed for the same blob on every load, for example in screenshots or server-rendered pages.",
+              "fieldName": "seed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-blob",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesBlob",
+          "declaration": {
+            "name": "GrantCodesBlob",
+            "module": "dist/components/blob/blob.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/blob/blob.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/blob/blob.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesBlob",
+            "module": "dist/components/blob/blob.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-blob",
+          "declaration": {
+            "name": "GrantCodesBlob",
+            "module": "dist/components/blob/blob.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/blob/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/blob/blob.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/breadcrumb/breadcrumb.component.js",
       "declarations": [
         {
@@ -3465,23 +3603,12 @@
               "name": "align",
               "privacy": "public",
               "type": {
-                "text": "'left' | 'center'"
+                "text": "'start' | 'center'"
               },
-              "description": "Text alignment of the block.",
-              "default": "'center'",
+              "description": "Alignment of the heading, text and actions.",
+              "default": "'start'",
               "attribute": "align",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "eyebrow",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Small label shown above the title.",
-              "default": "''",
-              "attribute": "eyebrow"
             },
             {
               "kind": "field",
@@ -3526,26 +3653,29 @@
               "description": "Main heading text.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
             {
               "name": "align",
               "type": {
-                "text": "'left' | 'center'"
+                "text": "'start' | 'center'"
               },
-              "description": "Text alignment of the block.",
-              "default": "'center'",
+              "description": "Alignment of the heading, text and actions.",
+              "default": "'start'",
               "fieldName": "align"
-            },
-            {
-              "name": "eyebrow",
-              "type": {
-                "text": "string"
-              },
-              "description": "Small label shown above the title.",
-              "default": "''",
-              "fieldName": "eyebrow"
             },
             {
               "name": "primary-action",
@@ -3582,6 +3712,15 @@
               "description": "Main heading text.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -4358,6 +4497,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "privacy": "public",
               "type": {
@@ -4399,9 +4550,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "columns",
               "type": {
@@ -4437,6 +4609,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -5212,7 +5393,31 @@
           "kind": "class",
           "description": "",
           "name": "GrantCodesHero",
+          "slots": [
+            {
+              "description": "Extra content below the text, such as a second action.",
+              "name": ""
+            },
+            {
+              "description": "Decorative shapes behind the content, such as grantcodes-shape.",
+              "name": "background"
+            },
+            {
+              "description": "An image, screenshot or video shown beside the text on wide screens.",
+              "name": "media"
+            }
+          ],
           "members": [
+            {
+              "kind": "field",
+              "name": "_hasMedia",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "_hasMedia"
+            },
             {
               "kind": "field",
               "name": "button",
@@ -5280,9 +5485,29 @@
               "description": "Main heading text.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'brand' | 'plain'"
+              },
+              "description": "Surface: a flat brand colour, or the plain page background.",
+              "default": "'brand'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "_hasMedia",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "_hasMedia"
+            },
             {
               "name": "button",
               "type": {
@@ -5336,6 +5561,15 @@
               "description": "Main heading text.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'brand' | 'plain'"
+              },
+              "description": "Surface: a flat brand colour, or the plain page background.",
+              "default": "'brand'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -5875,6 +6109,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the label and logo row.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "logos",
               "privacy": "public",
               "type": {
@@ -5894,9 +6140,30 @@
               "description": "Optional label shown above the logos.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the label and logo row.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "logos",
               "type": {
@@ -5914,6 +6181,15 @@
               "description": "Optional label shown above the logos.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -6576,6 +6852,18 @@
               "description": "Section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -6623,6 +6911,15 @@
               "description": "Section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -6840,6 +7137,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading, text and form.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "buttonLabel",
               "privacy": "public",
               "type": {
@@ -6903,6 +7212,18 @@
               "description": "Section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'brand'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -6914,6 +7235,15 @@
               "description": "Form action URL.",
               "default": "''",
               "fieldName": "action"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading, text and form.",
+              "default": "'start'",
+              "fieldName": "align"
             },
             {
               "name": "button-label",
@@ -6968,6 +7298,15 @@
               "description": "Section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'brand'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -8391,6 +8730,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "subtitle",
               "privacy": "public",
               "type": {
@@ -8421,9 +8772,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and subtitle.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "subtitle",
               "type": {
@@ -8450,6 +8822,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -8498,6 +8879,159 @@
           "declaration": {
             "name": "GrantCodesPricing",
             "module": "dist/components/pricing/pricing.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/index.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/shape/shape.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/shape.component.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Decorative topography behind content: nested contour rings radiating from a corner, filled or outlined\nper theme, and different on every page load unless `seed` is set. It fills its nearest positioned\nancestor behind the content, so place it inside an element with `position: relative` and\n`isolation: isolate`, or in Hero's `background` slot.",
+          "name": "GrantCodesShape",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_seed",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "_seed"
+            },
+            {
+              "kind": "field",
+              "name": "animated",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Slowly stretches each ring out of step with its neighbours, so the contours drift. Off under\nreduced motion.",
+              "default": "false",
+              "attribute": "animated",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "corner",
+              "privacy": "public",
+              "type": {
+                "text": "TopographyCorner"
+              },
+              "description": "Corner the rings radiate from.",
+              "default": "'top-right'",
+              "attribute": "corner",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "privacy": "public",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Fixed seed for the same rings on every load, for example in screenshots or server-rendered pages.\nWithout it the rings are generated in the browser and change on each load.",
+              "attribute": "seed"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "_seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "fieldName": "_seed"
+            },
+            {
+              "name": "animated",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Slowly stretches each ring out of step with its neighbours, so the contours drift. Off under\nreduced motion.",
+              "default": "false",
+              "fieldName": "animated"
+            },
+            {
+              "name": "corner",
+              "type": {
+                "text": "TopographyCorner"
+              },
+              "description": "Corner the rings radiate from.",
+              "default": "'top-right'",
+              "fieldName": "corner"
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Fixed seed for the same rings on every load, for example in screenshots or server-rendered pages.\nWithout it the rings are generated in the browser and change on each load.",
+              "fieldName": "seed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "grantcodes-shape",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GrantCodesShape",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.component.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/shape/shape.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "dist/components/shape/shape.component.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "grantcodes-shape",
+          "declaration": {
+            "name": "GrantCodesShape",
+            "module": "dist/components/shape/shape.component.js"
           }
         }
       ]
@@ -9163,6 +9697,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and stat items.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "columns",
               "privacy": "public",
               "type": {
@@ -9193,9 +9739,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the heading and stat items.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "columns",
               "type": {
@@ -9222,6 +9789,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -9898,6 +10474,18 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the section heading.",
+              "default": "'start'",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "items",
               "privacy": "public",
               "type": {
@@ -9929,9 +10517,30 @@
               "description": "Optional section heading.",
               "default": "''",
               "attribute": "title"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
+            {
+              "name": "align",
+              "type": {
+                "text": "'start' | 'center'"
+              },
+              "description": "Alignment of the section heading.",
+              "default": "'start'",
+              "fieldName": "align"
+            },
             {
               "name": "items",
               "type": {
@@ -9958,6 +10567,15 @@
               "description": "Optional section heading.",
               "default": "''",
               "fieldName": "title"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'page' | 'raised' | 'brand'"
+              },
+              "description": "Background surface of the section.",
+              "default": "'page'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {

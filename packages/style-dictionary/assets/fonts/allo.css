@@ -1,0 +1,10 @@
+/* Allo 1.2.4 by Josh Puckett (SIL OFL 1.1, see allo-OFL.txt): the variable font cut to roundness 65 and
+   optical size 14, weight 100-900 still variable, Latin and Latin Extended only. allo-medium.woff and
+   allo-extra-bold.woff are static cuts of the same for OG images, which need static files. */
+@font-face {
+  font-family: Allo;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./allo-variable.woff2') format('woff2');
+}

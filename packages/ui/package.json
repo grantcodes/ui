@@ -83,7 +83,7 @@
     "fix:lint": "npx @biomejs/biome format --write src",
     "lint": "npx @biomejs/biome lint src",
     "test:unit": "NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --import @lit-labs/ssr-dom-shim/register-css-hook.js --test --test-concurrency=1 'src/**/*.test.ts'",
-    "test:storybook": "vitest run --project=storybook src/components/app-bar src/components/avatar src/components/badge src/components/button/ src/components/button-group src/components/chat-composer src/components/chat-markdown src/components/chat-thread src/components/dialog src/components/dropdown src/components/notice src/components/popover src/components/sidebar src/components/toast src/css/elements.stories.ts",
+    "test:storybook": "vitest run --project=storybook src/components/app-bar src/components/avatar src/components/badge src/components/button/ src/components/button-group src/components/chat-composer src/components/chat-markdown src/components/chat-thread src/components/dialog src/components/dropdown src/components/notice src/components/popover src/components/sidebar src/components/testimonials src/components/toast src/css/elements.stories.ts",
     "test:cem": "node scripts/validate-cem.mjs",
     "test:types": "tsc -p test/types",
     "test": "run-s build:lib lint test:types test:unit"

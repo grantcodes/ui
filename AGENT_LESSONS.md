@@ -7,6 +7,7 @@ Add a lesson once it has held across two separate tasks or a code review.
 ## Lit components
 
 - `active=${value}` writes the attribute even when the value is `false`, and for a `{type: Boolean}` property the attribute's *presence* means true — so a component default of `true` also survives `?attr=${false}` (removing an absent attribute fires no change). Set booleans from a parent with `.prop=${value}`, and use `?attr=${value}` only when the default is `false`. Cost of ignoring it: every tab button reported `active`, and a "non-dismissible" toast still had its close button.
+- `::slotted()` styles lose to any page rule on the slotted element, including base.css heading styles: a slotted `<h3>` in a card header or footer column rendered at section size. Where a component must set a slotted heading's size, mark those declarations `!important` with a comment saying why (card header, footer column).
 
 ## Tokens and theming
 

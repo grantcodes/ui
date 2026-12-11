@@ -1,0 +1,36 @@
+{
+  "divider": {
+    "mask": {
+      "value": "{ref.shape.divider.mask}"
+    },
+    "mask-size": {
+      "value": "{ref.shape.divider.mask-size}"
+    },
+    "mask-repeat": {
+      "value": "{ref.shape.divider.mask-repeat}"
+    },
+    "width": {
+      "value": "{ref.shape.divider.width}"
+    },
+    "height": {
+      "value": "{ref.shape.divider.height}"
+    },
+    "color": {
+      "value": "{color.content.primary}"
+    }
+  },
+  "shape": {
+    "display": {
+      "value": "{ref.shape.background.display}"
+    },
+    "color": {
+      "value": "{color.secondary.400}"
+    },
+    "fill-opacity": {
+      "value": "{ref.shape.background.fill-opacity}"
+    },
+    "stroke-width": {
+      "value": "{ref.shape.background.stroke-width}"
+    }
+  }
+}

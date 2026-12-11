@@ -4,32 +4,9 @@
   box-sizing: border-box;
 }
 
-:host {
-  display: block;
-}
-
-.pricing {
-  padding-block: var(--g-spacing-3xl);
-}
-
-.pricing__title {
-  margin: 0 0 var(--g-spacing-sm);
-  font: var(--g-typography-h3-font);
-  text-align: center;
-  color: var(--g-color-content-default);
-}
-
-.pricing__subtitle {
-  margin: 0 auto var(--g-spacing-2xl);
-  font: var(--g-typography-body-lg-font);
-  text-align: center;
-  color: var(--g-color-content-subtle);
-  max-width: 55ch;
-}
-
 .pricing__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: var(--g-spacing-lg);
   align-items: start;
   padding: 0;
@@ -42,15 +19,18 @@
   flex-direction: column;
   gap: var(--g-spacing-lg);
   padding: var(--g-spacing-xl);
-  border: 1px solid var(--g-color-border-default);
+  border: var(--g-border-width-sm) solid var(--g-color-border-default);
   border-radius: var(--g-border-radius-md, 0.5rem);
   background: var(--g-color-background-default);
+  color: var(--g-color-content-default);
+  --_surface-content: initial;
+  --_surface-action: initial;
 }
 
+/* One clear pick: a heavier primary border, same surface as the other tiers. */
 .pricing__tier--highlighted {
   border-color: var(--g-color-border-primary);
-  background: var(--g-color-background-subtle);
-  box-shadow: var(--g-box-shadow-lg);
+  box-shadow: inset 0 0 0 calc(var(--g-border-width-md) - var(--g-border-width-sm)) var(--g-color-border-primary);
 }
 
 .pricing__tier-header {
@@ -72,12 +52,12 @@
 }
 
 .pricing__price {
-  font: var(--g-typography-h2-font);
+  font: var(--g-typography-h3-font);
   color: var(--g-color-content-default);
 }
 
 .pricing__period {
-  font-size: var(--g-typography-body-default-font-size);
+  font-size: var(--g-typography-body-font-size);
   color: var(--g-color-content-subtle);
 }
 
@@ -99,15 +79,14 @@
 
 .pricing__feature {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: var(--g-spacing-sm);
-  font-size: var(--g-typography-body-default-font-size);
+  font: var(--g-typography-body-font);
   color: var(--g-color-content-default);
 }
 
 .pricing__feature--excluded {
   color: var(--g-color-content-subtle);
-  text-decoration: line-through;
 }
 
 .pricing__feature-status {
@@ -119,10 +98,13 @@
   white-space: nowrap;
 }
 
+/* One line tall, so the icon sits on the first line of a wrapped feature. */
 .pricing__feature-icon {
-  font: var(--g-typography-body-sm-font);
-  color: var(--g-color-content-primary);
+  display: grid;
+  place-items: center;
+  block-size: 1lh;
   flex-shrink: 0;
+  color: var(--g-color-content-primary);
 }
 
 .pricing__feature--excluded .pricing__feature-icon {

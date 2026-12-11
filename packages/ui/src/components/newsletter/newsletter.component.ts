@@ -1,16 +1,20 @@
 import { html, LitElement } from 'lit';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import newsletterStyles from './newsletter.css' with { type: 'css' };
+import '../container/container.js';
 
 export class GrantCodesNewsletter extends LitElement {
   declare action: string;
+  declare align: 'start' | 'center';
   declare buttonLabel: string;
   declare disclaimer: string;
   declare method: 'get' | 'post';
   declare placeholder: string;
   declare text: string;
   declare title: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [newsletterStyles];
+  static styles = [sectionStyles, newsletterStyles];
 
   static properties = {
     /**
@@ -48,6 +52,16 @@ export class GrantCodesNewsletter extends LitElement {
      * @type {string}
      */
     disclaimer: { type: String },
+    /**
+     * Alignment of the heading, text and form.
+     * @type {'start' | 'center'}
+     */
+    align: { type: String, reflect: true },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -59,14 +73,17 @@ export class GrantCodesNewsletter extends LitElement {
     this.placeholder = 'Your email address';
     this.buttonLabel = 'Subscribe';
     this.disclaimer = '';
+    this.align = 'start';
+    this.variant = 'brand';
   }
 
   render() {
     return html`
-			<section class="newsletter">
-				<div class="newsletter__container">
-					<h2 class="newsletter__title">${this.title}</h2>
-					${this.text ? html`<p class="newsletter__text">${this.text}</p>` : null}
+			<section class="section newsletter">
+				<grantcodes-container>
+				<div class="section__header newsletter__body">
+					<h2 class="section__title">${this.title}</h2>
+					${this.text ? html`<p class="section__lead">${this.text}</p>` : null}
 					<form
 						class="newsletter__form"
 						action=${this.action}
@@ -94,6 +111,7 @@ export class GrantCodesNewsletter extends LitElement {
 					</form>
 					${this.disclaimer ? html`<p class="newsletter__disclaimer">${this.disclaimer}</p>` : null}
 				</div>
+				</grantcodes-container>
 			</section>
 		`;
   }

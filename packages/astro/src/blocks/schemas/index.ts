@@ -4,6 +4,12 @@ const baseBlockFields = z.object({
   id: z.string().optional(),
 });
 
+// Shared by section blocks; omitted values fall back to each component's default.
+const sectionFields = {
+  align: z.enum(['start', 'center']).optional(),
+  variant: z.enum(['page', 'raised', 'brand']).optional(),
+};
+
 export const heroBlock = baseBlockFields.extend({
   type: z.literal('hero'),
   title: z.string(),
@@ -13,6 +19,7 @@ export const heroBlock = baseBlockFields.extend({
   href: z.string().optional(),
   size: z.enum(['sm', 'md', 'lg']).default('md'),
   center: z.boolean().default(false),
+  variant: z.enum(['brand', 'plain']).optional(),
 });
 
 export const textBlock = baseBlockFields.extend({
@@ -70,12 +77,13 @@ export const cardsBlock = baseBlockFields.extend({
 
 export const ctaBlock = baseBlockFields.extend({
   type: z.literal('cta'),
-  eyebrow: z.string().optional(),
   title: z.string(),
   text: z.string().optional(),
   primaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
   secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
-  align: z.enum(['left', 'center']).default('center'),
+  // `left` is the old spelling of `start`.
+  align: z.enum(['start', 'center', 'left']).optional(),
+  variant: sectionFields.variant,
 });
 
 const featureItem = z.object({
@@ -91,6 +99,7 @@ export const featureListBlock = baseBlockFields.extend({
   subtitle: z.string().optional(),
   items: z.array(featureItem).default([]),
   columns: z.number().int().min(1).max(4).default(3),
+  ...sectionFields,
 });
 
 const statItem = z.object({
@@ -104,6 +113,7 @@ export const statsBlock = baseBlockFields.extend({
   title: z.string().optional(),
   items: z.array(statItem).default([]),
   columns: z.number().int().min(1).max(6).default(4),
+  ...sectionFields,
 });
 
 const logoItem = z.object({
@@ -117,6 +127,7 @@ export const logoCloudBlock = baseBlockFields.extend({
   type: z.literal('logo-cloud'),
   title: z.string().optional(),
   logos: z.array(logoItem).default([]),
+  ...sectionFields,
 });
 
 const testimonialItem = z.object({
@@ -132,6 +143,7 @@ export const testimonialsBlock = baseBlockFields.extend({
   title: z.string().optional(),
   items: z.array(testimonialItem).default([]),
   layout: z.enum(['cards', 'list']).default('cards'),
+  ...sectionFields,
 });
 
 const pricingFeature = z.object({
@@ -154,6 +166,7 @@ export const pricingBlock = baseBlockFields.extend({
   title: z.string().optional(),
   subtitle: z.string().optional(),
   tiers: z.array(pricingTier).default([]),
+  ...sectionFields,
 });
 
 export const newsletterBlock = baseBlockFields.extend({
@@ -165,6 +178,7 @@ export const newsletterBlock = baseBlockFields.extend({
   placeholder: z.string().default('Your email address'),
   buttonLabel: z.string().default('Subscribe'),
   disclaimer: z.string().optional(),
+  ...sectionFields,
 });
 
 export const mediaTextBlock = baseBlockFields.extend({
@@ -178,6 +192,7 @@ export const mediaTextBlock = baseBlockFields.extend({
   }),
   reverse: z.boolean().default(false),
   cta: z.object({ label: z.string(), href: z.string() }).optional(),
+  variant: sectionFields.variant,
 });
 
 export const mapBlock = baseBlockFields.extend({

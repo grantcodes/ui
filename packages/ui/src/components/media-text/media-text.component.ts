@@ -1,15 +1,18 @@
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import mediaTextStyles from './media-text.css' with { type: 'css' };
 import '../button/button.js';
+import '../container/container.js';
 
 export class GrantCodesMediaText extends LitElement {
   declare cta: string;
   declare media: string;
   declare reverse: boolean;
   declare text: string;
+  declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [mediaTextStyles];
+  static styles = [sectionStyles, mediaTextStyles];
 
   static properties = {
     /**
@@ -37,6 +40,11 @@ export class GrantCodesMediaText extends LitElement {
      * @type {string}
      */
     cta: { type: String },
+    /**
+     * Background surface of the section.
+     * @type {'page' | 'raised' | 'brand'}
+     */
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -46,6 +54,7 @@ export class GrantCodesMediaText extends LitElement {
     this.media = '';
     this.reverse = false;
     this.cta = '';
+    this.variant = 'page';
   }
 
   get _media() {
@@ -68,8 +77,9 @@ export class GrantCodesMediaText extends LitElement {
     const media = this._media;
     const cta = this._cta;
     return html`
-			<section class="media-text">
-				<div class="media-text__container">
+			<section class="section media-text">
+				<grantcodes-container>
+				<div class="media-text__grid">
 					<div class="media-text__media">
 						${
               media?.kind === 'video'
@@ -94,8 +104,8 @@ export class GrantCodesMediaText extends LitElement {
             }
 					</div>
 					<div class="media-text__content">
-						<h2 class="media-text__title">${this.title}</h2>
-						<p class="media-text__text">${this.text}</p>
+						<h2 class="section__title">${this.title}</h2>
+						<p class="section__lead">${this.text}</p>
 						${
               cta
                 ? html`<grantcodes-button href=${cta.href}
@@ -105,6 +115,7 @@ export class GrantCodesMediaText extends LitElement {
             }
 					</div>
 				</div>
+				</grantcodes-container>
 			</section>
 		`;
   }
