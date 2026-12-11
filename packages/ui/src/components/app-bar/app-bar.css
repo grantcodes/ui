@@ -45,11 +45,7 @@
   display: flex;
   align-items: center;
   gap: var(--g-spacing-lg);
-  padding-inline: var(--g-spacing-md);
   padding-block: var(--g-spacing-md);
-  /* Same width as grantcodes-container's default, so the logo lines up with page content. */
-  max-inline-size: 1200px;
-  margin-inline: auto;
 }
 
 /* Logo */
