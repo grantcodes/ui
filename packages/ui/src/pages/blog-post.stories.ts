@@ -4,6 +4,7 @@ import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
 import '../components/breadcrumb/breadcrumb.js';
 import '../components/container/container.js';
+import '../components/divider/divider.js';
 import '../components/badge/badge.js';
 import '../components/person/person.js';
 import '../components/card/card.js';
@@ -129,7 +130,7 @@ export const Default = {
           </p>
 
           <div
-            style="display: flex; align-items: center; gap: var(--g-spacing-sm); padding-block: var(--g-spacing-md); border-block: 1px solid var(--g-color-border-default);"
+            style="display: flex; align-items: center; gap: var(--g-spacing-sm);"
           >
             <grantcodes-person
               name="Sam Torres"
@@ -146,12 +147,16 @@ export const Default = {
       </div>
     </grantcodes-container>
 
+    <grantcodes-divider></grantcodes-divider>
+
     <!-- Featured image -->
     <grantcodes-container>
       <img
-        src="https://placehold.co/1200x500?text=Featured+Image"
-        alt="An abstract illustration of async communication flows"
-        style="display: block; width: 100%; height: auto; margin-block: var(--g-spacing-xl); border-radius: var(--g-border-radius-md);"
+        src="https://picsum.photos/seed/flowbase-async/1200/500"
+        alt="A quiet desk by a window with a laptop and a notebook"
+        width="1200"
+        height="500"
+        style="display: block; width: 100%; height: auto; margin-block-end: var(--g-spacing-xl); border-radius: var(--g-border-radius-md);"
       />
     </grantcodes-container>
 

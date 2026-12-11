@@ -2,7 +2,9 @@ import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
+import '../components/divider/divider.js';
 import '../components/hero/hero.js';
+import '../components/shape/shape.js';
 import '../components/media-text/media-text.js';
 import '../components/feature-list/feature-list.js';
 import '../components/cta/cta.js';
@@ -70,7 +72,9 @@ export const Default = {
 			button="See our work"
 			href="/work"
 			tone="plain"
-		></grantcodes-hero>
+		>
+			<grantcodes-shape slot="background"></grantcodes-shape>
+		</grantcodes-hero>
 
 		<grantcodes-feature-list
 			title="What we do"
@@ -115,6 +119,8 @@ export const Default = {
 			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-support/960/720', alt: 'A chart showing continuous product iteration over time', kind: 'image' })}
 			cta=${JSON.stringify({ label: 'Engagement options', href: '/services' })}
 		></grantcodes-media-text>
+
+		<grantcodes-divider></grantcodes-divider>
 
 		<grantcodes-testimonials
 			title="From our clients"

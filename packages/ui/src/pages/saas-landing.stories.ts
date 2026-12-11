@@ -2,7 +2,9 @@ import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
+import '../components/divider/divider.js';
 import '../components/hero/hero.js';
+import '../components/shape/shape.js';
 import '../components/logo-cloud/logo-cloud.js';
 import '../components/feature-list/feature-list.js';
 import '../components/stats/stats.js';
@@ -90,7 +92,9 @@ export const Default = {
 			button="Start for free"
 			href="/signup"
 			size="lg"
+			tone="plain"
 		>
+			<grantcodes-shape slot="background"></grantcodes-shape>
 			<img
 				slot="media"
 				src="https://picsum.photos/seed/flowbase-board/1200/900"
@@ -135,6 +139,8 @@ export const Default = {
         },
       ])}
 		></grantcodes-logo-cloud>
+
+		<grantcodes-divider></grantcodes-divider>
 
 		<grantcodes-feature-list
 			title="Everything your team needs"
