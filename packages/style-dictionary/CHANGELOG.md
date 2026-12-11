@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.0.0](https://github.com/grantcodes/ui/compare/style-dictionary-v2.0.0...style-dictionary-v3.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+
+### Features
+
+* **style-dictionary:** Allo keeps its roundness axis ([b6979d9](https://github.com/grantcodes/ui/commit/b6979d937a1776258ddc1d4884c15abe43eb62f1))
+* **style-dictionary:** Quicksand as a variable font, todomap body text at 600 ([0f3fb14](https://github.com/grantcodes/ui/commit/0f3fb1453d2c538b75ed0a6c0791dd0efc767e7b))
+* **style-dictionary:** signature shape tokens per theme ([efc8d2a](https://github.com/grantcodes/ui/commit/efc8d2aff566fc1476756f93e91ea1292e14bf29))
+* **style-dictionary:** todomap Allo at roundness 65, body 500 and headings 800 ([d57c699](https://github.com/grantcodes/ui/commit/d57c6995e08e0cad51ee14e90e57e997d67eb982))
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **style-dictionary:** todomap uses medium body text and bold headings ([bf3cd1f](https://github.com/grantcodes/ui/commit/bf3cd1f8e5d3ba77a25a1329ba42c63d7fca2f55))
+* **ui, style-dictionary:** bold button labels in todomap ([d62924a](https://github.com/grantcodes/ui/commit/d62924a0a7d9102b5f809a9bdb41907a9eb237b8))
+* **ui, style-dictionary:** grant.codes topography background and shared signature shapes ([4cbab4a](https://github.com/grantcodes/ui/commit/4cbab4a1ebeb92bf820d7ff17f5f3945dce496a3))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+
+
+### Bug Fixes
+
+* **style-dictionary:** brand surface uses the primary colour in both colour schemes ([9b1f2b3](https://github.com/grantcodes/ui/commit/9b1f2b36af9a9e703219c52706e083f8760facbb))
+* **style-dictionary:** quieter grantina hero topography ([670e065](https://github.com/grantcodes/ui/commit/670e065471db2514eba01d9719540bb3dbfd2636))
+* **style-dictionary:** readable secondary text and links in todomap and wireframe ([18505a5](https://github.com/grantcodes/ui/commit/18505a5d69e7b9202b24686f837f40c08680f46a))
+* **style-dictionary:** todomap brand surface uses the bright brand pink ([81ebd2d](https://github.com/grantcodes/ui/commit/81ebd2dc8d70773b245cab79adfe063f4a18ae9a))
+
 ## [2.0.0](https://github.com/grantcodes/ui/compare/style-dictionary-v1.12.1...style-dictionary-v2.0.0) (2026-11-09)
 
 

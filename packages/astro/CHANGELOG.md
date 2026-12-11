@@ -1,5 +1,29 @@
 # Changelog
 
+## [2.0.0](https://github.com/grantcodes/ui/compare/astro-v1.13.0...astro-v2.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui, astro:** `tone` is now `variant` on section blocks and Hero.
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+* **astro:** the Cta block and `ctaBlock` schema no longer have `eyebrow`, and Cta defaults to start alignment instead of centre.
+
+### Features
+
+* **astro:** block align and tone props, hero image in the media slot ([eaecfe7](https://github.com/grantcodes/ui/commit/eaecfe7010cc8924b05cdf8c9d38b762f6685d68))
+* **style-dictionary:** todomap Allo at roundness 65, body 500 and headings 800 ([d57c699](https://github.com/grantcodes/ui/commit/d57c6995e08e0cad51ee14e90e57e997d67eb982))
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **ui, astro:** rename the section and hero `tone` option to `variant` ([9c21d11](https://github.com/grantcodes/ui/commit/9c21d11fa638f40749677407ae57094023397c68))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+* **ui:** divider, crop and shape signature components ([cd4fef3](https://github.com/grantcodes/ui/commit/cd4fef389090697b105fbf9d1197943be3e62930))
+
+
+### Bug Fixes
+
+* **astro:** hero block passes media and background children through ([831b9b0](https://github.com/grantcodes/ui/commit/831b9b01bd6998242fc39007ce1d8188f4626940))
+* **ui:** page chrome shares content edges and nothing scrolls sideways on phones ([cc7dedd](https://github.com/grantcodes/ui/commit/cc7dedd240b7c061dcfb535000d4075ef26b79e9))
+
 ## [1.13.0](https://github.com/grantcodes/ui/compare/astro-v1.12.0...astro-v1.13.0) (2026-12-11)
 
 

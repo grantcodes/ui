@@ -1,5 +1,35 @@
 # Changelog
 
+## [5.0.0](https://github.com/grantcodes/ui/compare/ui-v4.14.0...ui-v5.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui, astro:** `tone` is now `variant` on section blocks and Hero.
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+* **ui:** section headings are start-aligned by default (set `align="center"` for the previous look), and the Cta `eyebrow` property is removed.
+
+### Features
+
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **ui, astro:** rename the section and hero `tone` option to `variant` ([9c21d11](https://github.com/grantcodes/ui/commit/9c21d11fa638f40749677407ae57094023397c68))
+* **ui, style-dictionary:** bold button labels in todomap ([d62924a](https://github.com/grantcodes/ui/commit/d62924a0a7d9102b5f809a9bdb41907a9eb237b8))
+* **ui, style-dictionary:** grant.codes topography background and shared signature shapes ([4cbab4a](https://github.com/grantcodes/ui/commit/4cbab4a1ebeb92bf820d7ff17f5f3945dce496a3))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+* **ui:** divider, crop and shape signature components ([cd4fef3](https://github.com/grantcodes/ui/commit/cd4fef389090697b105fbf9d1197943be3e62930))
+* **ui:** hero tone and media slot ([a0a837c](https://github.com/grantcodes/ui/commit/a0a837c2c7174ef6e4c1254fa359ffff9cf9a2ea))
+* **ui:** shared section layout with align and tone for content blocks ([f241b0f](https://github.com/grantcodes/ui/commit/f241b0f9ad4c3fc4631160ef8c6055b841b9d5cb))
+
+
+### Bug Fixes
+
+* **ui:** cards rest on a border alone and keep small header headings ([16f0ebd](https://github.com/grantcodes/ui/commit/16f0ebdc990be3f85269af8a5f490c6a64001d1d))
+* **ui:** divider brings its own vertical spacing ([01e7035](https://github.com/grantcodes/ui/commit/01e70358a40e977f6a460c50e93f6d6903e223b1))
+* **ui:** page chrome shares content edges and nothing scrolls sideways on phones ([cc7dedd](https://github.com/grantcodes/ui/commit/cc7dedd240b7c061dcfb535000d4075ef26b79e9))
+* **ui:** primary buttons invert on brand-tone heroes and sections ([33951e1](https://github.com/grantcodes/ui/commit/33951e153dc31a814762888729ee97c11355e5fb))
+* **ui:** sentence-case countdown labels and quieter footer column headings ([aeec261](https://github.com/grantcodes/ui/commit/aeec26120009119d3a9949418f536ab8d5797074))
+* **ui:** testimonials list layout collapsing to zero width ([b0f1c58](https://github.com/grantcodes/ui/commit/b0f1c5832302b1d675ee5d8d84f39425880046a5))
+
 ## [4.14.0](https://github.com/grantcodes/ui/compare/ui-v4.13.0...ui-v4.14.0) (2026-12-11)
 
 
