@@ -8,7 +8,7 @@ Write the plan before markup, one line per section:
 
 ```text
 Theme: todomap. Mode: Persuade. Main action: Start a list.
-Bold move: real screenshot in the hero. Signatures: contour lines behind hero, one route divider.
+Bold move: real screenshot in the hero. Signatures: topography behind the hero, one divider.
 1 hero      — what it is + for whom; screenshot in slot; tone brand; left
 2 media-text — the core workflow, shown; tone page
 3 feature-list — 3 secondary capabilities, no icons; tone page

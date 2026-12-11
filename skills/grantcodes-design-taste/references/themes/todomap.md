@@ -4,13 +4,13 @@ A playful app for making lists of places you want to visit. Playful on the outsi
 
 ## Look
 
-- **Colour roles.** Pink-red (primary) for actions, pins, and the route signature; the cool secondary for quiet tints and map contours. The brand band is the bright pink with white text: below AA for body text by choice, so keep text on it short and in the theme's medium body weight.
+- **Colour roles.** Pink-red (primary) for actions, pins, and the squiggle divider; the cool secondary for quiet tints and map contours. The brand band is the bright pink with white text: below AA for body text by choice, so keep text on it short and in the theme's medium body weight.
 - **Type.** Allo throughout, cut at roundness 65: rounded and friendly but still crisp. Medium (500) for body text and extra-bold (800) for headings, so text holds up on the pink band. Keep headings short.
 - **Shape.** Pill radii come from the theme. Use pills for buttons, badges, and chips; cards and panels keep their own radius so not everything becomes a capsule.
 
 ## Signatures
 
-Dotted route divider ending in a pin dot, faint map contour lines behind the hero, pin-cropped photographs of places. Rules in [signatures](../signatures.md).
+Squiggle divider in the primary pink, topography drawn as faint outlined contours (like a map) behind the hero, blob-cropped photographs of places. Rules in [signatures](../signatures.md).
 
 ## Voice
 
@@ -21,11 +21,11 @@ First person plural is fine for the app ("we"), talking to "you". Playful verbs 
 
 ## Recipes
 
-**App landing (Persuade).** Hero with a real screenshot of a list on the map, contour lines behind → MediaText for adding places → MediaText (reversed) for sharing a list → one testimonial if real → Cta "Start a list".
+**App landing (Persuade).** Hero with a real screenshot of a list on the map, topography contours behind → MediaText for adding places → MediaText (reversed) for sharing a list → one testimonial if real → Cta "Start a list".
 
 **App screens (Operate).** No signatures. MapEmbed with MapMarker pins, List for places, FormField for adding a place, Toast on save. Personality only in empty states and microcopy.
 
 ## Avoid
 
-- Emoji as icons or pins; use real icons and the pin crop.
+- Emoji as icons or pins; use real icons.
 - Every element as a pill; decorative maps that are not the user's data inside the app.

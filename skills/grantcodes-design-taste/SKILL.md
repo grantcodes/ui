@@ -10,7 +10,7 @@ Every Grantcodes project shares one designer's taste: Grant's. The base is the s
 ## The base personality
 
 - **Friendly.** A person is talking: first person, warm, direct. Personal sites open with a hello and a face.
-- **Fun.** One playful signature per page (a squiggle, a blob, a pin), never a theme park. Fun is in the details and the words, not in effects.
+- **Fun.** One playful signature per page (a squiggle, a blob crop, the topography), never a theme park. Fun is in the details and the words, not in effects.
 - **Accessible.** Contrast, focus, keyboard, reduced motion, and plain language are not negotiable, and decoration never carries meaning.
 - **Sustainable.** Static by default, light pages, compressed images, no autoplay video, no WebGL or scroll effects, JavaScript only where interaction needs it.
 - **Real.** Real photos, real projects, real facts. A grey placeholder or invented number is worse than nothing.
@@ -28,7 +28,7 @@ Every Grantcodes project shares one designer's taste: Grant's. The base is the s
 ## Principles
 
 - **Content decides structure.** A section exists because the visitor needs it there. Parallel items get a grid; a sequence gets numbers; a single idea gets a single block.
-- **One bold move per page,** and on Persuade and Experience pages it is usually the theme's signature (the hero blob, the squiggle under a statement). Everything else stays quiet.
+- **One bold move per page,** and on Persuade and Experience pages it is usually the theme's signature (the hero topography, the squiggle under a statement). Everything else stays quiet.
 - **Rhythm, not repetition.** Vary surface tone, alignment, and density between neighbouring sections.
 - **Equal edges.** Every section's content starts on the same left edge unless a break is deliberate.
 - **Left-aligned by default.** Centre only a short single statement.

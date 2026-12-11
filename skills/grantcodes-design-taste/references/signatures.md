@@ -1,12 +1,12 @@
 # Signatures
 
-Signatures are the small, recognisable shapes that make a page feel like it was made by a person and belongs to its theme. Every theme fills the same three slots with its own shape; the rules for using them are shared.
+Signatures are the small, recognisable shapes that make a page feel like it was made by a person. They come from grant.codes: a wavy squiggle, a blob crop and the topography background. Every theme uses the same shapes in its own colours; the rules for using them are shared.
 
 | Slot | grantcodes | grantina | todomap | wireframe |
 | --- | --- | --- | --- | --- |
-| Divider | wavy squiggle | hairline with a small centred diamond | dotted route ending in a pin dot | plain 1px rule |
-| Background shape | soft blobs behind the hero | none: space is the luxury | faint map contour lines | none |
-| Photo crop | blob | arch (rounded top) | pin (teardrop) | none: `--g-border-radius-md` |
+| Divider | wavy squiggle | hairline with a small centred diamond | wavy squiggle | plain 1px rule |
+| Background shape | topography, filled teal tints | topography, filled blue tints | topography as outlined contours | none |
+| Photo crop | blob | blob | blob | blob |
 
 ## Usage rules
 

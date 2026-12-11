@@ -11,7 +11,7 @@ Grant's own brand: a frontend engineer from Scotland, living in Barcelona, who l
 
 ## Signatures
 
-Wavy squiggle divider, soft teal blobs behind the hero, blob-cropped portrait. Rules in [signatures](../signatures.md).
+Wavy squiggle divider, the grant.codes topography (nested teal tints) behind the hero, blob-cropped portrait. Rules in [signatures](../signatures.md).
 
 ## Voice
 

@@ -12,7 +12,7 @@ Elegant and editorial. The same person and values as grantcodes, dressed for an 
 
 ## Signatures
 
-Hairline divider with a small centred diamond, no background shapes, arch-cropped photographs. Rules in [signatures](../signatures.md).
+Hairline divider with a small centred diamond, topography in soft blue tints behind the hero, blob-cropped photographs. Rules in [signatures](../signatures.md).
 
 ## Voice
 
@@ -20,7 +20,7 @@ First person, calm, and considered. Full sentences, fewer exclamation marks (non
 
 ## Recipes
 
-**Editorial page (Read/Experience).** Type-led hero: a large left-aligned serif statement, no image, or an arched portrait beside it → Text in prose width → full-width photograph → MediaText with an arched image → closing text link rather than a button band.
+**Editorial page (Read/Experience).** Type-led hero: a large left-aligned serif statement, no image, or a blob-cropped portrait beside it → Text in prose width → full-width photograph → MediaText with a photograph → closing text link rather than a button band.
 
 ## Avoid
 

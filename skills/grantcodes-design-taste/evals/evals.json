@@ -74,10 +74,10 @@
       "id": 6,
       "name": "theme-variation",
       "prompt": "I want the same about page on three sites: grant.codes (grantcodes theme), my editorial site (grantina theme), and the TodoMap marketing site (todomap theme). How should each version differ while staying recognisably mine?",
-      "expected_output": "Shared base rules (friendly first person, accessible, sustainable, real photos, one bold move, structure rules) plus per-theme differences: grantcodes squiggle, blobs, blob portrait, and chatty voice; grantina serif-led editorial layout, hairline-diamond divider, arched photo, calmer voice, no script until a semantic token exists, and no cream-and-terracotta look; todomap Allo, route divider, contour lines, pin crop, and playful place-themed copy.",
+      "expected_output": "Shared base rules (friendly first person, accessible, sustainable, real photos, one bold move, structure rules) plus per-theme differences: grantcodes squiggle, blobs, blob portrait, and chatty voice; grantina serif-led editorial layout, hairline-diamond divider, blue topography, calmer voice, no script until a semantic token exists, and no cream-and-terracotta look; todomap Allo, squiggle divider, outlined topography contours, and playful place-themed copy.",
       "assertions": [
         "States the shared base rules that stay the same across all three",
-        "Fills the same three signature slots (divider, background shape, photo crop) differently per theme",
+        "Uses the same signature components in every theme and lets the theme set colour and detail",
         "Tunes the voice per theme while keeping first person and plain words",
         "Notes grantina has no semantic script token and does not reach for --g-ref-* to use Pinyon Script",
         "Keeps signatures off Operate screens and within the per-page limits"
