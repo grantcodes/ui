@@ -1,9 +1,8 @@
 import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
+import '../components/blob/blob.js';
 import '../components/button/button.js';
-import '../components/crop/crop.js';
-import '../components/divider/divider.js';
 import '../components/hero/hero.js';
 import '../components/shape/shape.js';
 import '../components/media-text/media-text.js';
@@ -72,12 +71,12 @@ export const Default = {
 			subtitle="Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software."
 			button="See our work"
 			href="/work"
-			tone="plain"
+			variant="plain"
 		>
 			<grantcodes-shape slot="background"></grantcodes-shape>
-			<grantcodes-crop slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
+			<grantcodes-blob slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=53" alt="Leo Hartmann, one of Studio North's founders" width="640" height="640" />
-			</grantcodes-crop>
+			</grantcodes-blob>
 		</grantcodes-hero>
 
 		<grantcodes-feature-list
@@ -124,7 +123,7 @@ export const Default = {
 			cta=${JSON.stringify({ label: 'Engagement options', href: '/services' })}
 		></grantcodes-media-text>
 
-		<grantcodes-divider></grantcodes-divider>
+		<hr />
 
 		<grantcodes-testimonials
 			title="From our clients"

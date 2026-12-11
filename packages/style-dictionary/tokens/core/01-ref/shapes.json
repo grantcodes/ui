@@ -28,14 +28,6 @@
         "stroke-width": {
           "value": "0"
         }
-      },
-      "crop": {
-        "radius": {
-          "value": "63% 37% 54% 46% / 55% 48% 52% 45%"
-        },
-        "aspect-ratio": {
-          "value": "1"
-        }
       }
     }
   }

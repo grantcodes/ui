@@ -127,6 +127,20 @@ export const DescriptionList = {
   </dl>`,
 };
 
+/**
+ * `<hr>` takes the theme's signature divider: a squiggle in grantcodes and todomap, a rule with a diamond in
+ * grantina and a plain line in wireframe.
+ */
+export const Divider = {
+  render: () => html`<p>Hi! I'm Grant. I make fun, accessible, sustainable websites.</p>
+    <hr />
+    <p>Here's what I've been working on lately.</p>`,
+  play: async ({ canvasElement }: any) => {
+    const hr = canvasElement.querySelector('hr');
+    await expect(getComputedStyle(hr).maskImage).not.toBe('none');
+  },
+};
+
 export const DetailsSummary = {
   args: {
     exclusive: false,

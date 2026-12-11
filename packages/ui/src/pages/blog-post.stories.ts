@@ -4,7 +4,6 @@ import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
 import '../components/breadcrumb/breadcrumb.js';
 import '../components/container/container.js';
-import '../components/divider/divider.js';
 import '../components/badge/badge.js';
 import '../components/person/person.js';
 import '../components/card/card.js';
@@ -147,7 +146,7 @@ export const Default = {
       </div>
     </grantcodes-container>
 
-    <grantcodes-divider></grantcodes-divider>
+    <hr />
 
     <!-- Featured image -->
     <grantcodes-container>

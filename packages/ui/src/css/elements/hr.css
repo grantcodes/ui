@@ -1,11 +1,11 @@
-/* The host is the divider: a block filled with the divider colour and cut to the theme's shape by a mask. */
-:host {
+/* The theme's signature divider: the rule is filled with the divider colour and cut to its shape by a mask. */
+:where(hr) {
   display: block;
   inline-size: var(--g-divider-width);
   max-inline-size: 100%;
   block-size: var(--g-divider-height);
-  margin-inline: auto;
-  margin-block: var(--g-spacing-xl);
+  margin: var(--g-spacing-xl) auto;
+  border: 0;
   background-color: var(--g-divider-color);
   mask: var(--g-divider-mask) center / var(--g-divider-mask-size) var(--g-divider-mask-repeat);
 }

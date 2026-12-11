@@ -3,6 +3,7 @@ export { AppBar } from './components/app-bar/app-bar.react.js';
 export { NavLink } from './components/app-bar/nav-link.react.js';
 export { Avatar } from './components/avatar/avatar.react.js';
 export { Badge } from './components/badge/badge.react.js';
+export { Blob } from './components/blob/blob.react.js';
 export {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,10 +21,8 @@ export { ChatTool } from './components/chat-tool/chat-tool.react.js';
 export { CodePreview } from './components/code-preview/code-preview.react.js';
 export { Container } from './components/container/container.react.js';
 export { Countdown } from './components/countdown/countdown.react.js';
-export { Crop } from './components/crop/crop.react.js';
 export { Cta } from './components/cta/cta.react.js';
 export { Dialog } from './components/dialog/dialog.react.js';
-export { Divider } from './components/divider/divider.react.js';
 export {
   Dropdown,
   DropdownItem,

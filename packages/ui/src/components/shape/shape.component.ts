@@ -1,25 +1,73 @@
-import { html, LitElement } from 'lit';
+import { html, LitElement, svg } from 'lit';
+import { type TopographyCorner, topographyPaths } from '../../lib/topography.js';
 import shapeStyles from './shape.css' with { type: 'css' };
 
 /**
- * Decorative topography behind content: six nested contour rings anchored top-right, filled or outlined
- * per theme. It fills its nearest positioned ancestor behind the content, so place it inside an element
- * with `position: relative` and `isolation: isolate`, or in Hero's `background` slot.
+ * Decorative topography behind content: nested contour rings radiating from a corner, filled or outlined
+ * per theme, and different on every page load unless `seed` is set. It fills its nearest positioned
+ * ancestor behind the content, so place it inside an element with `position: relative` and
+ * `isolation: isolate`, or in Hero's `background` slot.
  */
 export class GrantCodesShape extends LitElement {
+  declare animated: boolean;
+  declare corner: TopographyCorner;
+  declare seed: number | undefined;
+  declare _seed: number | undefined;
+
   static styles = [shapeStyles];
 
+  static properties = {
+    /**
+     * Corner the rings radiate from.
+     * @type {'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'}
+     */
+    corner: { type: String, reflect: true },
+    /**
+     * Fixed seed for the same rings on every load, for example in screenshots or server-rendered pages.
+     * Without it the rings are generated in the browser and change on each load.
+     * @type {number}
+     */
+    seed: { type: Number },
+    /**
+     * Slowly stretches each ring out of step with its neighbours, so the contours drift. Off under
+     * reduced motion.
+     * @type {boolean}
+     */
+    animated: { type: Boolean, reflect: true },
+    _seed: { state: true },
+  };
+
+  constructor() {
+    super();
+    this.corner = 'top-right';
+    this.animated = false;
+  }
+
+  // A random seed on the server would not match the browser's, so unseeded rings start empty and are
+  // drawn after hydration.
+  firstUpdated() {
+    if (this.seed === undefined) this._seed = Math.floor(Math.random() * 2 ** 32);
+  }
+
   render() {
-    // Rings traced from the grant.codes topography, outermost first so inner rings stack on top.
-    return html`
-			<svg viewBox="-20 0 1220 1220" aria-hidden="true" focusable="false">
-				<path d="M2410 0C2527 103 2673 260 2732 410C2790 560 2823 778 2759 900C2694 1022 2489 1095 2344 1144C2199 1193 2028 1186 1891 1197C1754 1208 1643 1206 1524 1209C1405 1211 1290 1212 1179 1210C1068 1208 957 1225 857 1197C756 1168 636 1124 576 1038C516 953 516 785 495 681C473 578 504 488 445 419C386 349 217 337 141 264C65 191 -17 71 -10 -21C-2 -114 105 -222 186 -291C266 -360 426 -359 473 -437C521 -514 466 -618 472 -754C477 -891 443 -1142 505 -1254C567 -1366 725 -1436 845 -1425C964 -1414 1125 -1298 1221 -1189C1317 -1080 1381 -896 1421 -770C1461 -644 1444 -510 1461 -434C1477 -357 1487 -339 1521 -310C1554 -280 1578 -274 1663 -256C1748 -239 1907 -250 2032 -207C2156 -165 2293 -103 2410 0Z" />
-				<path d="M2202 0C2294 85 2387 208 2431 330C2476 452 2510 623 2470 733C2430 843 2298 933 2191 991C2084 1050 1942 1065 1826 1085C1711 1105 1602 1106 1498 1111C1393 1116 1298 1120 1200 1117C1102 1114 997 1124 907 1095C816 1065 713 1018 657 940C601 863 587 725 569 631C550 537 579 445 548 377C516 308 426 282 382 219C337 157 280 73 281 0C283 -73 340 -157 389 -217C438 -277 542 -295 576 -360C610 -425 582 -504 591 -609C600 -714 579 -898 629 -989C679 -1080 795 -1153 890 -1155C986 -1158 1118 -1081 1200 -1002C1282 -923 1350 -791 1383 -681C1415 -571 1395 -422 1397 -342C1400 -261 1375 -223 1399 -199C1423 -175 1461 -200 1542 -197C1622 -195 1771 -215 1881 -183C1991 -150 2111 -85 2202 0Z" />
-				<path d="M1973 0C2038 65 2094 155 2126 248C2158 341 2187 466 2166 558C2145 650 2072 739 2001 801C1929 862 1825 898 1736 928C1646 958 1552 968 1463 980C1373 992 1287 998 1200 998C1113 997 1018 1005 938 978C858 950 771 900 720 832C668 764 648 652 631 569C613 487 630 403 616 337C601 272 563 232 544 176C525 120 500 58 504 0C508 -58 539 -119 568 -169C597 -220 655 -247 678 -302C700 -356 690 -420 705 -495C719 -571 720 -692 764 -755C807 -818 893 -871 966 -874C1039 -876 1137 -829 1200 -773C1263 -717 1319 -623 1344 -538C1370 -453 1353 -331 1353 -264C1352 -198 1322 -159 1341 -141C1359 -122 1398 -152 1464 -153C1531 -153 1653 -170 1738 -144C1823 -119 1908 -65 1973 0Z" />
-				<path d="M1742 0C1783 46 1815 106 1837 171C1859 235 1881 319 1873 388C1865 458 1831 533 1789 589C1746 645 1681 689 1618 724C1555 759 1483 780 1414 797C1344 815 1272 826 1200 829C1128 832 1048 838 981 816C915 793 843 750 798 696C753 641 729 556 711 489C694 421 700 350 694 292C688 234 678 189 675 141C671 92 665 45 672 0C679 -45 697 -90 715 -130C733 -170 764 -200 781 -242C799 -283 803 -330 821 -379C840 -428 855 -498 891 -536C927 -574 986 -604 1038 -605C1089 -606 1156 -578 1200 -542C1244 -505 1284 -445 1304 -388C1324 -332 1316 -250 1318 -204C1320 -158 1300 -129 1314 -114C1329 -100 1358 -120 1404 -118C1450 -116 1532 -124 1588 -104C1645 -84 1700 -46 1742 0Z" />
-				<path d="M1534 0C1557 28 1574 64 1587 104C1600 143 1614 192 1612 238C1610 283 1598 335 1576 376C1554 418 1519 457 1481 487C1444 518 1397 542 1350 560C1303 578 1251 591 1200 595C1149 600 1091 604 1042 589C993 574 942 544 907 507C872 470 849 414 833 367C817 320 816 268 813 224C809 180 810 141 811 104C813 67 816 33 823 0C830 -33 841 -64 854 -93C866 -122 883 -147 898 -174C912 -202 923 -231 941 -259C959 -286 977 -321 1004 -339C1031 -358 1068 -372 1101 -371C1133 -370 1172 -354 1200 -334C1228 -314 1253 -280 1267 -249C1281 -219 1281 -175 1286 -149C1291 -123 1284 -105 1294 -94C1305 -84 1323 -91 1349 -86C1375 -81 1419 -81 1449 -67C1480 -53 1511 -28 1534 0Z" />
-				<path d="M1360 0C1369 14 1376 30 1382 49C1387 67 1392 89 1392 111C1392 133 1388 158 1380 180C1371 201 1357 224 1339 241C1322 259 1300 275 1277 286C1253 298 1227 306 1200 310C1173 314 1143 315 1117 308C1092 301 1064 287 1045 269C1025 251 1010 225 999 201C989 177 985 150 982 126C979 102 980 80 981 59C982 38 986 18 990 0C994 -18 1001 -35 1008 -51C1015 -67 1024 -82 1034 -96C1043 -110 1053 -124 1064 -136C1076 -147 1089 -160 1104 -167C1119 -173 1137 -177 1153 -176C1169 -175 1186 -168 1200 -160C1214 -152 1225 -139 1234 -126C1242 -114 1246 -98 1250 -87C1255 -77 1256 -68 1262 -62C1268 -56 1277 -55 1287 -50C1298 -46 1314 -42 1326 -34C1339 -25 1351 -14 1360 0Z" />
-			</svg>
-		`;
+    const seed = this.seed ?? this._seed;
+    if (seed === undefined) return html``;
+    const { paths, transform } = topographyPaths(seed);
+    const [y, x] = this.corner.split('-');
+    // One SVG per ring, cropped to the ring, so each animates as its own small compositor layer.
+    return paths.map(
+      ({ fill, line, extent }) => html`
+				<svg
+					viewBox="${x === 'right' ? 100 - extent : 0} ${y === 'bottom' ? 100 - extent : 0} ${extent} ${extent}"
+					style="--_extent: ${extent / 100}"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<g transform=${transform(this.corner)}>
+						${svg`<path class="ring__fill" d=${fill}></path><path class="ring__line" d=${line}></path>`}
+					</g>
+				</svg>
+			`,
+    );
   }
 }

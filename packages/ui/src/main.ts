@@ -1,5 +1,6 @@
 export * from './components/accordion/index.js';
 export * from './components/avatar/index.js';
+export * from './components/blob/index.js';
 export * from './components/button/index.js';
 export * from './components/button-group/index.js';
 export * from './components/card/index.js';
@@ -13,10 +14,8 @@ export * from './components/chat-tool/index.js';
 export * from './components/code-preview/index.js';
 export * from './components/container/index.js';
 export * from './components/countdown/index.js';
-export * from './components/crop/index.js';
 export * from './components/cta/index.js';
 export * from './components/dialog/index.js';
-export * from './components/divider/index.js';
 export * from './components/dropzone/index.js';
 export * from './components/feature-list/index.js';
 export * from './components/form-field/index.js';

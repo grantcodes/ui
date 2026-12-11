@@ -2,7 +2,6 @@ import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
-import '../components/divider/divider.js';
 import '../components/hero/hero.js';
 import '../components/shape/shape.js';
 import '../components/logo-cloud/logo-cloud.js';
@@ -140,7 +139,7 @@ export const Default = {
       ])}
 		></grantcodes-logo-cloud>
 
-		<grantcodes-divider></grantcodes-divider>
+		<hr />
 
 		<grantcodes-feature-list
 			title="Everything your team needs"

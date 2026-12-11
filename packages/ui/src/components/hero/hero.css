@@ -78,7 +78,7 @@
   block-size: auto;
 }
 
-/* Plain media gets the default radius; grantcodes-crop brings its own shape. */
+/* Plain media gets the default radius; grantcodes-blob brings its own shape. */
 ::slotted(:is(img, video, picture)[slot="media"]) {
   border-radius: var(--g-border-radius-md);
 }

@@ -21,6 +21,7 @@ declare namespace astroHTML.JSX {
     active?: boolean;
     align?: string | 'start' | 'center';
     alt?: string;
+    animated?: boolean;
     "aria-current"?: unknown;
     "aria-expanded"?: unknown;
     "aria-haspopup"?: unknown;
@@ -46,6 +47,7 @@ declare namespace astroHTML.JSX {
     controlsElement?: unknown;
     "cooperative-gestures"?: boolean;
     cooperativeGestures?: boolean;
+    corner?: unknown;
     cta?: string;
     current?: boolean;
     "days-label"?: string;
@@ -114,6 +116,7 @@ declare namespace astroHTML.JSX {
     "secondary-action"?: string;
     secondaryAction?: string;
     "seconds-label"?: string;
+    seed?: unknown;
     segments?: unknown[];
     selected?: string;
     separator?: string;
@@ -138,7 +141,7 @@ declare namespace astroHTML.JSX {
     transparent?: boolean;
     type?: string;
     value?: string;
-    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | string;
+    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain';
     width?: number;
     zoom?: number;
   }
@@ -206,6 +209,18 @@ declare module "@grantcodes/ui/components/badge/index.js" {
   export function GrantCodesBadge(props: BadgeProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesBadge };
+}
+
+declare module "@grantcodes/ui/components/blob/index.js" {
+
+  export interface BlobProps {
+    animated?: boolean;
+    seed?: unknown;
+  }
+
+  export function GrantCodesBlob(props: BlobProps & import("astro").AstroBuiltinAttributes): any;
+
+  export { GrantCodesBlob };
 }
 
 declare module "@grantcodes/ui/components/breadcrumb/index.js" {
@@ -410,17 +425,6 @@ declare module "@grantcodes/ui/components/countdown/index.js" {
   export { GrantCodesCountdown };
 }
 
-declare module "@grantcodes/ui/components/crop/index.js" {
-
-  export interface CropProps {
-    [key: string]: unknown;
-  }
-
-  export function GrantCodesCrop(props: CropProps & import("astro").AstroBuiltinAttributes): any;
-
-  export { GrantCodesCrop };
-}
-
 declare module "@grantcodes/ui/components/cta/index.js" {
 
   export interface CtaProps {
@@ -450,17 +454,6 @@ declare module "@grantcodes/ui/components/dialog/index.js" {
   export function GrantCodesDialog(props: DialogProps & import("astro").AstroBuiltinAttributes): any;
 
   export { GrantCodesDialog };
-}
-
-declare module "@grantcodes/ui/components/divider/index.js" {
-
-  export interface DividerProps {
-    [key: string]: unknown;
-  }
-
-  export function GrantCodesDivider(props: DividerProps & import("astro").AstroBuiltinAttributes): any;
-
-  export { GrantCodesDivider };
 }
 
 declare module "@grantcodes/ui/components/dropdown/index.js" {
@@ -834,7 +827,9 @@ declare module "@grantcodes/ui/components/pricing/index.js" {
 declare module "@grantcodes/ui/components/shape/index.js" {
 
   export interface ShapeProps {
-    [key: string]: unknown;
+    animated?: boolean;
+    corner?: unknown;
+    seed?: unknown;
   }
 
   export function GrantCodesShape(props: ShapeProps & import("astro").AstroBuiltinAttributes): any;
