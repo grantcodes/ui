@@ -39,6 +39,34 @@ describe('Button Component', () => {
     );
   });
 
+  it('forwards target and rel to the link', async () => {
+    element = await fixture('grantcodes-button', { href: '/post', target: 'frame', rel: 'external' });
+    const link = element.shadowRoot.querySelector('a');
+    assert.strictEqual(link.getAttribute('target'), 'frame');
+    assert.strictEqual(link.getAttribute('rel'), 'external');
+
+    element.target = '';
+    element.rel = '';
+    await element.updateComplete;
+    assert.strictEqual(link.hasAttribute('target'), false);
+    assert.strictEqual(link.hasAttribute('rel'), false);
+  });
+
+  it('defaults rel to noopener noreferrer for a new-tab link', async () => {
+    element = await fixture('grantcodes-button', { href: '/post', target: '_blank' });
+    assert.strictEqual(
+      element.shadowRoot.querySelector('a').getAttribute('rel'),
+      'noopener noreferrer',
+    );
+  });
+
+  it('does not forward target or rel to the button', async () => {
+    element = await fixture('grantcodes-button', { target: '_blank', rel: 'external' });
+    const button = element.shadowRoot.querySelector('button');
+    assert.strictEqual(button.hasAttribute('target'), false);
+    assert.strictEqual(button.hasAttribute('rel'), false);
+  });
+
   it('is not round by default and reflects round to the host attribute', async () => {
     element = await fixture('grantcodes-button');
     assert.strictEqual(element.round, false);

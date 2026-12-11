@@ -1290,6 +1290,17 @@
             },
             {
               "kind": "field",
+              "name": "rel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link mode only; defaults to `noopener noreferrer` when `target=\"_blank\"`.",
+              "default": "''",
+              "attribute": "rel"
+            },
+            {
+              "kind": "field",
               "name": "round",
               "privacy": "public",
               "type": {
@@ -1319,6 +1330,17 @@
               "default": "'md'",
               "attribute": "size",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link mode only.",
+              "default": "''",
+              "attribute": "target"
             },
             {
               "kind": "field",
@@ -1430,6 +1452,15 @@
               "fieldName": "name"
             },
             {
+              "name": "rel",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link mode only; defaults to `noopener noreferrer` when `target=\"_blank\"`.",
+              "default": "''",
+              "fieldName": "rel"
+            },
+            {
               "name": "round",
               "type": {
                 "text": "boolean"
@@ -1445,6 +1476,15 @@
               },
               "default": "'md'",
               "fieldName": "size"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "description": "Link mode only.",
+              "default": "''",
+              "fieldName": "target"
             },
             {
               "name": "type",
