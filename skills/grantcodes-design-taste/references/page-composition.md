@@ -9,11 +9,11 @@ Write the plan before markup, one line per section:
 ```text
 Theme: todomap. Mode: Persuade. Main action: Start a list.
 Bold move: real screenshot in the hero. Signatures: topography behind the hero, one divider.
-1 hero      — what it is + for whom; screenshot in slot; tone brand; left
-2 media-text — the core workflow, shown; tone page
-3 feature-list — 3 secondary capabilities, no icons; tone page
-4 testimonials — 1 quote with name and role (list layout); tone raised
-5 pricing   — 2 tiers, one highlighted; tone page
+1 hero      — what it is + for whom; screenshot in slot; variant brand; left
+2 media-text — the core workflow, shown; variant page
+3 feature-list — 3 secondary capabilities, no icons; variant page
+4 testimonials — 1 quote with name and role (list layout); variant raised
+5 pricing   — 2 tiers, one highlighted; variant page
 6 cta       — same action wording as hero; left
 ```
 
@@ -28,13 +28,13 @@ Then check: does each section answer a question the visitor has at that point? D
 
 ## Surface tones
 
-Section blocks take these as `tone="page|raised|brand"` (Hero: `brand|plain`). Custom sections use the same semantic tokens. At most two tone changes per screen.
+Section blocks take these as `variant="page|raised|brand"` (Hero: `brand|plain`). Custom sections use the same semantic tokens. At most two tone changes per screen.
 
 | Tone | Background / text | Use for |
 | --- | --- | --- |
 | page | `--g-color-background-subtle` / `--g-color-content-default` | most sections; the page background |
 | raised | `--g-color-background-default` | a quiet band that separates proof or pricing from what surrounds it |
-| strong | `--g-color-background-strong` | rare, high-contrast band in custom sections (no block tone) |
+| strong | `--g-color-background-strong` | rare, high-contrast band in custom sections (no block variant) |
 | brand | `--g-color-background-primary-knockout` / `--g-color-content-primary-knockout` | the one bold band: hero or a closing call to action |
 
 Defaults: Hero and Newsletter are brand; every other section block is page. Never put two brand-tone sections next to each other, and use at most two per page. A Newsletter directly before a brand footer or after a brand Hero reads as one block: give one of them another tone.

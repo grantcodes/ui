@@ -20,7 +20,7 @@ Every Grantcodes project shares one designer's taste: Grant's. The base is the s
 1. **Identify the theme** and read its layer: [grantcodes](references/themes/grantcodes.md), [grantina](references/themes/grantina.md), [todomap](references/themes/todomap.md), or [wireframe](references/themes/wireframe.md). The theme layer overrides base defaults where they differ; it never overrides the accessibility floor.
 2. **Name the surface and its mode:** Persuade, Operate, Read, or Experience ([modes](references/modes.md)). The mode sets density and how loud the page may be.
 3. **Collect real material and write the copy first** in the theme's voice ([copy](references/copy.md)). Never invent figures, testimonials, customers, or logos; leave the section out instead.
-4. **Plan the page as a list of sections** with a recipe from [page composition](references/page-composition.md): each section's idea, block, tone, and density, the one bold move, and where the theme's [signatures](references/signatures.md) go.
+4. **Plan the page as a list of sections** with a recipe from [page composition](references/page-composition.md): each section's idea, block, variant, and density, the one bold move, and where the theme's [signatures](references/signatures.md) go.
 5. **Review the plan against [tells](references/tells.md)** and cut anything that is there only because templates have it.
 6. **Build** with blocks and components ([blocks](references/blocks.md), [typography](references/typography.md)), semantic `--g-*` tokens only.
 7. **Verify by looking** at 1440, 768, and 390 px, plus keyboard and reduced motion ([verify](references/verify.md)).

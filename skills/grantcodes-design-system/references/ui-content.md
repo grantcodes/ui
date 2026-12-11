@@ -12,11 +12,11 @@ Import `@grantcodes/ui/components/hero/hero.js`; React: Hero.
 <grantcodes-hero title="Build together" subtitle="Tools for local teams" button="Explore" href="/projects" size="md" center></grantcodes-hero>
 ```
 
-Properties title/subtitle/button/href, size sm/md/lg (md), center false, tone brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text; the `background` slot holds decorative shapes such as grantcodes-shape behind everything. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+Properties title/subtitle/button/href, size sm/md/lg (md), center false, variant brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text; the `background` slot holds decorative shapes such as grantcodes-shape behind everything. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
 
 ## Section blocks
 
-Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaText share one section layout: the same container edges, `--g-spacing-3xl` vertical padding, an h2 at `--g-typography-h3-font` and a `--g-typography-body-lg-font` lead. `align="start|center"` (default start; MediaText has none) places the header; `tone="page|raised|brand"` sets the surface (page is transparent, raised `--g-color-background-default`, brand `--g-color-background-primary-knockout` with knockout text; Newsletter defaults to brand). Primary buttons invert to `--g-color-content-primary-knockout` on a brand section or brand Hero; cards inside keep their own colours.
+Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaText share one section layout: the same container edges, `--g-spacing-3xl` vertical padding, an h2 at `--g-typography-h3-font` and a `--g-typography-body-lg-font` lead. `align="start|center"` (default start; MediaText has none) places the header; `variant="page|raised|brand"` sets the surface (page is transparent, raised `--g-color-background-default`, brand `--g-color-background-primary-knockout` with knockout text; Newsletter defaults to brand). Primary buttons invert to `--g-color-content-primary-knockout` on a brand section or brand Hero; cards inside keep their own colours.
 
 ## Cta
 
@@ -26,7 +26,7 @@ Import `@grantcodes/ui/components/cta/cta.js`; React: Cta.
 <grantcodes-cta title="Join the project" text="Help your neighbourhood" primary-action='{"label":"Join","href":"/join"}' align="center"></grantcodes-cta>
 ```
 
-Properties title/text, primaryAction/secondaryAction JSON strings (attributes primary-action/secondary-action), align start/center (start), tone. There is no eyebrow. The secondary action follows the section's text colour. Action shape { label, href }. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
+Properties title/text, primaryAction/secondaryAction JSON strings (attributes primary-action/secondary-action), align start/center (start), variant. There is no eyebrow. The secondary action follows the section's text colour. Action shape { label, href }. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
 
 ## FeatureList
 
@@ -86,7 +86,7 @@ Import `@grantcodes/ui/components/newsletter/newsletter.js`; React: Newsletter.
 <grantcodes-newsletter title="Stay informed" action="/subscribe" method="post" button-label="Subscribe" disclaimer="Unsubscribe at any time."></grantcodes-newsletter>
 ```
 
-Properties title/text/action, method get/post (post), placeholder (“Your email address”), buttonLabel (“Subscribe”, attribute button-label), disclaimer. Contains a labelled required native email control named email and native submit button. Supply a real endpoint with server validation/abuse protection; this is not a subscription service. Alternative: FormField composition for custom fields or consent. Defaults to `tone="brand"`. Tokens: `--g-button-color-background`, `--g-button-color-border`, plus section attributes and tokens.
+Properties title/text/action, method get/post (post), placeholder (“Your email address”), buttonLabel (“Subscribe”, attribute button-label), disclaimer. Contains a labelled required native email control named email and native submit button. Supply a real endpoint with server validation/abuse protection; this is not a subscription service. Alternative: FormField composition for custom fields or consent. Defaults to `variant="brand"`. Tokens: `--g-button-color-background`, `--g-button-color-border`, plus section attributes and tokens.
 
 ## MediaText
 
@@ -96,7 +96,7 @@ Import `@grantcodes/ui/components/media-text/media-text.js`; React: MediaText.
 <grantcodes-media-text title="Our space" text="Room to build together" media='{"src":"/space.jpg","alt":"Workshop benches","width":800,"height":600,"loading":"lazy"}'></grantcodes-media-text>
 ```
 
-Properties title/text, media JSON object { src, alt?, kind?: image|video, width?, height?, poster?, loading? }, reverse false, cta JSON { label, href }. Image loading defaults eager. Video has controls and an accessible label from alt, but there is no caption-track prop/slot; use native video composition when captions are needed. Alternative: Hero for the page introduction. `tone` only (no align); media and text stack below a 48rem container. Tokens: `--g-border-radius-md` plus section tokens.
+Properties title/text, media JSON object { src, alt?, kind?: image|video, width?, height?, poster?, loading? }, reverse false, cta JSON { label, href }. Image loading defaults eager. Video has controls and an accessible label from alt, but there is no caption-track prop/slot; use native video composition when captions are needed. Alternative: Hero for the page introduction. `variant` only (no align); media and text stack below a 48rem container. Tokens: `--g-border-radius-md` plus section tokens.
 
 ## Map
 

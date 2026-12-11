@@ -15,7 +15,7 @@ description: Choose, integrate, style, and troubleshoot @grantcodes/style-dictio
 
 For which sections a page needs, their order, spacing rhythm, copy, and avoiding templated layouts, also load the `grantcodes-design-taste` skill; this skill covers only the API.
 
-These references describe UI 2.18.0, style-dictionary 1.11.1, and Astro integration 0.3.0 source contracts. Older published installations may differ. Installed exports, types, and implementation take precedence over these snapshots; do not silently upgrade to make an example work. No monorepo checkout is required.
+These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integration 2.0.0 source contracts. Older published installations may differ. Installed exports, types, and implementation take precedence over these snapshots; do not silently upgrade to make an example work. No monorepo checkout is required.
 
 ## Choose by need
 
@@ -27,7 +27,7 @@ These references describe UI 2.18.0, style-dictionary 1.11.1, and Astro integrat
 | Astro site | `ui()` plus chosen blocks or UI constructors | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
 | Individual / grouped actions | Button / ButtonGroup | Anchors navigate; ButtonGroup is not a toolbar or segmented selector | [Actions](references/ui-actions.md) |
 | Site navigation | AppBar, Sidebar, Breadcrumb, Pagination, Footer | Native nav/anchors for custom routing | [Catalogue](references/catalogue.md) |
-| Theme divider, photo crop, background shape | Divider, Crop, Shape | Decorative only; design rules in `grantcodes-design-taste` | [Signatures](references/ui-signatures.md) |
+| Theme divider, photo crop, background shape | `<hr>`, Blob, Shape | Decorative only; design rules in `grantcodes-design-taste` | [Signatures](references/ui-signatures.md) |
 | Brief explanation | Tooltip | No interactive content; use Popover instead | [Tooltip](references/ui-tooltip.md) |
 | Interactive anchored panel | Popover | Dropdown for action menus; Dialog for modal tasks | [Popover](references/ui-popover.md) |
 | Action menu | Dropdown + DropdownItem | Not a select/combobox or general form panel | [Dropdown](references/ui-dropdown.md) |

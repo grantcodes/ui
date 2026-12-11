@@ -2,7 +2,7 @@
 
 Design guidance per Astro block and its matching UI component. Props and data shapes live in the `grantcodes-design-system` skill; only design-relevant options are named here.
 
-Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter, MediaText) share edges, padding and heading scale, and take `align` (`start` default, `center`) and `tone` (`page` default, `raised`, `brand`). Use those two options to build the rhythm described in [page composition](page-composition.md) rather than wrapping blocks in custom backgrounds.
+Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter, MediaText) share edges, padding and heading scale, and take `align` (`start` default, `center`) and `variant` (`page` default, `raised`, `brand`). Use those two options to build the rhythm described in [page composition](page-composition.md) rather than wrapping blocks in custom backgrounds.
 
 ## Hero
 
@@ -12,7 +12,7 @@ Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsl
 - **Tone:** `brand` (default) is a flat brand surface, the page's one bold band; `plain` sits on the page background for a light, type-led or portrait hero.
 - **Align:** left by default; `center` only for a one-line statement with one action.
 - **Copy:** the title names what it is and for whom; the subtitle adds one concrete fact; the button is a verb plus object.
-- For the grantcodes personal hero, use `tone="plain"`, a `grantcodes-crop` portrait in the `media` slot and `grantcodes-shape` in the `background` slot ([signatures](signatures.md)).
+- For the grantcodes personal hero, use `variant="plain"`, a `grantcodes-blob` portrait in the `media` slot and `grantcodes-shape` in the `background` slot ([signatures](signatures.md)).
 - The Astro `image` prop is decorative (`alt=""`). For meaningful media, pass your own `<img slot="media">` with alt text.
 
 ## MediaText
@@ -62,12 +62,12 @@ Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsl
 
 - One closing call to action per page, using the same action wording as the hero.
 - Start-aligned by default; `align="center"` only for a single-statement close.
-- `tone="brand"` makes it the page's bold closing band; skip it when the hero is already brand-toned and close by.
+- `variant="brand"` makes it the page's bold closing band; skip it when the hero is already brand-toned and close by.
 
 ## Newsletter
 
 - Only when there is regular content to send. Say what arrives and how often in `text`; keep `disclaimer` factual.
-- It defaults to the brand tone; do not place it next to another brand-tone section, or set `tone="raised"`.
+- It defaults to the brand tone; do not place it next to another brand-tone section, or set `variant="raised"`.
 
 ## Text
 

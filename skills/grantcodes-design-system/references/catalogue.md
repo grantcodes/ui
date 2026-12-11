@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (66 public; 67 registered including one internal)
+## UI components (65 public; 66 registered including one internal)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Wraps a native anchor |
 | `grantcodes-avatar` | `components/avatar/avatar.js` | [Media](ui-media.md) | Image or initials |
 | `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Compact status |
+| `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Generated blob crop |
 | `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Defines item too |
 | `grantcodes-breadcrumb-item` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | `current` renders text |
 | `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Action or link |
@@ -27,10 +28,8 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-code-preview` | `components/code-preview/code-preview.js` | [Media](ui-media.md) | Escaped text, Shiki |
 | `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Width/padding wrapper |
 | `grantcodes-countdown` | `components/countdown/countdown.js` | [Content](ui-content.md) | Client timestamp display |
-| `grantcodes-crop` | `components/crop/crop.js` | [Signatures](ui-signatures.md) | Theme photo crop |
 | `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | JSON action props |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
-| `grantcodes-divider` | `components/divider/divider.js` | [Signatures](ui-signatures.md) | Theme divider, decorative |
 | `grantcodes-dropdown` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Action menu |
 | `grantcodes-dropdown-item` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Emits `select` |
 | `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Requires file input |
