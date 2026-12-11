@@ -27,5 +27,8 @@ const { title, subtitle, image, id, button, href, size, center, variant } = Astr
   variant={variant}
 >
   {image && <img slot="media" src={image} alt="" />}
+  {/* Astro treats slot="…" children as named slots, so these must be forwarded or they are dropped. */}
+  <slot name="media" slot="media" />
+  <slot name="background" slot="background" />
   <slot />
 </GrantCodesHero>
