@@ -2,6 +2,7 @@ import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
+import '../components/crop/crop.js';
 import '../components/divider/divider.js';
 import '../components/hero/hero.js';
 import '../components/shape/shape.js';
@@ -67,13 +68,16 @@ export const Default = {
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
-			title="We design and build digital products people actually want to use"
+			title="Product design and engineering for startups"
 			subtitle="Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software."
 			button="See our work"
 			href="/work"
 			tone="plain"
 		>
 			<grantcodes-shape slot="background"></grantcodes-shape>
+			<grantcodes-crop slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
+				<img src="https://i.pravatar.cc/640?img=53" alt="Leo Hartmann, one of Studio North's founders" width="640" height="640" />
+			</grantcodes-crop>
 		</grantcodes-hero>
 
 		<grantcodes-feature-list
