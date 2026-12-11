@@ -18,7 +18,7 @@ export class GrantCodesFeatureList extends LitElement {
   declare columns: number;
   declare items: string;
   declare subtitle: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, featureListStyles];
 
@@ -52,7 +52,7 @@ export class GrantCodesFeatureList extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -62,7 +62,7 @@ export class GrantCodesFeatureList extends LitElement {
     this.items = '[]';
     this.columns = 3;
     this.align = 'start';
-    this.tone = 'page';
+    this.variant = 'page';
   }
 
   get _items(): FeatureItem[] {

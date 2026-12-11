@@ -36,7 +36,7 @@
   text-decoration: underline;
 }
 
-:host([tone="brand"]) .feature-list__link:hover .feature-list__item-title {
+:host([variant="brand"]) .feature-list__link:hover .feature-list__item-title {
   color: inherit;
 }
 
@@ -48,7 +48,7 @@
   color: var(--g-color-content-primary);
 }
 
-:host([tone="brand"]) .feature-list__icon {
+:host([variant="brand"]) .feature-list__icon {
   color: inherit;
 }
 

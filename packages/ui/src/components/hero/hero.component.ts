@@ -15,7 +15,7 @@ export class GrantCodesHero extends LitElement {
   declare href: string;
   declare size: string;
   declare subtitle: string;
-  declare tone: 'brand' | 'plain';
+  declare variant: 'brand' | 'plain';
   declare _hasMedia: boolean;
 
   static styles = [heroStyles];
@@ -55,7 +55,7 @@ export class GrantCodesHero extends LitElement {
      * Surface: a flat brand colour, or the plain page background.
      * @type {'brand' | 'plain'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
     _hasMedia: { state: true },
   };
 
@@ -67,7 +67,7 @@ export class GrantCodesHero extends LitElement {
     this.href = '';
     this.size = 'md';
     this.center = false;
-    this.tone = 'brand';
+    this.variant = 'brand';
     this._hasMedia = false;
     new SlotPresenceController(this, 'media', (present) => {
       this._hasMedia = present;

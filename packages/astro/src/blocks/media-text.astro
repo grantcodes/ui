@@ -11,10 +11,10 @@ interface Props {
   }
   reverse?: boolean
   cta?: { label: string; href: string }
-  tone?: 'page' | 'raised' | 'brand'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, text, media, reverse = false, cta, tone } = Astro.props
+const { title, text, media, reverse = false, cta, variant } = Astro.props
 ---
 
 <GrantCodesMediaText
@@ -23,5 +23,5 @@ const { title, text, media, reverse = false, cta, tone } = Astro.props
   media={JSON.stringify(media)}
   reverse={reverse ? true : undefined}
   cta={cta ? JSON.stringify(cta) : undefined}
-  tone={tone}
+  variant={variant}
 ></GrantCodesMediaText>

@@ -73,14 +73,14 @@ export const Small = {
 };
 
 /**
- * Plain tone — the page background instead of the brand surface, for a light, type-led hero.
+ * Plain variant — the page background instead of the brand surface, for a light, type-led hero.
  */
 export const Plain = {
   args: {
     title: 'Hi! I\u2019m Grant',
     subtitle:
       'I\u2019m a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites.',
-    tone: 'plain',
+    variant: 'plain',
   },
 };
 

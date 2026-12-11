@@ -39,7 +39,7 @@ import BlockRenderer from '${fileUrl(directory, 'src', 'blocks', 'renderer.astro
 import { blockSchema } from '${fileUrl(directory, 'src', 'blocks', 'schemas', 'index.ts')}';
 const gallery = blockSchema.parse({ type: 'gallery', filmstrip: true, images: [{ src: '/renderer.jpg', alt: 'Renderer image', caption: 'Renderer caption' }] });
 const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg' });
-const cta = blockSchema.parse({ type: 'cta', title: 'Legacy CTA', align: 'left', tone: 'brand' });
+const cta = blockSchema.parse({ type: 'cta', title: 'Legacy CTA', align: 'left', variant: 'brand' });
 ---
 <Gallery filmstrip images={[{ src: '/direct.jpg', alt: 'Direct image', caption: 'Direct caption' }]} />
 <Newsletter title="Subscribe" action="/subscribe" />
@@ -80,11 +80,11 @@ describe('@grantcodes/astro blocks', () => {
     assert.match(html, /<img(?=[^>]*slot="media")(?=[^>]*alt="")[^>]*src="\/hero.jpg"/);
   });
 
-  it('maps the old cta align="left" to start and passes the section tone through', () => {
+  it('maps the old cta align="left" to start and passes the section variant through', () => {
     const html = getFixtureHtml();
 
     assert.match(html, /<grantcodes-cta[^>]*align="start"/);
-    assert.match(html, /<grantcodes-cta[^>]*tone="brand"/);
+    assert.match(html, /<grantcodes-cta[^>]*variant="brand"/);
   });
 
   it('renders a native newsletter submit button for SSR', () => {

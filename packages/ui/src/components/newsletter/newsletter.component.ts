@@ -12,7 +12,7 @@ export class GrantCodesNewsletter extends LitElement {
   declare placeholder: string;
   declare text: string;
   declare title: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, newsletterStyles];
 
@@ -61,7 +61,7 @@ export class GrantCodesNewsletter extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -74,7 +74,7 @@ export class GrantCodesNewsletter extends LitElement {
     this.buttonLabel = 'Subscribe';
     this.disclaimer = '';
     this.align = 'start';
-    this.tone = 'brand';
+    this.variant = 'brand';
   }
 
   render() {

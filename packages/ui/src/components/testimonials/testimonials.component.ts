@@ -17,7 +17,7 @@ export class GrantCodesTestimonials extends LitElement {
   declare align: 'start' | 'center';
   declare items: string;
   declare layout: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, testimonialsStyles];
 
@@ -46,7 +46,7 @@ export class GrantCodesTestimonials extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -55,7 +55,7 @@ export class GrantCodesTestimonials extends LitElement {
     this.items = '[]';
     this.layout = 'cards';
     this.align = 'start';
-    this.tone = 'page';
+    this.variant = 'page';
   }
 
   get _items(): TestimonialItem[] {

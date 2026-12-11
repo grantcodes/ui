@@ -1,5 +1,5 @@
-/* Shared layout for section blocks: surface tone, vertical rhythm, header alignment and heading roles.
-   Hosts reflect `tone` (page | raised | brand) and `align` (start | center). */
+/* Shared layout for section blocks: surface variant, vertical rhythm, header alignment and heading roles.
+   Hosts reflect `variant` (page | raised | brand) and `align` (start | center). */
 :host {
   display: block;
   --_section-background: transparent;
@@ -7,11 +7,11 @@
   --_section-content-subtle: var(--g-color-content-subtle);
 }
 
-:host([tone="raised"]) {
+:host([variant="raised"]) {
   --_section-background: var(--g-color-background-default);
 }
 
-:host([tone="brand"]) {
+:host([variant="brand"]) {
   --_section-background: var(--g-color-background-primary-knockout);
   --_section-content: var(--g-color-content-primary-knockout);
   --_section-content-subtle: var(--g-color-content-primary-knockout);

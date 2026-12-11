@@ -19,7 +19,7 @@ export default meta;
 export const InHero = {
   render: () => html`
 		<grantcodes-hero
-			tone="plain"
+			variant="plain"
 			title="Hi! I'm Grant"
 			subtitle="I'm a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites."
 		>

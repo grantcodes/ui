@@ -14,10 +14,10 @@ interface Props {
   items: FeatureItem[]
   columns?: number
   align?: 'start' | 'center'
-  tone?: 'page' | 'raised' | 'brand'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, subtitle, items, columns = 3, align, tone } = Astro.props
+const { title, subtitle, items, columns = 3, align, variant } = Astro.props
 ---
 
 <GrantCodesFeatureList
@@ -26,5 +26,5 @@ const { title, subtitle, items, columns = 3, align, tone } = Astro.props
   items={JSON.stringify(items)}
   columns={columns}
   align={align}
-  tone={tone}
+  variant={variant}
 ></GrantCodesFeatureList>

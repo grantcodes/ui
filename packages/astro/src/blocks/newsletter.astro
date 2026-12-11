@@ -10,7 +10,7 @@ interface Props {
   buttonLabel?: string
   disclaimer?: string
   align?: 'start' | 'center'
-  tone?: 'page' | 'raised' | 'brand'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
 const {
@@ -22,7 +22,7 @@ const {
   buttonLabel = 'Subscribe',
   disclaimer,
   align,
-  tone,
+  variant,
 } = Astro.props
 ---
 
@@ -35,5 +35,5 @@ const {
   button-label={buttonLabel}
   disclaimer={disclaimer}
   align={align}
-  tone={tone}
+  variant={variant}
 ></GrantCodesNewsletter>

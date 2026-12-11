@@ -129,7 +129,7 @@ export const Default = {
 		<grantcodes-testimonials
 			title="From our clients"
 			layout="list"
-			tone="raised"
+			variant="raised"
 			items=${JSON.stringify([
         {
           quote:
@@ -155,7 +155,7 @@ export const Default = {
 			text="We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it."
 			primary-action=${JSON.stringify({ label: 'Start a conversation', href: '/contact' })}
 			secondary-action=${JSON.stringify({ label: 'See case studies', href: '/work' })}
-			tone="brand"
+			variant="brand"
 		></grantcodes-cta>
 
 		<grantcodes-footer columns="3">

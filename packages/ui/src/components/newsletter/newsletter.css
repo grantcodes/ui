@@ -60,7 +60,7 @@
   border-color: var(--g-form-color-border-focus);
 }
 
-:host([tone="brand"]) .newsletter__input:not(:focus) {
+:host([variant="brand"]) .newsletter__input:not(:focus) {
   border-color: transparent;
 }
 

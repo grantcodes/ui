@@ -13,7 +13,7 @@ interface LogoItem {
 export class GrantCodesLogoCloud extends LitElement {
   declare align: 'start' | 'center';
   declare logos: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, logoCloudStyles];
 
@@ -37,7 +37,7 @@ export class GrantCodesLogoCloud extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -45,7 +45,7 @@ export class GrantCodesLogoCloud extends LitElement {
     this.title = '';
     this.logos = '[]';
     this.align = 'start';
-    this.tone = 'page';
+    this.variant = 'page';
   }
 
   get _logos(): LogoItem[] {

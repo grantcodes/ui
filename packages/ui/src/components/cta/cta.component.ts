@@ -9,7 +9,7 @@ export class GrantCodesCta extends LitElement {
   declare primaryAction: string;
   declare secondaryAction: string;
   declare text: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, ctaStyles];
 
@@ -43,7 +43,7 @@ export class GrantCodesCta extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -53,7 +53,7 @@ export class GrantCodesCta extends LitElement {
     this.primaryAction = '';
     this.secondaryAction = '';
     this.align = 'start';
-    this.tone = 'page';
+    this.variant = 'page';
   }
 
   get _primaryAction() {

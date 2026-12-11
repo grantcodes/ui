@@ -36,7 +36,7 @@ collections:
               - { label: Button Link, name: href, widget: string, required: false }
               - { label: Size, name: size, widget: select, options: [sm, md, lg], default: md }
               - { label: Center Align, name: center, widget: boolean, default: false }
-              - { label: Tone, name: tone, widget: select, options: [brand, plain], required: false }
+              - { label: Variant, name: variant, widget: select, options: [brand, plain], required: false }
           - label: Text
             name: text
             widget: object
@@ -106,7 +106,7 @@ collections:
                   - { label: Label, name: label, widget: string }
                   - { label: URL, name: href, widget: string }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Feature List
             name: feature-list
             widget: object
@@ -123,7 +123,7 @@ collections:
                   - { label: Link, name: href, widget: string, required: false }
               - { label: Columns, name: columns, widget: number, min: 1, max: 4, default: 3 }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Stats
             name: stats
             widget: object
@@ -138,7 +138,7 @@ collections:
                   - { label: Context, name: context, widget: string, required: false }
               - { label: Columns, name: columns, widget: number, min: 1, max: 6, default: 4 }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Logo Cloud
             name: logo-cloud
             widget: object
@@ -153,7 +153,7 @@ collections:
                   - { label: Alt Text, name: alt, widget: string, required: false }
                   - { label: Link, name: href, widget: string, required: false }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Testimonials
             name: testimonials
             widget: object
@@ -170,7 +170,7 @@ collections:
                   - { label: Avatar, name: avatar, widget: image, required: false }
               - { label: Layout, name: layout, widget: select, options: [cards, list], default: cards }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Pricing
             name: pricing
             widget: object
@@ -199,7 +199,7 @@ collections:
                       - { label: URL, name: href, widget: string }
                   - { label: Highlighted, name: highlighted, widget: boolean, default: false }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Newsletter
             name: newsletter
             widget: object
@@ -212,7 +212,7 @@ collections:
               - { label: Button Label, name: buttonLabel, widget: string, default: Subscribe }
               - { label: Disclaimer, name: disclaimer, widget: text, required: false }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
           - label: Media + Text
             name: media-text
             widget: object
@@ -227,7 +227,7 @@ collections:
                   - { label: Alt Text, name: alt, widget: string, required: false }
                   - { label: Kind, name: kind, widget: select, options: [image, video], default: image }
               - { label: Reverse Layout, name: reverse, widget: boolean, default: false }
-              - { label: Tone, name: tone, widget: select, options: [page, raised, brand], required: false }
+              - { label: Variant, name: variant, widget: select, options: [page, raised, brand], required: false }
               - label: CTA
                 name: cta
                 widget: object

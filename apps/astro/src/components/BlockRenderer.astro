@@ -38,7 +38,7 @@ const { block } = Astro.props
           size={block.size}
           center={block.center}
           image={block.image}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'text':
@@ -57,7 +57,7 @@ const { block } = Astro.props
           primaryAction={block.primaryAction}
           secondaryAction={block.secondaryAction}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'feature-list':
@@ -68,7 +68,7 @@ const { block } = Astro.props
           items={block.items}
           columns={block.columns}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'stats':
@@ -78,7 +78,7 @@ const { block } = Astro.props
           items={block.items}
           columns={block.columns}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'logo-cloud':
@@ -87,7 +87,7 @@ const { block } = Astro.props
           title={block.title}
           logos={block.logos}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'testimonials':
@@ -97,7 +97,7 @@ const { block } = Astro.props
           items={block.items}
           layout={block.layout}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'pricing':
@@ -107,7 +107,7 @@ const { block } = Astro.props
           subtitle={block.subtitle}
           tiers={block.tiers}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'newsletter':
@@ -121,7 +121,7 @@ const { block } = Astro.props
           buttonLabel={block.buttonLabel}
           disclaimer={block.disclaimer}
           align={block.align}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'media-text':
@@ -132,7 +132,7 @@ const { block } = Astro.props
           media={block.media}
           reverse={block.reverse}
           cta={block.cta}
-          tone={block.tone}
+          variant={block.variant}
         />
       )
     case 'map':

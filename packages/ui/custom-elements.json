@@ -3598,14 +3598,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -3656,13 +3656,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -4569,14 +4569,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -4627,13 +4627,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -5504,14 +5504,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'brand' | 'plain'"
               },
               "description": "Surface: a flat brand colour, or the plain page background.",
               "default": "'brand'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -5579,13 +5579,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'brand' | 'plain'"
               },
               "description": "Surface: a flat brand colour, or the plain page background.",
               "default": "'brand'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -6159,14 +6159,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -6199,13 +6199,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -6871,14 +6871,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -6929,13 +6929,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -7231,14 +7231,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'brand'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -7316,13 +7316,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'brand'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -8791,14 +8791,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -8840,13 +8840,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -9679,14 +9679,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -9728,13 +9728,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -10457,14 +10457,14 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "variant",
               "privacy": "public",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "attribute": "tone",
+              "attribute": "variant",
               "reflects": true
             }
           ],
@@ -10506,13 +10506,13 @@
               "fieldName": "title"
             },
             {
-              "name": "tone",
+              "name": "variant",
               "type": {
                 "text": "'page' | 'raised' | 'brand'"
               },
               "description": "Background surface of the section.",
               "default": "'page'",
-              "fieldName": "tone"
+              "fieldName": "variant"
             }
           ],
           "superclass": {

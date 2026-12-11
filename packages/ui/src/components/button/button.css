@@ -10,7 +10,7 @@
 }
 
 /* Color variants */
-/* A brand-coloured surface (hero, brand-tone section) sets --_surface-action so primary buttons
+/* A brand-coloured surface (hero, brand-variant section) sets --_surface-action so primary buttons
    invert instead of disappearing into it; cards and panels reset it. */
 :host {
   --_button-base: var(--_surface-action, var(--g-button-color-background));

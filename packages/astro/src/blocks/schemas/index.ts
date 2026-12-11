@@ -7,7 +7,7 @@ const baseBlockFields = z.object({
 // Shared by section blocks; omitted values fall back to each component's default.
 const sectionFields = {
   align: z.enum(['start', 'center']).optional(),
-  tone: z.enum(['page', 'raised', 'brand']).optional(),
+  variant: z.enum(['page', 'raised', 'brand']).optional(),
 };
 
 export const heroBlock = baseBlockFields.extend({
@@ -19,7 +19,7 @@ export const heroBlock = baseBlockFields.extend({
   href: z.string().optional(),
   size: z.enum(['sm', 'md', 'lg']).default('md'),
   center: z.boolean().default(false),
-  tone: z.enum(['brand', 'plain']).optional(),
+  variant: z.enum(['brand', 'plain']).optional(),
 });
 
 export const textBlock = baseBlockFields.extend({
@@ -83,7 +83,7 @@ export const ctaBlock = baseBlockFields.extend({
   secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
   // `left` is the old spelling of `start`.
   align: z.enum(['start', 'center', 'left']).optional(),
-  tone: sectionFields.tone,
+  variant: sectionFields.variant,
 });
 
 const featureItem = z.object({
@@ -192,7 +192,7 @@ export const mediaTextBlock = baseBlockFields.extend({
   }),
   reverse: z.boolean().default(false),
   cta: z.object({ label: z.string(), href: z.string() }).optional(),
-  tone: sectionFields.tone,
+  variant: sectionFields.variant,
 });
 
 export const mapBlock = baseBlockFields.extend({

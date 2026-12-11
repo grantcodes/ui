@@ -13,10 +13,10 @@ interface Props {
   secondaryAction?: Action
   /** `left` is the old spelling of `start`. */
   align?: 'start' | 'center' | 'left'
-  tone?: 'page' | 'raised' | 'brand'
+  variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, text, primaryAction, secondaryAction, align, tone } = Astro.props
+const { title, text, primaryAction, secondaryAction, align, variant } = Astro.props
 ---
 
 <GrantCodesCta
@@ -25,5 +25,5 @@ const { title, text, primaryAction, secondaryAction, align, tone } = Astro.props
   primary-action={primaryAction ? JSON.stringify(primaryAction) : undefined}
   secondary-action={secondaryAction ? JSON.stringify(secondaryAction) : undefined}
   align={align === 'left' ? 'start' : align}
-  tone={tone}
+  variant={variant}
 ></GrantCodesCta>

@@ -134,7 +134,6 @@ declare namespace astroHTML.JSX {
     thumbnail?: string;
     tiers?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand' | 'plain';
     tool?: unknown;
     transparent?: boolean;
     type?: string;
@@ -432,7 +431,7 @@ declare module "@grantcodes/ui/components/cta/index.js" {
     "secondary-action"?: string;
     text?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesCta(props: CtaProps & import("astro").AstroBuiltinAttributes): any;
@@ -502,7 +501,7 @@ declare module "@grantcodes/ui/components/feature-list/index.js" {
     items?: string;
     subtitle?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesFeatureList(props: FeatureListProps & import("astro").AstroBuiltinAttributes): any;
@@ -574,7 +573,7 @@ declare module "@grantcodes/ui/components/hero/index.js" {
     size?: string;
     subtitle?: string;
     title?: string;
-    tone?: 'brand' | 'plain';
+    variant?: 'brand' | 'plain';
   }
 
   export function GrantCodesHero(props: HeroProps & import("astro").AstroBuiltinAttributes): any;
@@ -631,7 +630,7 @@ declare module "@grantcodes/ui/components/logo-cloud/index.js" {
     align?: 'start' | 'center';
     logos?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesLogoCloud(props: LogoCloudProps & import("astro").AstroBuiltinAttributes): any;
@@ -673,7 +672,7 @@ declare module "@grantcodes/ui/components/media-text/index.js" {
     reverse?: boolean;
     text?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesMediaText(props: MediaTextProps & import("astro").AstroBuiltinAttributes): any;
@@ -705,7 +704,7 @@ declare module "@grantcodes/ui/components/newsletter/index.js" {
     placeholder?: string;
     text?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesNewsletter(props: NewsletterProps & import("astro").AstroBuiltinAttributes): any;
@@ -824,7 +823,7 @@ declare module "@grantcodes/ui/components/pricing/index.js" {
     subtitle?: string;
     tiers?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesPricing(props: PricingProps & import("astro").AstroBuiltinAttributes): any;
@@ -880,7 +879,7 @@ declare module "@grantcodes/ui/components/stats/index.js" {
     columns?: number;
     items?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesStats(props: StatsProps & import("astro").AstroBuiltinAttributes): any;
@@ -926,7 +925,7 @@ declare module "@grantcodes/ui/components/testimonials/index.js" {
     items?: string;
     layout?: string;
     title?: string;
-    tone?: 'page' | 'raised' | 'brand';
+    variant?: 'page' | 'raised' | 'brand';
   }
 
   export function GrantCodesTestimonials(props: TestimonialsProps & import("astro").AstroBuiltinAttributes): any;

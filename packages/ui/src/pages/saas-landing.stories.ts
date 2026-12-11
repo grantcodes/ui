@@ -92,7 +92,7 @@ export const Default = {
 			button="Start for free"
 			href="/signup"
 			size="lg"
-			tone="plain"
+			variant="plain"
 		>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<img
@@ -189,7 +189,7 @@ export const Default = {
 		<grantcodes-stats
 			title="Built for teams that care about output"
 			columns="4"
-			tone="raised"
+			variant="raised"
 			items=${JSON.stringify([
         {
           value: '12×',

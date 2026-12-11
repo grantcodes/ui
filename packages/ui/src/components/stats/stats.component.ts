@@ -13,7 +13,7 @@ export class GrantCodesStats extends LitElement {
   declare align: 'start' | 'center';
   declare columns: number;
   declare items: string;
-  declare tone: 'page' | 'raised' | 'brand';
+  declare variant: 'page' | 'raised' | 'brand';
 
   static styles = [sectionStyles, statsStyles];
 
@@ -42,7 +42,7 @@ export class GrantCodesStats extends LitElement {
      * Background surface of the section.
      * @type {'page' | 'raised' | 'brand'}
      */
-    tone: { type: String, reflect: true },
+    variant: { type: String, reflect: true },
   };
 
   constructor() {
@@ -51,7 +51,7 @@ export class GrantCodesStats extends LitElement {
     this.items = '[]';
     this.columns = 4;
     this.align = 'start';
-    this.tone = 'page';
+    this.variant = 'page';
   }
 
   get _items(): StatItem[] {

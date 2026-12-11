@@ -10,10 +10,10 @@ interface Props {
   href?: string
   size?: 'sm' | 'md' | 'lg'
   center?: boolean
-  tone?: 'brand' | 'plain'
+  variant?: 'brand' | 'plain'
 }
 
-const { title, subtitle, image, id, button, href, size, center, tone } = Astro.props
+const { title, subtitle, image, id, button, href, size, center, variant } = Astro.props
 ---
 
 <GrantCodesHero
@@ -24,7 +24,7 @@ const { title, subtitle, image, id, button, href, size, center, tone } = Astro.p
   href={href}
   size={size}
   center={center ? true : undefined}
-  tone={tone}
+  variant={variant}
 >
   {image && <img slot="media" src={image} alt="" />}
   <slot />

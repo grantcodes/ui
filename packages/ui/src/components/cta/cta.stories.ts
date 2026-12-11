@@ -42,14 +42,14 @@ export const Centered = {
 };
 
 /**
- * Brand tone — the one bold band on a page, usually the closing call to action.
+ * Brand variant — the one bold band on a page, usually the closing call to action.
  */
-export const BrandTone = {
+export const Brand = {
   args: {
     title: 'Start building with Grantcodes',
     text: 'Install the components, pick a theme and ship your first page today.',
     primaryAction: JSON.stringify({ label: 'Read the setup guide', href: '/docs' }),
     secondaryAction: JSON.stringify({ label: 'Browse components', href: '/components' }),
-    tone: 'brand',
+    variant: 'brand',
   },
 };
