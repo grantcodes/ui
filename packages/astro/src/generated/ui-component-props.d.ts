@@ -20,7 +20,7 @@ declare namespace astroHTML.JSX {
     action?: string;
     actions?: unknown[];
     active?: boolean;
-    align?: string | 'start' | 'center';
+    align?: 'start' | 'center';
     alt?: string;
     animated?: boolean;
     "assistant-name"?: string;
@@ -48,7 +48,7 @@ declare namespace astroHTML.JSX {
     cooperativeGestures?: boolean;
     corner?: unknown;
     cta?: string;
-    current?: boolean | string;
+    current?: string | boolean;
     "days-label"?: string;
     description?: string;
     "directions-url"?: string;
@@ -117,7 +117,6 @@ declare namespace astroHTML.JSX {
     seed?: unknown;
     segments?: unknown[];
     selected?: string;
-    separator?: string;
     "show-seconds"?: boolean;
     size?: string | 'sm' | 'md' | 'lg';
     slot?: string;
@@ -139,8 +138,8 @@ declare namespace astroHTML.JSX {
     transparent?: boolean;
     type?: 'button' | 'submit' | 'reset' | string;
     value?: string;
-    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain';
-    width?: number;
+    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain' | 'error';
+    width?: '' | 'wide' | 'full' | 'prose' | 'viewport' | number;
     zoom?: number;
   }
 }
@@ -157,16 +156,7 @@ declare module "@grantcodes/ui/components/accordion/index.js" {
 
   export function GrantCodesAccordion(props: AccordionProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface AccordionItemProps {
-    open?: boolean;
-    title?: string;
-  }
-
-  export function GrantCodesAccordionItem(props: AccordionItemProps & import("astro").AstroBuiltinAttributes): any;
-
-  export default GrantCodesAccordion;
   export { GrantCodesAccordion };
-  export { GrantCodesAccordionItem };
 }
 
 declare module "@grantcodes/ui/components/app-bar/index.js" {
@@ -201,7 +191,7 @@ declare module "@grantcodes/ui/components/badge/index.js" {
 
   export interface BadgeProps {
     size?: 'sm' | 'md';
-    variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral';
+    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
   }
 
   export function GrantCodesBadge(props: BadgeProps & import("astro").AstroBuiltinAttributes): any;
@@ -224,20 +214,12 @@ declare module "@grantcodes/ui/components/blob/index.js" {
 declare module "@grantcodes/ui/components/breadcrumb/index.js" {
 
   export interface BreadcrumbProps {
-    separator?: string;
+    [key: string]: unknown;
   }
 
   export function GrantCodesBreadcrumb(props: BreadcrumbProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface BreadcrumbItemProps {
-    current?: boolean;
-    href?: string;
-  }
-
-  export function GrantCodesBreadcrumbItem(props: BreadcrumbItemProps & import("astro").AstroBuiltinAttributes): any;
-
   export { GrantCodesBreadcrumb };
-  export { GrantCodesBreadcrumbItem };
 }
 
 declare module "@grantcodes/ui/components/button-group/index.js" {
@@ -405,8 +387,8 @@ declare module "@grantcodes/ui/components/code-preview/index.js" {
 declare module "@grantcodes/ui/components/container/index.js" {
 
   export interface ContainerProps {
-    align?: string;
     nopad?: boolean;
+    width?: '' | 'wide' | 'full' | 'prose' | 'viewport';
   }
 
   export function GrantCodesContainer(props: ContainerProps & import("astro").AstroBuiltinAttributes): any;

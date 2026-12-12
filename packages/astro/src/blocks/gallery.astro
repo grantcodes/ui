@@ -1,7 +1,6 @@
 ---
 import { GrantCodesGallery } from '@grantcodes/ui/components/gallery/index.js'
 import { GrantCodesGalleryImage } from '@grantcodes/ui/components/gallery/index.js'
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
 
 interface GalleryImage {
   src: string
@@ -26,13 +25,13 @@ const { images, filmstrip = false, marquee = false } = Astro.props
       ))}
     </GrantCodesGallery>
   ) : (
-    <GrantCodesContainer align="wide">
+    <grantcodes-container width="wide">
       <GrantCodesGallery>
         {images.map((image) => (
           <GrantCodesGalleryImage src={image.src} alt={image.alt || ''} caption={image.caption} />
         ))}
       </GrantCodesGallery>
-    </GrantCodesContainer>
+    </grantcodes-container>
   )}
 </div>
 

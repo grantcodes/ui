@@ -1,5 +1,4 @@
 ---
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
 import { marked } from 'marked'
 
 interface Props {
@@ -12,9 +11,9 @@ const htmlContent = marked.parse(content)
 ---
 
 <div class="text-block">
-  <GrantCodesContainer align="prose">
+  <grantcodes-container width="prose">
     <Fragment set:html={htmlContent} />
-  </GrantCodesContainer>
+  </grantcodes-container>
 </div>
 
 <style>

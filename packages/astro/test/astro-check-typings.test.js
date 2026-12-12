@@ -136,7 +136,6 @@ describe("@grantcodes/astro astro check typings", () => {
           "---",
           "import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js';",
           "import { GrantCodesPagination } from '@grantcodes/ui/components/pagination/index.js';",
-          "import { GrantCodesAccordionItem } from '@grantcodes/ui/components/accordion/index.js';",
           "---",
           "<html>",
           "  <body>",
@@ -146,8 +145,6 @@ describe("@grantcodes/astro astro check typings", () => {
           '    <GrantCodesButton variant="outline">Outline</GrantCodesButton>',
           // Pagination with camelCase property-style props (constructor DX)
           "    <GrantCodesPagination previousHref='/prev' nextHref='/next' page={1} pages={5} />",
-          // AccordionItem with valid props
-          '    <GrantCodesAccordionItem open title="FAQ">Content</GrantCodesAccordionItem>',
           "  </body>",
           "</html>",
           "",

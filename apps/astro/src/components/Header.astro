@@ -1,7 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@i18n/utils'
 import { GrantCodesAppBar } from '@grantcodes/ui/components/app-bar/index.js'
-import { GrantCodesNavLink } from '@grantcodes/ui/components/app-bar/nav-link.js'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
@@ -15,14 +14,14 @@ const translatePath = useTranslatedPath(lang)
 
   <ul slot="nav">
     <li>
-      <GrantCodesNavLink>
+      <grantcodes-nav-link>
         <a href={translatePath('/docs')}>{t('header.docs')}</a>
-      </GrantCodesNavLink>
+      </grantcodes-nav-link>
     </li>
     <li>
-      <GrantCodesNavLink>
+      <grantcodes-nav-link>
         <a href={translatePath('/blog')}>{t('header.blog')}</a>
-      </GrantCodesNavLink>
+      </grantcodes-nav-link>
     </li>
   </ul>
 </GrantCodesAppBar>

@@ -3,7 +3,6 @@ import { getCollection, render } from 'astro:content'
 import Layout from '@layouts/Page.astro'
 import { defaultLang, getEntryStaticPaths } from '@i18n/utils'
 import { Hero } from '@grantcodes/astro/blocks'
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog')
@@ -28,9 +27,9 @@ const metadata = {
 <Layout metadata={metadata}>
   <article style="background: none;">
     <Hero title={entry.data.title} center />
-    <GrantCodesContainer align="prose">
+    <grantcodes-container width="prose">
       <Content />
-    </GrantCodesContainer>
+    </grantcodes-container>
   </article>
 </Layout>
 
