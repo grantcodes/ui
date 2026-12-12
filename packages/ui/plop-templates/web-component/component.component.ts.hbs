@@ -1,22 +1,22 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import {{camelCase name}}Styles from './{{kebabCase name}}.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodes{{pascalCase name}} extends LitElement {
-  // Styles are scoped to this element: they won't conflict with styles
-  // on the main page or in other components. Styling API can be exposed
-  // via CSS custom properties.
-  static styles = [{{camelCase name}}Styles];
+/**
+ * TODO: what it is and the markup a consumer writes.
+ *
+ * A composite (no render()) enhances markup the consumer writes; add a render() returning an
+ * `html` template only for a primitive that owns its markup. See the elena-authoring skill.
+ *
+ * @displayName {{titleCase name}}
+ * @status alpha
+ * @slot - The content.
+ */
+export class GrantCodes{{pascalCase name}} extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-{{kebabCase name}}';
+  static props: (string | ElenaPropObject)[] = ['variant'];
 
-  // Define reactive properties--updating a reactive property causes
-  // the component to update.
-  static properties = {};
-
-  render() {
-    return html`
-      <div class="{{kebabCase name}}">
-        <slot></slot>
-      </div>
-    `;
-  }
+  /**
+   * TODO: describe, or remove with its entry in props.
+   * @property
+   */
+  variant: 'default' = 'default';
 }

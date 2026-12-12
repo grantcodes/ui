@@ -27,8 +27,24 @@ for (const module of manifest.modules) {
   }
 }
 
-const dialog = manifest.modules.flatMap((module) => module.declarations ?? [])
-  .find((declaration) => declaration.tagName === 'grantcodes-dialog');
+const declarations = manifest.modules.flatMap((module) => module.declarations ?? []);
+
+// The JSX map consumers type their tags from.
+const jsxTypes = readFileSync(new URL('dist/custom-elements.d.ts', root), 'utf8');
+for (const { tagName } of declarations.filter((declaration) => declaration.tagName)) {
+  assert.ok(jsxTypes.includes(`"${tagName}": Partial<`), `Missing JSX type: ${tagName}`);
+}
+
+// Elena maps each prop to the attribute of the same name, and some names belong to HTMLElement or Elena.
+const RESERVED = new Set(['text', 'title', 'align', 'hidden', 'id', 'lang', 'dir', 'slot', 'part', 'style', 'popover']);
+for (const declaration of declarations.filter((item) => item.mixins?.some((mixin) => mixin.name === 'Elena'))) {
+  for (const { name } of declaration.attributes ?? []) {
+    assert.match(name, /^[a-z]+$/, `${declaration.tagName}: prop "${name}" must be one lowercase word`);
+    assert.ok(!RESERVED.has(name), `${declaration.tagName}: prop "${name}" is reserved`);
+  }
+}
+
+const dialog = declarations.find((declaration) => declaration.tagName === 'grantcodes-dialog');
 assert.deepEqual(dialog.slots.map((slot) => slot.name).sort(), ['', 'footer', 'header']);
 for (const name of ['open', 'dismissible']) {
   assert.ok(dialog.attributes.find((attribute) => attribute.name === name)?.description);
