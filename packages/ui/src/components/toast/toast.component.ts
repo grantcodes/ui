@@ -1,278 +1,177 @@
-import { html, LitElement, nothing } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { AlertCircle, CheckCircle2, Info, X, XCircle } from '../../icons.js';
-import noticeStyles from '../notice/notice.css' with { type: 'css' };
-import toastStyles from './toast.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
+import { CircleAlert, CircleCheck, CircleX, Info, X } from '../../icons.js';
 import '../button/button.js';
-// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
-import iconStyles from '../icon/icon.css' with { type: 'css' };
 
-// A live region created together with its text is often not read, so the container's regions exist first.
+// A live region created together with its text is often not read, so the text arrives after it.
 const ANNOUNCE_DELAY = 100;
 
-const ICONS: Record<string, string> = {
-  info: Info,
-  success: CheckCircle2,
-  warning: AlertCircle,
-  error: XCircle,
-};
+const ICONS = { info: Info, success: CircleCheck, warning: CircleAlert, danger: CircleX };
 
-export class GrantCodesToast extends LitElement {
-  declare _dismissTimeout: ReturnType<typeof setTimeout> | null;
-  declare _removing: boolean;
-  declare _returnFocus: HTMLElement | null;
-  declare dismissible: boolean;
-  declare duration: number;
-  declare position: string;
-  declare variant: string;
+type Variant = keyof typeof ICONS;
 
-  // Toast wears Notice's variant colours; its own sheet comes last to override layout and motion.
-  static styles = [noticeStyles, toastStyles, iconStyles];
+/**
+ * A transient message, usually created from script and added to a grantcodes-toast-container.
+ * It dismisses itself after `duration`; hover or focus holds it open.
+ *
+ * ```js
+ * const toast = document.createElement('grantcodes-toast');
+ * toast.heading = 'Saved';
+ * toast.text = 'Your changes are live.';
+ * document.querySelector('grantcodes-toast-container').append(toast);
+ * ```
+ *
+ * @displayName Toast
+ * @status beta
+ * @event dismiss - Just before the toast removes itself.
+ */
+export class GrantCodesToast extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-toast';
+  static props: (string | ElenaPropObject)[] = ['variant', 'heading', 'duration', 'position', 'dismissible'];
 
-  static properties = {
-    variant: { type: String },
-    title: { type: String },
-    duration: { type: Number },
-    position: { type: String },
-    dismissible: { type: Boolean },
-    _removing: { state: true },
-  };
+  /**
+   * Colour and icon. `danger` toasts are announced assertively.
+   * @property
+   */
+  variant: Variant = 'info';
 
-  constructor() {
-    super();
+  /**
+   * Bold first line.
+   * @property
+   */
+  heading = '';
 
-    /**
-     * Visual variant
-     * @type {'info' | 'success' | 'warning' | 'error'}
-     */
-    this.variant = 'info';
+  /**
+   * Milliseconds before it dismisses itself; 0 keeps it until closed.
+   * @property
+   */
+  duration = 5000;
 
-    /**
-     * Toast title
-     * @type {string}
-     */
-    this.title = '';
+  /**
+   * The container position it sits in, so it slides in from the right edge.
+   * @property
+   */
+  position: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' = 'top-right';
 
-    /**
-     * Auto-dismiss duration in milliseconds (0 = no auto-dismiss)
-     * @type {number}
-     */
-    this.duration = 5000;
+  /**
+   * Shows a close button.
+   * @property
+   */
+  dismissible = true;
 
-    /**
-     * Toast position
-     * @type {'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'}
-     */
-    this.position = 'top-right';
+  /** @internal */
+  _closing = false;
 
-    /**
-     * Whether toast can be manually dismissed
-     * @type {boolean}
-     */
-    this.dismissible = true;
+  /** @internal */
+  _announced = false;
 
-    /**
-     * Timeout ID for auto-dismiss
-     * @type {number | null}
-     */
-    this._dismissTimeout = null;
+  /** @internal */
+  _timer: ReturnType<typeof setTimeout> | undefined;
 
-    /**
-     * Guards against dismissing twice (close click plus auto-dismiss)
-     * @type {boolean}
-     */
-    this._removing = false;
+  /** @internal */
+  _returnFocus: HTMLElement | null = null;
 
-    this._returnFocus = null;
+  focus(options?: FocusOptions) {
+    this.querySelector<HTMLElement>('.close button')?.focus(options);
   }
 
   connectedCallback() {
     super.connectedCallback();
-    this._startDismissTimer();
-  }
-
-  _handleFocusIn(event: FocusEvent) {
-    this._pauseDismiss();
-    const from = event.relatedTarget;
-    if (from instanceof HTMLElement && !this.contains(from) && !this.renderRoot.contains(from)) {
-      this._returnFocus = from;
-    }
+    this.addEventListener('click', this._onClick);
+    this.addEventListener('pointerenter', this._pause);
+    this.addEventListener('pointerleave', this._resume);
+    this.addEventListener('focusin', this._onFocusIn);
+    this.addEventListener('focusout', this._resume);
+    setTimeout(() => {
+      this._announced = true;
+      this.requestUpdate();
+    }, ANNOUNCE_DELAY);
+    this._start();
   }
 
   disconnectedCallback() {
-    clearTimeout(this._dismissTimeout ?? undefined);
     super.disconnectedCallback();
+    clearTimeout(this._timer);
+    this.removeEventListener('click', this._onClick);
+    this.removeEventListener('pointerenter', this._pause);
+    this.removeEventListener('pointerleave', this._resume);
+    this.removeEventListener('focusin', this._onFocusIn);
+    this.removeEventListener('focusout', this._resume);
   }
 
-  _startDismissTimer() {
-    if (this.duration <= 0) return;
-    clearTimeout(this._dismissTimeout ?? undefined);
-    this._dismissTimeout = setTimeout(() => this._handleDismiss(), this.duration);
-  }
-
-  // Hover or focus holds the toast open; leaving restarts the full duration.
-  _pauseDismiss() {
-    clearTimeout(this._dismissTimeout ?? undefined);
-    this._dismissTimeout = null;
-  }
-
-  _resumeDismiss() {
-    if (this._removing || this._dismissTimeout !== null) return;
-    this._startDismissTimer();
-  }
-
-  async _handleDismiss() {
-    this._pauseDismiss();
-    if (this._removing) return;
-    this._removing = true;
-
+  /** Fades the toast out, collapses its row and removes it. */
+  async dismiss() {
+    if (this._closing) return;
+    this._closing = true;
+    this._pause();
+    this.requestUpdate();
     await this.updateComplete;
     // Reduced motion sets no transitions, so there is nothing to wait for.
-    const frame = this.renderRoot.querySelector<HTMLElement>('.toast-frame');
-    const animations = frame?.getAnimations?.({ subtree: true }) ?? [];
+    const animations = this.getAnimations?.({ subtree: true }) ?? [];
     await Promise.allSettled(animations.map((animation) => animation.finished));
     // Removing the focused toast would drop focus to the page; send it back where it came from.
-    if (this.contains(document.activeElement) && this._returnFocus?.isConnected) {
-      this._returnFocus.focus();
-    }
-    this.dispatchEvent(
-      new CustomEvent('dismiss', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    if (this.contains(document.activeElement) && this._returnFocus?.isConnected) this._returnFocus.focus();
+    this.dispatchEvent(new CustomEvent('dismiss', { bubbles: true, composed: true }));
     this.remove();
   }
 
-  _renderDismissButton() {
-    if (!this.dismissible) return nothing;
-
-    return html`
-			<grantcodes-button
-				class="toast__close"
-				size="sm"
-				variant="ghost"
-				color="inherit"
-				@click=${this._handleDismiss}
-			>
-				<grantcodes-icon role="img" aria-label="Dismiss notification">${unsafeHTML(X)}</grantcodes-icon>
-			</grantcodes-button>
-		`;
+  /** @internal */
+  _start() {
+    if (this.duration <= 0) return;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(() => this.dismiss(), this.duration);
   }
 
+  /** @internal Hover or focus holds the toast open; leaving restarts the full duration. */
+  _pause = () => {
+    clearTimeout(this._timer);
+    this._timer = undefined;
+  };
+
+  /** @internal */
+  _resume = () => {
+    if (!this._closing && this._timer === undefined) this._start();
+  };
+
+  /** @internal */
+  _onFocusIn = (event: FocusEvent) => {
+    this._pause();
+    const from = event.relatedTarget;
+    if (from instanceof HTMLElement && !this.contains(from)) this._returnFocus = from;
+  };
+
+  /** @internal */
+  _onClick = (event: Event) => {
+    if ((event.target as Element).closest?.('.close')) this.dismiss();
+  };
+
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const icon = ICONS[this.variant];
-    const announcedByContainer = this.parentElement?.localName === 'grantcodes-toast-container';
-    const role = this.variant === 'error' ? 'alert' : 'status';
-    const classes = classMap({
-      notice: true,
-      [`notice--${this.variant}`]: true,
-      toast: true,
-      [`toast--${this.variant}`]: true,
-      [`toast--${this.position}`]: true,
-    });
-
-    // No whitespace between the frames or around the slot: a host `white-space: pre-wrap` would render it.
-    return html`<div class="toast-frame ${this._removing ? 'toast-frame--closing' : ''}"
-			><div class="toast-frame__inner"
-			><div
-				class=${classes}
-				role=${announcedByContainer ? nothing : role}
-				@mouseenter=${this._pauseDismiss}
-				@mouseleave=${this._resumeDismiss}
-				@focusin=${this._handleFocusIn}
-				@focusout=${this._resumeDismiss}
-			>
-				<grantcodes-icon class="toast__icon">${unsafeHTML(icon)}</grantcodes-icon>
-
-				<div class="toast__content">
-					${this.title ? html`<div class="toast__title">${this.title}</div>` : ''}
-					<div class="toast__message"><slot></slot></div>
-				</div>
-
-				${this._renderDismissButton()}
-			</div
-			></div
-			></div>`;
+    const icon = ICONS[this.variant] ?? ICONS.info;
+    const heading = this.heading ? html`<div class="heading">${this.heading}</div>` : nothing;
+    const announcement = this._announced ? `${this.heading} ${this.text}`.trim() : '';
+    return html`<div class="frame${this._closing ? ' closing' : ''}"><div class="inner"><div class="toast">
+      <span class="icon" aria-hidden="true">${unsafeHTML(icon)}</span>
+      <div class="content" aria-hidden="true">${heading}<div class="message">${this.text}</div></div>
+      ${this.dismissible ? html`<grantcodes-button class="close" size="sm" variant="ghost" color="inherit" label="Dismiss notification" icon="${X}"></grantcodes-button>` : nothing}
+      <div class="announce" role="${this.variant === 'danger' ? 'alert' : 'status'}">${announcement}</div>
+    </div></div></div>`;
   }
 }
 
-type LiveRole = 'alert' | 'status';
-
 /**
- * Toast container for managing multiple toasts. Announces each new toast through live regions it
- * renders up front: errors assertively, other variants politely.
+ * Stacks toasts in a corner of the viewport. Keep one mounted and add toasts to it.
+ *
+ * @displayName Toast container
+ * @status beta
+ * @slot - grantcodes-toast elements.
  */
-export class GrantCodesToastContainer extends LitElement {
-  declare _announced: WeakSet<Element>;
-  declare _announceTimeout: ReturnType<typeof setTimeout> | null;
-  declare _pending: Record<LiveRole, string[]>;
-  declare position: string;
+export class GrantCodesToastContainer extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-toast-container';
+  static props: (string | ElenaPropObject)[] = ['position'];
 
-  static styles = [toastStyles];
-
-  static properties = {
-    position: { type: String },
-  };
-
-  constructor() {
-    super();
-
-    /**
-     * Position of the toast container
-     * @type {'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'}
-     */
-    this.position = 'top-right';
-
-    this._announced = new WeakSet();
-    this._announceTimeout = null;
-    this._pending = { alert: [], status: [] };
-  }
-
-  disconnectedCallback() {
-    clearTimeout(this._announceTimeout ?? undefined);
-    this._announceTimeout = null;
-    super.disconnectedCallback();
-  }
-
-  _handleSlotChange(event: Event) {
-    const slot = event.target as HTMLSlotElement;
-    for (const toast of slot.assignedElements()) {
-      if (!(toast instanceof GrantCodesToast) || this._announced.has(toast)) continue;
-      this._announced.add(toast);
-      const text = `${toast.title} ${toast.textContent ?? ''}`.replace(/\s+/g, ' ').trim();
-      if (text) this._pending[toast.variant === 'error' ? 'alert' : 'status'].push(text);
-    }
-    if (this._announceTimeout !== null) return;
-    if (!this._pending.alert.length && !this._pending.status.length) return;
-
-    // Clearing first lets a repeat of the previous message be read again.
-    for (const region of this.renderRoot.querySelectorAll('.toast-announcer')) {
-      region.textContent = '';
-    }
-    this._announceTimeout = setTimeout(() => {
-      this._announceTimeout = null;
-      for (const role of ['alert', 'status'] as const) {
-        const region = this.renderRoot.querySelector(`.toast-announcer[role="${role}"]`);
-        if (region) region.textContent = this._pending[role].join(' ');
-        this._pending[role] = [];
-      }
-    }, ANNOUNCE_DELAY);
-  }
-
-  render() {
-    const classes = classMap({
-      'toast-container': true,
-      [`toast-container--${this.position}`]: true,
-    });
-
-    return html`
-			<div class=${classes}>
-				<slot @slotchange=${this._handleSlotChange}></slot>
-			</div>
-			<div class="toast-announcer" role="alert"></div>
-			<div class="toast-announcer" role="status"></div>
-		`;
-  }
+  /**
+   * Corner or edge of the viewport.
+   * @property
+   */
+  position: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' = 'top-right';
 }

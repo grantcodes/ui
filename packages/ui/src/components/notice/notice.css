@@ -1,81 +1,74 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-notice) {
+  /* Icon, then the content in one column, then the dismiss button. */
+  :scope {
+    --_notice-icon: none;
 
-.notice {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: var(--g-spacing-md);
-  padding: var(--g-spacing-md);
-  border-radius: var(--g-border-radius-sm, 0.25rem);
-  view-transition-name: var(--notice-vt-name, none);
-  transition: opacity 0.5s;
-}
-
-.notice--info {
-  color: var(--g-color-content-utility-info);
-  background-color: var(--g-color-background-utility-info);
-}
-
-.notice--success {
-  color: var(--g-color-content-utility-success);
-  background-color: var(--g-color-background-utility-success);
-}
-
-.notice--warning {
-  color: var(--g-color-content-utility-warning);
-  background-color: var(--g-color-background-utility-warning);
-}
-
-.notice--error {
-  color: var(--g-color-content-utility-error);
-  background-color: var(--g-color-background-utility-error);
-}
-
-.notice__title {
-  font-size: var(--g-typography-body-default-font-size);
-  margin: 0;
-}
-
-.notice__icon {
-  font-size: calc(var(--g-typography-body-default-line-height) * 1em);
-}
-
-/* A host `white-space: pre-wrap` must not render template or SVG markup whitespace. */
-.notice__icon,
-.notice__close {
-  white-space: normal;
-}
-
-/* Flex skips the template's whitespace-only text, while the slotted text keeps the host's white-space. */
-.notice__content {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.notice__close {
-  background: none;
-  color: inherit;
-  opacity: 0.5;
-  transition: opacity 0.2s;
-  font-size: calc(var(--g-typography-body-default-line-height) * 1em);
-  line-height: 1;
-  padding: var(--g-spacing-sm);
-  margin: calc(-1 * var(--g-spacing-sm)) calc(-1 * var(--g-spacing-sm)) 0 0;
-  border: 0;
-
-  &:hover,
-  &:focus-visible {
-    background: none;
-    color: inherit;
-    opacity: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--g-spacing-md);
+    align-items: start;
+    padding: var(--g-spacing-md);
+    border-radius: var(--g-border-radius-sm);
+    color: var(--g-color-content-utility-info);
+    background-color: var(--g-color-background-utility-info);
+    view-transition-name: var(--_notice-vt-name, none);
   }
-}
 
-.notice p {
-  margin: 0;
+  :scope::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    inline-size: calc(var(--g-typography-body-default-line-height) * 1em);
+    block-size: calc(var(--g-typography-body-default-line-height) * 1em);
+    background-color: currentColor;
+    mask: var(--_notice-icon) center / contain no-repeat;
+  }
+
+  :scope > :not([slot]) {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  :scope > :is(h1, h2, h3, h4, h5, h6) {
+    font-size: var(--g-typography-body-default-font-size);
+    color: inherit;
+  }
+
+  :scope > [slot="dismiss"] {
+    grid-column: 3;
+    grid-row: 1;
+    margin-block-start: calc(-1 * var(--g-spacing-xs));
+    margin-inline-end: calc(-1 * var(--g-spacing-xs));
+  }
+
+  :scope[variant="info"] {
+    --_notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E %3Ccircle cx='12' cy='12' r='10'/%3E %3Cpath d='M12 16v-4'/%3E %3Cpath d='M12 8h.01'/%3E %3C/svg%3E");
+  }
+
+  :scope[variant="success"] {
+    --_notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E %3Ccircle cx='12' cy='12' r='10'/%3E %3Cpath d='m16 9-5.5 5.5L8 12'/%3E %3C/svg%3E");
+  }
+
+  :scope[variant="warning"] {
+    --_notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E %3Ccircle cx='12' cy='12' r='10'/%3E %3Cline x1='12' x2='12' y1='8' y2='12'/%3E %3Cline x1='12' x2='12.01' y1='16' y2='16'/%3E %3C/svg%3E");
+  }
+
+  :scope[variant="danger"] {
+    --_notice-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E %3Ccircle cx='12' cy='12' r='10'/%3E %3Cpath d='m15 9-6 6'/%3E %3Cpath d='m9 9 6 6'/%3E %3C/svg%3E");
+  }
+
+  :scope[variant="success"] {
+    color: var(--g-color-content-utility-success);
+    background-color: var(--g-color-background-utility-success);
+  }
+
+  :scope[variant="warning"] {
+    color: var(--g-color-content-utility-warning);
+    background-color: var(--g-color-background-utility-warning);
+  }
+
+  :scope[variant="danger"] {
+    color: var(--g-color-content-utility-error);
+    background-color: var(--g-color-background-utility-error);
+  }
 }

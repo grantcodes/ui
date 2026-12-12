@@ -1,45 +1,42 @@
-:host {
-  display: block;
-  aspect-ratio: 1;
-}
-
-/* The fixed blob until a generated mask is set; the mask then replaces it. */
-.blob {
-  block-size: 100%;
-  overflow: hidden;
-  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-}
-
-.blob[style*="--_blob-mask"] {
-  border-radius: 0;
-  mask: var(--_blob-mask) center / 100% 100% no-repeat;
-}
-
-::slotted(*) {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-}
-
-/* The outline turns while the media turns back by the same amount, so only the crop shifts. Rotation is
-   compositor-only, and the media square always covers the blob, which stays inside its inscribed circle. */
-@media (prefers-reduced-motion: no-preference) {
-  :host([animated]) .blob {
-    animation: blob-turn 40s ease-in-out infinite alternate;
+@scope (grantcodes-blob) {
+  /* The fixed blob until the script sets a generated mask, which then replaces it. */
+  :scope {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
   }
 
-  :host([animated]) ::slotted(*) {
-    animation: blob-turn-back 40s ease-in-out infinite alternate;
+  :scope[style*="--_blob-mask"] {
+    border-radius: 0;
+    mask: var(--_blob-mask) center / 100% 100% no-repeat;
   }
-}
 
-@keyframes blob-turn {
-  from { rotate: -30deg; }
-  to { rotate: 30deg; }
-}
+  :scope > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
 
-@keyframes blob-turn-back {
-  from { rotate: 30deg; }
-  to { rotate: -30deg; }
+  /* The outline turns while the media turns back by the same amount, so only the crop shifts. */
+  @media (prefers-reduced-motion: no-preference) {
+    :scope[animated] {
+      animation: grantcodes-blob-turn 40s ease-in-out infinite alternate;
+    }
+
+    :scope[animated] > * {
+      animation: grantcodes-blob-turn-back 40s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes grantcodes-blob-turn {
+    from { rotate: -30deg; }
+    to { rotate: 30deg; }
+  }
+
+  @keyframes grantcodes-blob-turn-back {
+    from { rotate: 30deg; }
+    to { rotate: -30deg; }
+  }
 }

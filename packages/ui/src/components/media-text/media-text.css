@@ -1,43 +1,95 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-media-text) {
+  /* Text children stack between two flexible rows, which centre them and absorb taller media. */
+  :scope {
+    --_section-background: transparent;
+    --_section-content: var(--g-color-content-default);
+    --_section-content-subtle: var(--g-color-content-subtle);
+    --_media-text-gap: var(--g-spacing-3xl);
 
-:host {
-  container-type: inline-size;
-}
-
-.media-text__grid {
-  display: grid;
-  gap: var(--g-spacing-xl);
-  align-items: center;
-}
-
-@container (min-width: 48rem) {
-  .media-text__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--g-spacing-3xl);
+    display: grid;
+    grid-template-columns: [media-start text-start] minmax(0, 1fr) [media-end text-end];
+    grid-template-rows: 1fr repeat(10, auto) 1fr;
+    row-gap: 0;
+    padding-block: var(--g-spacing-3xl);
+    padding-inline: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
+    background: var(--_section-background);
+    color: var(--_section-content);
   }
 
-  :host([reverse]) .media-text__media {
-    order: 1;
+  :scope[variant="raised"] {
+    --_section-background: var(--g-color-background-default);
   }
-}
 
-.media-text__image,
-.media-text__video {
-  inline-size: 100%;
-  block-size: auto;
-  display: block;
-  border-radius: var(--g-border-radius-md, 0.5rem);
-  object-fit: cover;
-  aspect-ratio: 4 / 3;
-}
+  :scope[variant="brand"] {
+    --_section-background: var(--g-color-background-primary-knockout);
+    --_section-content: var(--g-color-content-primary-knockout);
+    --_section-content-subtle: var(--g-color-content-primary-knockout);
+    /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
+    --_surface-content: var(--g-color-content-primary-knockout);
+    --_surface-action: var(--g-color-content-primary-knockout);
+  }
 
-.media-text__content {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--g-spacing-md);
+  :scope::before,
+  :scope::after {
+    content: "";
+    grid-column: text;
+  }
+
+  :scope::before {
+    grid-row: 1;
+  }
+
+  :scope::after {
+    grid-row: -2;
+  }
+
+  :scope > :not([slot]) {
+    grid-column: text;
+    justify-self: start;
+    margin: 0;
+  }
+
+  :scope > :not([slot]) + :not([slot]) {
+    margin-block-start: var(--g-spacing-md);
+  }
+
+  :scope > :is(h1, h2, h3) {
+    font: var(--g-typography-h3-font);
+    color: var(--_section-content);
+    text-wrap: balance;
+  }
+
+  :scope > p {
+    font: var(--g-typography-body-lg-font);
+    color: var(--_section-content-subtle);
+    text-wrap: pretty;
+  }
+
+  :scope > [slot="media"] {
+    grid-column: media;
+    grid-row: 1;
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-end: var(--g-spacing-xl);
+    border-radius: var(--g-border-radius-md);
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (width >= 48rem) {
+    :scope {
+      grid-template-columns: [media-start] minmax(0, 1fr) [media-end] var(--_media-text-gap) [text-start] minmax(0, 1fr) [text-end];
+    }
+
+    :scope[reverse] {
+      grid-template-columns: [text-start] minmax(0, 1fr) [text-end] var(--_media-text-gap) [media-start] minmax(0, 1fr) [media-end];
+    }
+
+    :scope > [slot="media"] {
+      grid-row: 1 / -1;
+      align-self: center;
+      margin-block-end: 0;
+    }
+  }
 }

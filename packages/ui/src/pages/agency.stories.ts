@@ -101,27 +101,26 @@ export const Default = {
       ])}
 		></grantcodes-feature-list>
 
-		<grantcodes-media-text
-			title="We start by understanding the problem, not the brief"
-			text="Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-workshop/960/720', alt: 'A team working through a discovery workshop on a whiteboard', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'Our process', href: '/process' })}
-		></grantcodes-media-text>
+		<grantcodes-media-text>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-workshop/960/720" alt="A team working through a discovery workshop on a whiteboard" width="960" height="720" />
+			<h2>We start by understanding the problem, not the brief</h2>
+			<p>Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts.</p>
+			<grantcodes-button href="/process" .text=${'Our process'}></grantcodes-button>
+		</grantcodes-media-text>
 
-		<grantcodes-media-text
-			title="Design and engineering working side by side"
-			text="We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-team/960/720', alt: 'Designers and engineers collaborating on a project', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'How we work', href: '/about' })}
-			reverse
-		></grantcodes-media-text>
+		<grantcodes-media-text reverse>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-team/960/720" alt="Designers and engineers collaborating on a project" width="960" height="720" />
+			<h2>Design and engineering working side by side</h2>
+			<p>We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs.</p>
+			<grantcodes-button href="/about" .text=${'How we work'}></grantcodes-button>
+		</grantcodes-media-text>
 
-		<grantcodes-media-text
-			title="We ship, then we stick around"
-			text="Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-support/960/720', alt: 'A chart showing continuous product iteration over time', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'Engagement options', href: '/services' })}
-		></grantcodes-media-text>
+		<grantcodes-media-text>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-support/960/720" alt="A chart showing continuous product iteration over time" width="960" height="720" />
+			<h2>We ship, then we stick around</h2>
+			<p>Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team.</p>
+			<grantcodes-button href="/services" .text=${'Engagement options'}></grantcodes-button>
+		</grantcodes-media-text>
 
 		<hr />
 

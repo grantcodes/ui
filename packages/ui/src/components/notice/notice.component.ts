@@ -1,88 +1,57 @@
-import { LitElement, nothing } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { html } from 'lit/static-html.js';
-import { AlertCircle, CheckCircle2, Info, X, XCircle } from '../../icons.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 import { generateId } from '../../lib/generate-id.js';
 import { startViewTransition } from '../../lib/view-transition.js';
-import noticeStyles from './notice.css' with { type: 'css' };
-// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
-import iconStyles from '../icon/icon.css' with { type: 'css' };
 
-const ICONS: Record<string, string> = {
-  info: Info,
-  success: CheckCircle2,
-  warning: AlertCircle,
-  error: XCircle,
-};
+/**
+ * An in-flow message with a variant icon. You write the heading and text; add a
+ * `slot="dismiss"` button to let people close it, which removes the notice and fires `dismiss`.
+ *
+ * ```html
+ * <grantcodes-notice variant="warning">
+ *   <h2>Heads up</h2>
+ *   <p>Your trial ends tomorrow.</p>
+ *   <grantcodes-button slot="dismiss" variant="ghost" color="inherit" label="Dismiss" icon="…"></grantcodes-button>
+ * </grantcodes-notice>
+ * ```
+ *
+ * @displayName Notice
+ * @status beta
+ * @slot - Heading and text.
+ * @slot dismiss - A button that removes the notice.
+ * @event dismiss - Just before the notice removes itself.
+ */
+export class GrantCodesNotice extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-notice';
+  static props: (string | ElenaPropObject)[] = ['variant'];
 
-export class GrantCodesNotice extends LitElement {
-  declare _viewTransitionName: string;
-  declare dismissable: boolean;
-  declare variant: string;
+  /**
+   * Colour and icon.
+   * @property
+   */
+  variant: 'info' | 'success' | 'warning' | 'danger' = 'info';
 
-  static styles = [noticeStyles, iconStyles];
-
-  static properties = {
-    variant: { type: String },
-    title: { type: String },
-    dismissable: { type: Boolean },
-  };
-
-  constructor() {
-    super();
-
-    this.variant = 'info';
-    this.title = '';
-    this.dismissable = false;
-
-    // Per-instance, so two notices cannot abort each other's view transition.
-    this._viewTransitionName = generateId('notice-vt');
-  }
+  // A default on internals, so a consumer's own role still wins.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
   connectedCallback() {
     super.connectedCallback();
-    this.style.setProperty('--notice-vt-name', this._viewTransitionName);
+    if (this._internals) this._internals.role = 'note';
+    // Per instance, so two notices cannot abort each other's view transition.
+    this.style.setProperty('--_notice-vt-name', generateId('notice-vt'));
+    this.addEventListener('click', this._onClick);
   }
 
-  onDismiss(_e: Event) {
-    startViewTransition(() => {
-      this.remove();
-    });
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('click', this._onClick);
   }
 
-  renderDismiss() {
-    if (!this.dismissable) return nothing;
-
-    return html`
-			<button
-				class="notice__close"
-				type="button"
-				aria-label="Dismiss notice"
-				@click=${this.onDismiss}
-			>
-				<grantcodes-icon aria-hidden="true">${unsafeHTML(X)}</grantcodes-icon>
-			</button>
-		`;
-  }
-
-  render() {
-    const icon = ICONS[this.variant];
-    const classes = classMap({
-      notice: true,
-      [`notice--${this.variant}`]: true,
-    });
-
-    // No whitespace outside <aside>: a host `white-space: pre-wrap` would render it.
-    return html`<aside class=${classes}>
-				<grantcodes-icon class="notice__icon">${unsafeHTML(icon)}</grantcodes-icon>
-
-				<div class="notice__content">
-					${this.title && html`<h2 class="notice__title">${this.title}</h2>`}
-					<p><slot></slot></p>
-				</div>
-
-				${this.renderDismiss()}
-			</aside>`;
-  }
+  /** @internal */
+  _onClick = (event: Event) => {
+    const dismiss = this.querySelector(':scope > [slot="dismiss"]');
+    if (!dismiss?.contains(event.target as Node)) return;
+    this.dispatchEvent(new CustomEvent('dismiss', { bubbles: true, composed: true }));
+    startViewTransition(() => this.remove());
+  };
 }

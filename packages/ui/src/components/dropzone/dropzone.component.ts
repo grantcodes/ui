@@ -1,154 +1,75 @@
-import { LitElement } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { html } from 'lit/static-html.js';
-import dropzoneStyles from './dropzone.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesDropzone extends LitElement {
-  declare _dragDepth: number;
-  declare _fullscreen: boolean;
-  declare _fullscreenTimeout: ReturnType<typeof setTimeout> | null;
-  declare _input: HTMLInputElement[];
-  declare _placeholder: string;
-  declare fullscreenOnDrag: boolean;
+/**
+ * A large drop target around a native file input you write, plus any label text. With
+ * `fullscreen`, dragging files anywhere over the page grows it to fill the viewport.
+ *
+ * ```html
+ * <grantcodes-dropzone>
+ *   <input type="file" name="attachment" aria-label="Attachment" />
+ *   <p>Drop a file or click to choose one</p>
+ * </grantcodes-dropzone>
+ * ```
+ *
+ * @displayName Dropzone
+ * @status beta
+ * @slot - A file input and its visible prompt.
+ */
+export class GrantCodesDropzone extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-dropzone';
+  static props: (string | ElenaPropObject)[] = ['fullscreen'];
 
-  static styles = [dropzoneStyles];
+  /**
+   * Fills the viewport while files are dragged over the page.
+   * @property
+   */
+  fullscreen = false;
 
-  static properties = {
-    fullscreenOnDrag: { type: Boolean, reflect: true },
-  };
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  constructor() {
-    super();
+  /** @internal */
+  _depth = 0;
 
-    this.fullscreenOnDrag = false;
-
-    /** @type {HTMLInputElement[]} */
-    this._input = [];
-
-    this._fullscreen = false;
-
-    /** @type {string} */
-    this._placeholder = '';
-
-    /** @type {number} */
-    this._dragDepth = 0;
-
-    /** @type {number | null} */
-    this._fullscreenTimeout = null;
-  }
-
-  _enableFullscreen = () => {
-    if (this.fullscreenOnDrag) {
-      this._dragDepth++;
-      this._fullscreen = true;
-      this.requestUpdate();
-      this._clearFullscreenTimeout();
-      // Fallback: disable fullscreen after 3 seconds of no activity
-      this._fullscreenTimeout = setTimeout(() => {
-        this._forceDisableFullscreen();
-      }, 3000);
-    }
-  };
-
-  _disableFullscreen = () => {
-    if (this.fullscreenOnDrag) {
-      this._dragDepth--;
-      // Only disable if we've left all drag boundaries
-      if (this._dragDepth <= 0) {
-        this._forceDisableFullscreen();
-      }
-    }
-  };
-
-  _forceDisableFullscreen = () => {
-    this._fullscreen = false;
-    this.requestUpdate();
-    this._dragDepth = 0;
-    this._clearFullscreenTimeout();
-  };
-
-  _clearFullscreenTimeout = () => {
-    if (this._fullscreenTimeout !== null) {
-      clearTimeout(this._fullscreenTimeout);
-      this._fullscreenTimeout = null;
-    }
-  };
-
-  _handleDrop = () => {
-    this._forceDisableFullscreen();
-  };
-
-  _handleDragOver = (e: DragEvent) => {
-    e.preventDefault();
-    // Reset timeout on drag activity
-    if (this._fullscreen && this._fullscreenTimeout) {
-      this._clearFullscreenTimeout();
-      this._fullscreenTimeout = setTimeout(() => {
-        this._forceDisableFullscreen();
-      }, 3000);
-    }
-  };
+  /** @internal */
+  _timeout: ReturnType<typeof setTimeout> | undefined;
 
   connectedCallback() {
     super.connectedCallback();
-    if (typeof document === 'undefined') return;
-    document.addEventListener('dragenter', this._enableFullscreen);
-    document.addEventListener('dragend', this._disableFullscreen);
-    document.addEventListener('dragleave', this._disableFullscreen);
-    document.addEventListener('drop', this._handleDrop);
+    document.addEventListener('dragenter', this._enter);
+    document.addEventListener('dragleave', this._leave);
+    document.addEventListener('dragend', this._end);
+    document.addEventListener('drop', this._end);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('dragenter', this._enableFullscreen);
-    document.removeEventListener('dragend', this._disableFullscreen);
-    document.removeEventListener('dragleave', this._disableFullscreen);
-    document.removeEventListener('drop', this._handleDrop);
-    this._clearFullscreenTimeout();
     super.disconnectedCallback();
+    document.removeEventListener('dragenter', this._enter);
+    document.removeEventListener('dragleave', this._leave);
+    document.removeEventListener('dragend', this._end);
+    document.removeEventListener('drop', this._end);
+    clearTimeout(this._timeout);
   }
 
-  firstUpdated() {
-    // Find input elements in the slot
-    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
-    if (slot) {
-      const assignedElements = slot.assignedElements();
-      this._input = assignedElements.filter(
-        (el) => el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'file',
-      ) as HTMLInputElement[];
-    }
+  /** @internal */
+  _enter = () => {
+    if (!this.fullscreen) return;
+    this._depth++;
+    this._internals?.states.add('dragging');
+    // Some drags end outside the window without a dragleave; give up after a quiet spell.
+    clearTimeout(this._timeout);
+    this._timeout = setTimeout(this._end, 3000);
+  };
 
-    if (this._input.length === 0) {
-      // In unit tests, allow rendering without an input to reduce friction
-      const isTestEnv = typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test';
-      if (!isTestEnv) {
-        throw new Error('No file input found');
-      }
-      this._placeholder = '';
-      this.requestUpdate();
-      return;
-    }
-    this._placeholder = this._input[0].placeholder;
-    this.requestUpdate();
-  }
+  /** @internal */
+  _leave = () => {
+    if (--this._depth <= 0) this._end();
+  };
 
-  render() {
-    const classes = classMap({
-      dropzone: true,
-      'dropzone--fullscreen': this._fullscreen,
-    });
-
-    return html`
-			<div
-				class=${classes}
-				@mouseleave=${this._forceDisableFullscreen}
-				@dragend=${this._disableFullscreen}
-				@dragleave=${this._disableFullscreen}
-				@drop=${this._handleDrop}
-				@dragover=${this._handleDragOver}
-			>
-				<slot></slot>
-				<span class="dropzone__placeholder">${this._placeholder}</span>
-			</div>
-		`;
-  }
+  /** @internal */
+  _end = () => {
+    this._depth = 0;
+    clearTimeout(this._timeout);
+    this._internals?.states.delete('dragging');
+  };
 }
