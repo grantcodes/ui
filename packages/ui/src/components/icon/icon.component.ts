@@ -1,11 +1,13 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import iconStyles from './icon.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesIcon extends LitElement {
-  static styles = [iconStyles];
-
-  render() {
-    return html`<span class="icon"><slot></slot></span>`;
-  }
+/**
+ * Sizes an SVG to the surrounding text (1em square) and colours it with `currentColor`.
+ * Give it `role="img"` and an `aria-label` when it carries meaning, or `aria-hidden="true"`.
+ *
+ * @displayName Icon
+ * @status beta
+ * @slot - One `<svg>`.
+ */
+export class GrantCodesIcon extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-icon';
 }

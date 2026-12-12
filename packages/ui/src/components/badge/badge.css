@@ -1,87 +1,76 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-badge) {
+  /* inline-block, not flex, so text-box trimming reaches the label and it centres on its cap
+     height; the block padding makes the box 2em tall. */
+  :scope {
+    --_badge-background: var(--g-color-background-subtle);
+    --_badge-color: var(--g-color-content-default);
 
-:host {
-  display: inline-flex;
-}
+    box-sizing: border-box;
+    display: inline-block;
+    /* Keeps its own size as a grid or flex item instead of stretching. */
+    inline-size: fit-content;
+    block-size: fit-content;
+    /* A single character makes a square, so counts in a column share one size. */
+    min-inline-size: 2em;
+    padding-inline: 0.625em;
+    padding-block: calc((2em - 1cap) / 2);
+    border-radius: var(--g-border-radius-md);
+    background-color: var(--_badge-background);
+    color: var(--_badge-color);
+    font: var(--g-typography-body-sm-font);
+    font-size: var(--g-typography-font-size-2xs);
+    line-height: 1;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--g-spacing-xs);
-  /* A single character makes a square, so counts in a column share one size. */
-  min-inline-size: 2em;
-  min-block-size: 2em;
-  padding-inline: 0.625em;
-  padding-block: 0.375em;
-  border-radius: var(--g-border-radius-md);
-  font: var(--g-typography-body-sm-font);
-  font-size: var(--g-typography-font-size-2xs);
-  line-height: 1;
-  white-space: nowrap;
-  border-width: 1px;
-  border-style: solid;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
+  /* One step below 2xs on the theme's type scale; em-based padding and min size follow. */
+  :scope[size="sm"] {
+    font-size: calc(var(--g-typography-font-size-2xs) * pow(var(--g-typography-font-scale-default), -0.5));
+    border-radius: var(--g-border-radius-sm);
+  }
 
-/* One step below 2xs on the theme's type scale; em-based padding and min size follow. */
-:host([size="sm"]) .badge {
-  font-size: calc(var(--g-typography-font-size-2xs) * pow(var(--g-typography-font-scale-default), -0.5));
-  border-radius: var(--g-border-radius-sm);
-}
+  :scope[variant="primary"] {
+    --_badge-background: var(--g-color-primary-200);
+    --_badge-color: var(--g-color-primary-600);
+  }
 
-/* Soft style variants */
-.badge--primary {
-  background-color: var(--g-color-primary-200);
-  color: var(--g-color-primary-600);
-  border-color: transparent;
-}
+  :scope[variant="success"] {
+    --_badge-background: color-mix(in srgb, var(--g-color-utility-success) 15%, transparent);
+    --_badge-color: var(--g-color-content-utility-success);
+  }
 
-.badge--success {
-  background-color: color-mix(in srgb, var(--g-color-utility-success) 15%, transparent);
-  color: var(--g-color-content-utility-success);
-  border-color: transparent;
-}
+  :scope[variant="warning"] {
+    --_badge-background: color-mix(in srgb, var(--g-color-utility-warning) 15%, transparent);
+    --_badge-color: var(--g-color-content-utility-warning);
+  }
 
-.badge--warning {
-  background-color: color-mix(in srgb, var(--g-color-utility-warning) 15%, transparent);
-  color: var(--g-color-content-utility-warning);
-  border-color: transparent;
-}
+  :scope[variant="danger"] {
+    --_badge-background: color-mix(in srgb, var(--g-color-utility-error) 15%, transparent);
+    --_badge-color: var(--g-color-content-utility-error);
+  }
 
-.badge--error {
-  background-color: color-mix(in srgb, var(--g-color-utility-error) 15%, transparent);
-  color: var(--g-color-content-utility-error);
-  border-color: transparent;
-}
+  :scope[variant="info"] {
+    --_badge-background: color-mix(in srgb, var(--g-color-utility-info) 15%, transparent);
+    --_badge-color: var(--g-color-content-utility-info);
+  }
 
-.badge--info {
-  background-color: color-mix(in srgb, var(--g-color-utility-info) 15%, transparent);
-  color: var(--g-color-content-utility-info);
-  border-color: transparent;
-}
+  /* Centred on the cap height; negative margins keep it from growing the trimmed line. */
+  :scope > grantcodes-icon {
+    display: inline-block;
+    vertical-align: calc(0.5cap - 0.5em);
+    margin-block: calc(0.5cap - 0.5em);
+    margin-inline-end: var(--g-spacing-xs);
+  }
 
-.badge--neutral {
-  background-color: var(--g-color-background-subtle);
-  color: var(--g-color-content-default);
-  border-color: transparent;
-}
-
-.badge__content {
-  /* Text-box trimming only applies to block containers, not flex containers. */
-  display: block;
-  text-box: trim-both cap alphabetic;
-}
-
-.badge__content ::slotted(grantcodes-icon) {
-  display: inline-block;
-  /* Centres the icon on the cap height of the trimmed text. */
-  vertical-align: calc(0.5cap - 0.5em);
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      transition: none;
+    }
+  }
 }

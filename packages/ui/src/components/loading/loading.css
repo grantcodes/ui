@@ -1,50 +1,44 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-loading) {
+  :scope {
+    --_loading-height: 0.5rem;
+    --_loading-inner: 40%;
+    --_loading-start: calc(0% - (var(--_loading-inner) * 2));
+    --_loading-end: calc(100% + (var(--_loading-inner) * 2));
 
-:host {
-  --height: 0.5rem;
-  --inner-width: 40%;
-  --starting-position: calc(0% - (var(--inner-width) * 2));
-  --ending-position: calc(100% + (var(--inner-width) * 2));
-}
-
-.loading {
-  display: block;
-  height: var(--height);
-  border-radius: calc(var(--height) / 2);
-  overflow: hidden;
-  padding-top: var(--height);
-  background-repeat: no-repeat;
-  background-color: var(--g-color-primary-500);
-  background-image: linear-gradient(
-    to right,
-    transparent 0%,
-    var(--g-color-background-shimmer) 10%,
-    var(--g-color-background-shimmer) 90%,
-    transparent 100%
-  );
-  background-size: var(--inner-width) 100%;
-  background-position-x: var(--starting-position);
-  animation: loading 2s linear infinite;
-  /* This is probably a bad way of hiding the text */
-  font-size: 0;
-}
-
-@keyframes loading {
-  0% {
-    background-position-x: var(--starting-position);
+    display: block;
+    block-size: var(--_loading-height);
+    border-radius: calc(var(--_loading-height) / 2);
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-color: var(--g-color-primary-500);
+    background-image: linear-gradient(
+      to right,
+      transparent 0%,
+      var(--g-color-background-shimmer) 10%,
+      var(--g-color-background-shimmer) 90%,
+      transparent 100%
+    );
+    background-size: var(--_loading-inner) 100%;
+    background-position-x: var(--_loading-start);
+    animation: grantcodes-loading 2s linear infinite;
+    /* The text stays in the accessibility tree as the status, but takes no space. */
+    font-size: 0;
+    color: transparent;
   }
-  100% {
-    background-position-x: var(--ending-position);
-  }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .loading {
-    animation: none;
-    background-image: none;
+  @keyframes grantcodes-loading {
+    0% {
+      background-position-x: var(--_loading-start);
+    }
+    100% {
+      background-position-x: var(--_loading-end);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      animation: none;
+      background-image: none;
+    }
   }
 }

@@ -1,46 +1,25 @@
-import { LitElement, nothing } from 'lit';
-import { html } from 'lit/static-html.js';
-import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
-import loadingStyles from './loading.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesLoading extends LitElement {
-  declare _hasLabel: boolean;
-  declare _labelPresence: SlotPresenceController;
+/**
+ * An indeterminate progress bar with a `status` role. Text inside is visually hidden and names
+ * it; without text it is called "Loading".
+ *
+ * @displayName Loading
+ * @status beta
+ * @slot - Optional status text, visually hidden.
+ */
+export class GrantCodesLoading extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-loading';
 
-  static styles = [loadingStyles];
-
-  static properties = {
-    _hasLabel: { state: true },
-  };
-
-  constructor() {
-    super();
-
-    // Slotted text is visually hidden and doubles as the status label.
-    this._hasLabel = false;
-    this._labelPresence = new SlotPresenceController(this, '', (present) => {
-      this._hasLabel = present;
-    });
-  }
+  // Defaults on internals, so a consumer's own role or aria-* attributes still win.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
   connectedCallback() {
     super.connectedCallback();
-    this.setAttribute('aria-busy', 'true');
-  }
-
-  _handleSlotChange() {
-    this._labelPresence.refresh();
-  }
-
-  render() {
-    return html`
-      <span
-        class="loading"
-        role="status"
-        aria-label=${this._hasLabel ? nothing : 'Loading'}
-      >
-        <slot @slotchange=${this._handleSlotChange}></slot>
-      </span>
-    `;
+    if (!this._internals) return;
+    this._internals.role = 'status';
+    this._internals.ariaBusy = 'true';
+    this._internals.ariaLabel = this.textContent?.trim() ? null : 'Loading';
   }
 }

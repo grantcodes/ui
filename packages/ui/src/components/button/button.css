@@ -126,7 +126,11 @@
     background: var(--_button-background);
     color: var(--_button-color);
     border: var(--g-border-width-md) solid var(--_button-border);
-    border-radius: var(--_button-radius);
+    /* Per-corner overrides let a button group round only its outer corners. */
+    border-start-start-radius: var(--_button-radius-start-start, var(--_button-radius));
+    border-start-end-radius: var(--_button-radius-start-end, var(--_button-radius));
+    border-end-start-radius: var(--_button-radius-end-start, var(--_button-radius));
+    border-end-end-radius: var(--_button-radius-end-end, var(--_button-radius));
     font: var(--g-typography-body-sm-font);
     font-size: var(--_button-font-size);
     font-weight: var(--g-button-font-weight);

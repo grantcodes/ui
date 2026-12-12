@@ -23,7 +23,7 @@ export const Default = {
         <input slot="start" type="checkbox" aria-label="Complete: Book Madrid trains" />
         Book Madrid trains
         <span slot="description">Personal</span>
-        <grantcodes-badge slot="description" variant="error">Overdue · 2026-11-20</grantcodes-badge>
+        <grantcodes-badge slot="description" variant="danger">Overdue · 2026-11-20</grantcodes-badge>
       </grantcodes-list-item>
       <grantcodes-list-item>
         <input slot="start" type="checkbox" aria-label="Complete: Launch new version of Together" />

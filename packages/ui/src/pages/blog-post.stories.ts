@@ -106,12 +106,14 @@ export const Default = {
     </grantcodes-app-bar>
 
     <!-- Article header -->
-    <grantcodes-container align="prose">
+    <grantcodes-container width="prose">
       <div>
         <grantcodes-breadcrumb style="margin-block: var(--g-spacing-lg);">
-          <grantcodes-breadcrumb-item href="/">Home</grantcodes-breadcrumb-item>
-          <grantcodes-breadcrumb-item href="/blog">Blog</grantcodes-breadcrumb-item>
-          <grantcodes-breadcrumb-item current>Shipping faster with async-first teams</grantcodes-breadcrumb-item>
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li aria-current="page">Shipping faster with async-first teams</li>
+          </ol>
         </grantcodes-breadcrumb>
 
         <div
@@ -161,7 +163,7 @@ export const Default = {
 
     <!-- Article body -->
     <grantcodes-container
-      align="prose"
+      width="prose"
       style="padding-block-end: var(--g-spacing-2xl);"
     >
       <article>

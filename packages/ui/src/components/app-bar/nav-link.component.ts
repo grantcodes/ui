@@ -1,15 +1,13 @@
-import { html, LitElement } from 'lit';
-import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
-import navLinkStyles from './nav-link.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesNavLink extends LitElement {
-  static styles = [focusRingStyles, navLinkStyles];
-
-  render() {
-    return html`
-			<span class="nav-link">
-				<slot></slot>
-			</span>
-		`;
-  }
+/**
+ * Styles a navigation link like a ghost button for an app bar. Mark the current page with
+ * `aria-current="page"` on the link.
+ *
+ * @displayName Nav link
+ * @status beta
+ * @slot - One `<a>`.
+ */
+export class GrantCodesNavLink extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-nav-link';
 }

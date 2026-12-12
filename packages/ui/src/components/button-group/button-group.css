@@ -1,69 +1,62 @@
-/* Inlined component-base mixin */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-button-group) {
+  :scope {
+    display: inline-flex;
+    flex-flow: row wrap;
+    max-inline-size: 100%;
+    background: var(--g-color-background-default);
+    border-radius: var(--g-border-radius-md);
+  }
 
-:host {
-  display: block;
-}
+  :scope[variant="spaced"] {
+    align-items: center;
+    gap: var(--g-button-group-gap, var(--g-spacing-sm));
+    background: transparent;
+  }
 
-.button-group {
-  display: inline-flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  background: var(--g-color-background-default);
-  border-radius: var(--g-border-radius-md);
-  max-inline-size: 100%;
-}
+  :scope[orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-:host(:not([variant="spaced"])) ::slotted(grantcodes-button) {
-  --_button-border-radius-start: 0;
-  --_button-border-radius-end: 0;
-}
+  /* Joined: only the outer corners stay rounded. */
+  :scope:not([variant="spaced"]) > grantcodes-button {
+    --_button-radius-start-start: 0;
+    --_button-radius-start-end: 0;
+    --_button-radius-end-start: 0;
+    --_button-radius-end-end: 0;
+  }
 
-:host(:not([variant="spaced"])) ::slotted(grantcodes-button:first-child) {
-  --_button-border-radius-start: var(--g-border-radius-md);
-}
+  :scope:not([variant="spaced"], [orientation="vertical"]) > grantcodes-button:first-child {
+    --_button-radius-start-start: var(--g-border-radius-md);
+    --_button-radius-end-start: var(--g-border-radius-md);
+  }
 
-:host(:not([variant="spaced"])) ::slotted(grantcodes-button:last-child) {
-  --_button-border-radius-end: var(--g-border-radius-md);
-}
+  :scope:not([variant="spaced"], [orientation="vertical"]) > grantcodes-button:last-child {
+    --_button-radius-start-end: var(--g-border-radius-md);
+    --_button-radius-end-end: var(--g-border-radius-md);
+  }
 
-:host([variant="spaced"]) .button-group {
-  align-items: center;
-  gap: var(--g-button-group-gap, var(--g-spacing-sm));
-  background: transparent;
-}
+  :scope[orientation="vertical"]:not([variant="spaced"]) > grantcodes-button:first-child {
+    --_button-radius-start-start: var(--g-border-radius-md);
+    --_button-radius-start-end: var(--g-border-radius-md);
+  }
 
-:host([orientation="vertical"]) .button-group {
-  flex-direction: column;
-  align-items: stretch;
-}
+  :scope[orientation="vertical"]:not([variant="spaced"]) > grantcodes-button:last-child {
+    --_button-radius-end-start: var(--g-border-radius-md);
+    --_button-radius-end-end: var(--g-border-radius-md);
+  }
 
-:host([orientation="vertical"]) ::slotted(grantcodes-button) {
-  display: grid;
-}
+  :scope[orientation="vertical"] > grantcodes-button {
+    display: flex;
+  }
 
-:host([orientation="vertical"]:not([variant="spaced"])) ::slotted(grantcodes-button) {
-  --_button-border-radius-start-start: 0;
-  --_button-border-radius-start-end: 0;
-  --_button-border-radius-end-start: 0;
-  --_button-border-radius-end-end: 0;
-}
+  :scope[orientation="vertical"] > grantcodes-button .button {
+    inline-size: 100%;
+  }
 
-:host([orientation="vertical"]:not([variant="spaced"])) ::slotted(grantcodes-button:first-child) {
-  --_button-border-radius-start-start: var(--g-border-radius-md);
-  --_button-border-radius-start-end: var(--g-border-radius-md);
-}
-
-:host([orientation="vertical"]:not([variant="spaced"])) ::slotted(grantcodes-button:last-child) {
-  --_button-border-radius-end-start: var(--g-border-radius-md);
-  --_button-border-radius-end-end: var(--g-border-radius-md);
-}
-
-.button-group ::slotted(grantcodes-button:focus-within) {
-  position: relative;
-  z-index: 1;
+  /* Keeps a focused button's ring above its neighbours' borders. */
+  :scope > grantcodes-button:focus-within {
+    position: relative;
+    z-index: 1;
+  }
 }

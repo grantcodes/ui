@@ -35,7 +35,6 @@ describe('React Wrappers', () => {
   it('should export compound component wrappers', async () => {
     const react = await import('./react.js');
     assert.ok(react.Breadcrumb, 'Breadcrumb wrapper should be exported');
-    assert.ok(react.BreadcrumbItem, 'BreadcrumbItem wrapper should be exported');
     assert.ok(react.Footer, 'Footer wrapper should be exported');
     assert.ok(react.FooterColumn, 'FooterColumn wrapper should be exported');
     assert.ok(react.Gallery, 'Gallery wrapper should be exported');

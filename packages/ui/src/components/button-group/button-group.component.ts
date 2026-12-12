@@ -1,40 +1,36 @@
-import { LitElement, type TemplateResult } from 'lit';
-import { html } from 'lit/static-html.js';
-import buttonGroupStyles from './button-group.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
 /**
- * A labelled group with native Tab navigation, not a toolbar.
+ * Groups related buttons and links, joined or spaced. A labelled group with native Tab
+ * navigation, not a toolbar: give it an `aria-label`.
+ *
+ * @displayName Button group
+ * @status beta
  * @slot - Buttons and links, each with its own accessible name.
- * @csspart base - Flex layout; override flex-wrap and overflow here when needed.
- * @cssproperty [--g-button-group-gap=var(--g-spacing-sm)] - Spacing in the spaced variant.
+ * @cssprop [--g-button-group-gap=var(--g-spacing-sm)] - Spacing in the spaced variant.
  */
-export class GrantCodesButtonGroup extends LitElement {
-  declare variant: 'joined' | 'spaced';
-  declare orientation: 'horizontal' | 'vertical';
+export class GrantCodesButtonGroup extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-button-group';
+  static props: (string | ElenaPropObject)[] = ['variant', 'orientation'];
 
-  static styles = [buttonGroupStyles];
+  /**
+   * `joined` buttons share borders; `spaced` buttons sit apart.
+   * @property
+   */
+  variant: 'joined' | 'spaced' = 'joined';
 
-  static properties = {
-    variant: { type: String, reflect: true },
-    orientation: { type: String, reflect: true },
-  };
+  /**
+   * Layout direction.
+   * @property
+   */
+  orientation: 'horizontal' | 'vertical' = 'horizontal';
 
-  constructor() {
-    super();
-    this.variant = 'joined';
-    this.orientation = 'horizontal';
-  }
+  // A default on internals, so a consumer's own role still wins.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  connectedCallback(): void {
+  connectedCallback() {
     super.connectedCallback();
-    if (!this.hasAttribute('role')) this.setAttribute('role', 'group');
-  }
-
-  render(): TemplateResult {
-    return html`
-      <div class="button-group" part="base">
-        <slot></slot>
-      </div>
-    `;
+    if (this._internals) this._internals.role = 'group';
   }
 }

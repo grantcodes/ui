@@ -1,11 +1,22 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import accordionStyles from './accordion.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesAccordion extends LitElement {
-  static styles = [accordionStyles];
-
-  render() {
-    return html`<div class="accordion"><slot></slot></div>`;
-  }
+/**
+ * Stacks native `<details>` disclosures as an accordion. Give the details a shared `name` to
+ * let only one stay open.
+ *
+ * ```html
+ * <grantcodes-accordion>
+ *   <details name="faq">
+ *     <summary>Do you ship abroad?</summary>
+ *     <p>Yes, to most countries.</p>
+ *   </details>
+ * </grantcodes-accordion>
+ * ```
+ *
+ * @displayName Accordion
+ * @status beta
+ * @slot - `<details>` elements, each starting with a `<summary>`.
+ */
+export class GrantCodesAccordion extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-accordion';
 }

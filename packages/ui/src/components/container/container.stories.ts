@@ -1,67 +1,31 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit/static-html.js';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-container');
-
+import { html, nothing } from 'lit';
+import type { GrantCodesContainer } from './container.component.js';
 import './container.js';
+
+const { events, args, argTypes } = getStorybookHelpers('grantcodes-container');
 
 const meta = {
   title: 'Components/Container',
   component: 'grantcodes-container',
-  args: {
-    ...args,
-    content: 'This content is inside the container.',
-    align: undefined,
-    nopad: false,
-  },
-  argTypes: {
-    ...argTypes,
-    align: {
-      type: 'string',
-      options: ['default', 'wide', 'full', 'viewport', 'prose'],
-      control: { type: 'radio' },
-    },
-  },
-  render: (args: any) =>
-    template(
-      args,
-      html`<div
-        style="background-color: var(--g-color-background-subtle)"
-      >
-        ${args.content}
-      </div>`,
-    ),
-  parameters: {
-    actions: {
-      handles: events,
-    },
-  },
+  args,
+  argTypes,
+  render: ({ width, nopad }: Partial<GrantCodesContainer>) => html`
+    <grantcodes-container width=${width || nothing} ?nopad=${nopad}>
+      <div style="background-color: var(--g-color-background-subtle)">This content is inside the container.</div>
+    </grantcodes-container>
+  `,
+  parameters: { actions: { handles: events } },
 };
 
 export default meta;
 
 export const Container = {};
 
-export const WideContainer = {
-  args: {
-    align: 'wide',
-  },
-};
+export const Wide = { args: { width: 'wide' } };
 
-export const FullContainer = {
-  args: {
-    align: 'full',
-  },
-};
+export const Full = { args: { width: 'full' } };
 
-export const ViewportContainer = {
-  args: {
-    align: 'viewport',
-  },
-};
+export const Viewport = { args: { width: 'viewport' } };
 
-export const ProseContainer = {
-  args: {
-    align: 'prose',
-  },
-};
+export const Prose = { args: { width: 'prose' } };

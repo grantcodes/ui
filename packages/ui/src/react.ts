@@ -4,10 +4,7 @@ export { NavLink } from './components/app-bar/nav-link.react.js';
 export { Avatar } from './components/avatar/avatar.react.js';
 export { Badge } from './components/badge/badge.react.js';
 export { Blob } from './components/blob/blob.react.js';
-export {
-  Breadcrumb,
-  BreadcrumbItem,
-} from './components/breadcrumb/breadcrumb.react.js';
+export { Breadcrumb } from './components/breadcrumb/breadcrumb.react.js';
 export { Button } from './components/button/button.react.js';
 export { ButtonGroup } from './components/button-group/button-group.react.js';
 export { Card } from './components/card/card.react.js';
