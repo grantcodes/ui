@@ -6,8 +6,9 @@ A personal web components library built with [Elena](https://elenajs.com) light-
 
 The library is moving from Lit (shadow DOM) to Elena (light DOM) in one major release; `.planning/ELENA-MIGRATION-PLAN.md` holds the plan, the tag-by-tag contract and the spike findings. Until every component has moved, Lit and Elena components live side by side:
 
-- Elena so far: `button`, `cta`, `form-field`, `hero`. Everything else is still Lit.
-- Move a component together with the Lit components that render it: an Elena primitive inside a Lit shadow root gets no styles (component CSS lives in the document) and breaks anything that reached into its old shadow root.
+- Elena so far: `accordion`, `badge`, `breadcrumb`, `button`, `button-group`, `container`, `cta`, `form-field`, `hero`, `icon`, `loading`, `nav-link`. Everything else is still Lit.
+- Component CSS lives in the document, so it does not reach a Lit shadow root. A Lit component that renders an Elena tag adopts that tag's CSS in its `static styles` (marked "Until this component moves to Elena"); remove the import when the host migrates.
+- An Elena primitive inside a Lit template must not get Lit-managed children, and nothing may reach into its old shadow root: those hosts (dropdown, popover, tooltip, toast, chat-thread, app-bar, post-content) break until they migrate.
 - The CEM config keeps `litelement: true` until the last Lit component is gone; it also hides `render()` from the manifest.
 
 ## Authoring rules
