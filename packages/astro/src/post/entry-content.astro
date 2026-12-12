@@ -2,9 +2,9 @@
 // The entry's title (when it has a real name), then its content: sanitised HTML when `sanitize` is
 // given, else plain text. Compact articles show their summary and a link to the full post instead. The default slot is
 // rendered after the content.
-import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js'
 import { GrantCodesPostContent } from '@grantcodes/ui/components/post/post-content.js'
 import { GrantCodesPostTitle } from '@grantcodes/ui/components/post/post-title.js'
+import { renderTag } from '../elena-ssr.ts'
 import { contentOf, first, hasTitle, isArticle, text, urlOf, type Mf2Item, type PostOptions } from '@grantcodes/ui/mf2'
 
 interface Props {
@@ -37,4 +37,4 @@ const hasBody = Boolean(html !== undefined || plain || ((preview || !content) &&
   </GrantCodesPostContent>
 )}
 {/* Spread works around grantcodes/ui#231 (global `variant` typing). */}
-{preview && content && url && <GrantCodesButton href={url} {...({ variant: 'outline' } as object)}>Read full post</GrantCodesButton>}
+{preview && content && url && <Fragment set:html={renderTag('grantcodes-button', { href: url, variant: 'outline', text: 'Read full post' })} />}

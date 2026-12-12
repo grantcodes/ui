@@ -144,7 +144,7 @@ describe("@grantcodes/astro astro check typings", () => {
           // variant is typed differently per component (#231)
           '    <GrantCodesButton variant="outline">Outline</GrantCodesButton>',
           // Pagination with camelCase property-style props (constructor DX)
-          "    <GrantCodesPagination previousHref='/prev' nextHref='/next' page={1} pages={5} />",
+          "    <GrantCodesPagination previous='/prev' next='/next' />",
           "  </body>",
           "</html>",
           "",
@@ -170,7 +170,7 @@ describe("@grantcodes/astro astro check typings", () => {
 
       // ---- 5. Known-prop-on-wrong-constructor fixture ----
       //
-      // A CEM-derived prop that belongs to one component (here `page` from
+      // A CEM-derived prop that belongs to one component (here `previous` from
       // PaginationProps) is used on a *different* component
       // (GrantCodesButton).  This does NOT error because the prop is
       // declared in the global `IntrinsicAttributes` augmentation, making
@@ -193,9 +193,9 @@ describe("@grantcodes/astro astro check typings", () => {
           "---",
           "<html>",
           "  <body>",
-          // "page" is a Pagination prop, used here on Button as a known
+          // "previous" is a Pagination prop, used here on Button as a known
           // tradeoff — must NOT produce a type error.
-          "    <GrantCodesButton page={1}>Known-wide-prop</GrantCodesButton>",
+          "    <GrantCodesButton previous=\"/prev\">Known-wide-prop</GrantCodesButton>",
           "  </body>",
           "</html>",
           "",
@@ -265,7 +265,7 @@ describe("@grantcodes/astro astro check typings", () => {
       );
 
       // Known-prop-on-wrong-constructor fixture: must NOT error (documented
-      // tradeoff — the prop `page` is globally available via IntrinsicAttributes
+      // tradeoff — the prop `previous` is globally available via IntrinsicAttributes
       // augmentation).
       const wrongKnownPropHasError =
         combinedOutput.includes("wrong-constructor-known-prop.astro") &&

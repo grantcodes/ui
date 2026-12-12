@@ -46,6 +46,7 @@ declare namespace astroHTML.JSX {
     current?: string;
     "days-label"?: string;
     describedby?: string;
+    description?: string;
     "directions-url"?: string;
     disabled?: boolean;
     disclaimer?: string;
@@ -67,6 +68,7 @@ declare namespace astroHTML.JSX {
     id?: string;
     initials?: string;
     items?: string;
+    job?: string;
     kind?: 'description' | 'label';
     label?: string;
     lang?: string;
@@ -81,13 +83,10 @@ declare namespace astroHTML.JSX {
     method?: 'get' | 'post';
     "minutes-label"?: string;
     name?: string;
-    "next-href"?: string;
-    nextHref?: string;
+    next?: string;
     nopad?: boolean;
     open?: boolean;
     orientation?: 'horizontal' | 'vertical';
-    page?: number;
-    pages?: number;
     "past-message"?: string;
     placeholder?: string;
     placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -96,19 +95,17 @@ declare namespace astroHTML.JSX {
     popovertargetaction?: string;
     position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
     pressed?: '' | 'true' | 'false' | 'mixed';
-    "previous-href"?: string;
-    previousHref?: string;
+    previous?: string;
     rel?: string;
     renderPart?: unknown;
     reverse?: boolean;
-    role?: string;
     round?: boolean;
     "seconds-label"?: string;
     seed?: number | unknown;
     segments?: unknown[];
     selected?: string | number;
     "show-seconds"?: boolean;
-    size?: string | 'sm' | 'md' | 'lg';
+    size?: 'small' | 'medium' | 'large' | 'sm' | 'md' | 'lg';
     slot?: string;
     src?: string;
     state?: unknown;
@@ -167,7 +164,7 @@ declare module "@grantcodes/ui/components/avatar/index.js" {
     alt?: string;
     initials?: string;
     name?: string;
-    size?: string;
+    size?: 'small' | 'medium' | 'large';
     src?: string;
   }
 
@@ -657,12 +654,8 @@ declare module "@grantcodes/ui/components/notice/index.js" {
 declare module "@grantcodes/ui/components/pagination/index.js" {
 
   export interface PaginationProps {
-    nextHref?: string;
-    "next-href"?: string;
-    page?: number;
-    pages?: number;
-    previousHref?: string;
-    "previous-href"?: string;
+    next?: string;
+    previous?: string;
   }
 
   export function GrantCodesPagination(props: PaginationProps & import("astro").AstroBuiltinAttributes): any;
@@ -676,9 +669,10 @@ declare module "@grantcodes/ui/components/person/index.js" {
     alt?: string;
     avatar?: string;
     company?: string;
+    description?: string;
+    job?: string;
     name?: string;
-    role?: string;
-    size?: string;
+    size?: 'small' | 'medium' | 'large';
   }
 
   export function GrantCodesPerson(props: PersonProps & import("astro").AstroBuiltinAttributes): any;

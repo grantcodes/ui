@@ -43,12 +43,4 @@ describe('@grantcodes/ui components under Lit SSR', () => {
       assert.match(html, /shadowrootmode="open"/);
     });
   }
-
-  it('renders grantcodes-avatar initials under its image without JS', async () => {
-    await register('grantcodes-avatar', 'components/avatar/avatar.js');
-    const { html } = await renderToStaticMarkup('grantcodes-avatar', { src: '/gone.jpg', name: 'Ada Lovelace' });
-    assert.match(html, /role="img"[^>]*aria-label="Ada Lovelace"/);
-    assert.match(html, /avatar__initials[^>]*>(<!--[^>]*-->)*AL/);
-    assert.match(html, /background-image: url\(&quot;\/gone\.jpg&quot;\)/);
-  });
 });

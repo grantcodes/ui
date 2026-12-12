@@ -1,7 +1,7 @@
 ---
 // Likes, reposts and bookmarks as faces; comments and mentions as a list. Comments show plain
 // text only: third-party HTML is never rendered.
-import { GrantCodesAvatar } from '@grantcodes/ui/components/avatar/index.js'
+import { renderTag } from '../elena-ssr.ts'
 import { GrantCodesPostHeader } from '@grantcodes/ui/components/post/post-header.js'
 import { GrantCodesPostResponses } from '@grantcodes/ui/components/post/post-responses.js'
 import {
@@ -45,7 +45,7 @@ const formatDate = options.formatDate ?? formatRelativeDate
           const href = urlOf(first(item, 'url')) || author?.url
           return (
             <a class={`p-${key} h-cite`} href={href} title={label}>
-              <GrantCodesAvatar src={author?.photo} name={author?.name} alt={label} size="small" />
+              <Fragment set:html={renderTag('grantcodes-avatar', { src: author?.photo, name: author?.name, alt: label, size: 'small' })} />
               {/* The nested h-card blocks the implied u-url, so state it. */}
               {href && <data class="u-url" value={href} />}
               {author && (
@@ -69,7 +69,7 @@ const formatDate = options.formatDate ?? formatRelativeDate
           return (
             <div class="p-comment h-cite">
               <GrantCodesPostHeader>
-                <GrantCodesAvatar slot="avatar" src={author?.photo} name={author?.name} alt="" size="small" />
+                <Fragment set:html={renderTag('grantcodes-avatar', { slot: 'avatar', src: author?.photo, name: author?.name, size: 'small' })} />
                 <AuthorTag class="p-author h-card" href={author?.url}><span class="p-name">{author?.name ?? 'Someone'}</span></AuthorTag>
                 {url && (
                   <a slot="meta" class="u-url" href={url}>

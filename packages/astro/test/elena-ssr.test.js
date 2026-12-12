@@ -43,6 +43,18 @@ describe('Elena SSR', () => {
     assert.doesNotMatch(html, /<grantcodes-button(?![^>]*hydrated)[^>]*>/);
   });
 
+  it('renders avatar initials under its image, so they show without JS when the image fails', () => {
+    const html = renderTag('grantcodes-avatar', { src: '/gone.jpg', name: 'Ada Lovelace' });
+    assert.match(html, /class="initials"[^>]*>AL</);
+    assert.match(html, /background-image: url\(&quot;\/gone\.jpg&quot;\)|background-image: url\("\/gone\.jpg"\)/);
+  });
+
+  it('expands the avatar inside a person', () => {
+    const html = renderTag('grantcodes-person', { name: 'Ada Lovelace', job: 'Analyst' });
+    assert.match(html, /<grantcodes-avatar[^>]*hydrated[^>]*>.*class="initials"/s);
+    assert.match(html, /Analyst/);
+  });
+
   it('escapes props and drops script URLs', () => {
     const html = renderTag('grantcodes-cta', {
       heading: '<img src=x onerror=alert(1)>',

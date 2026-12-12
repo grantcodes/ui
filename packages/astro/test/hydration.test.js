@@ -30,12 +30,12 @@ function buildFixture(directory) {
   fs.writeFileSync(
     path.join(directory, 'src', 'pages', 'index.astro'),
     `---
-import { GrantCodesAvatar } from '@grantcodes/ui/components/avatar/index.js';
+import { GrantCodesStats } from '@grantcodes/ui/components/stats/index.js';
 ---
 <html>
   <body>
-    <GrantCodesAvatar />
-    <script>import '@grantcodes/ui/components/avatar/avatar.js';</script>
+    <GrantCodesStats />
+    <script>import '@grantcodes/ui/components/stats/stats.js';</script>
   </body>
 </html>
 `,
@@ -85,10 +85,10 @@ describe('@grantcodes/astro hydration support on pages without islands', () => {
     page.on('pageerror', (error) => errors.push(error));
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     const cards = await page.evaluate(async () => {
-      await customElements.whenDefined('grantcodes-avatar');
-      const avatar = document.querySelector('grantcodes-avatar');
-      await avatar.updateComplete;
-      return avatar.shadowRoot.querySelectorAll('.avatar').length;
+      await customElements.whenDefined('grantcodes-stats');
+      const stats = document.querySelector('grantcodes-stats');
+      await stats.updateComplete;
+      return stats.shadowRoot.querySelectorAll('.stats').length;
     });
     assert.deepEqual(errors, []);
     assert.equal(cards, 1);

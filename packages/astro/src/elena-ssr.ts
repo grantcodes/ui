@@ -4,12 +4,14 @@ import { register, ssr } from '@elenajs/ssr';
 import { DomUtils, parseDocument } from 'htmlparser2';
 
 // Component classes extend HTMLElement, which @elenajs/ssr shims when it loads, so import them after it.
-const [{ GrantCodesButton }, { GrantCodesCta }] = await Promise.all([
-  import('@grantcodes/ui/components/button/button.component.js'),
-  import('@grantcodes/ui/components/cta/cta.component.js'),
+const components = await Promise.all([
+  import('@grantcodes/ui/components/avatar/avatar.component.js').then((m) => m.GrantCodesAvatar),
+  import('@grantcodes/ui/components/button/button.component.js').then((m) => m.GrantCodesButton),
+  import('@grantcodes/ui/components/cta/cta.component.js').then((m) => m.GrantCodesCta),
+  import('@grantcodes/ui/components/pagination/pagination.component.js').then((m) => m.GrantCodesPagination),
+  import('@grantcodes/ui/components/person/person.component.js').then((m) => m.GrantCodesPerson),
 ]);
 
-const components = [GrantCodesButton, GrantCodesCta];
 register(...components);
 const tags = new Set(components.map((component) => component.tagName));
 
