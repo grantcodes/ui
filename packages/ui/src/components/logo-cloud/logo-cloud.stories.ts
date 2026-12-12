@@ -51,7 +51,7 @@ const sampleLogos = JSON.stringify([
  */
 export const Default = {
   args: {
-    title: 'Trusted by teams at',
+    heading: 'Trusted by teams at',
     logos: JSON.stringify([
       {
         name: 'Acme Corp',
@@ -101,7 +101,7 @@ export const NoTitle = {
  */
 export const Unlinked = {
   args: {
-    title: 'Built with',
+    heading: 'Built with',
     logos: sampleLogos,
   },
 };

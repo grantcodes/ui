@@ -1,120 +1,102 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import newsletterStyles from './newsletter.css' with { type: 'css' };
-import '../container/container.js';
-// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
-import containerStyles from '../container/container.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { generateId } from '../../lib/generate-id.js';
 
-export class GrantCodesNewsletter extends LitElement {
-  declare action: string;
-  declare align: 'start' | 'center';
-  declare buttonLabel: string;
-  declare disclaimer: string;
-  declare method: 'get' | 'post';
-  declare placeholder: string;
-  declare text: string;
-  declare title: string;
-  declare variant: 'page' | 'raised' | 'brand';
+/**
+ * An email signup section: heading, body copy (the text child), a form posting the email to
+ * `action`, and an optional disclaimer.
+ *
+ * ```html
+ * <grantcodes-newsletter heading="Stay in touch" action="/subscribe">One email a month.</grantcodes-newsletter>
+ * ```
+ *
+ * @displayName Newsletter
+ * @status beta
+ */
+export class GrantCodesNewsletter extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-newsletter';
+  static props: (string | ElenaPropObject)[] = [
+    'heading',
+    'action',
+    'method',
+    'placeholder',
+    'button',
+    'disclaimer',
+    'center',
+    'variant',
+  ];
 
-  static styles = [sectionStyles, newsletterStyles, containerStyles];
+  /**
+   * Section heading.
+   * @property
+   */
+  heading = '';
 
-  static properties = {
-    /**
-     * Section heading.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Optional supporting paragraph.
-     * @type {string}
-     */
-    text: { type: String },
-    /**
-     * Form action URL.
-     * @type {string}
-     */
-    action: { type: String },
-    /**
-     * Form submission method.
-     * @type {'get' | 'post'}
-     */
-    method: { type: String },
-    /**
-     * Email input placeholder.
-     * @type {string}
-     */
-    placeholder: { type: String },
-    /**
-     * Submit button label.
-     * @type {string}
-     */
-    buttonLabel: { type: String, attribute: 'button-label' },
-    /**
-     * Optional small disclaimer text below the form.
-     * @type {string}
-     */
-    disclaimer: { type: String },
-    /**
-     * Alignment of the heading, text and form.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
+  /**
+   * URL the form posts to.
+   * @property
+   */
+  action = '';
 
-  constructor() {
-    super();
-    this.title = '';
-    this.text = '';
-    this.action = '';
-    this.method = 'post';
-    this.placeholder = 'Your email address';
-    this.buttonLabel = 'Subscribe';
-    this.disclaimer = '';
-    this.align = 'start';
-    this.variant = 'brand';
-  }
+  /**
+   * Form method.
+   * @property
+   */
+  method = 'post';
 
+  /**
+   * Placeholder of the email field.
+   * @property
+   */
+  placeholder = 'Your email address';
+
+  /**
+   * Label of the submit button.
+   * @property
+   */
+  button = 'Subscribe';
+
+  /**
+   * Small print under the form.
+   * @property
+   */
+  disclaimer = '';
+
+  /**
+   * Centres the heading, text and form.
+   * @property
+   */
+  center = false;
+
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'brand';
+
+  /** @internal */
+  _id = generateId('newsletter-email');
+
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     return html`
-			<section class="section newsletter">
-				<grantcodes-container>
-				<div class="section__header newsletter__body">
-					<h2 class="section__title">${this.title}</h2>
-					${this.text ? html`<p class="section__lead">${this.text}</p>` : null}
-					<form
-						class="newsletter__form"
-						action=${this.action}
-						method=${this.method}
-					>
-						<div class="newsletter__field">
-							<label for="newsletter-email" class="newsletter__label"
-								>Email address</label
-							>
-							<div class="newsletter__input-wrap">
-								<input
-									id="newsletter-email"
-									type="email"
-									name="email"
-									class="newsletter__input"
-									placeholder=${this.placeholder}
-									required
-									autocomplete="email"
-								/>
-							<button class="newsletter__submit" type="submit">
-								${this.buttonLabel}
-							</button>
-							</div>
-						</div>
-					</form>
-					${this.disclaimer ? html`<p class="newsletter__disclaimer">${this.disclaimer}</p>` : null}
-				</div>
-				</grantcodes-container>
-			</section>
-		`;
+      <section class="section newsletter">
+        <div class="container">
+          <div class="section__header newsletter__body">
+            <h2 class="section__title">${this.heading}</h2>
+            ${this.text ? html`<p class="section__lead">${this.text}</p>` : nothing}
+            <form class="newsletter__form" action="${this.action}" method="${this.method}">
+              <div class="newsletter__field">
+                <label for="${this._id}" class="newsletter__label">Email address</label>
+                <div class="newsletter__input-wrap">
+                  <input id="${this._id}" type="email" name="email" class="newsletter__input" placeholder="${this.placeholder}" required autocomplete="email" />
+                  <button class="newsletter__submit" type="submit">${this.button}</button>
+                </div>
+              </div>
+            </form>
+            ${this.disclaimer ? html`<p class="newsletter__disclaimer">${this.disclaimer}</p>` : nothing}
+          </div>
+        </div>
+      </section>
+    `;
   }
 }

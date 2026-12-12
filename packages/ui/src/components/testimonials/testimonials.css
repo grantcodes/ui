@@ -1,40 +1,36 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-testimonials) {
+  .testimonials__grid--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--g-spacing-lg);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 
-.testimonials__grid--cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: var(--g-spacing-lg);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+  .testimonials__grid--list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-xl);
+    inline-size: 100%;
+    max-inline-size: 65ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.testimonials__grid--list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-xl);
-  inline-size: 100%;
-  max-inline-size: 65ch;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  :scope[center] .testimonials__grid--list {
+    margin-inline: auto;
+  }
 
-:host([align="center"]) .testimonials__grid--list {
-  margin-inline: auto;
-}
+  .testimonials__quote {
+    margin: 0;
+    block-size: 100%;
+  }
 
-.testimonials__quote {
-  margin: 0;
-  block-size: 100%;
-}
-
-.testimonials__text {
-  margin: 0;
-  font: var(--g-typography-body-lg-font);
-  text-wrap: pretty;
+  .testimonials__text {
+    margin: 0;
+    font: var(--g-typography-body-lg-font);
+    text-wrap: pretty;
+  }
 }

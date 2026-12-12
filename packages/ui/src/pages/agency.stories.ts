@@ -69,12 +69,11 @@ export const Default = {
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
-			title="Product design and engineering for startups"
-			subtitle="Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software."
-			button="See our work"
-			href="/work"
 			variant="plain"
 		>
+			<h1>Product design and engineering for startups</h1>
+			<p>Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software.</p>
+			<grantcodes-button href="/work" .text=${'See our work'}></grantcodes-button>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<grantcodes-blob slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=53" alt="Leo Hartmann, one of Studio North's founders" width="640" height="640" />
@@ -82,7 +81,7 @@ export const Default = {
 		</grantcodes-hero>
 
 		<grantcodes-feature-list
-			title="What we do"
+			heading="What we do"
 			columns="3"
 			items=${JSON.stringify([
         {
@@ -127,7 +126,7 @@ export const Default = {
 		<hr />
 
 		<grantcodes-testimonials
-			title="From our clients"
+			heading="From our clients"
 			layout="list"
 			variant="raised"
 			items=${JSON.stringify([
@@ -151,10 +150,12 @@ export const Default = {
 		></grantcodes-testimonials>
 
 		<grantcodes-cta
-			title="Have a project in mind?"
-			text="We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it."
-			primary-action=${JSON.stringify({ label: 'Start a conversation', href: '/contact' })}
-			secondary-action=${JSON.stringify({ label: 'See case studies', href: '/work' })}
+			heading="Have a project in mind?"
+			.text=${"We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it."}
+			.actions=${[
+        { label: 'Start a conversation', href: '/contact' },
+        { label: 'See case studies', href: '/work' },
+      ]}
 			variant="brand"
 		></grantcodes-cta>
 

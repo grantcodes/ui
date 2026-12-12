@@ -1,68 +1,64 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-logo-cloud) {
+  .logo-cloud {
+    padding-block: var(--g-spacing-2xl);
+  }
 
-.logo-cloud {
-  padding-block: var(--g-spacing-2xl);
-}
+  .logo-cloud__title {
+    margin: 0 0 var(--g-spacing-lg);
+    font: var(--g-typography-body-font);
+    color: var(--_section-content-subtle);
+  }
 
-.logo-cloud__title {
-  margin: 0 0 var(--g-spacing-lg);
-  font: var(--g-typography-body-font);
-  color: var(--_section-content-subtle);
-}
+  :scope[center] .logo-cloud__title {
+    text-align: center;
+  }
 
-:host([align="center"]) .logo-cloud__title {
-  text-align: center;
-}
+  .logo-cloud__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--g-spacing-lg) var(--g-spacing-2xl);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 
-.logo-cloud__grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--g-spacing-lg) var(--g-spacing-2xl);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+  :scope[center] .logo-cloud__grid {
+    justify-content: center;
+  }
 
-:host([align="center"]) .logo-cloud__grid {
-  justify-content: center;
-}
+  .logo-cloud__link {
+    display: block;
+    opacity: 0.7;
+    transition: opacity var(--g-animation-fade-quick) var(--g-animation-ease);
+  }
 
-.logo-cloud__link {
-  display: block;
-  opacity: 0.7;
-  transition: opacity var(--g-animation-fade-quick) var(--g-animation-ease);
-}
+  .logo-cloud__link:hover {
+    opacity: 1;
+  }
 
-.logo-cloud__link:hover {
-  opacity: 1;
-}
-
-.logo-cloud__logo {
-  display: block;
-  block-size: var(--g-spacing-xl);
-  inline-size: auto;
-  max-inline-size: 140px;
-  object-fit: contain;
-  filter: grayscale(1);
-  transition: filter var(--g-animation-fade-quick) var(--g-animation-ease);
-}
-
-.logo-cloud__link:hover .logo-cloud__logo {
-  filter: none;
-}
-
-.logo-cloud__item:not(:has(.logo-cloud__link)) .logo-cloud__logo {
-  filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-cloud__link,
   .logo-cloud__logo {
-    transition: none;
+    display: block;
+    block-size: var(--g-spacing-xl);
+    inline-size: auto;
+    max-inline-size: 140px;
+    object-fit: contain;
+    filter: grayscale(1);
+    transition: filter var(--g-animation-fade-quick) var(--g-animation-ease);
+  }
+
+  .logo-cloud__link:hover .logo-cloud__logo {
+    filter: none;
+  }
+
+  .logo-cloud__item:not(:has(.logo-cloud__link)) .logo-cloud__logo {
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-cloud__link,
+    .logo-cloud__logo {
+      transition: none;
+    }
   }
 }

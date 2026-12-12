@@ -1,6 +1,7 @@
 /* Light-DOM component styles. Each component's CSS is @scope'd to its tag. */
 @layer reset, base, utilities, components;
 
+@import "../lib/styles/section.css" layer(components);
 @import "../components/accordion/accordion.css" layer(components);
 @import "../components/app-bar/app-bar.css" layer(components);
 @import "../components/app-bar/nav-link.css" layer(components);
@@ -25,6 +26,7 @@
 @import "../components/dialog/dialog.css" layer(components);
 @import "../components/dropdown/dropdown.css" layer(components);
 @import "../components/dropzone/dropzone.css" layer(components);
+@import "../components/feature-list/feature-list.css" layer(components);
 @import "../components/footer/footer.css" layer(components);
 @import "../components/form-field/form-field.css" layer(components);
 @import "../components/gallery/gallery.css" layer(components);
@@ -32,16 +34,21 @@
 @import "../components/icon/icon.css" layer(components);
 @import "../components/list/list.css" layer(components);
 @import "../components/loading/loading.css" layer(components);
+@import "../components/logo-cloud/logo-cloud.css" layer(components);
 @import "../components/map/map.css" layer(components);
 @import "../components/media-text/media-text.css" layer(components);
 @import "../components/menu-toggle/menu-toggle.css" layer(components);
+@import "../components/newsletter/newsletter.css" layer(components);
 @import "../components/notice/notice.css" layer(components);
 @import "../components/pagination/pagination.css" layer(components);
 @import "../components/person/person.css" layer(components);
 @import "../components/popover/popover.css" layer(components);
+@import "../components/pricing/pricing.css" layer(components);
 @import "../components/shape/shape.css" layer(components);
 @import "../components/sidebar/sidebar.css" layer(components);
 @import "../components/split-bar/split-bar.css" layer(components);
+@import "../components/stats/stats.css" layer(components);
 @import "../components/tabs/tabs.css" layer(components);
+@import "../components/testimonials/testimonials.css" layer(components);
 @import "../components/toast/toast.css" layer(components);
 @import "../components/tooltip/tooltip.css" layer(components);

@@ -12,7 +12,7 @@ describe('Pricing', () => {
 
   it('announces excluded features without adding status to included features', async () => {
     element = await fixture('grantcodes-pricing', {
-      tiers: JSON.stringify([
+      tiers: [
         {
           name: 'Plan',
           features: [
@@ -21,10 +21,10 @@ describe('Pricing', () => {
           ],
           cta: { label: 'Choose plan', href: '/choose' },
         },
-      ]),
+      ],
     });
 
-    const features = [...element.shadowRoot.querySelectorAll('.pricing__feature')];
+    const features = [...element.querySelectorAll('.pricing__feature')];
 
     assert.match(features[0].textContent, /Included feature/);
     assert.equal(features[0].querySelector('.pricing__feature-status'), null);

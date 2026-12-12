@@ -23,12 +23,12 @@ export default meta;
  */
 export const Default = {
   args: {
-    title: 'Stay in the loop',
+    heading: 'Stay in the loop',
     text: 'Get the latest updates, articles, and resources delivered straight to your inbox.',
     action: '/subscribe',
     method: 'post',
     placeholder: 'you@example.com',
-    'button-label': 'Subscribe',
+    button: 'Subscribe',
     disclaimer: 'No spam. Unsubscribe at any time.',
   },
 };
@@ -38,9 +38,9 @@ export const Default = {
  */
 export const Minimal = {
   args: {
-    title: 'Subscribe for updates',
+    heading: 'Subscribe for updates',
     action: '/subscribe',
-    'button-label': 'Subscribe',
+    button: 'Subscribe',
   },
 };
 
@@ -49,11 +49,11 @@ export const Minimal = {
  */
 export const CustomLabels = {
   args: {
-    title: 'Join the newsletter',
+    heading: 'Join the newsletter',
     text: 'Weekly tips on building great web experiences.',
     action: '/newsletter',
     placeholder: 'Enter your email',
-    'button-label': 'Join now',
+    button: 'Join now',
     disclaimer: 'We respect your privacy.',
   },
 };

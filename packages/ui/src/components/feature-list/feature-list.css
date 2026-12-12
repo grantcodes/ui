@@ -1,58 +1,54 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-feature-list) {
+  .feature-list__grid {
+    display: grid;
+    /* At most --columns tracks, dropping to fewer when a track would be under 12rem. */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(min(12rem, 100%), (100% - (var(--columns, 3) - 1) * var(--g-spacing-xl)) / var(--columns, 3)), 1fr)
+    );
+    gap: var(--g-spacing-2xl) var(--g-spacing-xl);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 
-.feature-list__grid {
-  display: grid;
-  /* At most --columns tracks, dropping to fewer when a track would be under 12rem. */
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(max(min(12rem, 100%), (100% - (var(--columns, 3) - 1) * var(--g-spacing-xl)) / var(--columns, 3)), 1fr)
-  );
-  gap: var(--g-spacing-2xl) var(--g-spacing-xl);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+  .feature-list__link,
+  .feature-list__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-sm);
+    text-decoration: none;
+    color: inherit;
+  }
 
-.feature-list__link,
-.feature-list__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-sm);
-  text-decoration: none;
-  color: inherit;
-}
+  .feature-list__item-title {
+    margin: 0;
+    font: var(--g-typography-h5-font);
+  }
 
-.feature-list__item-title {
-  margin: 0;
-  font: var(--g-typography-h5-font);
-}
+  .feature-list__link:hover .feature-list__item-title {
+    color: var(--g-color-content-primary);
+    text-decoration: underline;
+  }
 
-.feature-list__link:hover .feature-list__item-title {
-  color: var(--g-color-content-primary);
-  text-decoration: underline;
-}
+  :scope[variant="brand"] .feature-list__link:hover .feature-list__item-title {
+    color: inherit;
+  }
 
-:host([variant="brand"]) .feature-list__link:hover .feature-list__item-title {
-  color: inherit;
-}
+  /* A plain glyph in the accent colour, not a tinted tile. */
+  .feature-list__icon {
+    display: block;
+    inline-size: fit-content;
+    font-size: 1.5rem;
+    color: var(--g-color-content-primary);
+  }
 
-/* A plain glyph in the accent colour, not a tinted tile. */
-.feature-list__icon {
-  display: block;
-  inline-size: fit-content;
-  font-size: 1.5rem;
-  color: var(--g-color-content-primary);
-}
+  :scope[variant="brand"] .feature-list__icon {
+    color: inherit;
+  }
 
-:host([variant="brand"]) .feature-list__icon {
-  color: inherit;
-}
-
-.feature-list__item-desc {
-  margin: 0;
-  color: var(--_section-content-subtle);
+  .feature-list__item-desc {
+    margin: 0;
+    color: var(--_section-content-subtle);
+  }
 }

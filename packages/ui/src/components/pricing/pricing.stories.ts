@@ -71,7 +71,7 @@ const tiers = JSON.stringify([
  */
 export const Default = {
   args: {
-    title: 'Simple, transparent pricing',
+    heading: 'Simple, transparent pricing',
     subtitle: 'No hidden fees. Cancel any time.',
     tiers,
   },
@@ -91,7 +91,7 @@ export const NoHeading = {
  */
 export const TwoTiers = {
   args: {
-    title: 'Choose a plan',
+    heading: 'Choose a plan',
     tiers: JSON.stringify([
       {
         name: 'Free',

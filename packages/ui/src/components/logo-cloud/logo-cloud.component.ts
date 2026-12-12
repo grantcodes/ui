@@ -1,104 +1,67 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import logoCloudStyles from './logo-cloud.css' with { type: 'css' };
-import '../container/container.js';
-// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
-import containerStyles from '../container/container.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
 
-interface LogoItem {
+export interface LogoItem {
   name?: string;
   src?: string;
   alt?: string;
   href?: string;
 }
 
-export class GrantCodesLogoCloud extends LitElement {
-  declare align: 'start' | 'center';
-  declare logos: string;
-  declare variant: 'page' | 'raised' | 'brand';
+/**
+ * A row of customer or partner logos, greyscale until hovered when linked.
+ *
+ * ```html
+ * <grantcodes-logo-cloud heading="Trusted by" logos='[{"name":"Acme","src":"/acme.svg"}]'></grantcodes-logo-cloud>
+ * ```
+ *
+ * @displayName Logo cloud
+ * @status beta
+ */
+export class GrantCodesLogoCloud extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-logo-cloud';
+  static props: (string | ElenaPropObject)[] = ['heading', 'logos', 'center', 'variant'];
 
-  static styles = [sectionStyles, logoCloudStyles, containerStyles];
+  /**
+   * Optional line above the logos.
+   * @property
+   */
+  heading = '';
 
-  static properties = {
-    /**
-     * Optional label shown above the logos.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Logo items as a JSON string array: `[{"name":"...","src":"...","alt":"...","href":"..."}]`.
-     * @type {string}
-     */
-    logos: { type: String },
-    /**
-     * Alignment of the label and logo row.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
+  /**
+   * Logos, as JSON in the attribute: `[{"name":"…","src":"…","alt":"…","href":"…"}]`.
+   * @property
+   */
+  logos: LogoItem[] = [];
 
-  constructor() {
-    super();
-    this.title = '';
-    this.logos = '[]';
-    this.align = 'start';
-    this.variant = 'page';
-  }
+  /**
+   * Centres the heading and logos.
+   * @property
+   */
+  center = false;
 
-  get _logos(): LogoItem[] {
-    try {
-      return JSON.parse(this.logos) as LogoItem[];
-    } catch {
-      return [];
-    }
-  }
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
 
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const logos = this._logos;
+    const logos = Array.isArray(this.logos) ? this.logos : [];
     return html`
-			<section class="section logo-cloud">
-				<grantcodes-container>
-					${this.title ? html`<p class="logo-cloud__title">${this.title}</p>` : null}
-					<ul class="logo-cloud__grid" role="list">
-						${logos.map(
-              (logo) => html`
-								<li class="logo-cloud__item">
-									${
-                    logo.href
-                      ? html`
-												<a
-													href=${logo.href}
-													class="logo-cloud__link"
-													aria-label=${logo.name}
-												>
-													<img
-														src=${logo.src}
-														alt=${logo.alt ?? logo.name}
-														class="logo-cloud__logo"
-														loading="lazy"
-													/>
-												</a>
-											`
-                      : html`
-												<img
-													src=${logo.src}
-													alt=${logo.alt ?? logo.name}
-													class="logo-cloud__logo"
-													loading="lazy"
-												/>
-											`
-                  }
-								</li>
-							`,
-            )}
-					</ul>
-				</grantcodes-container>
-			</section>
-		`;
+      <section class="section logo-cloud">
+        <div class="container">
+          ${this.heading ? html`<p class="logo-cloud__title">${this.heading}</p>` : nothing}
+          <ul class="logo-cloud__grid" role="list">
+            ${logos.map((logo) => {
+              const image = html`<img src="${logo.src ?? ''}" alt="${logo.alt ?? logo.name ?? ''}" class="logo-cloud__logo" loading="lazy" />`;
+              return html`<li class="logo-cloud__item">${
+                logo.href ? html`<a href="${logo.href}" class="logo-cloud__link" aria-label="${logo.name ?? ''}">${image}</a>` : image
+              }</li>`;
+            })}
+          </ul>
+        </div>
+      </section>
+    `;
   }
 }

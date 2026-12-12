@@ -23,7 +23,7 @@ export default meta;
  */
 export const Default = {
   args: {
-    title: 'By the numbers',
+    heading: 'By the numbers',
     items: JSON.stringify([
       { value: '10k+', label: 'Developers', context: 'using our components' },
       { value: '99.9%', label: 'Uptime', context: 'in the last 12 months' },

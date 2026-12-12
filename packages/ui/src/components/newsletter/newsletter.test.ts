@@ -13,9 +13,9 @@ describe('Newsletter Component', () => {
   it('submits a valid email through its native submit button', async () => {
     element = await fixture('grantcodes-newsletter');
 
-    const form = element.shadowRoot.querySelector('form');
-    const input = element.shadowRoot.querySelector('input');
-    const submit = element.shadowRoot.querySelector('button[type="submit"]');
+    const form = element.querySelector('form');
+    const input = element.querySelector('input');
+    const submit = element.querySelector('button[type="submit"]');
     let submitted = false;
 
     form.addEventListener('submit', (event: SubmitEvent) => {
@@ -31,9 +31,9 @@ describe('Newsletter Component', () => {
   it('prevents submit when the email is invalid', async () => {
     element = await fixture('grantcodes-newsletter');
 
-    const form = element.shadowRoot.querySelector('form');
-    const input = element.shadowRoot.querySelector('input');
-    const submit = element.shadowRoot.querySelector('button[type="submit"]');
+    const form = element.querySelector('form');
+    const input = element.querySelector('input');
+    const submit = element.querySelector('button[type="submit"]');
     let submitted = false;
 
     form.addEventListener('submit', (event: SubmitEvent) => {

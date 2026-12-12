@@ -88,13 +88,12 @@ export const Default = {
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
-			title="Project tracking for small dev teams"
-			subtitle="Flowbase brings your team's tasks, docs, and deploys into one workspace. Free for up to 3 people."
-			button="Start for free"
-			href="/signup"
 			size="lg"
 			variant="plain"
 		>
+			<h1>Project tracking for small dev teams</h1>
+			<p>Flowbase brings your team's tasks, docs, and deploys into one workspace. Free for up to 3 people.</p>
+			<grantcodes-button href="/signup" .text=${'Start for free'}></grantcodes-button>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<img
 				slot="media"
@@ -106,7 +105,7 @@ export const Default = {
 		</grantcodes-hero>
 
 		<grantcodes-logo-cloud
-			title="Used by teams at"
+			heading="Used by teams at"
 			logos=${JSON.stringify([
         {
           name: 'Vercel',
@@ -144,7 +143,7 @@ export const Default = {
 		<hr />
 
 		<grantcodes-feature-list
-			title="Everything your team needs"
+			heading="Everything your team needs"
 			subtitle="Flowbase combines the tools you already love into a single, cohesive experience — so your team stays in flow."
 			columns="3"
 			items=${JSON.stringify([
@@ -188,7 +187,7 @@ export const Default = {
 		></grantcodes-feature-list>
 
 		<grantcodes-stats
-			title="Built for teams that care about output"
+			heading="Built for teams that care about output"
 			columns="4"
 			variant="raised"
 			items=${JSON.stringify([
@@ -216,7 +215,7 @@ export const Default = {
 		></grantcodes-stats>
 
 		<grantcodes-testimonials
-			title="What teams are saying"
+			heading="What teams are saying"
 			layout="cards"
 			items=${JSON.stringify([
         {
@@ -247,7 +246,7 @@ export const Default = {
 		></grantcodes-testimonials>
 
 		<grantcodes-pricing
-			title="Simple, honest pricing"
+			heading="Simple, honest pricing"
 			subtitle="No per-seat surprises. No feature gating. Pick the plan that fits your team size."
 			tiers=${JSON.stringify([
         {
@@ -302,9 +301,9 @@ export const Default = {
 		></grantcodes-pricing>
 
 		<grantcodes-newsletter
-			title="Stay in the loop"
+			heading="Stay in the loop"
 			text="Get product updates, engineering articles, and early access to new features. One email a week, no spam."
-			button-label="Subscribe"
+			button="Subscribe"
 			placeholder="you@company.com"
 			disclaimer="Unsubscribe any time. We never sell your data."
 		></grantcodes-newsletter>

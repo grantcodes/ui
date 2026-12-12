@@ -1,5 +1,5 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import './testimonials.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-testimonials');
@@ -49,7 +49,7 @@ const sampleItems = JSON.stringify([
  */
 export const Cards = {
   args: {
-    title: 'What people are saying',
+    heading: 'What people are saying',
     items: sampleItems,
     layout: 'cards',
   },
@@ -60,14 +60,16 @@ export const Cards = {
  */
 export const List = {
   args: {
-    title: 'Customer stories',
+    heading: 'Customer stories',
     items: sampleItems,
     layout: 'list',
   },
   play: async ({ canvasElement }: any) => {
-    const list = canvasElement
-      .querySelector('grantcodes-testimonials')
-      .shadowRoot.querySelector('.testimonials__grid--list');
+    const list = await waitFor(() => {
+      const element = canvasElement.querySelector('grantcodes-testimonials .testimonials__grid--list');
+      expect(element).toBeTruthy();
+      return element;
+    });
     // Auto inline margins in the container's flex column used to shrink the list to 0px.
     await expect(list.getBoundingClientRect().width).toBeGreaterThan(300);
   },

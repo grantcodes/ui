@@ -56,7 +56,7 @@ const sampleItems = JSON.stringify([
  */
 export const Default = {
   args: {
-    title: 'Everything you need',
+    heading: 'Everything you need',
     subtitle: 'Built for developers who care about quality.',
     items: sampleItems,
     columns: 3,
@@ -68,7 +68,7 @@ export const Default = {
  */
 export const TwoColumn = {
   args: {
-    title: 'Key features',
+    heading: 'Key features',
     items: JSON.stringify([
       {
         title: 'Design tokens',
@@ -90,7 +90,7 @@ export const TwoColumn = {
  */
 export const WithLinks = {
   args: {
-    title: 'Explore components',
+    heading: 'Explore components',
     items: JSON.stringify([
       {
         title: 'Button',

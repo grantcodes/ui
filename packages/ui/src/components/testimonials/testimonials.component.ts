@@ -1,112 +1,87 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import testimonialsStyles from './testimonials.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { restoreNested } from '../../lib/restore-nested.js';
 import '../card/card.js';
 import '../person/person.js';
-import '../container/container.js';
-// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
-import containerStyles from '../container/container.css' with { type: 'css' };
 
-interface TestimonialItem {
+export interface TestimonialItem {
   quote?: string;
   name?: string;
+  /** Job title. */
   role?: string;
   company?: string;
   avatar?: string;
 }
 
-export class GrantCodesTestimonials extends LitElement {
-  declare align: 'start' | 'center';
-  declare items: string;
-  declare layout: string;
-  declare variant: 'page' | 'raised' | 'brand';
+/**
+ * Quotes from customers, each with the person's name, job and avatar.
+ *
+ * ```html
+ * <grantcodes-testimonials heading="Loved by teams" items='[{"quote":"…","name":"Ada","role":"CTO"}]'></grantcodes-testimonials>
+ * ```
+ *
+ * @displayName Testimonials
+ * @status beta
+ */
+export class GrantCodesTestimonials extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-testimonials';
+  static props: (string | ElenaPropObject)[] = ['heading', 'items', 'layout', 'center', 'variant'];
 
-  static styles = [sectionStyles, testimonialsStyles, containerStyles];
+  /**
+   * Optional section heading.
+   * @property
+   */
+  heading = '';
 
-  static properties = {
-    /**
-     * Optional section heading.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Testimonial items as a JSON string array: `[{"quote":"...","name":"...","role":"...","company":"...","avatar":"..."}]`.
-     * @type {string}
-     */
-    items: { type: String },
-    /**
-     * Display layout of the testimonials.
-     * @type {'cards' | 'list'}
-     */
-    layout: { type: String, reflect: true },
-    /**
-     * Alignment of the section heading.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
+  /**
+   * Quotes, as JSON in the attribute: `[{"quote":"…","name":"…","role":"…","company":"…","avatar":"…"}]`.
+   * @property
+   */
+  items: TestimonialItem[] = [];
 
-  constructor() {
-    super();
-    this.title = '';
-    this.items = '[]';
-    this.layout = 'cards';
-    this.align = 'start';
-    this.variant = 'page';
+  /**
+   * `cards` in a grid, or a single-column `list`.
+   * @property
+   */
+  layout: 'cards' | 'list' = 'cards';
+
+  /**
+   * Centres the heading and quotes.
+   * @property
+   */
+  center = false;
+
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
+
+  updated() {
+    super.updated();
+    restoreNested(this);
   }
 
-  get _items(): TestimonialItem[] {
-    try {
-      return JSON.parse(this.items) as TestimonialItem[];
-    } catch {
-      return [];
-    }
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const items = this._items;
+    const items = Array.isArray(this.items) ? this.items : [];
     return html`
-			<section class="section testimonials">
-				<grantcodes-container>
-					${
-            this.title
-              ? html`<div class="section__header"><h2 class="section__title">${this.title}</h2></div>`
-              : null
-          }
-					<ul
-						class="testimonials__grid testimonials__grid--${this.layout}"
-						role="list"
-					>
-						${items.map(
-              (item) => html`
-								<li class="testimonials__item">
-									<grantcodes-card>
-										<blockquote class="testimonials__quote">
-											<p class="testimonials__text">
-												&ldquo;${item.quote}&rdquo;
-											</p>
-										</blockquote>
-										<footer class="testimonials__attribution" slot="footer">
-											<grantcodes-person
-												name=${item.name ?? ''}
-												job=${item.role ?? ''}
-												company=${item.company ?? ''}
-												avatar=${item.avatar ?? ''}
-												size="small"
-											></grantcodes-person>
-										</footer>
-									</grantcodes-card>
-								</li>
-							`,
+      <section class="section testimonials">
+        <div class="container">
+          ${this.heading ? html`<div class="section__header"><h2 class="section__title">${this.heading}</h2></div>` : nothing}
+          <ul class="${`testimonials__grid testimonials__grid--${this.layout}`}" role="list">
+            ${items.map(
+              (item) => html`<li class="testimonials__item">
+                <grantcodes-card>
+                  <blockquote class="testimonials__quote"><p class="testimonials__text">&ldquo;${item.quote ?? ''}&rdquo;</p></blockquote>
+                  <footer class="testimonials__attribution" slot="footer">
+                    <grantcodes-person name="${item.name ?? ''}" job="${item.role ?? ''}" company="${item.company ?? ''}" avatar="${item.avatar ?? ''}" size="small"></grantcodes-person>
+                  </footer>
+                </grantcodes-card>
+              </li>`,
             )}
-					</ul>
-				</grantcodes-container>
-			</section>
-		`;
+          </ul>
+        </div>
+      </section>
+    `;
   }
 }
