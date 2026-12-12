@@ -59,7 +59,7 @@ export class GrantCodesCta extends Elena(HTMLElement) {
     >`;
   }
 
-  /** @internal */
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     const actions = this.actions ?? [];
     return html`

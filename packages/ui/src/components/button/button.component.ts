@@ -261,7 +261,7 @@ export class GrantCodesButton extends Elena(HTMLElement) {
     `;
   }
 
-  /** @internal */
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     const icon = this.icon
       ? unsafeHTML(`<span class="icon" aria-hidden="true">${this.icon}</span>`)
