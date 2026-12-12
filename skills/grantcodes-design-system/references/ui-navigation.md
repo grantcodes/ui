@@ -16,7 +16,7 @@ import '@grantcodes/ui/components/footer/footer.js';
   <nav slot="nav" aria-label="Main">
     <ul><li><grantcodes-nav-link><a href="/docs" aria-current="page">Docs</a></grantcodes-nav-link></li></ul>
   </nav>
-  <div slot="actions"><grantcodes-button>Sign in</grantcodes-button></div>
+  <div slot="actions"><grantcodes-button><a href="/sign-in">Sign in</a></grantcodes-button></div>
   <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 </grantcodes-app-bar>
 <grantcodes-breadcrumb>

@@ -37,18 +37,17 @@ Without an explicit integration theme, import `@grantcodes/ui/styles/themes/gran
 Write components as plain tags, and register the ones that need behaviour with a page `<script>`:
 
 ```astro
-<grantcodes-button href="/about">About</grantcodes-button>
+<grantcodes-button><a href="/about">About</a></grantcodes-button>
 <grantcodes-dialog>
   <dialog id="settings" closedby="any">…</dialog>
 </grantcodes-dialog>
 
 <script>
-  import '@grantcodes/ui/components/button/button.js';
   import '@grantcodes/ui/components/dialog/dialog.js';
 </script>
 ```
 
-The server does not render component markup for page tags: a composite's children are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.
+The server does not render component markup for page tags: composites and CSS-only tags (button included) are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.
 
 Prefer static markup for content. Native links, forms and `<details>` work without JS; JS-dependent behaviour needs the register import. Blocks already make their own choices: MapEmbed and Countdown render in the browser, the others are server-rendered. Do not put `client:*` on the .astro block itself.
 

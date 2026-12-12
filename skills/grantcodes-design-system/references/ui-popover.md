@@ -7,7 +7,7 @@ import '@grantcodes/ui/components/popover/popover.js';
 ```
 ```html
 <grantcodes-popover placement="bottom-end">
-  <grantcodes-button slot="trigger">Filters</grantcodes-button>
+  <grantcodes-button slot="trigger"><button type="button">Filters</button></grantcodes-button>
   <div slot="panel">
     <label><input type="checkbox" name="archived" /> Include archived</label>
   </div>

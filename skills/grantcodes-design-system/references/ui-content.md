@@ -12,7 +12,7 @@ Import `@grantcodes/ui/components/hero/hero.js`; in React use the tag directly.
 <grantcodes-hero size="md" center>
   <h1>Build together</h1>
   <p>Tools for local teams</p>
-  <grantcodes-button href="/projects">Explore</grantcodes-button>
+  <grantcodes-button><a href="/projects">Explore</a></grantcodes-button>
   <img slot="media" src="/team.jpg" alt="Neighbours planting a garden" />
 </grantcodes-hero>
 ```
@@ -102,7 +102,7 @@ Import `@grantcodes/ui/components/media-text/media-text.js`; in React use the ta
   <img slot="media" src="/space.jpg" alt="Workshop benches" width="800" height="600" loading="lazy" />
   <h2>Our space</h2>
   <p>Room to build together</p>
-  <grantcodes-button href="/visit">Visit</grantcodes-button>
+  <grantcodes-button><a href="/visit">Visit</a></grantcodes-button>
 </grantcodes-media-text>
 ```
 

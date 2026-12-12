@@ -1,6 +1,6 @@
 # Button and ButtonGroup
 
-Use Button for an action, or `href` for navigation. Use ButtonGroup for related actions; it is not a selection model or ARIA toolbar.
+Use Button to style an action (a `<button>`) or navigation (an `<a>`). Use ButtonGroup for related actions; it is not a selection model or ARIA toolbar.
 
 ```js
 import '@grantcodes/ui/styles/all.css';
@@ -9,27 +9,27 @@ import '@grantcodes/ui/components/button-group/button-group.js';
 ```
 ```html
 <grantcodes-button-group variant="spaced" aria-label="Document actions">
-  <grantcodes-button type="submit">Save</grantcodes-button>
-  <grantcodes-button href="/documents" variant="ghost">Cancel</grantcodes-button>
+  <grantcodes-button><button type="submit">Save</button></grantcodes-button>
+  <grantcodes-button variant="ghost"><a href="/documents">Cancel</a></grantcodes-button>
 </grantcodes-button-group>
 ```
 
-Button is a light-DOM Elena primitive: it renders a native `<button>`, or an `<a>` when `href` is set, inside the host. Its styles come from `styles/all.css` (or `styles/components.css`), not from the JS. Before the script loads, the host already has the button's look and size.
+Button is a CSS-only wrapper: write one native `<button>` or `<a>` inside it, with any attribute it accepts (`type`, `disabled`, `form`, `name`/`value`, `commandfor`/`command`, `popovertarget`, `href`, `target`, `rel`, `download`, `aria-*`, event handlers). The tag needs no JS and renders nothing; its styles come from `styles/all.css` (or `styles/components.css`).
 
-Props (attributes of the same name): `color="primary|secondary|neutral|danger|inherit"` (`inherit` follows the surrounding text colour), `variant="solid|outline|ghost"`, `size="sm|md|lg"`, `disabled`, `block`, `round` (an icon-only button becomes a circle), `label` (rendered as `aria-label`; required for icon-only buttons), `href`, `target`, `rel` (`target="_blank"` without `rel` gets `noopener noreferrer`), `download`, `type` (default `button`), `name`, `value`, `form`, `commandfor`, `command`, `popovertarget`, `popovertargetaction`, and ARIA state rendered onto the inner control: `controls`, `expanded`, `haspopup`, `pressed`, `current`. Do not put `aria-*` on the host: it has no role.
+Wrapper props: `color="primary|secondary|neutral|danger|inherit"` (`inherit` follows the surrounding text colour), `variant="solid|outline|ghost"`, `size="sm|md|lg"`, `block`, `round` (an icon-only button becomes a circle). Do not put native or `aria-*` attributes on the wrapper: it has no role.
 
-Content is the text child, read once, plus an `icon` SVG string shown before it. An icon with no text makes a square button. There are no slots: other children are replaced when the button renders. In a framework, pass changing text through the `text` property (React: `text={label}`), never as changing children, and never render framework components inside the button.
+An icon is an inline `<svg>` inside the control, before the text; an SVG with no text makes a square button, which needs `aria-label`. A disabled link is `<a aria-disabled="true">` with no `href`. In a framework the control is ordinary markup you own: change its text, attributes and children freely.
 
 ```html
-<grantcodes-button icon='<svg viewBox="0 0 24 24" aria-hidden="true">…</svg>'>Save</grantcodes-button>
-<grantcodes-button icon='<svg …>…</svg>' label="Close" variant="ghost"></grantcodes-button>
-<grantcodes-button commandfor="settings" command="show-modal">Settings</grantcodes-button>
+<grantcodes-button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg> Save</button></grantcodes-button>
+<grantcodes-button variant="ghost"><button type="button" aria-label="Close"><svg aria-hidden="true">…</svg></button></grantcodes-button>
+<grantcodes-button><button type="button" commandfor="settings" command="show-modal">Settings</button></grantcodes-button>
 ```
 
-Because the control is native and in the same tree, forms, implicit submission, `fieldset[disabled]`, `form=`, invoker commands and popover targets all work without extra code. A disabled link drops its href and sets `aria-disabled`. `click`, `focus` and `blur` reach the host, and `host.focus()` focuses the control. The `icon` string is inserted as HTML: pass trusted markup only.
+Because the control is yours and native, forms, implicit submission, `fieldset[disabled]`, `form=`, invoker commands, popover targets, focus and events all work as for any button. The old `href`, `type`, `label`, `icon`, `disabled` and ARIA props are gone.
 
-ButtonGroup: light DOM. Default `variant="joined"`, `orientation="horizontal"`; alternatives spaced/vertical. Children are grantcodes-buttons; joined rounds only the outer corners. Its group role comes from ElementInternals (no role attribute is added); give it an `aria-label`. Tab visits each action; no arrow-key selection. Each action needs a name: icon-only buttons need `label`.
+ButtonGroup: light DOM. Default `variant="joined"`, `orientation="horizontal"`; alternatives spaced/vertical. Children are grantcodes-buttons; joined rounds only the outer corners. Its group role comes from ElementInternals (no role attribute is added); give it an `aria-label`. Tab visits each action; no arrow-key selection. Each action needs a name: icon-only buttons need `aria-label`.
 
 Hooks: Button uses `--g-button-color-background`, `--g-button-color-border`, and the matching secondary/neutral/danger tokens; on brand surfaces it follows `--_surface-action`/`--_surface-content`. ButtonGroup exposes `--g-button-group-gap` (fallback `--g-spacing-sm`). Preserve focus-ring space when changing overflow.
 
-React: use the `grantcodes-button` tag directly (React 19), with `onClick`. Write `grantcodes-button-group` the same way.
+React: write `<grantcodes-button><button onClick={…}>…</button></grantcodes-button>`; the handler and state go on your button. Write `grantcodes-button-group` the same way.

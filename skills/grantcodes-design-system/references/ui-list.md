@@ -11,7 +11,7 @@ import '@grantcodes/ui/components/list/list.js';
     <grantcodes-avatar slot="start" initials="TÇ" size="small"></grantcodes-avatar>
     <a href="/feeds/tantek">tantek.com</a>
     <span slot="description">Feed · Updated 4 hours ago</span>
-    <grantcodes-button slot="end" size="sm" variant="ghost" icon="<svg …>" label="Unfollow tantek.com"></grantcodes-button>
+    <grantcodes-button slot="end" size="sm" variant="ghost"><button type="button" aria-label="Unfollow tantek.com"><svg aria-hidden="true">…</svg></button></grantcodes-button>
   </grantcodes-list-item>
 </grantcodes-list>
 ```

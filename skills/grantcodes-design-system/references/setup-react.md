@@ -20,7 +20,9 @@ export function SettingsForm({ saving }: { saving: boolean }) {
         <button type="button" slot="trigger"><Settings aria-hidden="true" /> Options</button>
         <p>Changes apply when saved.</p>
       </grantcodes-popover>
-      <grantcodes-button type="submit" disabled={saving} text={saving ? 'Saving…' : 'Save'} />
+      <grantcodes-button>
+        <button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+      </grantcodes-button>
     </form>
   );
 }
