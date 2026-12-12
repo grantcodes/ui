@@ -95,13 +95,18 @@ Properties title/text/action, method get/post (post), placeholder (“Your email
 
 ## MediaText
 
-Import `@grantcodes/ui/components/media-text/media-text.js`; React: MediaText.
+Import `@grantcodes/ui/components/media-text/media-text.js`; in React use the tag directly.
 
 ```html
-<grantcodes-media-text title="Our space" text="Room to build together" media='{"src":"/space.jpg","alt":"Workshop benches","width":800,"height":600,"loading":"lazy"}'></grantcodes-media-text>
+<grantcodes-media-text variant="raised">
+  <img slot="media" src="/space.jpg" alt="Workshop benches" width="800" height="600" loading="lazy" />
+  <h2>Our space</h2>
+  <p>Room to build together</p>
+  <grantcodes-button href="/visit">Visit</grantcodes-button>
+</grantcodes-media-text>
 ```
 
-Properties title/text, media JSON object { src, alt?, kind?: image|video, width?, height?, poster?, loading? }, reverse false, cta JSON { label, href }. Image loading defaults eager. Video has controls and an accessible label from alt, but there is no caption-track prop/slot; use native video composition when captions are needed. Alternative: Hero for the page introduction. `variant` only (no align); media and text stack below a 48rem container. Tokens: `--g-border-radius-md` plus section tokens.
+A light-DOM composite: you write the heading, text and actions, and the image or video with `slot="media"` (your own `<video>` can carry captions). Props: `reverse` (false; media after the text) and `variant`. Media sits beside the text from 48rem and above it on narrower screens; the text stays vertically centred. Works without JS. Alternative: Hero for the page introduction. Tokens: `--g-border-radius-md` plus section tokens.
 
 ## Map
 

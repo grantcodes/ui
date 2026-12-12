@@ -11,7 +11,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Light DOM; wraps a native anchor |
 | `grantcodes-avatar` | `components/avatar/avatar.js` | [Media](ui-media.md) | Image or initials |
 | `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Light DOM; compact status |
-| `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Generated blob crop |
+| `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Light DOM; generated blob crop |
 | `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Light DOM; wraps an `<ol>` |
 | `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Light DOM; native button or link |
 | `grantcodes-button-group` | `components/button-group/button-group.js` | [Actions](ui-actions.md) | Light DOM; not a toolbar |
@@ -29,7 +29,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | Light DOM; `actions` array |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
 | `grantcodes-dropdown` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Action menu |
-| `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Requires file input |
+| `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Light DOM; wraps a file input |
 | `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | JSON items |
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
 | `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | `footer/index.js` does not register it |
@@ -45,9 +45,9 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `cooperative-gestures`; edge to edge in a card; React `MapEmbed` |
 | `grantcodes-map-marker` | `components/map/map-marker.js` | [Content](ui-content.md) | Light-DOM content pinned at lat/lng; fit-to-markers; React `MapMarker` |
 | `grantcodes-menu-toggle` | `components/menu-toggle/menu-toggle.js` | [Navigation](ui-navigation.md) | Controlled animated menu button |
-| `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | JSON media/cta |
+| `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | Light DOM; your media and text |
 | `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | Native email form |
-| `grantcodes-notice` | `components/notice/notice.js` | [Feedback](ui-feedback.md) | Persistent message |
+| `grantcodes-notice` | `components/notice/notice.js` | [Feedback](ui-feedback.md) | Light DOM; persistent message |
 | `grantcodes-pagination` | `components/pagination/pagination.js` | [Navigation](ui-navigation.md) | Previous/next URLs only |
 | `grantcodes-person` | `components/person/person.js` | [Media](ui-media.md) | Name/role/avatar |
 | `grantcodes-popover` | `components/popover/popover.js` | [Popover](ui-popover.md) | Interactive panel |
