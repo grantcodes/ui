@@ -1,6 +1,6 @@
 ---
-// A microformats2 entry as a card. Every mf2 class is in light DOM, so parsers see it in the
-// server-rendered HTML. Each section can be replaced through the named slot of the same name;
+// A microformats2 entry as a card, in a grantcodes-post for its styles. Every mf2 class is in light DOM,
+// so parsers see it in the server-rendered HTML. Each section can be replaced through the named slot of the same name;
 // to leave one out, compose the Entry* sections yourself. `actions` goes in the card's footer.
 import type { Mf2Item, PostOptions } from '@grantcodes/ui/mf2'
 import EntryContent from './entry-content.astro'
@@ -24,6 +24,7 @@ const { entry, options = {}, class: className = 'h-entry', flat = false } = Astr
 const has = (name: string) => Astro.slots.has(name)
 ---
 
+<grantcodes-post>
 <article class={className}>
   <grantcodes-card flat={flat || undefined}>
     {has('header') ? <slot name="header" /> : <EntryHeader entry={entry} options={options} />}
@@ -38,3 +39,9 @@ const has = (name: string) => Astro.slots.has(name)
     </footer>
   </grantcodes-card>
 </article>
+</grantcodes-post>
+
+<script>
+  // Adds Show more to collapsible content; everything else is plain server markup.
+  import '@grantcodes/ui/components/post/post.js'
+</script>

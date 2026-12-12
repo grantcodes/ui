@@ -28,7 +28,6 @@ declare namespace astroHTML.JSX {
     button?: string;
     center?: boolean;
     class?: string;
-    collapsible?: boolean;
     color?: 'default' | 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
     columns?: number;
     command?: string;
@@ -49,6 +48,7 @@ declare namespace astroHTML.JSX {
     duration?: number;
     empty?: string;
     ended?: string;
+    entry?: unknown;
     expanded?: '' | 'true' | 'false' | boolean;
     flat?: boolean;
     for?: string;
@@ -71,7 +71,6 @@ declare namespace astroHTML.JSX {
     language?: string;
     lat?: string;
     layout?: 'cards' | 'list';
-    level?: number;
     lng?: string;
     logos?: unknown[];
     markers?: unknown[];
@@ -82,6 +81,7 @@ declare namespace astroHTML.JSX {
     next?: string;
     nopad?: boolean;
     open?: boolean;
+    options?: unknown;
     orientation?: 'horizontal' | 'vertical';
     placeholder?: string;
     placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -114,9 +114,9 @@ declare namespace astroHTML.JSX {
     title?: string;
     tool?: unknown;
     transparent?: boolean;
-    type?: 'button' | 'submit' | 'reset' | string;
+    type?: 'button' | 'submit' | 'reset';
     value?: string;
-    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | 'default' | 'filmstrip' | 'plain' | string | unknown;
+    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | 'default' | 'filmstrip' | 'plain' | unknown;
     width?: '' | 'wide' | 'full' | 'prose' | 'viewport';
     zoom?: number;
   }
@@ -666,49 +666,15 @@ declare module "@grantcodes/ui/components/popover/index.js" {
 
 declare module "@grantcodes/ui/components/post/index.js" {
 
-  export interface PostHeaderProps {
-    [key: string]: unknown;
+  export interface PostProps {
+    entry?: unknown;
+    flat?: boolean;
+    options?: unknown;
   }
 
-  export function GrantCodesPostHeader(props: PostHeaderProps & import("astro").AstroBuiltinAttributes): any;
+  export function GrantCodesPost(props: PostProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface PostContextProps {
-    type?: string;
-  }
-
-  export function GrantCodesPostContext(props: PostContextProps & import("astro").AstroBuiltinAttributes): any;
-
-  export interface PostContentProps {
-    collapsible?: boolean;
-  }
-
-  export function GrantCodesPostContent(props: PostContentProps & import("astro").AstroBuiltinAttributes): any;
-
-  export interface PostFooterProps {
-    [key: string]: unknown;
-  }
-
-  export function GrantCodesPostFooter(props: PostFooterProps & import("astro").AstroBuiltinAttributes): any;
-
-  export interface PostResponsesProps {
-    heading?: string;
-    variant?: string;
-  }
-
-  export function GrantCodesPostResponses(props: PostResponsesProps & import("astro").AstroBuiltinAttributes): any;
-
-  export interface PostTitleProps {
-    level?: number;
-  }
-
-  export function GrantCodesPostTitle(props: PostTitleProps & import("astro").AstroBuiltinAttributes): any;
-
-  export { GrantCodesPostHeader };
-  export { GrantCodesPostContext };
-  export { GrantCodesPostContent };
-  export { GrantCodesPostFooter };
-  export { GrantCodesPostResponses };
-  export { GrantCodesPostTitle };
+  export { GrantCodesPost };
 }
 
 declare module "@grantcodes/ui/components/pricing/index.js" {

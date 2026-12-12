@@ -121,8 +121,10 @@ describe('@grantcodes/astro Post mf2 output', () => {
     assert.equal(content[0].html, '<p>A short note about the <b>harbour</b>.</p>');
     assert.deepEqual(category, ['walks', 'harbour']);
     assert.deepEqual(syndication, ['https://social.example/@ada/1']);
-    // The section components are server-rendered with declarative shadow DOM.
-    assert.match(html('note'), /<footer slot="footer">\s*<grantcodes-post-footer[^>]*><template shadowroot/);
+    // Plain markup inside grantcodes-post, which only adds collapse in the browser.
+    assert.match(html('note'), /<grantcodes-post>\s*<article class="h-entry">/);
+    assert.match(html('note'), /<footer slot="footer">\s*<div class="post-footer">/);
+    assert.doesNotMatch(html('note'), /shadowroot/);
     // The card's footer region is plain markup, so it is there without hydration.
     assert.match(html('note'), /<grantcodes-card[^>]*>[\s\S]*<footer slot="footer">/);
   });
@@ -179,19 +181,19 @@ describe('@grantcodes/astro Post mf2 output', () => {
     ]) {
       assert.equal(html(name).match(/p-author h-card/g)?.length, 1);
       assert.match(html(name), /<span class="p-author h-card" hidden(="")?>/);
-      assert.doesNotMatch(html(name), /<grantcodes-post-header|<grantcodes-avatar|>by </);
+      assert.doesNotMatch(html(name), /class="post-header"|<grantcodes-avatar|>by </);
       assert.deepEqual(parse(name).properties.author[0].properties, expected);
     }
     const reply = parse('hiddenCitation').properties;
     assert.equal(reply['in-reply-to'][0].properties.author[0].properties.name[0], 'Grace Hopper');
-    assert.match(html('hiddenCitation'), /<grantcodes-post-header[\s\S]*Grace Hopper/);
+    assert.match(html('hiddenCitation'), /class="post-header"[\s\S]*Grace Hopper/);
   });
 
   it('replaces sections through named slots and puts actions in the card footer', () => {
     assert.doesNotMatch(html('overrides'), /<img class="u-photo"/);
     assert.match(html('overrides'), /class="custom-media"/);
     // EntryHeader's children become the header's meta line; the author h-card stays.
-    assert.match(html('overrides'), /<span slot="meta">\s*<a href="\/source\/1">View in feed<\/a>/);
+    assert.match(html('overrides'), /<div class="post-header__meta">\s*<a href="\/source\/1">View in feed<\/a>/);
     assert.equal(parse('overrides').properties.author[0].properties.name[0], 'Ada Lovelace');
     assert.match(html('overrides'), /<footer slot="footer">[\s\S]*?<div>\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
   });
