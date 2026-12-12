@@ -25,7 +25,7 @@ import '@grantcodes/ui/components/footer/footer.js';
     <li><a href="/docs" aria-current="page">Docs</a></li>
   </ol>
 </grantcodes-breadcrumb>
-<grantcodes-pagination previous-href="/page/1" next-href="/page/3"></grantcodes-pagination>
+<grantcodes-pagination previous="/page/1" next="/page/3"></grantcodes-pagination>
 <grantcodes-footer columns="2">
   <grantcodes-footer-column><h2>Resources</h2><a href="/docs">Docs</a></grantcodes-footer-column>
   <grantcodes-footer-column><h2>Company</h2><a href="/about">About</a></grantcodes-footer-column>
@@ -37,7 +37,7 @@ import '@grantcodes/ui/components/footer/footer.js';
 - MenuToggle: an Elena primitive rendering one button with the hamburger-to-X animation. `expanded` (false) and `controls` (the id it opens, as `aria-controls`). Listen for native `click` and update `expanded` yourself (AppBar and SidebarToggle do it for theirs). Labels are Open menu / Close menu. `focus()` forwards to the button; reduced motion disables transitions. No parts.
 - NavLink: a light-DOM wrapper that styles its anchor child like a ghost button; no href property or routing API. Set `aria-current="page"` on that anchor.
 - Breadcrumb: a light-DOM navigation landmark named "Breadcrumb" (from ElementInternals; your own `aria-label` wins) around an `<ol>` of `<li>` items you write. Put `aria-current="page"` on the current link or item. The separator is the CSS string `--g-breadcrumb-separator` (default `"/"`). Narrow screens show the last two items. There is no BreadcrumbItem.
-- Pagination: previousHref/nextHref properties map to previous-href/next-href. Empty URLs omit buttons. page/pages exist but do not generate numbered links or compute URLs. No change event.
+- Pagination: a primitive `navigation` landmark (named Pagination) with `previous` and `next` URLs; an empty URL leaves its link out, and next stays at the end. `previous-href`/`next-href` and the unused `page`/`pages` are gone. No numbered links and no change event.
 - Footer: light DOM, a `contentinfo` landmark (from ElementInternals). `columns` (default 3) is the most columns side by side; narrower footers wrap to fewer. Children are FooterColumns (a heading and a `<ul>` of links) plus an optional `slot="bottom"` row. footer.js registers both.
 
 In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. In React write these tags directly. React exports Pagination; 

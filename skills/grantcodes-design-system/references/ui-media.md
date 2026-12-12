@@ -10,12 +10,10 @@ import '@grantcodes/ui/components/person/person.js';
 ```
 ```html
 <grantcodes-avatar name="Ada Lovelace" src="/ada.jpg" alt="Ada Lovelace" size="small"></grantcodes-avatar>
-<grantcodes-person name="Ada Lovelace" company="Analytical Engine" avatar="/ada.jpg">
-  <p slot="description">Computing pioneer</p>
-</grantcodes-person>
+<grantcodes-person name="Ada Lovelace" job="Analyst" company="Analytical Engine" avatar="/ada.jpg" description="Computing pioneer"></grantcodes-person>
 ```
 
-Avatar: src/name/alt/initials, size small/medium/large (medium default). No slots. Initials (from `initials` or name) scale with the avatar size (h6 family and weight, about 40% of its width), stay on one line, and sit under the image as a CSS background, so a missing, loading or failed src shows them without JS; the image loads eagerly, and its inline `style` needs `style-src 'unsafe-inline'` under a strict CSP. The accessible name (alt, then name/initials) is on the wrapper (`role="img"`). Person: name, role (job text, not an ARIA role), company, avatar, alt, size; description slot. Supply meaningful identification and avoid confusing the job-text role property with accessibility semantics.
+Avatar: src/name/alt/initials, size small/medium/large (medium default). No slots. Initials (from `initials` or name) scale with the avatar size (h6 family and weight, about 40% of its width), stay on one line, and sit under the image as a CSS background, so a missing, loading or failed src shows them without JS; the image loads eagerly, and its inline `style` needs `style-src 'unsafe-inline'` under a strict CSP. The host is the circle, so it keeps its size before JS runs. The accessible name (alt, then name, then initials) is set on the host with `role="img"` once JS runs. Person: name, job, company, description, avatar, alt, size, all string props rendering an Avatar and the text beside it; `role` and the description slot are gone (use `job` and `description`). Both are primitives: set props, not children.
 
 No declared parts. Avatar uses primary-200/900, spacing and typography tokens; Person uses `--g-color-content-subtle`, body typography and spacing.
 

@@ -47,8 +47,8 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | Light DOM; your media and text |
 | `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | Native email form |
 | `grantcodes-notice` | `components/notice/notice.js` | [Feedback](ui-feedback.md) | Light DOM; persistent message |
-| `grantcodes-pagination` | `components/pagination/pagination.js` | [Navigation](ui-navigation.md) | Previous/next URLs only |
-| `grantcodes-person` | `components/person/person.js` | [Media](ui-media.md) | Name/role/avatar |
+| `grantcodes-pagination` | `components/pagination/pagination.js` | [Navigation](ui-navigation.md) | `previous`/`next` URLs |
+| `grantcodes-person` | `components/person/person.js` | [Media](ui-media.md) | Name/job/avatar |
 | `grantcodes-popover` | `components/popover/popover.js` | [Popover](ui-popover.md) | Interactive panel |
 | `grantcodes-post-header` | `components/post/post-header.js` | [Posts](ui-post.md) | Author row |
 | `grantcodes-post-context` | `components/post/post-context.js` | [Posts](ui-post.md) | Reply/like/repost band |
