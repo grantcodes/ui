@@ -1,6 +1,4 @@
 ---
-import { GrantCodesMap } from '@grantcodes/ui/components/map/index.js'
-
 interface Props {
   lat: number | string
   lng: number | string
@@ -13,12 +11,17 @@ interface Props {
 const { lat, lng, zoom = 14, label, directionsUrl, height } = Astro.props
 ---
 
-<GrantCodesMap
+<grantcodes-map
   lat={String(lat)}
   lng={String(lng)}
   zoom={zoom}
   label={label}
-  directions-url={directionsUrl}
+  directions={directionsUrl}
   height={height}
-  client:only
-></GrantCodesMap>
+  style={height ? `--g-map-height: ${height}` : undefined}
+></grantcodes-map>
+
+<script>
+  // MapLibre only runs in the browser; until then the element holds the map's height.
+  import '@grantcodes/ui/components/map/map.js'
+</script>

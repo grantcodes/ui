@@ -40,13 +40,12 @@ declare namespace astroHTML.JSX {
     company?: string;
     controlled?: boolean;
     controls?: string;
-    "cooperative-gestures"?: boolean;
-    cooperativeGestures?: boolean;
+    cooperative?: boolean;
     corner?: unknown;
     current?: string;
     describedby?: string;
     description?: string;
-    "directions-url"?: string;
+    directions?: string;
     disabled?: boolean;
     disclaimer?: string;
     dismissible?: boolean;
@@ -78,6 +77,7 @@ declare namespace astroHTML.JSX {
     level?: number;
     lng?: string;
     logos?: string;
+    markers?: unknown[];
     message?: unknown;
     messages?: unknown[];
     method?: 'get' | 'post';
@@ -567,27 +567,19 @@ declare module "@grantcodes/ui/components/logo-cloud/index.js" {
 declare module "@grantcodes/ui/components/map/index.js" {
 
   export interface MapProps {
-    "directions-url"?: string;
-    cooperativeGestures?: boolean;
-    "cooperative-gestures"?: boolean;
+    cooperative?: boolean;
+    directions?: string;
     height?: string;
     label?: string;
     lat?: string;
     lng?: string;
+    markers?: unknown[];
     zoom?: number;
   }
 
   export function GrantCodesMap(props: MapProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface MapMarkerProps {
-    lat?: string;
-    lng?: string;
-  }
-
-  export function GrantCodesMapMarker(props: MapMarkerProps & import("astro").AstroBuiltinAttributes): any;
-
   export { GrantCodesMap };
-  export { GrantCodesMapMarker };
 }
 
 declare module "@grantcodes/ui/components/media-text/index.js" {
