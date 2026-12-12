@@ -1,115 +1,136 @@
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit/static-html.js';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-form-field');
-
+import { html } from 'lit';
+import { expect, userEvent } from 'storybook/test';
 import './form-field.js';
+import '../button/button.js';
 
 const meta = {
-  title: 'Components/FormField',
+  title: 'Components/Form Field',
   component: 'grantcodes-form-field',
-  args: {
-    ...args,
-    label: 'Label',
-    error: '',
-    help: '',
-    slot: html`<input type="text" placeholder="This is a placeholder" />`,
-  },
-  argTypes,
-  decorators: [(story: any) => html`<form>${story()}</form>`],
-  render: (args: any) => template(args, args.slot),
-  parameters: {
-    actions: {
-      handles: events,
-    },
-  },
 };
 
 export default meta;
 
-export const FormField = {};
-
-export const FormFieldWithError = {
-  args: {
-    error: 'This is an error',
-    slot: html`<input type="text" placeholder="Type, then blur" required />`,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The error stays hidden until the field is interacted with or reports :user-invalid — type and blur to reveal it.',
-      },
-    },
+export const FormField = {
+  render: () => html`
+    <grantcodes-form-field>
+      <label>Email</label>
+      <input type="email" name="email" />
+    </grantcodes-form-field>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await userEvent.click(canvasElement.querySelector('label')!);
+    await expect(canvasElement.querySelector('input')).toHaveFocus();
   },
 };
 
-export const FormFieldWithHelp = {
-  args: {
-    help: 'This is help text',
+export const WithHelpAndError = {
+  render: () => html`
+    <grantcodes-form-field>
+      <label>Email</label>
+      <input type="email" name="email" value="not-an-email" />
+      <p slot="help">We only use this for receipts.</p>
+      <p slot="error">Enter a valid email address.</p>
+    </grantcodes-form-field>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const input = canvasElement.querySelector('input')!;
+    await expect(input).toHaveAccessibleName('Email');
+    await expect(input).toBeInvalid();
+    await expect(input).toHaveAccessibleDescription(
+      'Enter a valid email address. We only use this for receipts.',
+    );
   },
 };
 
-export const FormFieldWithSelect = {
-  args: {
-    slot: html`
-      <select>
-        <option value="1">Option 1</option>
-        <option value="2">Option 2</option>
-        <option value="3">Option 3</option>
+export const WithSelect = {
+  render: () => html`
+    <grantcodes-form-field>
+      <label>Favourite colour</label>
+      <select name="colour">
+        <option>Red</option>
+        <option>Green</option>
+        <option>Blue</option>
       </select>
-    `,
+    </grantcodes-form-field>
+  `,
+};
+
+export const WithTextarea = {
+  render: () => html`
+    <grantcodes-form-field>
+      <label>Message</label>
+      <textarea name="message"></textarea>
+    </grantcodes-form-field>
+  `,
+};
+
+/** A checkbox written before its label sits on one row with it. */
+export const WithCheckbox = {
+  render: () => html`
+    <grantcodes-form-field>
+      <input type="checkbox" name="terms" />
+      <label>Accept the terms</label>
+      <p slot="help">You can withdraw at any time.</p>
+    </grantcodes-form-field>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const checkbox = canvasElement.querySelector('input')!;
+    const label = canvasElement.querySelector('label')!;
+    await expect(checkbox.getBoundingClientRect().top).toBeCloseTo(
+      label.getBoundingClientRect().top,
+      -1,
+    );
+    await userEvent.click(label);
+    await expect(checkbox).toBeChecked();
   },
 };
 
-export const FormFieldWithTextArea = {
-  args: {
-    slot: html`<textarea placeholder="This is a placeholder"></textarea>`,
+/** The outer field's error describes the fieldset; each option is its own field. */
+export const RadioGroup = {
+  render: () => html`
+    <grantcodes-form-field>
+      <fieldset>
+        <legend>Contact preference</legend>
+        <grantcodes-form-field>
+          <input type="radio" name="contact" value="email" />
+          <label>Email</label>
+        </grantcodes-form-field>
+        <grantcodes-form-field>
+          <input type="radio" name="contact" value="phone" />
+          <label>Phone</label>
+        </grantcodes-form-field>
+      </fieldset>
+      <p slot="error">Choose one option.</p>
+    </grantcodes-form-field>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const fieldset = canvasElement.querySelector('fieldset')!;
+    await expect(fieldset).toHaveAccessibleName('Contact preference');
+    await expect(fieldset).toHaveAccessibleDescription('Choose one option.');
+    await userEvent.click(canvasElement.querySelectorAll('label')[1]);
+    await expect(canvasElement.querySelector('input[value="phone"]')).toBeChecked();
   },
 };
 
-export const FormFieldWithCheckbox = {
-  args: {
-    direction: 'horizontal',
-    slot: html`<input type="checkbox" value="1" name="name" />`,
-  },
-};
-
-export const FormFieldWithRadio = {
-  args: {
-    direction: 'horizontal',
-    slot: html`<input type="radio" />`,
-  },
-};
-
-export const FormFieldWithRadioGroup = {
-  args: {
-    slot: html`
-      <grantcodes-form-field label="Radio number 1" direction="horizontal">
-        <input type="radio" name="radio-group" value="1" />
+/** In a form, with a submit button: native submission sees the control. */
+export const InAForm = {
+  render: () => html`
+    <form style="display: grid; gap: var(--g-spacing-md); max-inline-size: 24rem">
+      <grantcodes-form-field>
+        <label>Name</label>
+        <input name="name" required />
       </grantcodes-form-field>
-      <grantcodes-form-field label="Radio number 2" direction="horizontal">
-        <input type="radio" name="radio-group" value="2" />
-      </grantcodes-form-field>
-      <grantcodes-form-field label="Radio number 3" direction="horizontal">
-        <input type="radio" name="radio-group" value="3" />
-      </grantcodes-form-field>
-    `,
-  },
-};
-
-export const FormFieldWithCheckboxGroup = {
-  args: {
-    slot: html`
-      <grantcodes-form-field label="Checkbox number 1" direction="horizontal"
-        ><input type="checkbox"
-      /></grantcodes-form-field>
-      <grantcodes-form-field label="Checkbox number 2" direction="horizontal"
-        ><input type="checkbox"
-      /></grantcodes-form-field>
-      <grantcodes-form-field label="Checkbox number 3" direction="horizontal"
-        ><input type="checkbox"
-      /></grantcodes-form-field>
-    `,
+      <grantcodes-button type="submit" .text=${'Send'}></grantcodes-button>
+    </form>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const form = canvasElement.querySelector('form')!;
+    const values: (FormDataEntryValue | null)[] = [];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      values.push(new FormData(form).get('name'));
+    });
+    await userEvent.type(canvasElement.querySelector('input')!, 'Grant{Enter}');
+    await expect(values).toEqual(['Grant']);
   },
 };
