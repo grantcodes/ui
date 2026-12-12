@@ -1,5 +1,5 @@
 ---
-import {GrantCodesStats} from '@grantcodes/ui/components/stats/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface StatItem {
   label: string
@@ -8,20 +8,14 @@ interface StatItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   items: StatItem[]
   columns?: number
-  align?: 'start' | 'center'
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, items, columns = 4, align, variant } = Astro.props
+const { heading, items, columns, center, variant } = Astro.props
 ---
 
-<GrantCodesStats
-  title={title}
-  items={JSON.stringify(items)}
-  columns={columns}
-  align={align}
-  variant={variant}
-></GrantCodesStats>
+<Fragment set:html={renderTag('grantcodes-stats', { heading, items, columns, center, variant })} />

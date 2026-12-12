@@ -19,17 +19,13 @@ declare namespace astroHTML.JSX {
   interface IntrinsicAttributes {
     action?: string;
     actions?: unknown[];
-    align?: 'start' | 'center';
     alt?: string;
     animated?: boolean;
-    "assistant-name"?: string;
-    assistantName?: string;
-    atLatest?: boolean;
+    assistant?: string;
     avatar?: string;
     block?: boolean;
     busy?: boolean;
-    "button-label"?: string;
-    buttonLabel?: string;
+    button?: string;
     center?: boolean;
     class?: string;
     collapsible?: boolean;
@@ -51,6 +47,7 @@ declare namespace astroHTML.JSX {
     dismissible?: boolean;
     download?: boolean;
     duration?: number;
+    empty?: string;
     ended?: string;
     expanded?: '' | 'true' | 'false' | boolean;
     flat?: boolean;
@@ -61,11 +58,11 @@ declare namespace astroHTML.JSX {
     heading?: string;
     height?: string;
     hidden?: boolean | string;
-    href?: string | unknown;
+    href?: string;
     icon?: string;
     id?: string;
     initials?: string;
-    items?: string;
+    items?: unknown[];
     job?: string;
     kind?: 'description' | 'label';
     label?: string;
@@ -73,14 +70,14 @@ declare namespace astroHTML.JSX {
     lang?: string;
     language?: string;
     lat?: string;
-    layout?: string;
+    layout?: 'cards' | 'list';
     level?: number;
     lng?: string;
-    logos?: string;
+    logos?: unknown[];
     markers?: unknown[];
     message?: unknown;
     messages?: unknown[];
-    method?: 'get' | 'post';
+    method?: string;
     name?: string;
     next?: string;
     nopad?: boolean;
@@ -95,7 +92,6 @@ declare namespace astroHTML.JSX {
     pressed?: '' | 'true' | 'false' | 'mixed';
     previous?: string;
     rel?: string;
-    renderPart?: unknown;
     reverse?: boolean;
     round?: boolean;
     seconds?: boolean;
@@ -112,10 +108,9 @@ declare namespace astroHTML.JSX {
     subtitle?: string;
     tabindex?: number | string;
     target?: string;
-    text?: string;
     theme?: string;
     threads?: unknown[];
-    tiers?: string;
+    tiers?: unknown[];
     title?: string;
     tool?: unknown;
     transparent?: boolean;
@@ -280,7 +275,6 @@ declare module "@grantcodes/ui/components/chat-markdown/index.js" {
 
   export interface ChatMarkdownProps {
     streaming?: boolean;
-    text?: string;
   }
 
   export function GrantCodesChatMarkdown(props: ChatMarkdownProps & import("astro").AstroBuiltinAttributes): any;
@@ -291,10 +285,8 @@ declare module "@grantcodes/ui/components/chat-markdown/index.js" {
 declare module "@grantcodes/ui/components/chat-message/index.js" {
 
   export interface ChatMessageProps {
-    assistantName?: string;
-    "assistant-name"?: string;
+    assistant?: string;
     message?: unknown;
-    renderPart?: unknown;
   }
 
   export function GrantCodesChatMessage(props: ChatMessageProps & import("astro").AstroBuiltinAttributes): any;
@@ -306,7 +298,6 @@ declare module "@grantcodes/ui/components/chat-reasoning/index.js" {
 
   export interface ChatReasoningProps {
     streaming?: boolean;
-    text?: string;
   }
 
   export function GrantCodesChatReasoning(props: ChatReasoningProps & import("astro").AstroBuiltinAttributes): any;
@@ -317,7 +308,6 @@ declare module "@grantcodes/ui/components/chat-reasoning/index.js" {
 declare module "@grantcodes/ui/components/chat-thread-list/index.js" {
 
   export interface ChatThreadListProps {
-    href?: unknown;
     selected?: string;
     threads?: unknown[];
   }
@@ -330,11 +320,9 @@ declare module "@grantcodes/ui/components/chat-thread-list/index.js" {
 declare module "@grantcodes/ui/components/chat-thread/index.js" {
 
   export interface ChatThreadProps {
-    assistantName?: string;
-    "assistant-name"?: string;
-    atLatest?: boolean;
+    assistant?: string;
+    empty?: string;
     messages?: unknown[];
-    renderPart?: unknown;
     state?: unknown;
   }
 
@@ -444,11 +432,11 @@ declare module "@grantcodes/ui/components/dropzone/index.js" {
 declare module "@grantcodes/ui/components/feature-list/index.js" {
 
   export interface FeatureListProps {
-    align?: 'start' | 'center';
+    center?: boolean;
     columns?: number;
-    items?: string;
+    heading?: string;
+    items?: unknown[];
     subtitle?: string;
-    title?: string;
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -553,9 +541,9 @@ declare module "@grantcodes/ui/components/loading/index.js" {
 declare module "@grantcodes/ui/components/logo-cloud/index.js" {
 
   export interface LogoCloudProps {
-    align?: 'start' | 'center';
-    logos?: string;
-    title?: string;
+    center?: boolean;
+    heading?: string;
+    logos?: unknown[];
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -610,14 +598,12 @@ declare module "@grantcodes/ui/components/newsletter/index.js" {
 
   export interface NewsletterProps {
     action?: string;
-    align?: 'start' | 'center';
-    buttonLabel?: string;
-    "button-label"?: string;
+    button?: string;
+    center?: boolean;
     disclaimer?: string;
-    method?: 'get' | 'post';
+    heading?: string;
+    method?: string;
     placeholder?: string;
-    text?: string;
-    title?: string;
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -728,10 +714,10 @@ declare module "@grantcodes/ui/components/post/index.js" {
 declare module "@grantcodes/ui/components/pricing/index.js" {
 
   export interface PricingProps {
-    align?: 'start' | 'center';
+    center?: boolean;
+    heading?: string;
     subtitle?: string;
-    tiers?: string;
-    title?: string;
+    tiers?: unknown[];
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -786,10 +772,10 @@ declare module "@grantcodes/ui/components/split-bar/index.js" {
 declare module "@grantcodes/ui/components/stats/index.js" {
 
   export interface StatsProps {
-    align?: 'start' | 'center';
+    center?: boolean;
     columns?: number;
-    items?: string;
-    title?: string;
+    heading?: string;
+    items?: unknown[];
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -813,10 +799,10 @@ declare module "@grantcodes/ui/components/tabs/index.js" {
 declare module "@grantcodes/ui/components/testimonials/index.js" {
 
   export interface TestimonialsProps {
-    align?: 'start' | 'center';
-    items?: string;
-    layout?: string;
-    title?: string;
+    center?: boolean;
+    heading?: string;
+    items?: unknown[];
+    layout?: 'cards' | 'list';
     variant?: 'page' | 'raised' | 'brand';
   }
 

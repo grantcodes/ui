@@ -1,39 +1,19 @@
 ---
-import { GrantCodesNewsletter } from '@grantcodes/ui/components/newsletter/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface Props {
-  title: string
+  heading: string
   text?: string
   action: string
   method?: 'get' | 'post'
   placeholder?: string
-  buttonLabel?: string
+  button?: string
   disclaimer?: string
-  align?: 'start' | 'center'
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const {
-  title,
-  text,
-  action,
-  method = 'post',
-  placeholder = 'Your email address',
-  buttonLabel = 'Subscribe',
-  disclaimer,
-  align,
-  variant,
-} = Astro.props
+const { heading, text, action, method, placeholder, button, disclaimer, center, variant } = Astro.props
 ---
 
-<GrantCodesNewsletter
-  title={title}
-  text={text}
-  action={action}
-  method={method}
-  placeholder={placeholder}
-  button-label={buttonLabel}
-  disclaimer={disclaimer}
-  align={align}
-  variant={variant}
-></GrantCodesNewsletter>
+<Fragment set:html={renderTag('grantcodes-newsletter', { heading, text, action, method, placeholder, button, disclaimer, center, variant })} />

@@ -62,64 +62,64 @@ const { block } = Astro.props
     case 'feature-list':
       return (
         <FeatureList
-          title={block.title}
+          heading={block.heading}
           subtitle={block.subtitle}
           items={block.items}
           columns={block.columns}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )
     case 'stats':
       return (
         <Stats
-          title={block.title}
+          heading={block.heading}
           items={block.items}
           columns={block.columns}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )
     case 'logo-cloud':
       return (
         <LogoCloud
-          title={block.title}
+          heading={block.heading}
           logos={block.logos}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )
     case 'testimonials':
       return (
         <Testimonials
-          title={block.title}
+          heading={block.heading}
           items={block.items}
           layout={block.layout}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )
     case 'pricing':
       return (
         <Pricing
-          title={block.title}
+          heading={block.heading}
           subtitle={block.subtitle}
           tiers={block.tiers}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )
     case 'newsletter':
       return (
         <Newsletter
-          title={block.title}
+          heading={block.heading}
           text={block.text}
           action={block.action}
           method={block.method}
           placeholder={block.placeholder}
-          buttonLabel={block.buttonLabel}
+          button={block.button}
           disclaimer={block.disclaimer}
-          align={block.align}
+          center={block.center}
           variant={block.variant}
         />
       )

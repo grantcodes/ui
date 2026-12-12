@@ -1,5 +1,5 @@
 ---
-import { GrantCodesFeatureList } from '@grantcodes/ui/components/feature-list/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface FeatureItem {
   title: string
@@ -9,22 +9,15 @@ interface FeatureItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   subtitle?: string
   items: FeatureItem[]
   columns?: number
-  align?: 'start' | 'center'
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, subtitle, items, columns = 3, align, variant } = Astro.props
+const { heading, subtitle, items, columns, center, variant } = Astro.props
 ---
 
-<GrantCodesFeatureList
-  title={title}
-  subtitle={subtitle}
-  items={JSON.stringify(items)}
-  columns={columns}
-  align={align}
-  variant={variant}
-></GrantCodesFeatureList>
+<Fragment set:html={renderTag('grantcodes-feature-list', { heading, subtitle, items, columns, center, variant })} />

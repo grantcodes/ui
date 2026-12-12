@@ -7,12 +7,20 @@ import { DomUtils, parseDocument } from 'htmlparser2';
 const components = await Promise.all([
   import('@grantcodes/ui/components/avatar/avatar.component.js').then((m) => m.GrantCodesAvatar),
   import('@grantcodes/ui/components/button/button.component.js').then((m) => m.GrantCodesButton),
+  import('@grantcodes/ui/components/card/card.component.js').then((m) => m.GrantCodesCard),
   import('@grantcodes/ui/components/code-preview/code-preview.component.js').then((m) => m.GrantCodesCodePreview),
   import('@grantcodes/ui/components/cta/cta.component.js').then((m) => m.GrantCodesCta),
+  import('@grantcodes/ui/components/feature-list/feature-list.component.js').then((m) => m.GrantCodesFeatureList),
+  import('@grantcodes/ui/components/icon/icon.component.js').then((m) => m.GrantCodesIcon),
+  import('@grantcodes/ui/components/logo-cloud/logo-cloud.component.js').then((m) => m.GrantCodesLogoCloud),
+  import('@grantcodes/ui/components/newsletter/newsletter.component.js').then((m) => m.GrantCodesNewsletter),
   import('@grantcodes/ui/components/pagination/pagination.component.js').then((m) => m.GrantCodesPagination),
   import('@grantcodes/ui/components/person/person.component.js').then((m) => m.GrantCodesPerson),
+  import('@grantcodes/ui/components/pricing/pricing.component.js').then((m) => m.GrantCodesPricing),
   import('@grantcodes/ui/components/shape/shape.component.js').then((m) => m.GrantCodesShape),
   import('@grantcodes/ui/components/split-bar/split-bar.component.js').then((m) => m.GrantCodesSplitBar),
+  import('@grantcodes/ui/components/stats/stats.component.js').then((m) => m.GrantCodesStats),
+  import('@grantcodes/ui/components/testimonials/testimonials.component.js').then((m) => m.GrantCodesTestimonials),
 ]);
 
 register(...components);

@@ -1,5 +1,5 @@
 ---
-import { GrantCodesLogoCloud } from  '@grantcodes/ui/components/logo-cloud/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface LogoItem {
   name: string
@@ -9,18 +9,13 @@ interface LogoItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   logos: LogoItem[]
-  align?: 'start' | 'center'
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, logos, align, variant } = Astro.props
+const { heading, logos, center, variant } = Astro.props
 ---
 
-<GrantCodesLogoCloud
-  title={title}
-  logos={JSON.stringify(logos)}
-  align={align}
-  variant={variant}
-></GrantCodesLogoCloud>
+<Fragment set:html={renderTag('grantcodes-logo-cloud', { heading, logos, center, variant })} />

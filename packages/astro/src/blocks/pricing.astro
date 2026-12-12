@@ -1,5 +1,5 @@
 ---
-import { GrantCodesPricing } from '@grantcodes/ui/components/pricing/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface PricingFeature {
   text: string
@@ -17,20 +17,14 @@ interface PricingTier {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   subtitle?: string
   tiers: PricingTier[]
-  align?: 'start' | 'center'
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, subtitle, tiers, align, variant } = Astro.props
+const { heading, subtitle, tiers, center, variant } = Astro.props
 ---
 
-<GrantCodesPricing
-  title={title}
-  subtitle={subtitle}
-  tiers={JSON.stringify(tiers)}
-  align={align}
-  variant={variant}
-></GrantCodesPricing>
+<Fragment set:html={renderTag('grantcodes-pricing', { heading, subtitle, tiers, center, variant })} />
