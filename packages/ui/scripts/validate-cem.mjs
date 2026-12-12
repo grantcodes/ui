@@ -46,7 +46,7 @@ for (const declaration of declarations.filter((item) => item.mixins?.some((mixin
 
 const dialog = declarations.find((declaration) => declaration.tagName === 'grantcodes-dialog');
 assert.deepEqual(dialog.slots.map((slot) => slot.name).sort(), ['', 'footer', 'header']);
-for (const name of ['open', 'dismissible']) {
+for (const name of ['open', 'fullscreen']) {
   assert.ok(dialog.attributes.find((attribute) => attribute.name === name)?.description);
 }
 

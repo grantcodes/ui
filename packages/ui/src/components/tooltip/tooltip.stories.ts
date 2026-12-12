@@ -1,55 +1,68 @@
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit/static-html.js';
+import { html } from 'lit';
 import { expect, waitFor } from 'storybook/test';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-tooltip');
-type StoryArgs = typeof args;
-
+import { Share2 } from '../../icons.js';
+import type { GrantCodesTooltip } from './tooltip.component.js';
 import '../button/button.js';
 import './tooltip.js';
 
 const meta = {
   title: 'Components/Tooltip',
   component: 'grantcodes-tooltip',
-  args: {
-    ...args,
-    label: 'This is a tooltip label',
-    description: '',
-  },
-  argTypes,
-  render: (storyArgs: StoryArgs) =>
-    template(storyArgs, html`<button type="button">This has a tooltip</button>`),
-  parameters: {
-    actions: {
-      handles: events,
-    },
-  },
 };
 
 export default meta;
 
+/** Shown on focus and hover, below the trigger, and linked as its description. */
 export const Tooltip = {
+  render: () => html`
+    <grantcodes-tooltip>
+      <button type="button">This has a tooltip</button>
+      <span slot="tooltip">Some extra detail</span>
+    </grantcodes-tooltip>
+  `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const tooltip = canvasElement.querySelector('grantcodes-tooltip') as HTMLElement;
-    const trigger = tooltip.querySelector('button') as HTMLButtonElement;
+    const tooltip = canvasElement.querySelector<GrantCodesTooltip>('grantcodes-tooltip')!;
+    const trigger = tooltip.querySelector('button')!;
+    const tip = tooltip.tip!;
+    await expect(tip).toHaveAttribute('role', 'tooltip');
+    await expect(trigger).toHaveAccessibleDescription('Some extra detail');
+    await expect(getComputedStyle(tip).display).toBe('none');
+
     trigger.focus();
-    const content = tooltip.shadowRoot?.querySelector('.tooltip__content') as HTMLElement;
-    await waitFor(() => expect(getComputedStyle(content).display).toBe('block'));
+    await waitFor(() => expect(getComputedStyle(tip).display).toBe('block'));
     // The tooltip sits clear of its trigger instead of covering it.
-    await expect(content.getBoundingClientRect().top).toBeGreaterThan(
-      trigger.getBoundingClientRect().bottom,
-    );
+    await expect(tip.getBoundingClientRect().top).toBeGreaterThan(trigger.getBoundingClientRect().bottom);
+
+    tooltip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await waitFor(() => expect(getComputedStyle(tip).display).toBe('none'));
+    trigger.blur();
   },
 };
 
-export const CustomTrigger = {
-  render: (storyArgs: StoryArgs) =>
-    template(storyArgs, html`<grantcodes-button>Custom trigger</grantcodes-button>`),
+/** `kind="label"` names an icon-only grantcodes-button. */
+export const Label = {
+  render: () => html`
+    <grantcodes-tooltip kind="label">
+      <grantcodes-button icon=${Share2} variant="ghost" color="neutral"></grantcodes-button>
+      <span slot="tooltip">Share</span>
+    </grantcodes-tooltip>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = canvasElement.querySelector('grantcodes-button > button')!;
+    await waitFor(() => expect(button).toHaveAccessibleName('Share'));
+  },
 };
 
-export const Description = {
-  args: {
-    label: '',
-    description: 'This is a tooltip description',
+/** A grantcodes-button described by the tooltip. */
+export const ButtonDescription = {
+  render: () => html`
+    <grantcodes-tooltip>
+      <grantcodes-button .text=${'Export'}></grantcodes-button>
+      <span slot="tooltip">Downloads a CSV file</span>
+    </grantcodes-tooltip>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = canvasElement.querySelector('grantcodes-button > button')!;
+    await waitFor(() => expect(button).toHaveAccessibleDescription('Downloads a CSV file'));
   },
 };

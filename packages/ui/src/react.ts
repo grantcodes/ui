@@ -20,10 +20,7 @@ export { Container } from './components/container/container.react.js';
 export { Countdown } from './components/countdown/countdown.react.js';
 export { Cta } from './components/cta/cta.react.js';
 export { Dialog } from './components/dialog/dialog.react.js';
-export {
-  Dropdown,
-  DropdownItem,
-} from './components/dropdown/dropdown.react.js';
+export { Dropdown } from './components/dropdown/dropdown.react.js';
 export { Dropzone } from './components/dropzone/dropzone.react.js';
 export { FeatureList } from './components/feature-list/feature-list.react.js';
 export { Footer, FooterColumn } from './components/footer/footer.react.js';

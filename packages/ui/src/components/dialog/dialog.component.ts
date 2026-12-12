@@ -1,141 +1,102 @@
-import { LitElement, nothing, type PropertyValues } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import { html } from 'lit/static-html.js';
-import { X } from '../../icons.js';
-import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
-import '../button/button.js';
-import '../icon/icon.js';
-import dialogStyles from './dialog.css' with { type: 'css' };
-// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
-import iconStyles from '../icon/icon.css' with { type: 'css' };
-
-// Safari does not implement closedby; the attribute is only added when supported.
-const supportsClosedBy =
-  typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype;
+import { Elena, type ElenaPropObject } from '@elenajs/core';
+import { generateId } from '../../lib/generate-id.js';
 
 /**
- * A modal dialog named by its aria-label or header text.
- * @slot - Dialog content.
- * @slot header - Heading content used as the accessible name when aria-label is absent.
- * @slot footer - Footer actions.
- * @fires toggle - When the dialog opens or closes, including Escape, light-dismiss and the close button; `detail.open` is the new state.
- * @cssproperty [--g-dialog-inline-size=1200px] - Largest inline size of the dialog.
+ * Styles and controls a native `<dialog>` you write inside it. Open it with an invoker button
+ * (`commandfor`/`command="show-modal"`) or the `open` property; close it with
+ * `command="close"`, Escape, or (with `closedby="any"` on the dialog) a click outside.
+ *
+ * ```html
+ * <grantcodes-button commandfor="settings" command="show-modal">Settings</grantcodes-button>
+ * <grantcodes-dialog>
+ *   <dialog id="settings" closedby="any">
+ *     <header slot="header">
+ *       <h2>Settings</h2>
+ *       <grantcodes-button commandfor="settings" command="close" variant="ghost" color="neutral" label="Close" icon="…"></grantcodes-button>
+ *     </header>
+ *     <p>Content</p>
+ *     <footer slot="footer">…</footer>
+ *   </dialog>
+ * </grantcodes-dialog>
+ * ```
+ *
+ * The header names the dialog unless it already has `aria-label` or `aria-labelledby`. The
+ * header and footer stay in view while the content scrolls.
+ *
+ * @displayName Dialog
+ * @status beta
+ * @slot - One `<dialog>`, holding the header, content and footer.
+ * @slot header - (inside the dialog) Title and close button; names the dialog.
+ * @slot footer - (inside the dialog) Actions.
+ * @event toggle - When the dialog opens or closes by any route; `detail.open` is the new state.
+ * @cssprop [--g-dialog-inline-size=1200px] - Largest inline size of the dialog.
  */
-export class GrantCodesDialog extends LitElement {
-  declare _footerPresence: SlotPresenceController;
-  declare _hasFooter: boolean;
-  declare _hasHeader: boolean;
-  declare _headerPresence: SlotPresenceController;
-  declare dialog: null | HTMLDialogElement;
-  /** Shows the close button and enables supported light-dismiss; Escape still closes the dialog. */
-  declare dismissible: boolean;
-  /** Fills the viewport edge to edge, for media viewers. */
-  declare fullscreen: boolean;
-  /** Opens the native dialog modally and reflects its open state. */
-  declare open: boolean;
+export class GrantCodesDialog extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-dialog';
+  static props: (string | ElenaPropObject)[] = ['open', 'fullscreen'];
 
-  static styles = [dialogStyles, iconStyles];
+  /**
+   * Opens the dialog modally; follows the dialog however it is opened or closed.
+   * @property
+   */
+  open = false;
 
-  static properties = {
-    open: { type: Boolean, reflect: true },
-    dismissible: { type: Boolean },
-    fullscreen: { type: Boolean, reflect: true },
-    _hasHeader: { state: true },
-    _hasFooter: { state: true },
-  };
+  /**
+   * Fills the viewport edge to edge, for media viewers.
+   * @property
+   */
+  fullscreen = false;
 
-  constructor() {
-    super();
+  /** @internal */
+  _observer?: MutationObserver;
 
-    this.open = false;
-    this.dismissible = true;
-    this.fullscreen = false;
-    this._hasHeader = false;
-    this._hasFooter = false;
+  /** @internal The dialog's state at the last announcement. */
+  _shown = false;
 
-    this._headerPresence = new SlotPresenceController(this, 'header', (present) => {
-      this._hasHeader = present;
-    });
-    this._footerPresence = new SlotPresenceController(this, 'footer', (present) => {
-      this._hasFooter = present;
-    });
+  /** The native dialog this component controls. */
+  get dialog(): HTMLDialogElement | null {
+    return this.querySelector(':scope > dialog');
   }
 
-  _handleSlotChange() {
-    this._headerPresence.refresh();
-    this._footerPresence.refresh();
-    this.requestUpdate();
+  connectedCallback() {
+    super.connectedCallback();
+    const dialog = this.dialog;
+    if (!dialog) return;
+    this._name(dialog);
+    this._shown = dialog.open;
+    this._observer ??= new MutationObserver(() => this._follow());
+    this._observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
   }
 
-  firstUpdated() {
-    this.dialog = this.renderRoot.querySelector('dialog');
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this._observer?.disconnect();
   }
 
-  updated(changedProperties: PropertyValues) {
-    this._syncAccessibleName();
-    if (!changedProperties.has('open') || !this.dialog) return;
-    if (this.open && !this.dialog.open) this.dialog.showModal();
-    else if (!this.open && this.dialog.open) this.dialog.close();
-    // The first render of a closed dialog is not a change; controlled wrappers only need real toggles.
-    if ((changedProperties.get('open') ?? false) === this.open) return;
-    this.dispatchEvent(
-      new CustomEvent('toggle', { detail: { open: this.open }, bubbles: true, composed: true })
-    );
+  updated() {
+    super.updated();
+    const dialog = this.dialog;
+    if (!dialog) return;
+    if (this.open && !dialog.open) dialog.showModal();
+    else if (!this.open && dialog.open) dialog.close();
   }
 
-  // Set after render, not bound in render(): SSR has no light DOM to read, and hydration does not
-  // commit attribute bindings, so a bound name would never reach a server-rendered dialog.
-  _syncAccessibleName() {
-    const headerLabel = [...this.querySelectorAll('[slot="header"]')]
-      .map((element) => element.textContent)
-      .join(' ')
-      .trim();
-    const label = this.getAttribute('aria-label') || headerLabel;
-    if (label) this.dialog?.setAttribute('aria-label', label);
-    else this.dialog?.removeAttribute('aria-label');
+  /** @internal Mirrors the dialog's state, however it changed, and announces it. */
+  _follow() {
+    const open = this.dialog?.open ?? false;
+    if (open === this._shown) return;
+    this._shown = open;
+    this.open = open;
+    this.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
   }
 
-  // Esc and light-dismiss close the native dialog without touching `open`.
-  _handleNativeClose() {
-    this.open = false;
-  }
-
-  dismissTemplate() {
-    if (!this.dismissible) return nothing;
-
-    return html`
-      <grantcodes-button
-        class="dialog__dismiss"
-        variant="ghost"
-        color="neutral"
-        @click=${() => {
-          this.open = false;
-        }}
-      >
-        <grantcodes-icon role="img" aria-label="Dismiss dialog">${unsafeHTML(X)}</grantcodes-icon>
-      </grantcodes-button>
-    `;
-  }
-
-  render() {
-    return html`
-      <dialog
-        class="dialog"
-        closedby=${supportsClosedBy && this.dismissible ? 'any' : nothing}
-        @close=${this._handleNativeClose}
-      >
-        ${this.dismissTemplate()}
-
-        <header class="dialog__header" ?hidden=${!this._hasHeader}>
-          <slot name="header" @slotchange=${this._handleSlotChange}></slot>
-        </header>
-
-        <slot class="dialog__content"></slot>
-
-        <footer class="dialog__footer" ?hidden=${!this._hasFooter}>
-          <slot name="footer" @slotchange=${this._handleSlotChange}></slot>
-        </footer>
-      </dialog>
-    `;
+  /** @internal */
+  _name(dialog: HTMLDialogElement) {
+    if (dialog.hasAttribute('aria-label') || dialog.hasAttribute('aria-labelledby')) return;
+    const header = dialog.querySelector<HTMLElement>(':scope > [slot="header"]');
+    if (!header) return;
+    const heading = header.querySelector<HTMLElement>('h1, h2, h3, h4, h5, h6') ?? header;
+    heading.id ||= generateId('dialog-title');
+    dialog.setAttribute('aria-labelledby', heading.id);
   }
 }

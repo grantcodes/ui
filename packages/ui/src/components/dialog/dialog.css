@@ -1,132 +1,130 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-dialog) {
+  :scope {
+    display: contents;
+  }
 
-.dialog {
-  width: 100%;
-  padding: 0;
-  max-width: var(--g-dialog-inline-size, 1200px);
-  background: var(--g-color-background-default);
-  border-style: solid;
-  border-width: var(--g-border-width-sm);
-  border-color: var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md);
-  max-block-size: calc(100dvh - var(--g-spacing-md, 1rem) - var(--g-spacing-md, 1rem));
-  /* On the base rule so the column layout survives the exit, where display stays flex until the end. */
-  flex-direction: column;
-  opacity: 0;
-  scale: 0.96;
-  /* Closed-state timing is the exit; the open state overrides it for entry. */
-  transition-property: opacity, scale, display, overlay;
-  transition-duration: var(--g-animation-fade-quick);
-  transition-timing-function: var(--g-animation-ease);
-  transition-behavior: allow-discrete;
-}
-
-/* Only the content scrolls, so the header, footer and dismiss button stay in view. */
-.dialog[open] {
-  display: flex;
-  opacity: 1;
-  scale: 1;
-  transition-duration: var(--g-animation-move-quick);
-
-  @starting-style {
+  :scope > dialog {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: var(--g-dialog-inline-size, 1200px);
+    max-block-size: calc(100dvh - 2 * var(--g-spacing-md));
+    padding: 0;
+    background: var(--g-color-background-default);
+    color: var(--g-color-content-default);
+    border: var(--g-border-width-sm) solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    /* On the base rule so the column layout survives the exit, where display stays flex until the end. */
+    flex-direction: column;
     opacity: 0;
     scale: 0.96;
+    /* Closed-state timing is the exit; the open state overrides it for entry. */
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
   }
-}
 
-:host([fullscreen]) .dialog {
-  max-width: none;
-  block-size: 100dvh;
-  max-block-size: 100dvh;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  scale: none;
-}
+  /* Only the content scrolls, so the header and footer stay in view. */
+  :scope > dialog[open] {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--g-animation-move-quick);
 
-:host([fullscreen]) .dialog[open] {
-  scale: none;
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
 
-  @starting-style {
+  /* One padded column that scrolls; the header and footer stick to its edges. */
+  :scope > dialog {
+    --_dialog-pad: var(--g-spacing-md);
+
+    gap: var(--_dialog-pad);
+    padding: var(--_dialog-pad);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  :scope > dialog > * {
+    margin-block: 0;
+  }
+
+  :scope > dialog > [slot] {
+    position: sticky;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-inline: calc(-1 * var(--_dialog-pad));
+    background: inherit;
+  }
+
+  :scope > dialog > [slot="header"] {
+    inset-block-start: calc(-1 * var(--_dialog-pad));
+    margin-block-start: calc(-1 * var(--_dialog-pad));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--g-spacing-md);
+    padding: var(--g-spacing-xs) var(--g-spacing-xs) var(--g-spacing-xs) var(--_dialog-pad);
+    border-block-end: var(--g-border-width-sm) solid var(--g-color-border-default);
+  }
+
+  :scope > dialog > [slot="header"] > :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font: var(--g-typography-h4-font);
+  }
+
+  :scope > dialog > [slot="footer"] {
+    inset-block-end: calc(-1 * var(--_dialog-pad));
+    margin-block: auto calc(-1 * var(--_dialog-pad));
+    padding: var(--_dialog-pad);
+    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-default);
+  }
+
+  :scope[fullscreen] > dialog {
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
     scale: none;
+    --_dialog-pad: 0;
   }
-}
 
-/* Fullscreen content, such as a media viewer, lays itself out edge to edge. */
-:host([fullscreen]) .dialog__content {
-  gap: 0;
-  padding: 0;
-}
+  :scope[fullscreen] > dialog[open] {
+    scale: none;
 
-.dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0);
-  backdrop-filter: blur(0);
-  transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: var(--g-animation-fade-quick);
-  transition-timing-function: var(--g-animation-ease);
-  transition-behavior: allow-discrete;
-}
+    @starting-style {
+      scale: none;
+    }
+  }
 
-.dialog[open]::backdrop {
-  background-color: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(6px);
-  transition-duration: var(--g-animation-move-quick);
-
-  @starting-style {
-    background-color: rgba(0, 0, 0, 0);
+  :scope > dialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
     backdrop-filter: blur(0);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .dialog,
-  .dialog::backdrop {
-    transition: none;
+  :scope > dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.4);
+    backdrop-filter: blur(6px);
+    transition-duration: var(--g-animation-move-quick);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0);
+    }
   }
-}
 
-.dialog__dismiss {
-  position: absolute;
-  /* Stays above the positioned content. */
-  z-index: 1;
-  inset-block-start: var(--g-spacing-xs);
-  inset-inline-end: var(--g-spacing-xs);
-}
-
-.dialog__content {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: var(--g-spacing-md);
-  padding: var(--g-spacing-md);
-  flex: 1 1 auto;
-  min-block-size: 0;
-  /* Contains absolutely positioned content, such as form-field's visually hidden labels, which
-     would otherwise overflow the dialog and give it a second scrollbar. */
-  position: relative;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* Needed because the display rules below are author-origin and outrank the UA [hidden] rule. */
-.dialog__header[hidden],
-.dialog__footer[hidden] {
-  display: none;
-}
-
-.dialog__header {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--g-spacing-md);
-  border-bottom: var(--g-border-width-sm) solid var(--g-color-border-default);
-}
-
-.dialog__footer ::slotted(grantcodes-button-group) {
-  --g-border-radius-md: 0;
+  @media (prefers-reduced-motion: reduce) {
+    :scope > dialog,
+    :scope > dialog::backdrop {
+      transition: none;
+    }
+  }
 }

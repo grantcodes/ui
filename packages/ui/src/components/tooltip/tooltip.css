@@ -1,98 +1,87 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:host,
-.tooltip,
-.tooltip__slot {
-  width: fit-content;
-}
-
-:host {
-  anchor-scope: all;
-}
-
-.tooltip {
-  position: relative;
-}
-
-.tooltip__slot {
-  padding: var(--g-spacing-sm);
-  margin: calc(-1 * var(--g-spacing-sm));
-  anchor-name: --tooltip;
-}
-
-.tooltip__content {
-  display: none;
-  width: max-content;
-  margin: 0;
-  max-width: min(20rem, 100vw - 2 * var(--g-spacing-sm));
-  min-width: 6rem;
-  z-index: 100;
-  border-radius: var(--g-border-radius-md);
-  padding: 0.6em 1em;
-  font-size: var(--g-typography-font-size-xs);
-  line-height: 1;
-  color: var(--g-color-primary-900);
-  background-color: var(--g-color-primary-100);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.24);
-  user-select: none;
-  text-align: center;
-  opacity: 0;
-  scale: 0.96;
-  transform-origin: top center;
-  /* allow-discrete keeps the box rendered while it fades out; the shown state overrides the exit timing. */
-  transition-property: opacity, scale, display;
-  transition-duration: var(--g-animation-fade-quick);
-  transition-timing-function: var(--g-animation-ease);
-  transition-behavior: allow-discrete;
-
-  /* Fixed, so the position area is the viewport rather than the trigger-sized wrapper.
-     The slot's padding is the gap, keeping the hover area unbroken up to the tooltip. */
-  position: fixed;
-  position-anchor: --tooltip;
-  position-area: block-end span-all;
-  justify-self: anchor-center;
-  position-try-fallbacks:
-    flip-block,
-    block-end span-inline-end,
-    block-end span-inline-start,
-    block-start span-inline-end,
-    block-start span-inline-start;
-
-  @supports not (position-area: block-end) {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
+@scope (grantcodes-tooltip) {
+  /* The padding widens the hover area up to the tooltip, so moving onto it keeps it open. */
+  :scope {
+    display: inline-block;
+    inline-size: fit-content;
+    padding: var(--g-spacing-sm);
+    margin: calc(-1 * var(--g-spacing-sm));
+    anchor-name: --g-tooltip-anchor;
+    anchor-scope: --g-tooltip-anchor;
   }
-}
 
-.tooltip:not(.tooltip--suppressed):hover .tooltip__content,
-.tooltip:not(.tooltip--suppressed):focus-within .tooltip__content {
-  display: block;
-  opacity: 1;
-  scale: 1;
-  transition-duration: var(--g-animation-move-quick);
-}
+  :scope > [slot="tooltip"] {
+    display: none;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(20rem, 100vw - 2 * var(--g-spacing-sm));
+    min-inline-size: 6rem;
+    margin: 0;
+    z-index: 100;
+    border-radius: var(--g-border-radius-md);
+    padding: 0.6em 1em;
+    font-size: var(--g-typography-font-size-xs);
+    line-height: 1;
+    color: var(--g-color-primary-900);
+    background-color: var(--g-color-primary-100);
+    box-shadow:
+      0 1px 3px rgb(0 0 0 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.24);
+    user-select: none;
+    text-align: center;
+    opacity: 0;
+    scale: 0.96;
+    transform-origin: top center;
+    /* allow-discrete keeps the box rendered while it fades out; the shown state overrides the exit timing. */
+    transition-property: opacity, scale, display;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
+    /* Fixed, so the position area is the viewport rather than the trigger. */
+    position: fixed;
+    position-anchor: --g-tooltip-anchor;
+    position-area: block-end span-all;
+    justify-self: anchor-center;
+    position-try-fallbacks:
+      flip-block,
+      block-end span-inline-end,
+      block-end span-inline-start,
+      block-start span-inline-end,
+      block-start span-inline-start;
 
-/* Entry state for the fade, only while motion is welcome. */
-@media (prefers-reduced-motion: no-preference) {
-  @starting-style {
-    .tooltip:not(.tooltip--suppressed):hover .tooltip__content,
-    .tooltip:not(.tooltip--suppressed):focus-within .tooltip__content {
-      opacity: 0;
-      scale: 0.96;
+    @supports not (position-area: block-end) {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: 50%;
+      translate: -50% 0;
     }
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .tooltip__content {
-    transition: none;
+  @supports not (position-area: block-end) {
+    :scope {
+      position: relative;
+    }
+  }
+
+  :scope:not(:state(dismissed)):is(:hover, :focus-within) > [slot="tooltip"] {
+    display: block;
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--g-animation-move-quick);
+  }
+
+  /* Entry state for the fade, only while motion is welcome. */
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      :scope:not(:state(dismissed)):is(:hover, :focus-within) > [slot="tooltip"] {
+        opacity: 0;
+        scale: 0.96;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope > [slot="tooltip"] {
+      transition: none;
+    }
   }
 }

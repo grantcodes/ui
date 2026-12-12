@@ -1,105 +1,83 @@
-import { LitElement, type PropertyValues } from 'lit';
-import { html } from 'lit/static-html.js';
-import tooltipStyles from './tooltip.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
+import { generateId } from '../../lib/generate-id.js';
+import { controlOf } from '../../lib/anchored-popover.js';
 
-type Relationship = {
-  attribute: 'aria-label' | 'aria-description';
-  control: HTMLElement;
-  previous: string | null;
-};
+/**
+ * A short hint shown on hover and focus. You write the trigger and a `slot="tooltip"` element
+ * with the text; CSS shows it, and the component links it to the trigger as its description
+ * (or, with `kind="label"`, its name, for icon-only buttons). Escape hides it until the pointer
+ * or focus leaves.
+ *
+ * ```html
+ * <grantcodes-tooltip>
+ *   <grantcodes-button icon="…" label="Share"></grantcodes-button>
+ *   <span slot="tooltip">Copies a link to this post</span>
+ * </grantcodes-tooltip>
+ * ```
+ *
+ * @displayName Tooltip
+ * @status beta
+ * @slot - The trigger: one focusable element.
+ * @slot tooltip - The tooltip text.
+ */
+export class GrantCodesTooltip extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-tooltip';
+  static props: (string | ElenaPropObject)[] = ['kind'];
 
-export class GrantCodesTooltip extends LitElement {
-  declare _relationship: Relationship | null;
-  declare _suppressed: boolean;
-  declare description: string;
-  declare label: string;
+  /**
+   * Whether the text describes the trigger or names it.
+   * @property
+   */
+  kind: 'description' | 'label' = 'description';
 
-  static styles = [tooltipStyles];
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  static properties = {
-    label: { type: String },
-    description: { type: String },
-    _suppressed: { state: true },
-  };
+  get trigger(): HTMLElement | null {
+    return this.querySelector(':scope > :not([slot])');
+  }
 
-  constructor() {
-    super();
-    this.label = '';
-    this.description = '';
-    this._suppressed = false;
-    this._relationship = null;
+  get tip(): HTMLElement | null {
+    return this.querySelector(':scope > [slot="tooltip"]');
   }
 
   connectedCallback() {
     super.connectedCallback();
-    this.addEventListener('keydown', this._handleKeydown);
-    this.addEventListener('focusout', this._handleExit);
+    this.addEventListener('keydown', this._onKeydown);
+    this.addEventListener('pointerleave', this._restore);
+    this.addEventListener('focusout', this._restore);
   }
 
   disconnectedCallback() {
-    this.removeEventListener('keydown', this._handleKeydown);
-    this.removeEventListener('focusout', this._handleExit);
-    this._clearRelationship();
     super.disconnectedCallback();
+    this.removeEventListener('keydown', this._onKeydown);
+    this.removeEventListener('pointerleave', this._restore);
+    this.removeEventListener('focusout', this._restore);
   }
 
-  updated(changedProperties: PropertyValues) {
-    if (changedProperties.has('label') || changedProperties.has('description')) {
-      this._updateRelationship();
+  updated() {
+    super.updated();
+    const { trigger, tip } = this;
+    if (!trigger || !tip) return;
+    tip.setAttribute('role', 'tooltip');
+    tip.id ||= generateId('tooltip');
+    const label = this.kind === 'label';
+
+    // grantcodes-button re-renders its control, so it takes the relationship as a property.
+    if ('describedby' in trigger) {
+      Object.assign(trigger, label ? { label: tip.textContent?.trim() ?? '' } : { describedby: tip.id });
+      return;
     }
+    controlOf(trigger).setAttribute(label ? 'aria-labelledby' : 'aria-describedby', tip.id);
   }
 
-  _handleSlotChange() {
-    this._suppressed = false;
-    this._updateRelationship();
-  }
+  /** @internal */
+  _onKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') this._internals?.states.add('dismissed');
+  };
 
-  _handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') this._suppressed = true;
-  }
-
-  _handleExit() {
-    this._suppressed = false;
-  }
-
-  _clearRelationship() {
-    if (!this._relationship) return;
-    const { attribute, control, previous } = this._relationship;
-    if (previous === null) control.removeAttribute(attribute);
-    else control.setAttribute(attribute, previous);
-    this._relationship = null;
-  }
-
-  _updateRelationship() {
-    this._clearRelationship();
-    const trigger = this.renderRoot.querySelector('slot')?.assignedElements()[0];
-    const content = this.label || this.description;
-    if (!(trigger instanceof HTMLElement) || !content) return;
-
-    const control =
-      trigger.shadowRoot?.querySelector<HTMLElement>(
-        'button, a, input, select, textarea, [tabindex]',
-      ) ?? trigger;
-    const attribute = this.label ? 'aria-label' : 'aria-description';
-    this._relationship = { attribute, control, previous: control.getAttribute(attribute) };
-    control.setAttribute(attribute, content);
-  }
-
-  render() {
-    if (this.label && this.description) {
-      throw new Error('You cannot provide both a label and a description');
-    }
-
-    return html`
-      <div
-        class="tooltip ${this._suppressed ? 'tooltip--suppressed' : ''}"
-        @mouseleave=${this._handleExit}
-      >
-        <div class="tooltip__slot">
-          <slot @slotchange=${this._handleSlotChange}></slot>
-        </div>
-        <p class="tooltip__content" role="tooltip">${this.label || this.description}</p>
-      </div>
-    `;
-  }
+  /** @internal */
+  _restore = () => {
+    this._internals?.states.delete('dismissed');
+  };
 }

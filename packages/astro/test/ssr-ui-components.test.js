@@ -44,17 +44,6 @@ describe('@grantcodes/ui components under Lit SSR', () => {
     });
   }
 
-  it('renders grantcodes-dialog with a header and a consumer name', async () => {
-    await register('grantcodes-dialog', 'components/dialog/dialog.js');
-    const { html } = await renderToStaticMarkup(
-      'grantcodes-dialog',
-      { open: true, 'aria-label': 'Review' },
-      { header: '<h2>Review changes</h2>', default: '<p>Body</p>' },
-    );
-    assert.match(html, /<dialog/);
-    assert.match(html, /<h2 slot="header">Review changes<\/h2>/);
-  });
-
   it('renders grantcodes-avatar initials under its image without JS', async () => {
     await register('grantcodes-avatar', 'components/avatar/avatar.js');
     const { html } = await renderToStaticMarkup('grantcodes-avatar', { src: '/gone.jpg', name: 'Ada Lovelace' });

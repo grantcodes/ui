@@ -50,7 +50,7 @@ export function Consumer() {
       <ButtonGroup variant="toolbar" />
       {/* @ts-expect-error orientation is a closed union */}
       <ButtonGroup orientation="diagonal" />
-      <Dialog ref={dialogRef} dismissible>
+      <Dialog ref={dialogRef} fullscreen>
         Dialog content
       </Dialog>
       <Dropdown onToggle={(event) => event.preventDefault()}>Toggle content</Dropdown>

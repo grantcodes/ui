@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { expect, userEvent, waitFor } from 'storybook/test';
+import type { GrantCodesDropdown } from './dropdown.component.js';
 import './dropdown.js';
 import '../button/button.js';
 
@@ -10,130 +11,131 @@ const meta = {
 
 export default meta;
 
-/**
- * Basic dropdown menu with trigger button
- */
+const menu = (labels: string[]) =>
+  html`<div slot="menu">${labels.map((label) => html`<button type="button">${label}</button>`)}</div>`;
+
+const controlOf = (dropdown: GrantCodesDropdown) =>
+  dropdown.querySelector<HTMLButtonElement>('[slot="trigger"] > button, button[slot="trigger"]')!;
+
+const press = (target: Element, key: string) =>
+  target.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+
+/** The trigger toggles the menu natively; arrow keys move through the items. */
 export const Dropdown = {
   render: () => html`
-		<grantcodes-dropdown>
-			<grantcodes-button slot="trigger">Open Menu</grantcodes-button>
-			<div slot="menu">
-				<grantcodes-dropdown-item>Profile</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Settings</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Sign out</grantcodes-dropdown-item>
-			</div>
-		</grantcodes-dropdown>
-	`,
+    <grantcodes-dropdown>
+      <grantcodes-button slot="trigger" .text=${'Open menu'}></grantcodes-button>
+      ${menu(['Profile', 'Settings', 'Sign out'])}
+    </grantcodes-dropdown>
+  `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const dropdown = canvasElement.querySelector('grantcodes-dropdown') as HTMLElement;
-    // The menu's native popover toggle must not reach host listeners as a detail-less `toggle`.
-    const toggles: unknown[] = [];
-    dropdown.addEventListener('toggle', (event: Event) => toggles.push((event as CustomEvent).detail));
-    const host = dropdown.querySelector('grantcodes-button') as HTMLElement;
-    const trigger = host.shadowRoot?.querySelector('button');
-    // The inner control is the trigger, so the host must not add a second tab stop or button role.
-    await waitFor(() => expect(trigger).toHaveAttribute('aria-haspopup', 'menu'));
-    await expect(host).not.toHaveAttribute('role');
-    await expect(host).not.toHaveAttribute('tabindex');
-    await userEvent.click(trigger as HTMLButtonElement);
-    await waitFor(() => expect(document.activeElement?.textContent).toBe('Profile'));
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(dropdown).not.toHaveAttribute('open'));
-    await userEvent.click(trigger as HTMLButtonElement);
-    await waitFor(() => expect(dropdown).toHaveAttribute('open'));
-    await userEvent.click(trigger as HTMLButtonElement);
-    await waitFor(() => expect(dropdown).not.toHaveAttribute('open'));
+    const dropdown = canvasElement.querySelector<GrantCodesDropdown>('grantcodes-dropdown')!;
+    const trigger = controlOf(dropdown);
+    const toggles: boolean[] = [];
+    const selected: string[] = [];
+    dropdown.addEventListener('toggle', (event: Event) => {
+      if (event instanceof CustomEvent) toggles.push(event.detail.open);
+    });
+    dropdown.addEventListener('select', (event: Event) => {
+      if (event instanceof CustomEvent) selected.push(event.detail.item.textContent);
+    });
 
-    for (const key of ['{Enter}', '{ArrowDown}']) {
-      (trigger as HTMLButtonElement).focus();
-      await userEvent.keyboard(key);
-      await waitFor(() => expect(document.activeElement?.textContent).toBe('Profile'));
-      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-      await userEvent.keyboard('{Escape}');
-      await waitFor(() => expect(dropdown).not.toHaveAttribute('open'));
-      await expect(host.shadowRoot?.activeElement).toBe(trigger);
-    }
-    await expect(toggles.every((detail) => typeof (detail as { open?: unknown })?.open === 'boolean')).toBe(true);
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(dropdown.menu).toHaveAttribute('role', 'menu');
+    await expect(trigger.popoverTargetElement).toBe(dropdown.menu);
+
+    await userEvent.click(trigger);
+    await waitFor(() => expect(document.activeElement?.textContent).toBe('Profile'));
+    await expect(document.activeElement).toHaveAttribute('role', 'menuitem');
+
+    press(document.activeElement!, 'ArrowDown');
+    await expect(document.activeElement?.textContent).toBe('Settings');
+    press(document.activeElement!, 'End');
+    await expect(document.activeElement?.textContent).toBe('Sign out');
+    press(document.activeElement!, 'ArrowDown');
+    await expect(document.activeElement?.textContent).toBe('Profile');
+
+    await userEvent.click(document.activeElement as HTMLElement);
+    await waitFor(() => expect(dropdown.open).toBe(false));
+    await expect(selected).toEqual(['Profile']);
+
+    trigger.focus();
+    press(trigger, 'ArrowUp');
+    await waitFor(() => expect(document.activeElement?.textContent).toBe('Sign out'));
+    await waitFor(() => expect(dropdown.open).toBe(true));
+    // Synthetic key events skip default actions; hidePopover() is what Escape runs.
+    dropdown.menu!.hidePopover();
+    await waitFor(() => expect(toggles).toEqual([true, false, true, false]));
   },
 };
 
-/**
- * Dropdown with disabled items
- */
+/** Disabled items are skipped by the arrow keys. */
 export const WithDisabledItems = {
   render: () => html`
-		<grantcodes-dropdown>
-			<grantcodes-button slot="trigger">Actions</grantcodes-button>
-			<div slot="menu">
-				<grantcodes-dropdown-item>Edit</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Duplicate</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item disabled>Archive</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item disabled>Delete</grantcodes-dropdown-item>
-			</div>
-		</grantcodes-dropdown>
-	`,
+    <grantcodes-dropdown open>
+      <grantcodes-button slot="trigger" .text=${'Actions'}></grantcodes-button>
+      <div slot="menu">
+        <button type="button">Edit</button>
+        <button type="button">Duplicate</button>
+        <button type="button" disabled>Archive</button>
+        <button type="button" disabled>Delete</button>
+      </div>
+    </grantcodes-dropdown>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const dropdown = canvasElement.querySelector<GrantCodesDropdown>('grantcodes-dropdown')!;
+    await expect(dropdown.items.map((item) => item.textContent)).toEqual(['Edit', 'Duplicate']);
+  },
 };
 
-/**
- * Auto try flip
- */
+/** Links are items too. */
+export const WithLinks = {
+  render: () => html`
+    <grantcodes-dropdown>
+      <grantcodes-button slot="trigger" .text=${'Account'}></grantcodes-button>
+      <div slot="menu">
+        <a href="#settings">Settings</a>
+        <button type="button">Sign out</button>
+      </div>
+    </grantcodes-dropdown>
+  `,
+};
+
+/** Near the corner of the viewport the menu flips to stay on screen. */
 export const AutoTryFlip = {
   render: () => html`
-		<div style="height: 100vh; overflow: hidden; display: flex; justify-content: flex-end; align-items: flex-end;">
-			<grantcodes-dropdown placement="bottom-start">
-				<grantcodes-button slot="trigger">Bottom Start</grantcodes-button>
-				<div slot="menu">
-					<grantcodes-dropdown-item>Option 1</grantcodes-dropdown-item>
-					<grantcodes-dropdown-item>Option 2</grantcodes-dropdown-item>
-					<grantcodes-dropdown-item>Option 3</grantcodes-dropdown-item>
-				</div>
-			</grantcodes-dropdown>
-		</div>
-	`,
+    <div style="height: 100vh; overflow: hidden; display: flex; justify-content: flex-end; align-items: flex-end;">
+      <grantcodes-dropdown placement="bottom-start" open>
+        <grantcodes-button slot="trigger" .text=${'Bottom start'}></grantcodes-button>
+        ${menu(['Option 1', 'Option 2', 'Option 3'])}
+      </grantcodes-dropdown>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const dropdown = canvasElement.querySelector<GrantCodesDropdown>('grantcodes-dropdown')!;
+    await waitFor(() => expect(dropdown.menu!.matches(':popover-open')).toBe(true));
+    const box = dropdown.menu!.getBoundingClientRect();
+    await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight);
+    await expect(box.right).toBeLessThanOrEqual(window.innerWidth);
+  },
 };
 
-/**
- * Dropdown with custom trigger content
- */
-export const CustomTrigger = {
-  render: () => html`
-		<grantcodes-dropdown>
-			<div slot="trigger" style="padding: 0.5rem 1rem; border: 1px solid #ccc; border-radius: 0.25rem; cursor: pointer;">
-				<span style="font-weight: 600;">User Menu</span>
-				<span style="margin-left: 0.5rem;">▼</span>
-			</div>
-			<div slot="menu">
-				<grantcodes-dropdown-item>My Profile</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Account Settings</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Billing</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Sign Out</grantcodes-dropdown-item>
-			</div>
-		</grantcodes-dropdown>
-	`,
-};
-
-/**
- * Dropdown with many items showing keyboard navigation
- */
 export const ManyItems = {
   render: () => html`
-		<grantcodes-dropdown>
-			<grantcodes-button slot="trigger">Select Country</grantcodes-button>
-			<div slot="menu">
-				<grantcodes-dropdown-item>United States</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>United Kingdom</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Canada</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Australia</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Germany</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>France</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Spain</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Italy</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>Japan</grantcodes-dropdown-item>
-				<grantcodes-dropdown-item>South Korea</grantcodes-dropdown-item>
-			</div>
-		</grantcodes-dropdown>
-		<p style="margin-top: 1rem; font-size: 0.875rem; color: #666;">
-			Try using arrow keys, Home, End, and Escape to navigate
-		</p>
-	`,
+    <grantcodes-dropdown>
+      <grantcodes-button slot="trigger" .text=${'Select country'}></grantcodes-button>
+      ${menu([
+        'United States',
+        'United Kingdom',
+        'Canada',
+        'Australia',
+        'Germany',
+        'France',
+        'Spain',
+        'Italy',
+        'Japan',
+        'South Korea',
+      ])}
+    </grantcodes-dropdown>
+  `,
 };

@@ -42,6 +42,7 @@ export class GrantCodesButton extends Elena(HTMLElement) {
     'haspopup',
     'pressed',
     'current',
+    'describedby',
     { name: 'icon', reflect: false },
   ];
 
@@ -190,6 +191,12 @@ export class GrantCodesButton extends Elena(HTMLElement) {
   current = '';
 
   /**
+   * `id`s of elements that describe the button, rendered as `aria-describedby`.
+   * @property
+   */
+  describedby = '';
+
+  /**
    * SVG markup shown before the text. Pass trusted markup only: it is not escaped.
    * @property
    */
@@ -240,6 +247,7 @@ export class GrantCodesButton extends Elena(HTMLElement) {
         ${this._attr('aria-haspopup', this.haspopup)}
         ${this._attr('aria-pressed', this.pressed)}
         ${this._attr('aria-current', this.current)}
+        ${this._attr('aria-describedby', this.describedby)}
       >${content}</button>
     `;
   }
@@ -257,6 +265,7 @@ export class GrantCodesButton extends Elena(HTMLElement) {
         ${this.download ? 'download' : nothing}
         ${this._attr('aria-label', this.label)}
         ${this._attr('aria-current', this.current)}
+        ${this._attr('aria-describedby', this.describedby)}
       >${content}</a>
     `;
   }
