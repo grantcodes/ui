@@ -83,7 +83,7 @@ import '@grantcodes/ui/styles/themes/grantcodes.css';
 ```
 
 ```html
-<grantcodes-button variant="outline">Save</grantcodes-button>
+<grantcodes-button variant="outline"><button type="submit">Save</button></grantcodes-button>
 <grantcodes-form-field>
   <label>Email</label>
   <input type="email" name="email" />
