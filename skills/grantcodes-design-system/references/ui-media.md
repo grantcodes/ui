@@ -19,20 +19,24 @@ Avatar: src/name/alt/initials, size small/medium/large (medium default). No slot
 
 No declared parts. Avatar uses primary-200/900, spacing and typography tokens; Person uses `--g-color-content-subtle`, body typography and spacing.
 
-## Gallery and GalleryImage
+## Gallery
 
 ```js
-import '@grantcodes/ui/components/gallery/index.js';
+import '@grantcodes/ui/components/gallery/gallery.js';
 ```
 ```html
-<grantcodes-gallery variant="filmstrip">
-  <grantcodes-gallery-image src="/garden.jpg" alt="Community garden in spring" caption="Spring planting" width="800" height="600"></grantcodes-gallery-image>
+<grantcodes-gallery>
+  <figure>
+    <a href="/garden.jpg"><img src="/garden-thumb.jpg" alt="Community garden in spring" width="400" height="400" /></a>
+    <figcaption>Spring planting</figcaption>
+  </figure>
+  <dialog slot="lightbox" closedby="any" aria-label="Full-size photo"><img alt="" /><figcaption></figcaption></dialog>
 </grantcodes-gallery>
 ```
 
-Gallery: variant default/filmstrip, default slot for GalleryImages. Filmstrip supplies a named, focusable scroll region. GalleryImage: src/alt/caption/width/height/thumbnail. Its image uses src; thumbnail is not consumed by rendering. Supply nonzero intrinsic dimensions and useful alt (empty only for decorative images). There is no lightbox, slide-change event, or implemented marquee property. No declared parts or direct semantic-token hooks in gallery CSS.
+Gallery is light DOM: its children are `<figure>`s (an `<img>`, optionally wrapped in a link to the full size, and a `<figcaption>` shown over the image) or plain `<img>`/`<video>`/`<audio>` (keep media this way when it carries microformats). `variant` is `default` (grid) or `filmstrip` (one scrolling row; the component makes it a focusable region named Gallery). Without JS a linked image opens via its link. With a `<dialog slot="lightbox">` holding an `<img>` (and optionally a `<figcaption>`), a click on a linked image shows it there: the dialog image gets the link's `href` and the thumbnail's `alt`. Close it with `closedby="any"` or your own `command="close"` button. Supply intrinsic `width`/`height` so the layout holds before images load. `grantcodes-gallery-image` is gone.
 
-The grid also takes plain `img`/`video`/`audio` children (keep media in light DOM when it carries microformats): set columns with `--gallery-columns`; images sharing a row crop square, a lone image keeps its ratio. Inside a `grantcodes-card` the gallery runs edge to edge.
+`--g-gallery-columns` (3), `--g-gallery-gap` (0; 4px in the filmstrip) and `--g-gallery-height` (240px filmstrip row) size it. Grid images sharing a row crop square; a lone image keeps its ratio. Inside a `grantcodes-card` the gallery runs edge to edge. No parts.
 
 ## Icon
 
@@ -58,4 +62,4 @@ import '@grantcodes/ui/components/code-preview/code-preview.js';
 
 Default slot contains **escaped text**, not live HTML. language defaults html; theme is a Shiki theme (aurora-x default), not a design-system theme. Browser first update lazily loads Shiki; later changes do not automatically rehighlight. `doHighlight()` is async and may be called after rendering when needed. No editing/copy event API. Tokens include code font family, border-radius-md, box-shadow-sm and spacing-md; no parts.
 
-React exports Avatar, Person, Gallery, GalleryImage, Icon, CodePreview. None maps custom events.
+React exports Avatar, Person, Icon, CodePreview; write `grantcodes-gallery` directly. None maps custom events.

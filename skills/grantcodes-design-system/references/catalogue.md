@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (65 public; 66 registered including one internal)
+## UI components (61 public)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -34,8 +34,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
 | `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | `footer/index.js` does not register it |
 | `grantcodes-form-field` | `components/form-field/form-field.js` | [Forms](ui-forms.md) | Light DOM; you write label, control, help, error |
-| `grantcodes-gallery` | `components/gallery/index.js` | [Media](ui-media.md) | Grid or filmstrip; plain slotted media; edge to edge in a card |
-| `grantcodes-gallery-image` | `components/gallery/index.js` | [Media](ui-media.md) | Caption/alt |
+| `grantcodes-gallery` | `components/gallery/gallery.js` | [Media](ui-media.md) | Light DOM; figures or plain media; optional lightbox dialog |
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
 | `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Light DOM; one SVG child |
 | `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
@@ -63,8 +62,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |
 | `grantcodes-split-bar` | `components/split-bar/split-bar.js` | [SplitBar](ui-split-bar.md) | Array segments |
 | `grantcodes-stats` | `components/stats/stats.js` | [Content](ui-content.md) | JSON items |
-| `grantcodes-tabs` | `components/tabs/index.js` | [Disclosure](ui-disclosure.md) | Direct Tab children |
-| `grantcodes-tab` | `components/tabs/index.js` | [Disclosure](ui-disclosure.md) | Label + active |
+| `grantcodes-tabs` | `components/tabs/tabs.js` | [Disclosure](ui-disclosure.md) | Light DOM; your button row and panels |
 | `grantcodes-testimonials` | `components/testimonials/testimonials.js` | [Content](ui-content.md) | JSON items |
 | `grantcodes-toast` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Transient; removes itself |
 | `grantcodes-toast-container` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Positioning wrapper |
@@ -72,8 +70,6 @@ Every public component and content block in this snapshot. Import the exact regi
 
 ### Internal
 
-- `grantcodes-tabs-button` — register file at `components/tabs/internal/tabs-button.js`; Tabs renders it. The React `TabsButton` export does not make it a consumer primitive.
-- `GrantCodesTabsItem` — unregistered base class in `components/tabs/internal/tabs-item.component.js`; no public tag.
 - Classes exported from `.component.js` files are registration-free implementation classes. Importing one does not define the element.
 - The root `@grantcodes/ui` barrel and `src/main.ts` are not the full catalogue: several families (for example app-bar, dropdown, footer, toast) are absent. Prefer family register files.
 

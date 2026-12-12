@@ -54,6 +54,6 @@ import { jf2ToMf2 } from '@grantcodes/ui/mf2'
 | `grantcodes-post-responses` | default; `heading`, `variant` = list or faces | One group of likes, comments, …; full-width section under a divider inside a card |
 | `grantcodes-post-title` | default (title text); `level` 1–6 | Heading in shadow DOM at the h3 size, so page heading styles do not blow it up; put `p-name` on a slotted span |
 
-Media renders in `grantcodes-gallery` (`--gallery-columns` set inline; plain `<img class="u-photo">` children, never `grantcodes-gallery-image`, whose image is in shadow DOM where mf2 parsers miss it). Edge-to-edge sections and the gallery read `--g-card-padding`, which `grantcodes-card` sets on its content, so they only bleed inside a card.
+Media renders in `grantcodes-gallery` (`--g-gallery-columns` set inline; plain `<img class="u-photo">` children). Edge-to-edge sections and the gallery read `--g-card-padding`, which `grantcodes-card` sets on its content, so they only bleed inside a card.
 
 The header shows the author only when the entry has one (hidden with `hideAuthor`); `header={null}` (React) or a `header` slot (Astro) removes or replaces it. Page styles reach light-DOM content (`e-content`, paragraphs) and beat `::slotted()`, so content typography is the consumer's.
