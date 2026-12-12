@@ -14,8 +14,6 @@ const meta = {
       description: {
         component: `The \`segments\` array accepts \`{ id, label, value, color? }\` relative weights. Percentages are independently rounded, so they can total 99% or 101%. Empty input renders only a neutral track; a zero total retains each legend entry at 0%.
 
-Parts: \`bar\`, \`segment\`, and \`legend\`.
-
 JavaScript: \`element.segments = [{ id: 'complete', label: 'Complete', value: 61 }]\`.
 
 Astro: \`<grantcodes-split-bar segments='[{"id":"complete","label":"Complete","value":61}]'></grantcodes-split-bar>\`.`, 

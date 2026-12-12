@@ -1,170 +1,147 @@
-import { html, LitElement, nothing, type PropertyValues } from 'lit';
-import { keyed } from 'lit/directives/keyed.js';
-import countdownStyles from './countdown.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
 
-// Keying on the value recreates the span, which replays its CSS animation.
+export interface CountdownLabels {
+  days?: string;
+  hours?: string;
+  minutes?: string;
+  seconds?: string;
+}
+
+const DEFAULT_LABELS: Required<CountdownLabels> = { days: 'days', hours: 'hours', minutes: 'minutes', seconds: 'seconds' };
+
 const unit = (value: string | number, label: string) => html`
-  <div class="countdown__unit">
-    ${keyed(value, html`<span class="countdown__value">${value}</span>`)}
-    <span class="countdown__label">${label}</span>
+  <div class="unit">
+    <span class="value">${value}</span>
+    <span class="label">${label}</span>
   </div>
 `;
 
-export class GrantCodesCountdown extends LitElement {
-  declare _days: string | number;
-  declare _hours: string;
-  declare _intervalId: ReturnType<typeof setInterval> | null;
-  declare _minutes: string;
-  declare _past: boolean;
-  declare _seconds: string;
-  declare 'days-label': string;
-  declare 'hours-label': string;
-  declare 'minutes-label': string;
-  declare 'past-message': string;
-  declare 'seconds-label': string;
-  declare 'show-seconds': boolean;
-  declare target: string;
+/**
+ * Days, hours and minutes (and optionally seconds) until a date, then a message once it has
+ * passed.
+ *
+ * ```html
+ * <grantcodes-countdown target="2030-01-01T00:00:00Z" seconds></grantcodes-countdown>
+ * ```
+ *
+ * @displayName Countdown
+ * @status beta
+ */
+export class GrantCodesCountdown extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-countdown';
+  static props: (string | ElenaPropObject)[] = ['target', 'labels', 'ended', 'seconds'];
 
-  static styles = [countdownStyles];
+  /**
+   * The date and time to count down to, as ISO 8601.
+   * @property
+   */
+  target = '';
 
-  static properties = {
-    /**
-     * ISO 8601 datetime string for the countdown target.
-     * @type {string}
-     */
-    target: { type: String },
-    /**
-     * Label for the days unit.
-     * @type {string}
-     */
-    'days-label': { type: String, attribute: 'days-label' },
-    /**
-     * Label for the hours unit.
-     * @type {string}
-     */
-    'hours-label': { type: String, attribute: 'hours-label' },
-    /**
-     * Label for the minutes unit.
-     * @type {string}
-     */
-    'minutes-label': { type: String, attribute: 'minutes-label' },
-    /**
-     * Label for the seconds unit (only shown when show-seconds is true).
-     * @type {string}
-     */
-    'seconds-label': { type: String, attribute: 'seconds-label' },
-    /**
-     * Message displayed when the target date has passed.
-     * @type {string}
-     */
-    'past-message': { type: String, attribute: 'past-message' },
-    /**
-     * Whether to show a seconds unit.
-     * @type {boolean}
-     */
-    'show-seconds': { type: Boolean, attribute: 'show-seconds' },
+  /**
+   * Unit labels, as JSON in the attribute: `{"days":"jours","hours":"heures"}`. Missing ones
+   * stay English.
+   * @property
+   */
+  labels: CountdownLabels = {};
 
-    /** @internal */
-    _days: { state: true },
-    /** @internal */
-    _hours: { state: true },
-    /** @internal */
-    _minutes: { state: true },
-    /** @internal */
-    _seconds: { state: true },
-    /** @internal */
-    _past: { state: true },
-  };
+  /**
+   * Shown once the target has passed.
+   * @property
+   */
+  ended = 'The event has started!';
 
-  constructor() {
-    super();
-    this.target = '';
-    this['days-label'] = 'days';
-    this['hours-label'] = 'hours';
-    this['minutes-label'] = 'minutes';
-    this['seconds-label'] = 'seconds';
-    this['past-message'] = 'The event has started!';
-    this['show-seconds'] = false;
+  /**
+   * Adds a seconds unit and ticks every second.
+   * @property
+   */
+  seconds = false;
 
-    this._days = '---';
-    this._hours = '--';
-    this._minutes = '--';
-    this._seconds = '--';
-    this._past = false;
-    this._intervalId = null;
-  }
+  /** @internal */
+  _left: { days: number; hours: string; minutes: string; seconds: string } | null = null;
+
+  /** @internal */
+  _past = false;
+
+  /** @internal */
+  _interval: ReturnType<typeof setInterval> | undefined;
+
+  /** @internal What the timer was last started for. */
+  _started = '';
+
+  /** @internal Shown values, to replay the change animation only on units that changed. */
+  _shown: string[] = [];
 
   connectedCallback() {
-    super.connectedCallback();
     this._tick();
-    this._startInterval();
+    super.connectedCallback();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    this._stopInterval();
+    clearInterval(this._interval);
+    this._started = '';
   }
 
-  updated(changed: PropertyValues) {
-    if (changed.has('target') || changed.has('show-seconds')) {
-      this._stopInterval();
+  updated() {
+    super.updated();
+    const key = `${this.target}|${this.seconds}`;
+    if (key !== this._started) {
+      this._started = key;
+      clearInterval(this._interval);
       this._tick();
-      this._startInterval();
+      if (!this._past) this._interval = setInterval(() => this._tick(), this.seconds ? 1000 : 60_000);
     }
+    this._replay();
   }
 
-  _startInterval() {
-    const interval = this['show-seconds'] ? 1000 : 60_000;
-    this._intervalId = setInterval(() => this._tick(), interval);
-  }
-
-  _stopInterval() {
-    if (this._intervalId !== null) {
-      clearInterval(this._intervalId);
-      this._intervalId = null;
-    }
-  }
-
+  /** @internal */
   _tick() {
-    if (!this.target) return;
-
-    const targetDate = new Date(this.target);
-    const now = new Date();
-    const diff = targetDate.getTime() - now.getTime();
-
-    if (diff <= 0) {
-      this._past = true;
-      this._stopInterval();
-      return;
+    const diff = this.target ? new Date(this.target).getTime() - Date.now() : Number.NaN;
+    this._past = diff <= 0;
+    this._left = null;
+    if (this._past) clearInterval(this._interval);
+    else if (!Number.isNaN(diff)) {
+      const totalSeconds = Math.floor(diff / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const pad = (n: number) => String(n).padStart(2, '0');
+      this._left = {
+        days: Math.floor(totalHours / 24),
+        hours: pad(totalHours % 24),
+        minutes: pad(totalMinutes % 60),
+        seconds: pad(totalSeconds % 60),
+      };
     }
-
-    this._past = false;
-    const totalSeconds = Math.floor(diff / 1000);
-    const totalMinutes = Math.floor(totalSeconds / 60);
-    const totalHours = Math.floor(totalMinutes / 60);
-
-    const pad = (n: number) => String(n).padStart(2, '0');
-
-    this._days = Math.floor(totalHours / 24);
-    this._hours = pad(totalHours % 24);
-    this._minutes = pad(totalMinutes % 60);
-    this._seconds = pad(totalSeconds % 60);
+    // Before the first update the connect renders these values itself.
+    if (this._started) this.requestUpdate();
   }
 
+  /** @internal Elena patches the text in place, so restart the animation of each changed value. */
+  _replay() {
+    const values = [...this.querySelectorAll<HTMLElement>('.value')];
+    values.forEach((value, index) => {
+      const text = value.textContent ?? '';
+      if (this._shown[index] !== undefined && this._shown[index] !== text) {
+        for (const animation of value.getAnimations?.() ?? []) {
+          animation.cancel();
+          animation.play();
+        }
+      }
+      this._shown[index] = text;
+    });
+  }
+
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     if (!this.target) return nothing;
-
-    if (this._past) {
-      return html`<div class="countdown__past">${this['past-message']}</div>`;
-    }
-
+    if (this._past) return html`<div class="ended">${this.ended}</div>`;
+    const left = this._left;
+    const labels = { ...DEFAULT_LABELS, ...this.labels };
     return html`
-			<div class="countdown" role="timer" aria-label="Countdown">
-				${unit(this._days, this['days-label'])}
-				${unit(this._hours, this['hours-label'])}
-				${unit(this._minutes, this['minutes-label'])}
-				${this['show-seconds'] ? unit(this._seconds, this['seconds-label']) : nothing}
-			</div>
-		`;
+      <div class="units" role="timer" aria-label="Countdown">
+        ${unit(left?.days ?? '---', labels.days)} ${unit(left?.hours ?? '--', labels.hours)}
+        ${unit(left?.minutes ?? '--', labels.minutes)} ${this.seconds ? unit(left?.seconds ?? '--', labels.seconds) : nothing}
+      </div>
+    `;
   }
 }
