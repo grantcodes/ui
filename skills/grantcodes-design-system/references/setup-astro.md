@@ -55,7 +55,7 @@ A lowercase `<grantcodes-button>` tag is ordinary custom-element markup; importi
 
 Prefer static SSR for content, not blanket hydration. Native links/forms/details can work in SSR markup, but JS-dependent behaviour needs registration/hydration. Blocks already make their own decisions: Accordion hydrates its wrapper on visibility; MapEmbed and Countdown are client-only. Other blocks are static. Do not put `client:*` on the .astro block itself. Use the underlying registered UI constructor when a different lifecycle is required.
 
-`.component.js` classes alone are not registration. Avoid mixing accordion's independently registering `index.js` and `accordion.js` paths in one app; blocks use `index.js`.
+`.component.js` classes alone are not registration. Light-DOM components are written as plain tags (`<grantcodes-container width="prose">`), not imported as Astro components.
 
 ## Structured content and OG
 

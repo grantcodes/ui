@@ -28,8 +28,8 @@ Content is the text child, read once, plus an `icon` SVG string shown before it.
 
 Because the control is native and in the same tree, forms, implicit submission, `fieldset[disabled]`, `form=`, invoker commands and popover targets all work without extra code. A disabled link drops its href and sets `aria-disabled`. `click`, `focus` and `blur` reach the host, and `host.focus()` focuses the control. The `icon` string is inserted as HTML: pass trusted markup only.
 
-ButtonGroup: default `variant="joined"`, `orientation="horizontal"`; alternatives spaced/vertical. Default slot accepts buttons/links; joined corner styling targets grantcodes-button. Host defaults to group role; give it an accessible label. Tab visits each action; no arrow-key selection. Each action needs a name; for icon-only content provide accessible text inside the slot, not just a host label assumed to cross the shadow boundary.
+ButtonGroup: light DOM. Default `variant="joined"`, `orientation="horizontal"`; alternatives spaced/vertical. Children are grantcodes-buttons; joined rounds only the outer corners. Its group role comes from ElementInternals (no role attribute is added); give it an `aria-label`. Tab visits each action; no arrow-key selection. Each action needs a name: icon-only buttons need `label`.
 
-Hooks: Button uses `--g-button-color-background`, `--g-button-color-border`, and the matching secondary/neutral/danger tokens; on brand surfaces it follows `--_surface-action`/`--_surface-content`. ButtonGroup exposes `base` and `--g-button-group-gap` (fallback `--g-spacing-sm`). Preserve focus-ring space when changing overflow.
+Hooks: Button uses `--g-button-color-background`, `--g-button-color-border`, and the matching secondary/neutral/danger tokens; on brand surfaces it follows `--_surface-action`/`--_surface-content`. ButtonGroup exposes `--g-button-group-gap` (fallback `--g-spacing-sm`). Preserve focus-ring space when changing overflow.
 
-React: use the `grantcodes-button` tag directly (React 19), with `onClick`. ButtonGroup is still available from `@grantcodes/ui/react` until it migrates.
+React: use the `grantcodes-button` tag directly (React 19), with `onClick`. Write `grantcodes-button-group` the same way.

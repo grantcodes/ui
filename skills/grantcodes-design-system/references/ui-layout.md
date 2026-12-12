@@ -7,7 +7,7 @@ import '@grantcodes/ui/components/card/card.js';
 import '@grantcodes/ui/components/container/container.js';
 ```
 ```html
-<grantcodes-container align="prose">
+<grantcodes-container width="prose">
   <grantcodes-card>
     <h2 slot="header">Account</h2>
     <p>Your account details.</p>
@@ -18,6 +18,6 @@ import '@grantcodes/ui/components/container/container.js';
 
 Card slots: header/default/footer. hasHeader/hasFooter are internally derived from slots, not consumer switches. Card is a div, not a button/link; give navigation a real anchor and avoid nested interactive surfaces. No custom events.
 
-Container: align default/wide/full/prose/viewport; nopad boolean false; default slot. It renders a div, not a landmark. No custom methods/events.
+Container: light DOM, no JS needed. `width` wide/full/prose/viewport (page width when unset; `align` was renamed); nopad boolean false. Not a landmark. No custom methods/events.
 
-React exports Card and Container. Neither declares parts. Card consumes `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-box-shadow-md`, `--g-spacing-md`. Container uses `--g-spacing-md`; do not invent max-width tokens.
+In React write `grantcodes-container` directly; React exports Card until it migrates. Neither declares parts. Card consumes `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-box-shadow-md`, `--g-spacing-md`. Container uses `--g-spacing-md`; do not invent max-width tokens.

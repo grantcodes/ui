@@ -6,17 +6,15 @@ Every public component and content block in this snapshot. Import the exact regi
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
-| `grantcodes-accordion` | `components/accordion/index.js` | [Disclosure](ui-disclosure.md) | Container for items |
-| `grantcodes-accordion-item` | `components/accordion/index.js` | [Disclosure](ui-disclosure.md) | No React wrapper |
+| `grantcodes-accordion` | `components/accordion/index.js` | [Disclosure](ui-disclosure.md) | Light DOM; styles native details |
 | `grantcodes-app-bar` | `components/app-bar/app-bar.js` | [Navigation](ui-navigation.md) | Logo/nav/actions slots |
-| `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Wraps a native anchor |
+| `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Light DOM; wraps a native anchor |
 | `grantcodes-avatar` | `components/avatar/avatar.js` | [Media](ui-media.md) | Image or initials |
-| `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Compact status |
+| `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Light DOM; compact status |
 | `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Generated blob crop |
-| `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Defines item too |
-| `grantcodes-breadcrumb-item` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | `current` renders text |
+| `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Light DOM; wraps an `<ol>` |
 | `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Light DOM; native button or link |
-| `grantcodes-button-group` | `components/button-group/button-group.js` | [Actions](ui-actions.md) | Not a toolbar |
+| `grantcodes-button-group` | `components/button-group/button-group.js` | [Actions](ui-actions.md) | Light DOM; not a toolbar |
 | `grantcodes-card` | `components/card/card.js` | [Layout](ui-layout.md) | Header/default/footer slots; `flat` |
 | `grantcodes-chat-composer` | `components/chat-composer/chat-composer.js` | [Chat](ui-chat.md) | Enter sends; `busy` shows Stop |
 | `grantcodes-chat-markdown` | `components/chat-markdown/chat-markdown.js` | [Chat](ui-chat.md) | Sanitised streaming Markdown |
@@ -26,7 +24,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-chat-thread-list` | `components/chat-thread-list/chat-thread-list.js` | [Chat](ui-chat.md) | Past conversations as links |
 | `grantcodes-chat-tool` | `components/chat-tool/chat-tool.js` | [Chat](ui-chat.md) | Tool-call chip |
 | `grantcodes-code-preview` | `components/code-preview/code-preview.js` | [Media](ui-media.md) | Escaped text, Shiki |
-| `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Width/padding wrapper |
+| `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Light DOM; width/padding wrapper |
 | `grantcodes-countdown` | `components/countdown/countdown.js` | [Content](ui-content.md) | Client timestamp display |
 | `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | Light DOM; `actions` array |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
@@ -40,10 +38,10 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-gallery` | `components/gallery/index.js` | [Media](ui-media.md) | Grid or filmstrip; plain slotted media; edge to edge in a card |
 | `grantcodes-gallery-image` | `components/gallery/index.js` | [Media](ui-media.md) | Caption/alt |
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
-| `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Slotted SVG only |
+| `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Light DOM; one SVG child |
 | `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
 | `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | start/description/end slots; `href`, `current` |
-| `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Busy indicator |
+| `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Light DOM; busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | JSON logos |
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `cooperative-gestures`; edge to edge in a card; React `MapEmbed` |
 | `grantcodes-map-marker` | `components/map/map-marker.js` | [Content](ui-content.md) | Light-DOM content pinned at lat/lng; fit-to-markers; React `MapMarker` |

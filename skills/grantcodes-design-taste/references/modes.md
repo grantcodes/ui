@@ -27,7 +27,7 @@ The mode names what success looks like for the visitor on this surface. Choose i
 
 ## Read
 
-- One column at prose width (`grantcodes-container align="prose"` or the Text block). Measure 45–75 characters.
+- One column at prose width (`grantcodes-container width="prose"` or the Text block). Measure 45–75 characters.
 - Type carries the page: clear h1, a short standfirst, h2/h3 for real sections, generous paragraph spacing. Images sit in or slightly wider than the text column, never overlapping meta or text.
 - Breadcrumb and Pagination for wayfinding; at most one call to action at the end (a newsletter or related posts).
 - No marketing blocks mid-article.
