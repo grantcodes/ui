@@ -6,10 +6,11 @@ A personal web components library built with [Elena](https://elenajs.com) light-
 
 The library is moving from Lit (shadow DOM) to Elena (light DOM) in one major release; `.planning/ELENA-MIGRATION-PLAN.md` holds the plan, the tag-by-tag contract and the spike findings. Until every component has moved, Lit and Elena components live side by side:
 
-- Elena so far: `accordion`, `badge`, `breadcrumb`, `button`, `button-group`, `container`, `cta`, `form-field`, `hero`, `icon`, `loading`, `nav-link`. Everything else is still Lit.
+- Still Lit (groups 3 and 4): avatar, chat-*, code-preview, countdown, feature-list, logo-cloud, map, newsletter, pagination, person, post, pricing, shape, split-bar, stats, testimonials. Everything else is Elena.
 - Component CSS lives in the document, so it does not reach a Lit shadow root. A Lit component that renders an Elena tag adopts that tag's CSS in its `static styles` (marked "Until this component moves to Elena"); remove the import when the host migrates.
-- An Elena primitive inside a Lit template must not get Lit-managed children, and nothing may reach into its old shadow root: those hosts (dropdown, popover, tooltip, toast, chat-thread, app-bar, post-content) break until they migrate.
+- An Elena primitive inside a Lit template must not get Lit-managed children, and nothing may reach into its old shadow root: those hosts (chat-thread, post-content) break until they migrate.
 - The CEM config keeps `litelement: true` until the last Lit component is gone; it also hides `render()` from the manifest.
+- A primitive whose `render()` contains another Elena primitive calls `restoreNested(this)` (`src/lib/restore-nested.ts`) in `updated()`: Elena 1.0.1 empties nested primitives when the parent re-renders (elena#7). Delete the helper once the fix ships.
 
 ## Authoring rules
 
