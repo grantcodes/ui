@@ -1,13 +1,12 @@
 ---
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@i18n/utils'
-import { GrantCodesAppBar } from '@grantcodes/ui/components/app-bar/index.js'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 const translatePath = useTranslatedPath(lang)
 ---
 
-<GrantCodesAppBar sticky client:idle>
+<grantcodes-app-bar sticky>
   <a href={translatePath('/')} slot="logo">
     <img src="/favicon.svg" alt="grant.codes" width="60" height="60" />
   </a>
@@ -24,4 +23,10 @@ const translatePath = useTranslatedPath(lang)
       </grantcodes-nav-link>
     </li>
   </ul>
-</GrantCodesAppBar>
+  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
+</grantcodes-app-bar>
+
+<script>
+  import '@grantcodes/ui/components/app-bar/app-bar.js'
+  import '@grantcodes/ui/components/menu-toggle/menu-toggle.js'
+</script>
