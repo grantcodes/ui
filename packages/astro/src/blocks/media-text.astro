@@ -1,5 +1,5 @@
 ---
-import { GrantCodesMediaText } from '@grantcodes/ui/components/media-text/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface Props {
   title: string
@@ -17,11 +17,11 @@ interface Props {
 const { title, text, media, reverse = false, cta, variant } = Astro.props
 ---
 
-<GrantCodesMediaText
-  title={title}
-  text={text}
-  media={JSON.stringify(media)}
-  reverse={reverse ? true : undefined}
-  cta={cta ? JSON.stringify(cta) : undefined}
-  variant={variant}
-></GrantCodesMediaText>
+<grantcodes-media-text reverse={reverse || undefined} variant={variant}>
+  {media.kind === 'video'
+    ? <video slot="media" src={media.src} controls preload="metadata" aria-label={media.alt ?? ''}></video>
+    : <img slot="media" src={media.src} alt={media.alt ?? ''} />}
+  <h2>{title}</h2>
+  <p>{text}</p>
+  {cta && <Fragment set:html={renderTag('grantcodes-button', { href: cta.href, text: cta.label })} />}
+</grantcodes-media-text>
