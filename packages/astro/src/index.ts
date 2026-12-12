@@ -31,6 +31,8 @@ export default function integration(options?: UiOptions): AstroIntegration {
 			"astro:config:setup": ({ addRenderer, updateConfig, injectScript }) => {
 				// Elena classes extend HTMLElement when their module loads, so pages that import one need it on the server.
 				injectScript("page-ssr", "import '@grantcodes/astro/elena-shim';");
+				// Light-DOM components carry no styles of their own, so every page loads them.
+				injectScript("page-ssr", "import '@grantcodes/ui/styles/components.css';");
 				if (options?.theme) {
 					injectScript("page-ssr", `import '${theme.stylesheetImport}';`);
 				}
