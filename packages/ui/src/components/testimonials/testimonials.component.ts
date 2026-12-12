@@ -94,7 +94,7 @@ export class GrantCodesTestimonials extends LitElement {
 										<footer class="testimonials__attribution" slot="footer">
 											<grantcodes-person
 												name=${item.name ?? ''}
-												role=${item.role ?? ''}
+												job=${item.role ?? ''}
 												company=${item.company ?? ''}
 												avatar=${item.avatar ?? ''}
 												size="small"

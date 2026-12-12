@@ -1,56 +1,32 @@
 import { strict as assert } from 'node:assert';
 import { afterEach, describe, it } from 'node:test';
-import { cleanup, fixture } from '../../test-utils/index.js';
+import { cleanup } from '../../test-utils/index.js';
+import type { GrantCodesPerson } from './person.component.js';
 import './person.js';
 
-describe('Person Component', () => {
-  let element: any;
+function mount(attributes: Record<string, string> = {}) {
+  const element = document.createElement('grantcodes-person') as GrantCodesPerson;
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  document.body.append(element);
+  return element;
+}
 
-  afterEach(() => {
-    cleanup(element);
+describe('grantcodes-person', () => {
+  let element: GrantCodesPerson;
+
+  afterEach(() => cleanup(element));
+
+  it('renders the avatar, name, job, company and description', () => {
+    element = mount({ name: 'Ada Lovelace', job: 'Analyst', company: 'Engines', description: 'First programmer', avatar: '/ada.jpg' });
+    assert.equal(element.querySelector('grantcodes-avatar')?.getAttribute('src'), '/ada.jpg');
+    assert.equal(element.querySelector('.name')?.textContent, 'Ada Lovelace');
+    assert.equal(element.querySelector('.details')?.textContent, 'Analyst, Engines');
+    assert.equal(element.querySelector('.description')?.textContent, 'First programmer');
   });
 
-  it('should render name and details', async () => {
-    element = await fixture('grantcodes-person', {
-      name: 'Jane Doe',
-      role: 'Designer',
-      company: 'GrantCodes',
-    });
-
-    assert.strictEqual(element.shadowRoot.querySelector('.person__name')?.textContent, 'Jane Doe');
-    assert.strictEqual(
-      element.shadowRoot.querySelector('.person__details')?.textContent,
-      'Designer, GrantCodes',
-    );
-  });
-
-  it('should omit details when role and company are missing', async () => {
-    element = await fixture('grantcodes-person', {
-      name: 'Jane Doe',
-    });
-
-    assert.equal(element.shadowRoot.querySelector('.person__details'), null);
-  });
-
-  it('should render content in the description slot', async () => {
-    element = await fixture('grantcodes-person', {
-      name: 'Jane Doe',
-    });
-
-    const description = document.createElement('span');
-    description.setAttribute('slot', 'description');
-    description.textContent = 'A short bio about Jane';
-    element.appendChild(description);
-
-    await element.updateComplete;
-
-    const slot = element.shadowRoot.querySelector('slot[name="description"]');
-    assert.ok(slot, 'description slot should exist');
-
-    const assignedNodes = slot.assignedNodes({ flatten: true });
-    const hasText = assignedNodes.some(
-      (node) => node.textContent?.includes('A short bio about Jane'),
-    );
-    assert.ok(hasText, 'description slot should contain the projected text');
+  it('omits details and description when they are empty', () => {
+    element = mount({ name: 'Ada' });
+    assert.equal(element.querySelector('.details'), null);
+    assert.equal(element.querySelector('.description'), null);
   });
 });

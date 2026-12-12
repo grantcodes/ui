@@ -256,12 +256,8 @@ export const Default = {
             name="Sam Torres"
             avatar="https://i.pravatar.cc/80?img=12"
             size="medium"
-          >
-            <span slot="description"
-              >CTO at Flowbase. Writes about engineering culture, distributed
-              teams, and systems thinking.</span
-            >
-          </grantcodes-person>
+            description="CTO at Flowbase. Writes about engineering culture, distributed teams, and systems thinking."
+          ></grantcodes-person>
         </div>
       </article>
     </grantcodes-container>

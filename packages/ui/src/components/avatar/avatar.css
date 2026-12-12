@@ -1,59 +1,47 @@
-/* Inlined component-base mixin */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-avatar) {
+  /* The host is the circle, so it holds its size before hydration too. Initials and image share
+     one cell: an unloaded or broken image leaves the initials visible. */
+  :scope {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    inline-size: var(--g-spacing-2xl);
+    block-size: var(--g-spacing-2xl);
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--g-color-primary-200);
+    color: var(--g-color-primary-900);
+    text-align: center;
+    font: var(--g-typography-h6-font);
+    container-type: size;
+  }
 
-:host {
-  display: block;
-}
+  :scope[size="small"] {
+    inline-size: var(--g-spacing-lg);
+    block-size: var(--g-spacing-lg);
+  }
 
-/* Initials and image share one cell: an unloaded or broken image leaves the initials visible. */
-.avatar {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  inline-size: var(--g-spacing-2xl);
-  block-size: var(--g-spacing-2xl);
-  border-radius: 50%;
-  overflow: hidden;
-  background-color: var(--g-color-primary-200);
-  color: var(--g-color-primary-900);
-  text-align: center;
-  font: var(--g-typography-h6-font);
-  container-type: size;
-}
+  :scope[size="large"] {
+    inline-size: var(--g-spacing-3xl);
+    block-size: var(--g-spacing-3xl);
+  }
 
-.avatar--small {
-  inline-size: var(--g-spacing-lg);
-  block-size: var(--g-spacing-lg);
-}
+  .initials,
+  .image {
+    grid-area: 1 / 1;
+  }
 
-.avatar--large {
-  inline-size: var(--g-spacing-3xl);
-  block-size: var(--g-spacing-3xl);
-}
+  /* Scale with the avatar so two wide letters ("MW") fit the circle at every size. */
+  .initials {
+    font-size: 40cqi;
+    line-height: 1;
+    white-space: nowrap;
+  }
 
-.avatar__initials,
-.avatar__image {
-  grid-area: 1 / 1;
-}
-
-/* Scale with the avatar so two wide letters ("MW") fit the circle at every size. */
-.avatar__initials {
-  font-size: 40cqi;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.avatar__image {
-  inline-size: 100%;
-  block-size: 100%;
-  background-position: center;
-  background-size: cover;
-}
-
-.avatar__fallback {
-  line-height: 1;
+  .image {
+    inline-size: 100%;
+    block-size: 100%;
+    background-position: center;
+    background-size: cover;
+  }
 }

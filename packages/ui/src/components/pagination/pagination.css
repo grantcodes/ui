@@ -1,19 +1,14 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-pagination) {
+  :scope {
+    display: flex;
+    align-items: center;
+  }
 
-.pagination {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
+  .next {
+    margin-inline-start: auto;
+  }
 
-.pagination__next {
-  margin-inline-start: auto;
-}
-
-.pagination__previous {
-  margin-inline-end: auto;
+  .previous {
+    margin-inline-end: auto;
+  }
 }

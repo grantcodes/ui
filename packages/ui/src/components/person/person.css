@@ -1,39 +1,26 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-person) {
+  :scope {
+    display: flex;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+  }
 
-:host {
-  display: block;
-}
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-xs);
+    min-inline-size: 0;
+  }
 
-.person {
-  display: flex;
-  align-items: center;
-  gap: var(--g-spacing-sm);
-}
+  .name {
+    font: var(--g-typography-body-font);
+    font-style: normal;
+    color: var(--g-color-content-default);
+  }
 
-.person__meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-xs);
-  min-inline-size: 0;
-}
-
-.person__name {
-  font: var(--g-typography-body-font);
-  font-style: normal;
-  color: var(--g-color-content-default);
-}
-
-.person__details {
-  font: var(--g-typography-body-sm-font);
-  color: var(--g-color-content-subtle);
-}
-
-::slotted([slot="description"]) {
-  font: var(--g-typography-body-sm-font);
-  color: var(--g-color-content-subtle);
-  margin-block-start: var(--g-spacing-xs);
+  .details,
+  .description {
+    font: var(--g-typography-body-sm-font);
+    color: var(--g-color-content-subtle);
+  }
 }
