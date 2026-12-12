@@ -34,10 +34,10 @@ JSON import-attribute support depends on the consumer toolchain; neither import 
 
 ```js
 import '@grantcodes/ui/styles/themes/grantcodes.css';
-import '@grantcodes/ui/styles/base.css';
+import '@grantcodes/ui/styles/all.css';
 ```
 
-The UI theme bundles that theme's token CSS, generated component theme rules, and fonts. Base CSS separately adds reset (including zero-specificity `max-inline-size: 100%` on img/picture/video/canvas/svg and `block-size: auto` on img/video/canvas, so media never overflows its container), typography, native element styles (a single `select` uses `appearance: none` with the library chevron; `select[multiple]` keeps its native list box), utilities, and view-transition styles (used by Notice). Import one theme at the app boundary, not repeatedly in every component.
+`all.css` is `base.css` plus `components.css`, the styles of the light-DOM components, in the layer order `reset, base, utilities, components`. Import `base.css` alone only if you use no light-DOM component. The UI theme bundles that theme's token CSS, generated component theme rules, and fonts. Base CSS separately adds reset (including zero-specificity `max-inline-size: 100%` on img/picture/video/canvas/svg and `block-size: auto` on img/video/canvas, so media never overflows its container), typography, native element styles (a single `select` uses `appearance: none` with the library chevron; `select[multiple]` keeps its native list box), utilities, and view-transition styles (used by Notice). Import one theme at the app boundary, not repeatedly in every component.
 
 A **theme** is a token set; **colour scheme** is light/dark within it. Base CSS defines `.light` and `.dark`; otherwise set `color-scheme` explicitly. In Astro, `ui({ colorScheme: 'light' })` resolves OG defaults; it does not set your document class or CSS colour scheme.
 

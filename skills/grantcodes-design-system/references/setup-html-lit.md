@@ -4,7 +4,7 @@ Use a browser bundler that resolves package imports. Raw HTML alone cannot resol
 
 ```js
 import '@grantcodes/ui/styles/themes/grantcodes.css';
-import '@grantcodes/ui/styles/base.css';
+import '@grantcodes/ui/styles/all.css';
 import '@grantcodes/ui/components/button/button.js';
 ```
 
@@ -12,7 +12,7 @@ import '@grantcodes/ui/components/button/button.js';
 <grantcodes-button type="button" color="primary" variant="solid">Save</grantcodes-button>
 ```
 
-The theme supplies tokens and fonts, not the global reset/native-control styles in base.css. See [theming](theming.md) before overriding either. Base styles are optional if the app supplies equivalent styles.
+The theme supplies tokens and fonts. `all.css` adds the reset, native-control styles and the styles of the light-DOM (Elena) components: Button, Cta, FormField and Hero so far. Those components have no shadow root and carry no styles of their own, so without `all.css` (or at least `styles/components.css`) they render unstyled. See [theming](theming.md) before overriding either.
 
 Component JS imports CSS with `with { type: 'css' }`. In Vite use the shipped transform, not an invented raw-CSS loader:
 

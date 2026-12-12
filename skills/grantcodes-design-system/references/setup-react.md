@@ -1,22 +1,26 @@
 # React setup
 
-Use the [HTML/Lit setup](setup-html-lit.md) for theme/base CSS and the Vite CSS import-attribute plugin. Wrappers register their components and pass properties through `@lit/react`.
+Use the [HTML/Lit setup](setup-html-lit.md) for theme, `all.css` and the Vite CSS import-attribute plugin. Wrappers register their components and pass properties through `@lit/react`. The light-DOM components (Button, Cta, FormField, Hero) are used as tags directly in React 19: import their register files, pass changing text through `text`, and render FormField's error element conditionally. The `@grantcodes/ui/react` package is going away in the next major.
 
 ```tsx
-import { FormField, Button, Popover, Icon } from '@grantcodes/ui/react';
+import '@grantcodes/ui/components/button/button.js';
+import '@grantcodes/ui/components/form-field/form-field.js';
+import { Popover, Icon } from '@grantcodes/ui/react';
 import { Settings } from '@grantcodes/ui/icons/react';
 
 export function SettingsForm() {
   return (
     <form onSubmit={(event) => event.preventDefault()}>
-      <FormField label="Email" help="Used for receipts">
+      <grantcodes-form-field>
+        <label>Email</label>
         <input type="email" name="email" autoComplete="email" required />
-      </FormField>
+        <p slot="help">Used for receipts</p>
+      </grantcodes-form-field>
       <Popover onToggle={(event) => console.log(event.detail.open)}>
         <button type="button" slot="trigger"><Icon><Settings aria-hidden="true" /></Icon> Options</button>
         <p>Changes apply when saved.</p>
       </Popover>
-      <Button type="submit">Save</Button>
+      <grantcodes-button type="submit">Save</grantcodes-button>
     </form>
   );
 }
@@ -52,7 +56,7 @@ Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `E
 
 Only ChatComposer, Dialog, Popover and Sidebar explicitly type their custom-event details. Other mapped callbacks are Event-typed; narrow/cast a CustomEvent before reading detail. Dialog has no `onOpenChange`, `onClose` or `onDismiss`; use `onToggle`. Notice has no dismiss event. Do not invent wrapper callbacks.
 
-Pass booleans as booleans: `<Dialog dismissible={false} />`. Properties such as `primaryAction`, `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url` and `cooperativeGestures`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
+Pass booleans as booleans: `<Dialog dismissible={false} />`. Properties such as `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url` and `cooperativeGestures`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
 
 Keep React state synchronized with self-removing Toasts via `onDismiss`, and controlled Dialogs via `onToggle` (`event.detail.open`), which also fires on Escape, light-dismiss and the close button. Native slots use `slot="header"` on children.
 

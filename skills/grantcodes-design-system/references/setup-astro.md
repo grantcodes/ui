@@ -11,7 +11,7 @@ export default defineConfig({
 });
 ```
 
-The integration supplies the Lit renderer, Lit hydration support (for islands and on every page), Vite CSS import-attribute transform, `ssr.noExternal`, and `optimizeDeps.exclude`. Do not add duplicate manual config.
+The integration supplies the Lit renderer, Lit hydration support (for islands and on every page), the light-DOM component styles (`styles/components.css`) and the server shim Elena components need, the Vite CSS import-attribute transform, `ssr.noExternal`, and `optimizeDeps.exclude`. Do not add duplicate manual config.
 
 Only an explicit `theme` option injects the matching UI theme stylesheet. Bare `ui()` does not inject theme CSS. Import base.css yourself if you want global/native styles:
 

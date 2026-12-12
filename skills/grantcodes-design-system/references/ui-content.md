@@ -2,17 +2,22 @@
 
 Use these for fixed content patterns; compose Card/Container/native HTML when the structure doesn't fit. In Astro prefer the corresponding block from the [catalogue](catalogue.md): blocks take objects/arrays, whereas these UI components mostly take JSON **strings**. React wrappers have the same UI string contracts.
 
-Each section gives an exact register import and minimum HTML. JSON examples use single-quoted attributes containing valid JSON. In Lit/React use JSON.stringify(data) for these string properties. Malformed JSON is usually swallowed; valid JSON with the wrong shape can still throw. Validate data and safe URLs first. None of these supplies custom events or declared parts. Except Hero's default slot, they render from data rather than slots.
+Each section gives an exact register import and minimum HTML. JSON examples use single-quoted attributes containing valid JSON. In Lit/React use JSON.stringify(data) for these string properties. Malformed JSON is usually swallowed; valid JSON with the wrong shape can still throw. Validate data and safe URLs first. None of these supplies custom events or declared parts. Except Hero, they render from data rather than child markup. Hero and Cta are light-DOM Elena components: load `styles/all.css` for their styles, and set Cta's `actions` as an array property (or JSON in the attribute).
 
 ## Hero
 
-Import `@grantcodes/ui/components/hero/hero.js`; React: Hero.
+Import `@grantcodes/ui/components/hero/hero.js`; in React use the tag directly.
 
 ```html
-<grantcodes-hero title="Build together" subtitle="Tools for local teams" button="Explore" href="/projects" size="md" center></grantcodes-hero>
+<grantcodes-hero size="md" center>
+  <h1>Build together</h1>
+  <p>Tools for local teams</p>
+  <grantcodes-button href="/projects">Explore</grantcodes-button>
+  <img slot="media" src="/team.jpg" alt="Neighbours planting a garden" />
+</grantcodes-hero>
 ```
 
-Properties title/subtitle/button/href, size sm/md/lg (md), center false, variant brand/plain (brand: flat brand surface; plain: page background). CTA appears only with both button and href. The `media` slot puts an image or video beside the text on wide containers (the title steps down one size); the default slot adds content under the text; the `background` slot holds decorative shapes such as grantcodes-shape behind everything. No image property. Renders h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+A composite: you write the heading, text and actions as children, and they stack in order, vertically centred. Props: size sm/md/lg (md), center, variant brand/plain (brand: flat brand surface; plain: page background). A `slot="media"` child sits beside the text on wide screens (the heading steps down one size) and below it on narrow ones; a `slot="background"` child (such as grantcodes-shape) fills the area behind. Works without JS. Write an h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
 
 ## Section blocks
 
@@ -20,13 +25,13 @@ Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaT
 
 ## Cta
 
-Import `@grantcodes/ui/components/cta/cta.js`; React: Cta.
+Import `@grantcodes/ui/components/cta/cta.js`; in React use the tag directly.
 
 ```html
-<grantcodes-cta title="Join the project" text="Help your neighbourhood" primary-action='{"label":"Join","href":"/join"}' align="center"></grantcodes-cta>
+<grantcodes-cta heading="Join the project" actions='[{"label":"Join","href":"/join"}]' center>Help your neighbourhood</grantcodes-cta>
 ```
 
-Properties title/text, primaryAction/secondaryAction JSON strings (attributes primary-action/secondary-action), align start/center (start), variant. There is no eyebrow. The secondary action follows the section's text colour. Action shape { label, href }. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
+A primitive: props heading, actions (array of { label, href }; the first is a solid button, the rest ghost buttons that follow the section's text colour), center, variant; the text child is the body copy (in React set `text`). The heading shows before hydration; the actions appear when the script loads. There is no eyebrow. Script URLs are replaced with `#`. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
 
 ## FeatureList
 

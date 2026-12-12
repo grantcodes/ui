@@ -15,7 +15,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-blob` | `components/blob/blob.js` | [Signatures](ui-signatures.md) | Generated blob crop |
 | `grantcodes-breadcrumb` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | Defines item too |
 | `grantcodes-breadcrumb-item` | `components/breadcrumb/breadcrumb.js` | [Navigation](ui-navigation.md) | `current` renders text |
-| `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Action or link |
+| `grantcodes-button` | `components/button/button.js` | [Actions](ui-actions.md) | Light DOM; native button or link |
 | `grantcodes-button-group` | `components/button-group/button-group.js` | [Actions](ui-actions.md) | Not a toolbar |
 | `grantcodes-card` | `components/card/card.js` | [Layout](ui-layout.md) | Header/default/footer slots; `flat` |
 | `grantcodes-chat-composer` | `components/chat-composer/chat-composer.js` | [Chat](ui-chat.md) | Enter sends; `busy` shows Stop |
@@ -28,7 +28,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-code-preview` | `components/code-preview/code-preview.js` | [Media](ui-media.md) | Escaped text, Shiki |
 | `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Width/padding wrapper |
 | `grantcodes-countdown` | `components/countdown/countdown.js` | [Content](ui-content.md) | Client timestamp display |
-| `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | JSON action props |
+| `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | Light DOM; `actions` array |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
 | `grantcodes-dropdown` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Action menu |
 | `grantcodes-dropdown-item` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Emits `select` |
@@ -36,10 +36,10 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | JSON items |
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
 | `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | `footer/index.js` does not register it |
-| `grantcodes-form-field` | `components/form-field/form-field.js` | [Forms](ui-forms.md) | Wraps native control |
+| `grantcodes-form-field` | `components/form-field/form-field.js` | [Forms](ui-forms.md) | Light DOM; you write label, control, help, error |
 | `grantcodes-gallery` | `components/gallery/index.js` | [Media](ui-media.md) | Grid or filmstrip; plain slotted media; edge to edge in a card |
 | `grantcodes-gallery-image` | `components/gallery/index.js` | [Media](ui-media.md) | Caption/alt |
-| `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Renders h1 |
+| `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
 | `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Slotted SVG only |
 | `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
 | `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | start/description/end slots; `href`, `current` |
@@ -93,7 +93,7 @@ All are exported from `@grantcodes/astro/blocks` (source `blocks/index.ts`), alo
 | `Gallery` | [Gallery](astro-gallery.md) | images |
 | `Accordion` | [Accordion](astro-accordion.md) | items (content or trusted htmlContent) |
 | `Cards` | [Cards](astro-cards.md) | **cards** |
-| `Cta` | [Cta](astro-cta.md) | title |
+| `Cta` | [Cta](astro-cta.md) | heading |
 | `FeatureList` | [FeatureList](astro-feature-list.md) | items |
 | `Stats` | [Stats](astro-stats.md) | items |
 | `LogoCloud` | [LogoCloud](astro-logo-cloud.md) | logos |
