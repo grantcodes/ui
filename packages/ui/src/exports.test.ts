@@ -139,9 +139,9 @@ describe('package.json exports', () => {
   });
 
   describe('map', () => {
-    it('keeps MapLibre out of the React barrel, in a dynamically imported chunk', async () => {
+    it('keeps MapLibre out of the barrel, in a dynamically imported chunk', async () => {
       const result = await build({
-        stdin: { contents: "export * from '@grantcodes/ui/react';", resolveDir: pkgRoot },
+        stdin: { contents: "export * from '@grantcodes/ui'; import '@grantcodes/ui/components/map/map.js';", resolveDir: pkgRoot },
         bundle: true,
         splitting: true,
         outdir: 'out',
@@ -149,7 +149,7 @@ describe('package.json exports', () => {
         metafile: true,
         format: 'esm',
         platform: 'browser',
-        external: ['*.css', 'react', 'react-dom'],
+        external: ['*.css'],
       });
       const outputs = result.metafile.outputs;
       const entry = Object.keys(outputs).find((name) => outputs[name]?.entryPoint);

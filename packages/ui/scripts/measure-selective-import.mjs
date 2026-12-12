@@ -4,10 +4,9 @@ import { build } from 'esbuild';
 const entries = [
   ['dialog', 'packages/ui/dist/components/dialog/index.js'],
   ['popover', 'packages/ui/dist/components/popover/index.js'],
-  ['popover-react', 'packages/ui/dist/components/popover/popover.react.js'],
-  ['react', 'packages/ui/dist/react.js'],
+  ['barrel', 'packages/ui/dist/main.js'],
 ];
-const external = ['lit', 'lit/*', 'react', 'react-dom', 'react/jsx-runtime', '@lit/react', '*.css'];
+const external = ['@elenajs/core', '*.css'];
 
 for (const [name, entryPoint] of entries) {
   const result = await build({

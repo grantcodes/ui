@@ -16,7 +16,7 @@ const DESKTOP = 768;
  * @slot nav - Navigation links: a `<ul>` or a `<nav>` holding one.
  * @slot actions - Buttons at the end of the bar.
  * @slot toggle - The button that opens the nav on narrow screens.
- * @event menu-toggle - When the narrow-screen nav opens or closes; `detail.open` is the new state.
+ * @event {CustomEvent<{ open: boolean }>} menu-toggle - When the narrow-screen nav opens or closes; `detail.open` is the new state.
  */
 export class GrantCodesAppBar extends Elena(HTMLElement) {
   static tagName = 'grantcodes-app-bar';

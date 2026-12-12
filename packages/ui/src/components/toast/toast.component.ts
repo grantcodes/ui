@@ -23,7 +23,7 @@ type Variant = keyof typeof ICONS;
  *
  * @displayName Toast
  * @status beta
- * @event dismiss - Just before the toast removes itself.
+ * @event {CustomEvent<never>} dismiss - Just before the toast removes itself.
  */
 export class GrantCodesToast extends Elena(HTMLElement) {
   static tagName = 'grantcodes-toast';

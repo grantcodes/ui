@@ -46,19 +46,6 @@ function boundsOf(points: LngLat[]): [LngLat, LngLat] | undefined {
   ];
 }
 
-/** MapLibre's stylesheet in the base layer, so component styles override it. */
-let layeredStyles: CSSStyleSheet | undefined;
-function adoptStyles(styles: CSSStyleSheet) {
-  if (!layeredStyles) {
-    layeredStyles = new CSSStyleSheet();
-    const rules = [...styles.cssRules].map((rule) => rule.cssText).join('\n');
-    layeredStyles.replaceSync(`@layer base {\n${rules}\n}`);
-  }
-  if (!document.adoptedStyleSheets.includes(layeredStyles)) {
-    document.adoptedStyleSheets = [...document.adoptedStyleSheets, layeredStyles];
-  }
-}
-
 /**
  * An OpenStreetMap map rendered with MapLibre, created only while the element is near the
  * viewport.
@@ -292,7 +279,6 @@ export class GrantCodesMap extends Elena(HTMLElement) {
     }
     const container = this.querySelector<HTMLElement>(':scope > .canvas');
     if (this._map || !this._nearViewport || !this.isConnected || !container) return;
-    adoptStyles(bundle.styles);
 
     const { maplibregl } = bundle;
     const center = this._center;

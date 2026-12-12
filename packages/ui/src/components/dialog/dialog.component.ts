@@ -28,7 +28,7 @@ import { generateId } from '../../lib/generate-id.js';
  * @slot - One `<dialog>`, holding the header, content and footer.
  * @slot header - (inside the dialog) Title and close button; names the dialog.
  * @slot footer - (inside the dialog) Actions.
- * @event toggle - When the dialog opens or closes by any route; `detail.open` is the new state.
+ * @event {CustomEvent<{ open: boolean }>} toggle - When the dialog opens or closes by any route; `detail.open` is the new state.
  * @cssprop [--g-dialog-inline-size=1200px] - Largest inline size of the dialog.
  */
 export class GrantCodesDialog extends Elena(HTMLElement) {

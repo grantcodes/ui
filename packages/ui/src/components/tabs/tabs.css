@@ -24,8 +24,8 @@
 
   [role="tab"] {
     padding: 0.6em 1.2em;
-    line-height: 1;
     font: inherit;
+    line-height: 1;
     font-size: var(--g-typography-body-default-font-size);
     border: none;
     border-block: var(--_tabs-border-width) solid transparent;

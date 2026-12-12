@@ -1,3 +1,6 @@
+/* MapLibre's own styles, in a nested layer so the rules below win. Resolved by the bundler. */
+@import "maplibre-gl/dist/maplibre-gl.css" layer(base);
+
 @scope (grantcodes-map) {
   :scope {
     position: relative;

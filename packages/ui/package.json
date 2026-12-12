@@ -36,10 +36,6 @@
       "types": "./dist/mf2.d.ts",
       "import": "./dist/mf2.js"
     },
-    "./react": {
-      "types": "./dist/react.d.ts",
-      "import": "./dist/react.js"
-    },
     "./styles/base.css": {
       "import": "./dist/css/base.css",
       "require": "./dist/css/base.css"
@@ -58,12 +54,8 @@
       "import": "./dist/components/*",
       "require": "./dist/components/*"
     },
-    "./css-import-attributes": {
-      "types": "./css-import-attributes.d.ts"
-    },
-    "./vite-plugin": {
-      "types": "./dist/vite-plugin-css-import-attributes.d.ts",
-      "import": "./dist/vite-plugin-css-import-attributes.js"
+    "./custom-elements": {
+      "types": "./dist/custom-elements.d.ts"
     },
     "./styles/components.css": {
       "import": "./dist/css/components.css",
@@ -89,7 +81,7 @@
     "fix": "run-s fix:lint",
     "fix:lint": "npx @biomejs/biome format --write src",
     "lint": "npx @biomejs/biome lint src",
-    "test:unit": "NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --import @lit-labs/ssr-dom-shim/register-css-hook.js --test --test-concurrency=1 'src/**/*.test.ts'",
+    "test:unit": "NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --test --test-concurrency=1 'src/**/*.test.ts'",
     "test:storybook": "vitest run --project=storybook src/components/app-bar src/components/avatar src/components/badge src/components/button/ src/components/button-group src/components/chat-composer src/components/chat-markdown src/components/chat-thread src/components/dialog src/components/dropdown src/components/notice src/components/popover src/components/sidebar src/components/testimonials src/components/toast src/css/elements.stories.ts",
     "test:cem": "node scripts/validate-cem.mjs",
     "test:types": "tsc -p test/types",
@@ -99,9 +91,7 @@
   "dependencies": {
     "@elenajs/core": "1.0.1",
     "@grantcodes/style-dictionary": "workspace:^",
-    "@lit/react": "^1.0.8",
     "dompurify": "^3.5.1",
-    "lit": "^3.3.3",
     "lucide-react": "^1.88.0",
     "lucide-static": "^1.88.0",
     "maplibre-gl": "^5.24.1",
@@ -110,14 +100,12 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
-    "@arcmantle/vite-plugin-import-css-sheet": "^1.0.14",
     "@biomejs/biome": "2.6.10",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@elenajs/plugin-cem-define": "1.0.1",
     "@elenajs/plugin-cem-prop": "1.0.1",
     "@elenajs/plugin-cem-tag": "1.0.1",
     "@grantcodes/commit": "^2.0.0",
-    "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@playwright/test": "^1.65.2",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-themes": "^10.6.9",
@@ -125,7 +113,6 @@
     "@storybook/web-components-vite": "^10.6.9",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@wc-toolkit/cem-inheritance": "^1.2.5",
     "@wc-toolkit/cem-sorter": "^1.0.1",
@@ -135,12 +122,12 @@
     "custom-element-jsx-integration": "1.6.0",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
+    "lit": "^3.3.3",
     "microformats-parser": "^2.0.6",
     "npm-run-all2": "^9.1.0",
     "playwright": "^1.65.2",
     "plop": "^4.0.5",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "storybook": "^10.6.9",
     "typescript": "7.0.2",
     "vite": "^8.4.1",
@@ -149,7 +136,6 @@
   "files": [
     "dist/**/*",
     "dist/custom-elements.json",
-    "css-import-attributes.d.ts",
     "CHANGELOG.md",
     "README.md",
     "LICENCE"

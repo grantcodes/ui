@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import { cleanup } from '../../test-utils/index.js';
 import { GrantCodesMap } from './map.js';
 
-const { window } = globalThis as unknown as { window: Window & typeof globalThis };
 
 class FakeObserver {
   static instances: FakeObserver[] = [];
@@ -129,11 +128,10 @@ describe('grantcodes-map', () => {
   beforeEach(() => {
     FakeObserver.instances = [];
     FakeMap.instances = [];
-    Object.assign(globalThis, { IntersectionObserver: FakeObserver, CSSStyleSheet: window.CSSStyleSheet });
+    Object.assign(globalThis, { IntersectionObserver: FakeObserver });
     GrantCodesMap.loadMapLibre = async () =>
       ({
         maplibregl: { Map: FakeMap, Marker: FakeMarker, Popup: FakePopup, AttributionControl: FakeAttributionControl },
-        styles: new window.CSSStyleSheet(),
       }) as never;
   });
 
