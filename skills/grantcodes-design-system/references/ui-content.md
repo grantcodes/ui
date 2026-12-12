@@ -130,7 +130,7 @@ lat/lng are strings, zoom defaults 14 (use 1–19), label (default Map) names th
 Import `@grantcodes/ui/components/countdown/countdown.js`; React: Countdown.
 
 ```html
-<grantcodes-countdown target="2030-06-01T12:00:00Z" past-message="The event has started!"></grantcodes-countdown>
+<grantcodes-countdown target="2030-06-01T12:00:00Z" ended="The event has started!" labels='{"days":"días"}'></grantcodes-countdown>
 ```
 
-target is an ISO datetime including timezone. Unit properties and attributes are literally days-label/hours-label/minutes-label/seconds-label; past-message and show-seconds also remain hyphenated in JS/React. show-seconds false; otherwise ticks every second rather than minute. No finish event or slot. Missing target renders nothing; invalid date is not validated. Give the event date visibly outside the timer and avoid per-second live announcements. Browser lifecycle means Astro's block uses client-only. Tokens: `--g-color-content-default`, `--g-color-content-subtle`, `--g-typography-h1-font-size`, `--g-spacing-lg`.
+A primitive that renders in the browser. target is an ISO datetime including timezone. `labels` is an object (JSON in the attribute) with days/hours/minutes/seconds; missing ones stay English. `ended` is the message once the target passes; `seconds` (false) adds a seconds unit and ticks every second rather than every minute. The old days-label/hours-label/minutes-label/seconds-label, past-message and show-seconds attributes are gone. No finish event or slot. Missing target renders nothing; invalid date is not validated. Give the event date visibly outside the timer and avoid per-second live announcements. Browser lifecycle means Astro's block uses client-only. Tokens: `--g-color-content-default`, `--g-color-content-subtle`, `--g-typography-h1-font-size`, `--g-spacing-lg`.

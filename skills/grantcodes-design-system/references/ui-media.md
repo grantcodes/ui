@@ -58,6 +58,6 @@ import '@grantcodes/ui/components/code-preview/code-preview.js';
 <grantcodes-code-preview language="html" theme="aurora-x">&lt;p&gt;Hello&lt;/p&gt;</grantcodes-code-preview>
 ```
 
-Default slot contains **escaped text**, not live HTML. language defaults html; theme is a Shiki theme (aurora-x default), not a design-system theme. Browser first update lazily loads Shiki; later changes do not automatically rehighlight. `doHighlight()` is async and may be called after rendering when needed. No editing/copy event API. Tokens include code font family, border-radius-md, box-shadow-sm and spacing-md; no parts.
+A primitive: the code is its `text` (the escaped text child, read once, or the `text` property from script), never live HTML. It shows as plain preformatted text until Shiki loads in the browser, then highlights; changing `text`, `language` or `theme` highlights again. language defaults html; theme is a Shiki theme (aurora-x default), not a design-system theme. `doHighlight()` is gone. No editing/copy event API. Tokens include code font family, border-radius-md, box-shadow-sm and spacing-md; no parts.
 
 React exports Avatar, Person, Icon, CodePreview; write `grantcodes-gallery` directly. None maps custom events.
