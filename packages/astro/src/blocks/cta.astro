@@ -1,5 +1,5 @@
 ---
-import { GrantCodesCta } from '@grantcodes/ui/components/cta/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface Action {
   label: string
@@ -7,23 +7,14 @@ interface Action {
 }
 
 interface Props {
-  title: string
+  heading: string
   text?: string
-  primaryAction?: Action
-  secondaryAction?: Action
-  /** `left` is the old spelling of `start`. */
-  align?: 'start' | 'center' | 'left'
+  actions?: Action[]
+  center?: boolean
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, text, primaryAction, secondaryAction, align, variant } = Astro.props
+const { heading, text, actions, center, variant } = Astro.props
 ---
 
-<GrantCodesCta
-  title={title}
-  text={text}
-  primary-action={primaryAction ? JSON.stringify(primaryAction) : undefined}
-  secondary-action={secondaryAction ? JSON.stringify(secondaryAction) : undefined}
-  align={align === 'left' ? 'start' : align}
-  variant={variant}
-></GrantCodesCta>
+<Fragment set:html={renderTag('grantcodes-cta', { heading, text, actions, center, variant })} />

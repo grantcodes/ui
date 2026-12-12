@@ -18,21 +18,17 @@
 declare namespace astroHTML.JSX {
   interface IntrinsicAttributes {
     action?: string;
+    actions?: unknown[];
     active?: boolean;
     align?: string | 'start' | 'center';
     alt?: string;
     animated?: boolean;
-    "aria-current"?: unknown;
-    "aria-expanded"?: unknown;
-    "aria-haspopup"?: unknown;
-    "aria-pressed"?: unknown;
     "assistant-name"?: string;
     assistantName?: string;
     atLatest?: boolean;
     avatar?: string;
     block?: boolean;
     busy?: boolean;
-    button?: string;
     "button-label"?: string;
     buttonLabel?: string;
     caption?: string;
@@ -41,26 +37,28 @@ declare namespace astroHTML.JSX {
     collapsible?: boolean;
     color?: 'default' | 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
     columns?: number;
+    command?: string;
+    commandfor?: string;
     company?: string;
     containerId?: string;
     controlled?: boolean;
+    controls?: string;
     controlsElement?: unknown;
     "cooperative-gestures"?: boolean;
     cooperativeGestures?: boolean;
     corner?: unknown;
     cta?: string;
-    current?: boolean;
+    current?: boolean | string;
     "days-label"?: string;
     description?: string;
-    direction?: 'vertical' | 'horizontal';
     "directions-url"?: string;
     disabled?: boolean;
     disclaimer?: string;
     dismissable?: boolean;
     dismissible?: boolean;
+    download?: boolean;
     duration?: number;
-    error?: unknown;
-    expanded?: boolean;
+    expanded?: '' | 'true' | 'false' | boolean;
     flat?: boolean;
     for?: string;
     form?: string;
@@ -68,12 +66,13 @@ declare namespace astroHTML.JSX {
     fullscreenOnDrag?: boolean;
     hasFooter?: boolean;
     hasHeader?: boolean;
+    haspopup?: string;
     heading?: string;
     height?: number | string;
-    help?: unknown;
     hidden?: boolean | string;
     "hours-label"?: string;
     href?: string | unknown;
+    icon?: string;
     id?: string;
     index?: number;
     initials?: string;
@@ -103,18 +102,17 @@ declare namespace astroHTML.JSX {
     placeholder?: string;
     placement?: string | unknown;
     plain?: boolean;
+    popovertarget?: string;
+    popovertargetaction?: string;
     position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
+    pressed?: '' | 'true' | 'false' | 'mixed';
     "previous-href"?: string;
     previousHref?: string;
-    "primary-action"?: string;
-    primaryAction?: string;
     rel?: string | unknown;
     renderPart?: unknown;
     reverse?: boolean;
     role?: string;
     round?: boolean;
-    "secondary-action"?: string;
-    secondaryAction?: string;
     "seconds-label"?: string;
     seed?: unknown;
     segments?: unknown[];
@@ -139,7 +137,7 @@ declare namespace astroHTML.JSX {
     title?: string;
     tool?: unknown;
     transparent?: boolean;
-    type?: string;
+    type?: 'button' | 'submit' | 'reset' | string;
     value?: string;
     variant?: 'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain';
     width?: number;
@@ -259,21 +257,29 @@ declare module "@grantcodes/ui/components/button/index.js" {
   export interface ButtonProps {
     block?: boolean;
     color?: 'primary' | 'secondary' | 'neutral' | 'danger' | 'inherit';
+    command?: string;
+    commandfor?: string;
+    controls?: string;
+    current?: string;
     disabled?: boolean;
+    download?: boolean;
+    expanded?: '' | 'true' | 'false';
     form?: string;
+    haspopup?: string;
     href?: string;
+    icon?: string;
+    label?: string;
     name?: string;
+    popovertarget?: string;
+    popovertargetaction?: string;
+    pressed?: '' | 'true' | 'false' | 'mixed';
     rel?: string;
     round?: boolean;
     size?: 'sm' | 'md' | 'lg';
     target?: string;
-    type?: string;
+    type?: 'button' | 'submit' | 'reset';
     value?: string;
     variant?: 'solid' | 'outline' | 'ghost';
-    "aria-current"?: unknown;
-    "aria-expanded"?: unknown;
-    "aria-haspopup"?: unknown;
-    "aria-pressed"?: unknown;
   }
 
   export function GrantCodesButton(props: ButtonProps & import("astro").AstroBuiltinAttributes): any;
@@ -428,13 +434,9 @@ declare module "@grantcodes/ui/components/countdown/index.js" {
 declare module "@grantcodes/ui/components/cta/index.js" {
 
   export interface CtaProps {
-    align?: 'start' | 'center';
-    primaryAction?: string;
-    "primary-action"?: string;
-    secondaryAction?: string;
-    "secondary-action"?: string;
-    text?: string;
-    title?: string;
+    actions?: unknown[];
+    center?: boolean;
+    heading?: string;
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -523,10 +525,7 @@ declare module "@grantcodes/ui/components/footer/index.js" {
 declare module "@grantcodes/ui/components/form-field/index.js" {
 
   export interface FormFieldProps {
-    direction?: 'vertical' | 'horizontal';
-    error?: unknown;
-    help?: unknown;
-    label?: string;
+    [key: string]: unknown;
   }
 
   export function GrantCodesFormField(props: FormFieldProps & import("astro").AstroBuiltinAttributes): any;
@@ -560,12 +559,8 @@ declare module "@grantcodes/ui/components/gallery/index.js" {
 declare module "@grantcodes/ui/components/hero/index.js" {
 
   export interface HeroProps {
-    button?: string;
     center?: boolean;
-    href?: string;
-    size?: string;
-    subtitle?: string;
-    title?: string;
+    size?: 'sm' | 'md' | 'lg';
     variant?: 'brand' | 'plain';
   }
 

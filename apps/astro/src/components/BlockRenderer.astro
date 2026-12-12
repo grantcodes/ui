@@ -52,11 +52,10 @@ const { block } = Astro.props
     case 'cta':
       return (
         <Cta
-          title={block.title}
+          heading={block.heading}
           text={block.text}
-          primaryAction={block.primaryAction}
-          secondaryAction={block.secondaryAction}
-          align={block.align}
+          actions={block.actions}
+          center={block.center}
           variant={block.variant}
         />
       )

@@ -22,6 +22,9 @@ function buildFixture() {
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'astro'), path.join(directory, 'node_modules', 'astro'), 'dir');
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'marked'), path.join(directory, 'node_modules', 'marked'), 'dir');
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'lit'), path.join(directory, 'node_modules', 'lit'), 'dir');
+  fs.symlinkSync(path.join(packageRoot, 'node_modules', 'htmlparser2'), path.join(directory, 'node_modules', 'htmlparser2'), 'dir');
+  fs.mkdirSync(path.join(directory, 'node_modules', '@elenajs'), { recursive: true });
+  fs.symlinkSync(path.join(packageRoot, 'node_modules', '@elenajs', 'ssr'), path.join(directory, 'node_modules', '@elenajs', 'ssr'), 'dir');
   fs.symlinkSync(packageRoot, path.join(directory, 'node_modules', '@grantcodes', 'astro'), 'dir');
   fs.symlinkSync(path.join(monorepoRoot, 'packages', 'ui'), path.join(directory, 'node_modules', '@grantcodes', 'ui'), 'dir');
   fs.symlinkSync(path.join(monorepoRoot, 'packages', 'style-dictionary'), path.join(directory, 'node_modules', '@grantcodes', 'style-dictionary'), 'dir');
@@ -40,7 +43,7 @@ import BlockRenderer from '${fileUrl(directory, 'src', 'blocks', 'renderer.astro
 import { blockSchema } from '${fileUrl(directory, 'src', 'blocks', 'schemas', 'index.ts')}';
 const gallery = blockSchema.parse({ type: 'gallery', filmstrip: true, images: [{ src: '/renderer.jpg', alt: 'Renderer image', caption: 'Renderer caption' }] });
 const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg' });
-const cta = blockSchema.parse({ type: 'cta', title: 'Legacy CTA', align: 'left', variant: 'brand' });
+const cta = blockSchema.parse({ type: 'cta', heading: 'Schema CTA', text: 'CTA body', center: true, variant: 'brand', actions: [{ label: 'Sign up', href: '/signup' }] });
 ---
 <Gallery filmstrip images={[{ src: '/direct.jpg', alt: 'Direct image', caption: 'Direct caption' }]} />
 <Newsletter title="Subscribe" action="/subscribe" />
@@ -94,11 +97,18 @@ describe('@grantcodes/astro blocks', () => {
     assert.match(html, /Hero body/);
   });
 
-  it('maps the old cta align="left" to start and passes the section variant through', () => {
+  it('server-renders the cta and its buttons through the block renderer', () => {
     const html = getFixtureHtml();
 
-    assert.match(html, /<grantcodes-cta[^>]*align="start"/);
-    assert.match(html, /<grantcodes-cta[^>]*variant="brand"/);
+    assert.match(html, /<grantcodes-cta(?=[^>]*variant="brand")(?=[^>]*center)(?=[^>]*hydrated)[^>]*>/);
+    assert.match(html, /<h2 class="title">Schema CTA<\/h2>/);
+    assert.match(html, /<grantcodes-button href="\/signup" hydrated><a [^>]*href="\/signup"/);
+  });
+
+  it('server-renders the hero heading and button as plain markup', () => {
+    const html = getFixtureHtml();
+
+    assert.match(html, /<grantcodes-hero[^>]*id="schema-hero"[^>]*>[\s\S]*?<h1>Schema hero<\/h1>/);
   });
 
   it('renders a native newsletter submit button for SSR', () => {

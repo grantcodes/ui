@@ -1,5 +1,5 @@
 ---
-import { GrantCodesHero } from '@grantcodes/ui/components/hero/index.js'
+import { renderTag } from '../elena-ssr.ts'
 
 interface Props {
   title: string
@@ -16,19 +16,13 @@ interface Props {
 const { title, subtitle, image, id, button, href, size, center, variant } = Astro.props
 ---
 
-<GrantCodesHero
-  id={id}
-  title={title}
-  subtitle={subtitle}
-  button={button}
-  href={href}
-  size={size}
-  center={center ? true : undefined}
-  variant={variant}
->
+<grantcodes-hero id={id} size={size} center={center} variant={variant}>
+  <h1>{title}</h1>
+  {subtitle && <p>{subtitle}</p>}
+  {button && href && <Fragment set:html={renderTag('grantcodes-button', { href, text: button })} />}
   {image && <img slot="media" src={image} alt="" />}
   {/* Astro treats slot="…" children as named slots, so these must be forwarded or they are dropped. */}
   <slot name="media" slot="media" />
   <slot name="background" slot="background" />
   <slot />
-</GrantCodesHero>
+</grantcodes-hero>

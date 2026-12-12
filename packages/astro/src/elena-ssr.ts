@@ -1,0 +1,67 @@
+import { register, ssr } from '@elenajs/ssr';
+import { DomUtils, parseDocument } from 'htmlparser2';
+
+// Component classes extend HTMLElement, which @elenajs/ssr shims when it loads, so import them after it.
+const [{ GrantCodesButton }, { GrantCodesCta }] = await Promise.all([
+  import('@grantcodes/ui/components/button/button.component.js'),
+  import('@grantcodes/ui/components/cta/cta.component.js'),
+]);
+
+const components = [GrantCodesButton, GrantCodesCta];
+register(...components);
+const tags = new Set(components.map((component) => component.tagName));
+
+// Bounds the loop if a component renders itself.
+const MAX_DEPTH = 8;
+
+type Node = ReturnType<typeof parseDocument>['children'][number];
+
+const isElement = (node: Node): node is Node & { name: string; attribs: Record<string, string> } =>
+  'attribs' in node;
+
+const isPending = (node: Node) => isElement(node) && tags.has(node.name) && !('hydrated' in node.attribs);
+
+/**
+ * Expands registered Elena primitives in `html` to their rendered markup.
+ *
+ * `ssr()` does not expand components inside another component's render output (a cta's
+ * buttons), so hosts it hydrated are expanded again until nothing is left.
+ */
+export function renderElena(html: string): string {
+  let output = ssr(html);
+  for (let depth = 0; depth < MAX_DEPTH; depth++) {
+    const doc = parseDocument(output);
+    const host = DomUtils.findOne(
+      (node) => 'hydrated' in node.attribs && DomUtils.findOne(isPending, node.children) !== null,
+      doc.children,
+    );
+    if (!host) return output;
+    const children = parseDocument(ssr(DomUtils.getInnerHTML(host))).children;
+    for (const child of children) child.parent = host;
+    host.children = children;
+    output = DomUtils.getInnerHTML(doc);
+  }
+  return output;
+}
+
+const escapeAttribute = (value: string) =>
+  value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
+/**
+ * Builds a tag from props and renders it. Pass body copy as the `text` prop: after hydration the
+ * client reads `text` from the attribute, whereas a text child would also pick up the rendered
+ * heading and labels.
+ */
+export function renderTag(tag: string, props: Record<string, unknown>): string {
+  let attributes = '';
+  for (const [name, value] of Object.entries(props)) {
+    if (value === undefined || value === null || value === false || value === '') continue;
+    if (value === true) {
+      attributes += ` ${name}`;
+      continue;
+    }
+    const text = typeof value === 'string' ? value : JSON.stringify(value);
+    attributes += ` ${name}="${escapeAttribute(text)}"`;
+  }
+  return renderElena(`<${tag}${attributes}></${tag}>`);
+}

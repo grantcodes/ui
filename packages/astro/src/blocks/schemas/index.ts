@@ -77,12 +77,10 @@ export const cardsBlock = baseBlockFields.extend({
 
 export const ctaBlock = baseBlockFields.extend({
   type: z.literal('cta'),
-  title: z.string(),
+  heading: z.string(),
   text: z.string().optional(),
-  primaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
-  secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
-  // `left` is the old spelling of `start`.
-  align: z.enum(['start', 'center', 'left']).optional(),
+  actions: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  center: z.boolean().optional(),
   variant: sectionFields.variant,
 });
 

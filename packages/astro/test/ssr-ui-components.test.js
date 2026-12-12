@@ -18,9 +18,16 @@ const { renderToStaticMarkup } = await import('../src/ssr/lit-renderer.ts');
 
 const uiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'ui');
 const manifest = JSON.parse(fs.readFileSync(path.join(uiRoot, 'dist', 'custom-elements.json'), 'utf8'));
+// Elena components render without the Lit renderer; they are covered by elena-ssr.test.js.
+const elenaClasses = new Set(
+  manifest.modules
+    .flatMap((module) => module.declarations ?? [])
+    .filter((declaration) => declaration.mixins?.some((mixin) => mixin.name === 'Elena'))
+    .map((declaration) => declaration.name),
+);
 const definitions = manifest.modules.flatMap((module) =>
   (module.exports ?? [])
-    .filter((entry) => entry.kind === 'custom-element-definition')
+    .filter((entry) => entry.kind === 'custom-element-definition' && !elenaClasses.has(entry.declaration.name))
     .map((entry) => ({ tagName: entry.name, file: module.path.replace(/^(src|dist)\//, '').replace(/\.ts$/, '.js') })),
 );
 
@@ -54,12 +61,6 @@ describe('@grantcodes/ui components under Lit SSR', () => {
     assert.match(html, /role="img"[^>]*aria-label="Ada Lovelace"/);
     assert.match(html, /avatar__initials[^>]*>(<!--[^>]*-->)*AL/);
     assert.match(html, /background-image: url\(&quot;\/gone\.jpg&quot;\)/);
-  });
-
-  it('renders grantcodes-form-field with an error', async () => {
-    await register('grantcodes-form-field', 'components/form-field/form-field.js');
-    const { html } = await renderToStaticMarkup('grantcodes-form-field', { label: 'Email', error: 'Required' });
-    assert.match(html, /form-field__error/);
   });
 
   it('renders grantcodes-sidebar named by aria-labelledby', async () => {

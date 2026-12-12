@@ -47,7 +47,8 @@ function buildFixture() {
   fs.cpSync(path.join(packageRoot, 'src'), path.join(directory, 'src'), { recursive: true });
   fs.mkdirSync(path.join(directory, 'src', 'pages'), { recursive: true });
   fs.mkdirSync(path.join(directory, 'node_modules', '@grantcodes'), { recursive: true });
-  for (const name of ['astro', 'lit', 'marked']) {
+  fs.mkdirSync(path.join(directory, 'node_modules', '@elenajs'), { recursive: true });
+  for (const name of ['astro', 'lit', 'marked', 'htmlparser2', '@elenajs/ssr']) {
     fs.symlinkSync(path.join(packageRoot, 'node_modules', name), path.join(directory, 'node_modules', name), 'dir');
   }
   fs.symlinkSync(packageRoot, path.join(directory, 'node_modules', '@grantcodes', 'astro'), 'dir');

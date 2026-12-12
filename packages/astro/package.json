@@ -9,7 +9,8 @@
     "./client": "./client/entry.ts",
     "./blocks": "./src/blocks.ts",
     "./post": "./src/post.ts",
-    "./hydration-support": "./shims/hydration-support.ts"
+    "./hydration-support": "./shims/hydration-support.ts",
+    "./elena-shim": "./src/elena-shim.ts"
   },
   "scripts": {
     "build": "echo 'No build step required — source-based imports'",
@@ -17,7 +18,7 @@
     "gen:props": "tsx scripts/generate-astro-typings-from-cem.ts",
     "pretest": "tsx scripts/generate-astro-typings-from-cem.ts",
     "test:package": "tsx --test test/package.test.js",
-    "test": "tsx --import @lit-labs/ssr-dom-shim/register-css-hook.js --test test/package.test.js test/smoke.test.js test/ssr-constructor-diagnostics.test.js test/ssr-ui-components.test.js test/og-images.test.js test/astro-check-typings.test.js test/blocks.test.js test/post.test.js test/hydration.test.js"
+    "test": "tsx --import @lit-labs/ssr-dom-shim/register-css-hook.js --test test/package.test.js test/smoke.test.js test/ssr-constructor-diagnostics.test.js test/ssr-ui-components.test.js test/og-images.test.js test/astro-check-typings.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js test/hydration.test.js"
   },
   "keywords": [
     "astro",
@@ -53,6 +54,8 @@
     "CHECKLIST.md"
   ],
   "dependencies": {
+    "@elenajs/core": "1.0.1",
+    "@elenajs/ssr": "1.0.0-alpha.11",
     "@grantcodes/style-dictionary": "workspace:^",
     "@grantcodes/ui": "workspace:^",
     "@lit-labs/ssr": "^4.1.0",
@@ -60,6 +63,7 @@
     "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "colorjs.io": "^0.7.1",
+    "htmlparser2": "12.0.0",
     "marked": "^18.4.0",
     "parse5": "^8.1.1",
     "satori": "^0.63.2"

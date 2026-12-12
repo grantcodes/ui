@@ -28,7 +28,9 @@ export default function integration(options?: UiOptions): AstroIntegration {
 	return {
 		name: "@grantcodes/astro",
 			hooks: {
-			"astro:config:setup": ({ addRenderer, updateConfig, injectScript, config }) => {
+			"astro:config:setup": ({ addRenderer, updateConfig, injectScript }) => {
+				// Elena classes extend HTMLElement when their module loads, so pages that import one need it on the server.
+				injectScript("page-ssr", "import '@grantcodes/astro/elena-shim';");
 				if (options?.theme) {
 					injectScript("page-ssr", `import '${theme.stylesheetImport}';`);
 				}
