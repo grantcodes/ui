@@ -1,6 +1,6 @@
 # Hero
 
-Use for a page introduction; Cta is for an in-page action. Import the Astro block, not the React wrapper.
+Use for a page introduction; Cta is for an in-page action. Import the Astro block.
 
 ```astro
 ---

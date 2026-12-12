@@ -67,7 +67,7 @@ Every public component and content block in this snapshot. Import the exact regi
 - Classes exported from `.component.js` files are registration-free implementation classes. Importing one does not define the element.
 - The root `@grantcodes/ui` barrel and `src/main.ts` are not the full catalogue: several families (for example app-bar, dropdown, footer, toast) are absent. Prefer family register files.
 
-React wrapper availability and custom-event mappings are listed in [React setup](setup-react.md). Absence there means no wrapper export, not a naming guess.
+There are no React wrappers: React 19 uses the tags directly; see [React setup](setup-react.md).
 
 ## Astro content blocks (15)
 

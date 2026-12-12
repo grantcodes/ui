@@ -17,15 +17,14 @@
     {
       "id": 2,
       "name": "react-settings-panel",
-      "prompt": "In our React 19 app I need a settings panel: email field with help text, a couple of grouped notification checkboxes, an options popover with extra filters, a success message after save, and a confirmation dialog before resetting. We already use @grantcodes/ui/react. Show the component structure and how to hook up the interactions.",
-      "expected_output": "FormField wrapping native email/checkbox controls, Popover with onToggle, Notice or Toast with onDismiss, Dialog opened via open state, only real wrapper exports, real boolean props, and accessible names/labels.",
+      "prompt": "In our React 19 app I need a settings panel: email field with help text, a couple of grouped notification checkboxes, an options popover with extra filters, a success message after save, and a confirmation dialog before resetting. We use @grantcodes/ui. Show the component structure and how to hook up the interactions.",
+      "expected_output": "grantcodes-form-field wrapping native email/checkbox controls, grantcodes-popover with a slot=\"trigger\" button, a notice or toast, and grantcodes-dialog wrapping a native <dialog>; register imports, real property values, custom events via on<event> props or addEventListener, and accessible names/labels.",
       "assertions": [
-        "Imports FormField, Popover, Dialog, and a feedback component from @grantcodes/ui/react without inventing exports",
+        "Writes the grantcodes-* tags directly with their register imports, without importing @grantcodes/ui/react or inventing wrappers",
         "Uses native input/checkbox controls with name, label/help, and no invented Switch/Checkbox component",
-        "Uses React boolean props (not string \"false\") for default-true properties such as Toast dismissible",
-        "Uses Popover onToggle and/or Toast onDismiss correctly, without inventing Dialog close or Notice dismiss callbacks",
-        "Shows a dialog open state and/or trigger wiring rather than claiming a show()/hide() method",
-        "Maintains accessible control names and does not rely on colour-only feedback"
+        "Writes the dialog as a native <dialog> inside grantcodes-dialog, opened by commandfor/command=\"show-modal\" or the open property, with its own close button",
+        "Handles custom events (toggle, dismiss) through event.detail after narrowing, via on<event> props or addEventListener",
+                "Maintains accessible control names and does not rely on colour-only feedback"
       ]
     },
     {

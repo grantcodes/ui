@@ -1,6 +1,6 @@
 ---
 name: grantcodes-design-system
-description: Choose, integrate, style, and troubleshoot @grantcodes/style-dictionary, @grantcodes/ui, and @grantcodes/astro in consumer projects. Use for Grantcodes tokens, themes, Lit/HTML components, React wrappers, Astro content blocks, schemas, and integration setup. Not for generic frontend design without these packages or for maintaining the libraries themselves.
+description: Choose, integrate, style, and troubleshoot @grantcodes/style-dictionary, @grantcodes/ui, and @grantcodes/astro in consumer projects. Use for Grantcodes tokens, themes, HTML/React use of the components, Astro content blocks, schemas, and integration setup. Not for generic frontend design without these packages or for maintaining the libraries themselves.
 ---
 
 # Grantcodes design system
@@ -22,8 +22,8 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 | Need | Recommendation | Alternative / boundary | Reference |
 | --- | --- | --- | --- |
 | Branded surface, no components | style-dictionary only | No UI or Astro dependency needed | [Tokens and theming](references/theming.md) |
-| HTML/Lit components and global styles | Specific register files, one theme; base styles separately | Native HTML for unsupported behaviour | [HTML/Lit setup](references/setup-html-lit.md) |
-| React components | Verified wrappers and separate SVG exports | Not an SSR/Next.js compatibility promise | [React setup](references/setup-react.md) |
+| HTML components and global styles | Specific register files, one theme; base styles separately | Native HTML for unsupported behaviour | [HTML setup](references/setup-html-lit.md) |
+| React components | Tags directly in React 19, typed via `@grantcodes/ui/custom-elements`; Lucide icons from `icons/react` | Not an SSR/Next.js compatibility promise | [React setup](references/setup-react.md) |
 | Astro site | `ui()` plus chosen blocks or UI constructors | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
 | Individual / grouped actions | Button / ButtonGroup | Anchors navigate; ButtonGroup is not a toolbar or segmented selector | [Actions](references/ui-actions.md) |
 | Site navigation | AppBar, Sidebar, Breadcrumb, Pagination, Footer | Native nav/anchors for custom routing | [Catalogue](references/catalogue.md) |
@@ -37,14 +37,14 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 | Rows of items, nav lists, tables, key/value details | List + ListItem; native table/dl/kbd via base.css | No table or data-grid component | [List](references/ui-list.md) |
 | Inputs and grouped choices | FormField around native input/select/textarea | No Input, Select, Checkbox, or Switch wrapper exports | [Forms](references/ui-forms.md) |
 | AI chat over any backend | `@grantcodes/ui/chat` core + ChatThread, ChatComposer, ChatThreadList | Not a messaging/inbox UI | [Chat](references/ui-chat.md) |
-| IndieWeb posts with microformats2 | `Post` renderer (Astro or React) | `grantcodes-post-*` sections with hand-written mf2 | [Posts](references/ui-post.md) |
+| IndieWeb posts with microformats2 | Astro `Post`, or `grantcodes-post` with an `entry` | Hand-written mf2 inside `grantcodes-post` | [Posts](references/ui-post.md) |
 | Custom composition | Card, Container and individual UI components | Astro blocks for structured content; BlockRenderer for validated heterogeneous data | [Catalogue](references/catalogue.md), [schemas](references/astro-renderer.md) |
 
 ## Essential constraints
 
 - Import exact exported paths: `@grantcodes/ui/components/button/button.js`, not an extensionless component directory. `.component.js` exports a class without registration. The root UI barrel is not the full catalogue.
-- A boolean HTML attribute means true even when its text is `"false"`. In Lit use `.prop=${value}` for default-true booleans; React wrappers take real booleans. Arrays/objects are not always object properties: several content components require JSON **strings**; SplitBar instead accepts an array.
+- A boolean HTML attribute means true even when its text is `"false"`; set the property to `false` instead. Arrays and objects take JSON in the attribute or a real value as a property.
 - FormField styles and labels a native control; the control owns `name`, value, validation, and submission. Keep it as a direct child.
 - Use semantic/component `--g-*` tokens and declared parts. Do not use obsolete `--g-theme-*`, reference-tier `--g-ref-*` in consumer component styles, or guessed shadow classes as styling APIs.
 - Treat HTML/SVG injection and content URLs as trust boundaries. Schemas check shape, not sanitization or safe URLs. Detailed guides identify HTML-rendering paths.
-- Do not assume React exports/events mirror every custom component or Astro props mirror HTML attributes. Use the relevant setup guide and family contract.
+- Do not assume Astro props mirror HTML attributes, or that a component takes children: primitives render from props. Use the relevant setup guide and family contract.

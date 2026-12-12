@@ -1,14 +1,14 @@
 # React setup
 
-Use the [HTML/Lit setup](setup-html-lit.md) for theme, `all.css` and the Vite CSS import-attribute plugin. Wrappers register their components and pass properties through `@lit/react`. The light-DOM components (Button, Cta, FormField, Hero) are used as tags directly in React 19: import their register files, pass changing text through `text`, and render FormField's error element conditionally. The `@grantcodes/ui/react` package is going away in the next major.
+React 19 renders custom elements directly, so there are no wrappers: `@grantcodes/ui/react` is gone. Use the [HTML setup](setup-html-lit.md) for the theme and `all.css`, import each component's register file, and write its tag.
 
 ```tsx
 import '@grantcodes/ui/components/button/button.js';
 import '@grantcodes/ui/components/form-field/form-field.js';
-import { Popover, Icon } from '@grantcodes/ui/react';
+import '@grantcodes/ui/components/popover/popover.js';
 import { Settings } from '@grantcodes/ui/icons/react';
 
-export function SettingsForm() {
+export function SettingsForm({ saving }: { saving: boolean }) {
   return (
     <form onSubmit={(event) => event.preventDefault()}>
       <grantcodes-form-field>
@@ -16,47 +16,34 @@ export function SettingsForm() {
         <input type="email" name="email" autoComplete="email" required />
         <p slot="help">Used for receipts</p>
       </grantcodes-form-field>
-      <Popover onToggle={(event) => console.log(event.detail.open)}>
-        <button type="button" slot="trigger"><Icon><Settings aria-hidden="true" /></Icon> Options</button>
+      <grantcodes-popover onToggle={(event: Event) => console.log(event)}>
+        <button type="button" slot="trigger"><Settings aria-hidden="true" /> Options</button>
         <p>Changes apply when saved.</p>
-      </Popover>
-      <grantcodes-button type="submit">Save</grantcodes-button>
+      </grantcodes-popover>
+      <grantcodes-button type="submit" disabled={saving} text={saving ? 'Saving…' : 'Save'} />
     </form>
   );
 }
 ```
 
-The example prevents submission only to demonstrate wiring; connect the consumer's actual save action. Native React input/change/submit handlers belong on native controls/forms. Avoid effects to mirror derivable form state.
+The example prevents submission only to demonstrate wiring; connect the consumer's actual save action.
 
-## Exact wrapper surface
+- **Props:** React 19 sets a prop as a property when the element has one, so pass booleans, arrays and objects as real values (`markers={[…]}`, `entry={item}`, `disabled={false}`). Primitives take changing text through `text`, not children: children are read once.
+- **Events:** custom events are `on<event-name>` props in React 19 (`onmenu-toggle`, `ondrawer-toggle`, `onchat-submit`), or `addEventListener` in an effect. Read `event.detail` after narrowing to `CustomEvent`.
+- **Light DOM:** components keep their regions as real children (`slot="header"` and so on are markers in light DOM, not shadow slots), so React owns them; composites only add attributes. Do not render children into a primitive (button, avatar, cta, …): set its props.
+- **Types:** extend JSX with the generated map:
 
-Exports from `@grantcodes/ui/react`:
+```ts
+import type { CustomElements } from '@grantcodes/ui/custom-elements';
 
-AppBar, Avatar, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, Hero, Icon, Loading, LogoCloud, MapEmbed, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, Pricing, Sidebar, SidebarToggle, SplitBar, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements extends CustomElements {}
+  }
+}
+```
 
-For mf2 posts write `grantcodes-post` and set `options` then `entry` as properties; see [Posts](ui-post.md).
+- **Icons:** SVG components come from `@grantcodes/ui/icons/react` (Lucide React, the only React entry, with `react` as an optional peer); `@grantcodes/ui/icons` holds SVG **strings** for a button's `icon` prop.
+- **Posts:** write `grantcodes-post` and set `options` then `entry`; see [Posts](ui-post.md).
 
-The light-DOM components (Accordion, Badge, Breadcrumb, Button, ButtonGroup, Container, Cta, FormField, Hero, Icon, Loading, NavLink) have no wrappers: write their tags directly.
-
-`MapEmbed`, not `Map`, is the map wrapper; pass `markers` as an array. SVG components come from `@grantcodes/ui/icons/react` (Lucide React); `@grantcodes/ui/icons` contains SVG **strings**. Icon has no `name` lookup property.
-
-## Custom event mappings
-
-| Wrapper | React prop | DOM event / detail |
-| --- | --- | --- |
-| AppBar | onMenuToggle | menu-toggle / { open } |
-| ChatComposer | onChatSubmit, onChatStop | chat-submit / CustomEvent<{ content: string }>; chat-stop / no payload |
-| ChatThread | onChatRetry | chat-retry / no payload |
-| Dialog | onToggle | toggle / CustomEvent<{ open: boolean }>; every open and close, including Escape and light-dismiss |
-| Dropdown | onToggle, onSelect | toggle / { open } on every change; select / { item } |
-| Popover | onToggle | toggle / CustomEvent<{ open: boolean }> |
-| Sidebar | onDrawerToggle | drawer-toggle / CustomEvent<{ open: boolean }>, cancelable |
-| Toast | onDismiss | dismiss / no payload; component removes itself |
-
-Only ChatComposer, Dialog, Popover and Sidebar explicitly type their custom-event details. Other mapped callbacks are Event-typed; narrow/cast a CustomEvent before reading detail. Dialog has no `onOpenChange`, `onClose` or `onDismiss`; use `onToggle`. Notice has no dismiss event. Do not invent wrapper callbacks.
-
-Pass booleans as booleans: `<Toast dismissible={false} />`. Properties such as `items`, `media`, and `tiers` on their UI wrappers are JSON strings, not Astro-style objects. SplitBar `segments` is an array. Map uses `directions-url` and `cooperativeGestures`; Countdown uses `show-seconds`, `past-message`, and unit-label hyphenated properties.
-
-Keep React state synchronized with self-removing Toasts via `onDismiss`, and controlled Dialogs via `onToggle` (`event.detail.open`), which also fires on Escape, light-dismiss and the close button. Native slots use `slot="header"` on children.
-
-These are browser wrappers, not evidence of Next.js SSR/RSC support. Check the consumer's renderer and client boundary rather than claiming SSR compatibility.
+This is client rendering, not evidence of Next.js SSR/RSC support: register components in a client boundary and check the consumer's renderer.

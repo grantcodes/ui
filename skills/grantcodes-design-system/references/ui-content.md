@@ -1,8 +1,8 @@
 # Structured content components
 
-Use these for fixed content patterns; compose Card/Container/native HTML when the structure doesn't fit. In Astro prefer the corresponding block from the [catalogue](catalogue.md): blocks take objects/arrays, whereas these UI components mostly take JSON **strings**. React wrappers have the same UI string contracts.
+Use these for fixed content patterns; compose Card/Container/native HTML when the structure doesn't fit. In Astro prefer the corresponding block from the [catalogue](catalogue.md): blocks take objects/arrays; these UI components take arrays as properties or JSON in attributes.
 
-Each section gives an exact register import and minimum HTML. JSON examples use single-quoted attributes containing valid JSON. In Lit/React use JSON.stringify(data) for these string properties. Malformed JSON is usually swallowed; valid JSON with the wrong shape can still throw. Validate data and safe URLs first. None of these supplies custom events or declared parts. Except Hero, they render from data rather than child markup. Hero and Cta are light-DOM Elena components: load `styles/all.css` for their styles, and set Cta's `actions` as an array property (or JSON in the attribute).
+Each section gives an exact register import and minimum HTML. JSON examples use single-quoted attributes containing valid JSON. From script or React set the arrays as properties. Malformed JSON in an attribute becomes `null` and renders nothing; valid JSON with the wrong shape can still throw. Validate data and safe URLs first. None of these supplies custom events or declared parts. Except Hero, they render from data rather than child markup. Hero and Cta are light-DOM Elena components: load `styles/all.css` for their styles, and set Cta's `actions` as an array property (or JSON in the attribute).
 
 ## Hero
 
