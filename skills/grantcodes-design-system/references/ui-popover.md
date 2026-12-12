@@ -7,15 +7,13 @@ import '@grantcodes/ui/components/popover/popover.js';
 ```
 ```html
 <grantcodes-popover placement="bottom-end">
-  <button type="button" slot="trigger">Filters</button>
-  <label><input type="checkbox" name="archived" /> Include archived</label>
+  <grantcodes-button slot="trigger">Filters</grantcodes-button>
+  <div slot="panel">
+    <label><input type="checkbox" name="archived" /> Include archived</label>
+  </div>
 </grantcodes-popover>
 ```
 
-Properties: `open` false; `placement` bottom-start (default), bottom-end, top-start, top-end. Slots: one interactive trigger in `trigger`; panel content in the **default** slot, not content/menu.
+A light-DOM component: you write the trigger (`slot="trigger"`) and the panel (`slot="panel"`). The panel becomes a native auto popover the trigger toggles through `popovertarget`, so toggling, Escape, outside clicks, the trigger's `aria-expanded` and focus return are the browser's. Opening focuses the first focusable control in the panel, or the panel. Properties: `open` (false; follows the panel), `placement` bottom-start (default), bottom-end, top-start, top-end, positioned with CSS anchor positioning and flipping when there is no room (centred by the browser where anchor positioning is unsupported). The panel is not a dialog or menu and does not trap focus.
 
-`toggle` bubbles/composes with `detail: { open }` after committed changes, including programmatic changes. React `Popover onToggle` is typed as CustomEvent. Assign `open` to control it; no public show/hide method.
-
-Opening focuses the first focusable panel control or panel. Escape and outside click close it, returning focus when appropriate. Trigger aria-expanded is managed. Supply native controls with names; the panel is not automatically a dialog/menu and does not trap focus. The panel is a native `popover` in the top layer, positioned with CSS anchor positioning (centred by the browser where anchor positioning is unsupported).
-
-The panel fades and scales in; closing animates out in Chromium and is instant in Safari and Firefox. Motion uses `--g-animation-move-quick` (enter), `--g-animation-fade-quick` (exit) and `--g-animation-ease`; reduced motion disables it. Part: `panel`. Tokens include `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-spacing-md`, `--g-box-shadow-lg`. Do not target the private anchor name.
+`toggle` bubbles with `detail: { open }` on every change. Motion uses `--g-animation-move-quick` (enter), `--g-animation-fade-quick` (exit) and `--g-animation-ease`; reduced motion disables it; closing animates out in Chromium and is instant in Safari and Firefox. In React write the tags directly. No declared parts; `--g-popover-inline-size` and `--g-popover-max-inline-size` size the panel. Tokens include `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-spacing-md`, `--g-box-shadow-lg`.

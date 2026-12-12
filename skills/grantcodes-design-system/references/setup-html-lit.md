@@ -31,13 +31,10 @@ Register only what you use, including companions listed in a family guide. `.com
 
 ```js
 import { html } from 'lit';
-import '@grantcodes/ui/components/dialog/dialog.js';
+import '@grantcodes/ui/components/toast/toast.js';
 
 const allowDismiss = false;
-const view = html`<grantcodes-dialog .dismissible=${allowDismiss} aria-label="Review">
-  <h2 slot="header">Review</h2>
-  <p>Check your changes.</p>
-</grantcodes-dialog>`;
+const view = html`<grantcodes-toast .dismissible=${allowDismiss} title="Saved">Your changes are live.</grantcodes-toast>`;
 ```
 
 String/number attributes work for primitive data. Use property assignment for runtime values, `@event=${handler}` in Lit, and `addEventListener` in plain JS. `?disabled=${false}` removes a default-false attribute; it cannot reliably reset a default-true property. Assign `.dismissible=${false}`, not `dismissible="false"`.

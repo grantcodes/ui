@@ -22,7 +22,7 @@
       "assertions": [
         "Imports FormField, Popover, Dialog, and a feedback component from @grantcodes/ui/react without inventing exports",
         "Uses native input/checkbox controls with name, label/help, and no invented Switch/Checkbox component",
-        "Uses React boolean props (not string \"false\") for default-true properties such as Dialog dismissible or Toast dismissible",
+        "Uses React boolean props (not string \"false\") for default-true properties such as Toast dismissible",
         "Uses Popover onToggle and/or Toast onDismiss correctly, without inventing Dialog close or Notice dismiss callbacks",
         "Shows a dialog open state and/or trigger wiring rather than claiming a show()/hide() method",
         "Maintains accessible control names and does not rely on colour-only feedback"

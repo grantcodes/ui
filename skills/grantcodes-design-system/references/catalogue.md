@@ -29,7 +29,6 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | Light DOM; `actions` array |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
 | `grantcodes-dropdown` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Action menu |
-| `grantcodes-dropdown-item` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Emits `select` |
 | `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Requires file input |
 | `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | JSON items |
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
