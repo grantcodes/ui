@@ -32,13 +32,13 @@ The example prevents submission only to demonstrate wiring; connect the consumer
 
 Exports from `@grantcodes/ui/react`:
 
-AppBar, Avatar, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, Hero, Icon, Loading, LogoCloud, MapEmbed, MapMarker, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
+AppBar, Avatar, Card, ChatComposer, ChatMarkdown, ChatMessage, ChatReasoning, ChatThread, ChatThreadList, ChatTool, CodePreview, Container, Countdown, Cta, Dialog, Dropdown, Dropzone, FeatureList, Footer, FooterColumn, FormField, Gallery, Hero, Icon, Loading, LogoCloud, MapEmbed, MediaText, MenuToggle, Newsletter, Notice, Pagination, Popover, Person, PostContent, PostContext, PostFooter, PostHeader, PostResponses, PostTitle, Pricing, Sidebar, SidebarToggle, SplitBar, Tabs, Testimonials, Toast, ToastContainer, Tooltip.
 
 Also exported: the mf2 post renderers `Post`, `EntryHeader`, `EntryContexts`, `EntryMedia`, `EntryContent`, `EntryDetails`, `EntryFooter`, `EntryResponses` (plain React components, not wrappers); see [Posts](ui-post.md).
 
 The light-DOM components (Accordion, Badge, Breadcrumb, Button, ButtonGroup, Container, Cta, FormField, Hero, Icon, Loading, NavLink) have no wrappers: write their tags directly.
 
-`MapEmbed`, not `Map`, is the map wrapper; `MapMarker` children pin content on it. SVG components come from `@grantcodes/ui/icons/react` (Lucide React); `@grantcodes/ui/icons` contains SVG **strings**. Icon has no `name` lookup property.
+`MapEmbed`, not `Map`, is the map wrapper; pass `markers` as an array. SVG components come from `@grantcodes/ui/icons/react` (Lucide React); `@grantcodes/ui/icons` contains SVG **strings**. Icon has no `name` lookup property.
 
 ## Custom event mappings
 
