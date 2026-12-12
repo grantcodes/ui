@@ -1,5 +1,5 @@
 import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
-import { ChevronDown, ChevronUp } from '../../icons.js';
+import { ChevronDown } from '../../icons.js';
 import { generateId } from '../../lib/generate-id.js';
 import { restoreNested } from '../../lib/restore-nested.js';
 import {
@@ -128,7 +128,7 @@ function content(entry: Mf2Item, options: PostOptions) {
   return join([
     hasTitle(entry) ? heading(level, text(first(entry, 'name'))) : nothing,
     inner ? contentBlock(inner, Boolean(options.collapsible && !preview)) : nothing,
-    preview && body && url ? html`<grantcodes-button href="${safe(url)}" variant="outline" text="Read full post"></grantcodes-button>` : nothing,
+    preview && body && url ? html`<grantcodes-button variant="outline"><a href="${safe(url)}">Read full post</a></grantcodes-button>` : nothing,
   ]);
 }
 
@@ -141,7 +141,7 @@ const heading = (level: number, name: string) =>
 function contentBlock(inner: Template, collapsible: boolean) {
   if (!collapsible) return html`<div class="post-content"><div class="post-content__body">${inner}</div></div>`;
   const id = generateId('post-content');
-  return html`<div class="post-content" data-collapsible><div class="post-content__body" id="${id}">${inner}</div><div class="post-content__toggle" hidden><grantcodes-button variant="outline" color="neutral" controls="${id}" expanded="false" text="Show more" icon="${ChevronDown}"></grantcodes-button></div></div>`;
+  return html`<div class="post-content" data-collapsible><div class="post-content__body" id="${id}">${inner}</div><div class="post-content__toggle" hidden><grantcodes-button variant="outline" color="neutral"><button type="button" aria-controls="${id}" aria-expanded="false"><span>Show more</span>${unsafeHTML(ChevronDown)}</button></grantcodes-button></div></div>`;
 }
 
 function details(entry: Mf2Item) {
@@ -265,7 +265,7 @@ function collapse(host: HTMLElement) {
     if (block.closest('grantcodes-post') !== host || block.dataset.ready) continue;
     const body = block.querySelector<HTMLElement>(':scope > .post-content__body');
     const toggle = block.querySelector<HTMLElement>(':scope > .post-content__toggle');
-    const button = toggle?.querySelector<HTMLElement & { expanded: string; text: string; icon: string }>('grantcodes-button');
+    const button = toggle?.querySelector<HTMLButtonElement>('button');
     if (!body || !toggle || !button) continue;
     block.dataset.ready = '';
     body.dataset.clipped = '';
@@ -277,9 +277,9 @@ function collapse(host: HTMLElement) {
     };
     const expand = (expanded: boolean) => {
       body.toggleAttribute('data-clipped', !expanded);
-      button.expanded = expanded ? 'true' : 'false';
-      button.text = expanded ? 'Show less' : 'Show more';
-      button.icon = expanded ? ChevronUp : ChevronDown;
+      button.setAttribute('aria-expanded', String(expanded));
+      const label = button.querySelector('span');
+      if (label) label.textContent = expanded ? 'Show less' : 'Show more';
       if (!expanded) measure();
     };
     button.addEventListener('click', () => expand('clipped' in body.dataset));

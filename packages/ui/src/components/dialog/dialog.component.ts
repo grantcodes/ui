@@ -7,12 +7,12 @@ import { generateId } from '../../lib/generate-id.js';
  * `command="close"`, Escape, or (with `closedby="any"` on the dialog) a click outside.
  *
  * ```html
- * <grantcodes-button commandfor="settings" command="show-modal">Settings</grantcodes-button>
+ * <grantcodes-button><button type="button" commandfor="settings" command="show-modal">Settings</button></grantcodes-button>
  * <grantcodes-dialog>
  *   <dialog id="settings" closedby="any">
  *     <header slot="header">
  *       <h2>Settings</h2>
- *       <grantcodes-button commandfor="settings" command="close" variant="ghost" color="neutral" label="Close" icon="…"></grantcodes-button>
+ *       <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor="settings" command="close" aria-label="Close"><svg …></svg></button></grantcodes-button>
  *     </header>
  *     <p>Content</p>
  *     <footer slot="footer">…</footer>

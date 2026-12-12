@@ -14,7 +14,7 @@ const render = (props: StoryArgs, media: unknown = nothing) => html`
   <grantcodes-hero size=${props.size ?? nothing} ?center=${props.center} variant=${props.variant ?? nothing}>
     <h1>Build something great</h1>
     <p>A personal web component library with a custom design system.</p>
-    <grantcodes-button href="/docs" .text=${'Get started'}></grantcodes-button>
+    <grantcodes-button><a href="/docs">Get started</a></grantcodes-button>
     ${media}
   </grantcodes-hero>
 `;

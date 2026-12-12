@@ -1,5 +1,4 @@
 import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
-import { restoreNested } from '../../lib/restore-nested.js';
 import '../button/button.js';
 
 /**
@@ -39,16 +38,12 @@ export class GrantCodesPagination extends Elena(HTMLElement) {
     }
   }
 
-  updated() {
-    super.updated();
-    restoreNested(this);
-  }
 
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     return html`
-      ${this.previous ? html`<grantcodes-button class="previous" href="${this.previous}">Previous</grantcodes-button>` : nothing}
-      ${this.next ? html`<grantcodes-button class="next" href="${this.next}">Next</grantcodes-button>` : nothing}
+      ${this.previous ? html`<grantcodes-button class="previous"><a href="${this.previous}" rel="prev">Previous</a></grantcodes-button>` : nothing}
+      ${this.next ? html`<grantcodes-button class="next"><a href="${this.next}" rel="next">Next</a></grantcodes-button>` : nothing}
     `;
   }
 }

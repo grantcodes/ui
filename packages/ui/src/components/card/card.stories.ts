@@ -19,8 +19,8 @@ export const Card = {
       <h3 slot="header">Card header</h3>
       <p>Here is the card content.</p>
       <grantcodes-button-group slot="footer" aria-label="Card actions">
-        <grantcodes-button .text=${'Action 1'}></grantcodes-button>
-        <grantcodes-button .text=${'Action 2'}></grantcodes-button>
+        <grantcodes-button><button type="button">Action 1</button></grantcodes-button>
+        <grantcodes-button><button type="button">Action 2</button></grantcodes-button>
       </grantcodes-button-group>
     </grantcodes-card>
   `,

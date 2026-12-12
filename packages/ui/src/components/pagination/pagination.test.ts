@@ -20,7 +20,7 @@ describe('grantcodes-pagination', () => {
     element = mount({ previous: '/page/1', next: '/page/3' });
     const buttons = [...element.querySelectorAll('grantcodes-button')];
     assert.deepEqual(
-      buttons.map((button) => [button.className, button.getAttribute('href')]),
+      buttons.map((button) => [button.className, button.querySelector('a')?.getAttribute('href')]),
       [
         ['previous', '/page/1'],
         ['next', '/page/3'],

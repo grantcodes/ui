@@ -1,4 +1,4 @@
-import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
 import type { ChatMessage, ChatState } from '../../chat/types.js';
 import { ArrowDown } from '../../icons.js';
 import { syncChildren } from '../../lib/sync-children.js';
@@ -164,7 +164,7 @@ export class GrantCodesChatThread extends Elena(HTMLElement) {
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   // Flat: messages are kept in .items by updated(), so a streaming reply never resets them.
   render() {
-    return html`<section class="thread" aria-label="Conversation"><div class="items"><div class="empty">${this.empty}</div><grantcodes-button class="retry" text="Retry"></grantcodes-button></div></section><grantcodes-button class="latest" variant="outline" color="neutral" size="sm" label="Jump to latest" icon="${ArrowDown}"></grantcodes-button>`;
+    return html`<section class="thread" aria-label="Conversation"><div class="items"><div class="empty">${this.empty}</div><grantcodes-button class="retry"><button type="button">Retry</button></grantcodes-button></div></section><grantcodes-button class="latest" variant="outline" color="neutral" size="sm"><button type="button" aria-label="Jump to latest">${unsafeHTML(ArrowDown)}</button></grantcodes-button>`;
   }
 }
 

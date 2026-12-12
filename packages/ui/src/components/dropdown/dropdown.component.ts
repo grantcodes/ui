@@ -1,5 +1,5 @@
 import { Elena, type ElenaPropObject } from '@elenajs/core';
-import { isOpen, linkPopover, syncPopover } from '../../lib/anchored-popover.js';
+import { controlOf, isOpen, linkPopover, syncPopover } from '../../lib/anchored-popover.js';
 
 const ITEM = ':scope > :is(button, a[href])';
 
@@ -14,7 +14,7 @@ const hasModifier = (event: KeyboardEvent) =>
  *
  * ```html
  * <grantcodes-dropdown>
- *   <grantcodes-button slot="trigger">Account</grantcodes-button>
+ *   <grantcodes-button slot="trigger"><button type="button">Account</button></grantcodes-button>
  *   <div slot="menu">
  *     <a href="/settings">Settings</a>
  *     <button type="button">Sign out</button>
@@ -70,8 +70,7 @@ export class GrantCodesDropdown extends Elena(HTMLElement) {
         item.setAttribute('role', 'menuitem');
         item.tabIndex = -1;
       }
-      if ('haspopup' in trigger) trigger.haspopup = 'menu';
-      else trigger.setAttribute('aria-haspopup', 'menu');
+      controlOf(trigger).setAttribute('aria-haspopup', 'menu');
       menu.addEventListener('toggle', this._onToggle);
       menu.addEventListener('click', this._onSelect);
     }

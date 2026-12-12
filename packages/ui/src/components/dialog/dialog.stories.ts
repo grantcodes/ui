@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { X } from '../../icons.js';
 import type { GrantCodesDialog } from './dialog.component.js';
@@ -16,18 +17,18 @@ const meta = {
 export default meta;
 
 const dialog = (id: string, content: unknown, attrs = { open: true }) => html`
-  <grantcodes-button commandfor=${id} command="show-modal" .text=${'Open dialog'}></grantcodes-button>
+  <grantcodes-button><button type="button" commandfor=${id} command="show-modal">Open dialog</button></grantcodes-button>
   <grantcodes-dialog ?open=${attrs.open}>
     <dialog id=${id} closedby="any">
       <header slot="header">
         <h2>Dialog header</h2>
-        <grantcodes-button commandfor=${id} command="close" variant="ghost" color="neutral" label="Close" icon=${X}></grantcodes-button>
+        <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor=${id} command="close" aria-label="Close">${unsafeSVG(X)}</button></grantcodes-button>
       </header>
       ${content}
       <footer slot="footer">
         <grantcodes-button-group aria-label="Dialog actions">
-          <grantcodes-button commandfor=${id} command="close" .text=${'Cancel'}></grantcodes-button>
-          <grantcodes-button commandfor=${id} command="close" .text=${'OK'}></grantcodes-button>
+          <grantcodes-button><button type="button" commandfor=${id} command="close">Cancel</button></grantcodes-button>
+          <grantcodes-button><button type="button" commandfor=${id} command="close">OK</button></grantcodes-button>
         </grantcodes-button-group>
       </footer>
     </dialog>

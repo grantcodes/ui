@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { X } from '../../icons.js';
 import './notice.js';
@@ -41,7 +42,7 @@ export const Dismissible = {
     <grantcodes-notice variant="info">
       <h2>Tip</h2>
       <p>You can close this notice.</p>
-      <grantcodes-button slot="dismiss" variant="ghost" color="inherit" size="sm" label="Dismiss notice" icon=${X}></grantcodes-button>
+      <grantcodes-button slot="dismiss" variant="ghost" color="inherit" size="sm"><button type="button" aria-label="Dismiss notice">${unsafeSVG(X)}</button></grantcodes-button>
     </grantcodes-notice>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {

@@ -33,7 +33,7 @@ describe('grantcodes-cta', () => {
     assert.equal(element.querySelector('.lead')?.textContent, 'Try it free.');
     const buttons = element.querySelectorAll('grantcodes-button');
     assert.deepEqual(
-      [...buttons].map((button) => [button.getAttribute('href'), button.getAttribute('variant')]),
+      [...buttons].map((button) => [button.querySelector('a')?.getAttribute('href'), button.getAttribute('variant')]),
       [
         ['/signup', 'solid'],
         ['/contact', 'ghost'],
@@ -50,19 +50,8 @@ describe('grantcodes-cta', () => {
 
     assert.equal(element.querySelector('h2 img'), null);
     assert.equal(element.querySelector('h2')?.textContent, '<img src=x onerror=alert(1)>');
-    assert.equal(element.querySelector('grantcodes-button')?.getAttribute('href'), '#');
+    assert.equal(element.querySelector('grantcodes-button a')?.getAttribute('href'), '#');
     assert.equal(element.querySelector('grantcodes-button b'), null);
-  });
-
-  it('keeps its buttons rendered when it re-renders (Elena issue #7)', async () => {
-    element = mount({ heading: 'Ready?', actions: JSON.stringify([{ label: 'Sign up', href: '/signup' }]) });
-    element.heading = 'Still ready?';
-    element.center = true;
-    await element.updateComplete;
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const button = element.querySelector('grantcodes-button');
-    assert.ok(button?.hasAttribute('hydrated'));
-    assert.equal(button?.querySelector('a')?.textContent?.trim(), 'Sign up');
   });
 
   it('renders no actions row without actions', () => {

@@ -1,6 +1,5 @@
 import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
 import { Check, Minus } from '../../icons.js';
-import { restoreNested } from '../../lib/restore-nested.js';
 import '../button/button.js';
 import '../icon/icon.js';
 
@@ -63,10 +62,6 @@ export class GrantCodesPricing extends Elena(HTMLElement) {
    */
   variant: 'page' | 'raised' | 'brand' = 'page';
 
-  updated() {
-    super.updated();
-    restoreNested(this);
-  }
 
   /** @internal */
   renderTier(tier: PricingTier) {
@@ -88,7 +83,7 @@ export class GrantCodesPricing extends Elena(HTMLElement) {
           </li>`,
         )}
       </ul>
-      ${tier.cta?.href ? html`<div class="pricing__cta"><grantcodes-button href="${tier.cta.href}" text="${tier.cta.label ?? ''}"></grantcodes-button></div>` : nothing}
+      ${tier.cta?.href ? html`<div class="pricing__cta"><grantcodes-button block><a href="${tier.cta.href}">${tier.cta.label ?? ''}</a></grantcodes-button></div>` : nothing}
     </li>`;
   }
 

@@ -9,7 +9,7 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
  *   <img slot="media" src="/space.jpg" alt="Workshop benches" />
  *   <h2>Our space</h2>
  *   <p>Room to build together.</p>
- *   <grantcodes-button href="/visit">Visit</grantcodes-button>
+ *   <grantcodes-button><a href="/visit">Visit</a></grantcodes-button>
  * </grantcodes-media-text>
  * ```
  *

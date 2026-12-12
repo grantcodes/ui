@@ -46,7 +46,7 @@ export class GrantCodesChatComposer extends Elena(HTMLElement) {
 
   updated() {
     super.updated();
-    const send = this.querySelector<HTMLElement & { disabled: boolean }>('.send');
+    const send = this.querySelector<HTMLButtonElement>('.send > button');
     const stop = this.querySelector<HTMLElement>('.stop');
     if (send) send.disabled = this.busy;
     if (stop) stop.hidden = !this.busy;
@@ -81,7 +81,7 @@ export class GrantCodesChatComposer extends Elena(HTMLElement) {
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   // Flat, so updates never touch the draft in the textarea.
   render() {
-    return html`<form><label class="sr-only" for="${this._id}">${this.placeholder}</label><textarea id="${this._id}" placeholder="${this.placeholder}"></textarea><div class="actions"><grantcodes-button class="send" type="submit" text="Send"></grantcodes-button><grantcodes-button class="stop" type="button" variant="outline" color="neutral" text="Stop"></grantcodes-button></div></form>`;
+    return html`<form><label class="sr-only" for="${this._id}">${this.placeholder}</label><textarea id="${this._id}" placeholder="${this.placeholder}"></textarea><div class="actions"><grantcodes-button class="send"><button type="submit">Send</button></grantcodes-button><grantcodes-button class="stop" variant="outline" color="neutral"><button type="button">Stop</button></grantcodes-button></div></form>`;
   }
 }
 

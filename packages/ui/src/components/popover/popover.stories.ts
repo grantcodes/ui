@@ -18,13 +18,13 @@ const control = (popover: GrantCodesPopover) =>
 export const InteractiveForm = {
   render: () => html`
     <grantcodes-popover>
-      <grantcodes-button slot="trigger" .text=${'Edit profile'}></grantcodes-button>
+      <grantcodes-button slot="trigger"><button type="button">Edit profile</button></grantcodes-button>
       <form slot="panel" @submit=${(event: SubmitEvent) => event.preventDefault()}>
         <label>
           Name
           <input name="name" value="Grant" />
         </label>
-        <grantcodes-button type="submit" .text=${'Save'}></grantcodes-button>
+        <grantcodes-button><button type="submit">Save</button></grantcodes-button>
       </form>
     </grantcodes-popover>
   `,

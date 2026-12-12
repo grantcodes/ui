@@ -11,8 +11,7 @@
     list-style: none;
   }
 
-  /* The neutral ghost-button recipe as a full-width two-line row
-     (grantcodes-button's inner link can't be stretched or left-aligned from outside). */
+  /* The neutral ghost-button recipe as a full-width, start-aligned two-line row. */
   a {
     --_tint: var(--g-button-neutral-color-background);
     display: grid;

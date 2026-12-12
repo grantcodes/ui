@@ -27,8 +27,14 @@ export function Consumer() {
 
   return (
     <>
-      <grantcodes-button size="sm" color="danger" variant="ghost" text="Delete" />
-      <grantcodes-button block type="submit" text="Save" />
+      <grantcodes-button size="sm" color="danger" variant="ghost">
+        <button type="button">Delete</button>
+      </grantcodes-button>
+      <grantcodes-button block>
+        <button type="submit" form="settings">
+          Save
+        </button>
+      </grantcodes-button>
       {/* @ts-expect-error size is a closed union */}
       <grantcodes-button size="xl" />
       {/* @ts-expect-error variant is a closed union */}

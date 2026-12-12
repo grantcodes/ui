@@ -1,6 +1,5 @@
 import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
 import { CircleAlert, CircleCheck, CircleX, Info, X } from '../../icons.js';
-import { restoreNested } from '../../lib/restore-nested.js';
 import '../button/button.js';
 
 // A live region created together with its text is often not read, so the text arrives after it.
@@ -145,10 +144,6 @@ export class GrantCodesToast extends Elena(HTMLElement) {
     if ((event.target as Element).closest?.('.close')) this.dismiss();
   };
 
-  updated() {
-    super.updated();
-    restoreNested(this);
-  }
 
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
@@ -158,7 +153,7 @@ export class GrantCodesToast extends Elena(HTMLElement) {
     return html`<div class="frame${this._closing ? ' closing' : ''}"><div class="inner"><div class="toast">
       <span class="icon" aria-hidden="true">${unsafeHTML(icon)}</span>
       <div class="content" aria-hidden="true">${heading}<div class="message">${this.text}</div></div>
-      ${this.dismissible ? html`<grantcodes-button class="close" size="sm" variant="ghost" color="inherit" label="Dismiss notification" icon="${X}"></grantcodes-button>` : nothing}
+      ${this.dismissible ? html`<grantcodes-button class="close" size="sm" variant="ghost" color="inherit"><button type="button" aria-label="Dismiss notification">${unsafeHTML(X)}</button></grantcodes-button>` : nothing}
       <div class="announce" role="${this.variant === 'danger' ? 'alert' : 'status'}">${announcement}</div>
     </div></div></div>`;
   }

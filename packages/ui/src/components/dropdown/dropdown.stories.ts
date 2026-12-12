@@ -24,7 +24,7 @@ const press = (target: Element, key: string) =>
 export const Dropdown = {
   render: () => html`
     <grantcodes-dropdown>
-      <grantcodes-button slot="trigger" .text=${'Open menu'}></grantcodes-button>
+      <grantcodes-button slot="trigger"><button type="button">Open menu</button></grantcodes-button>
       ${menu(['Profile', 'Settings', 'Sign out'])}
     </grantcodes-dropdown>
   `,
@@ -73,7 +73,7 @@ export const Dropdown = {
 export const WithDisabledItems = {
   render: () => html`
     <grantcodes-dropdown open>
-      <grantcodes-button slot="trigger" .text=${'Actions'}></grantcodes-button>
+      <grantcodes-button slot="trigger"><button type="button">Actions</button></grantcodes-button>
       <div slot="menu">
         <button type="button">Edit</button>
         <button type="button">Duplicate</button>
@@ -92,7 +92,7 @@ export const WithDisabledItems = {
 export const WithLinks = {
   render: () => html`
     <grantcodes-dropdown>
-      <grantcodes-button slot="trigger" .text=${'Account'}></grantcodes-button>
+      <grantcodes-button slot="trigger"><button type="button">Account</button></grantcodes-button>
       <div slot="menu">
         <a href="#settings">Settings</a>
         <button type="button">Sign out</button>
@@ -106,7 +106,7 @@ export const AutoTryFlip = {
   render: () => html`
     <div style="height: 100vh; overflow: hidden; display: flex; justify-content: flex-end; align-items: flex-end;">
       <grantcodes-dropdown placement="bottom-start" open>
-        <grantcodes-button slot="trigger" .text=${'Bottom start'}></grantcodes-button>
+        <grantcodes-button slot="trigger"><button type="button">Bottom start</button></grantcodes-button>
         ${menu(['Option 1', 'Option 2', 'Option 3'])}
       </grantcodes-dropdown>
     </div>
@@ -123,7 +123,7 @@ export const AutoTryFlip = {
 export const ManyItems = {
   render: () => html`
     <grantcodes-dropdown>
-      <grantcodes-button slot="trigger" .text=${'Select country'}></grantcodes-button>
+      <grantcodes-button slot="trigger"><button type="button">Select country</button></grantcodes-button>
       ${menu([
         'United States',
         'United Kingdom',

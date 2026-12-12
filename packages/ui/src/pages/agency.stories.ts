@@ -63,7 +63,7 @@ export const Default = {
 				<grantcodes-nav-link><a href="/about">About</a></grantcodes-nav-link>
 			</div>
 			<div slot="actions">
-				<grantcodes-button>Get in touch</grantcodes-button>
+				<grantcodes-button><button type="button">Get in touch</button></grantcodes-button>
 			</div>
 		  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 		</grantcodes-app-bar>
@@ -73,7 +73,7 @@ export const Default = {
 		>
 			<h1>Product design and engineering for startups</h1>
 			<p>Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software.</p>
-			<grantcodes-button href="/work" .text=${'See our work'}></grantcodes-button>
+			<grantcodes-button><a href="/work">See our work</a></grantcodes-button>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<grantcodes-blob slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=53" alt="Leo Hartmann, one of Studio North's founders" width="640" height="640" />
@@ -106,21 +106,21 @@ export const Default = {
 			<img slot="media" src="https://picsum.photos/seed/studio-north-workshop/960/720" alt="A team working through a discovery workshop on a whiteboard" width="960" height="720" />
 			<h2>We start by understanding the problem, not the brief</h2>
 			<p>Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts.</p>
-			<grantcodes-button href="/process" .text=${'Our process'}></grantcodes-button>
+			<grantcodes-button><a href="/process">Our process</a></grantcodes-button>
 		</grantcodes-media-text>
 
 		<grantcodes-media-text reverse>
 			<img slot="media" src="https://picsum.photos/seed/studio-north-team/960/720" alt="Designers and engineers collaborating on a project" width="960" height="720" />
 			<h2>Design and engineering working side by side</h2>
 			<p>We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs.</p>
-			<grantcodes-button href="/about" .text=${'How we work'}></grantcodes-button>
+			<grantcodes-button><a href="/about">How we work</a></grantcodes-button>
 		</grantcodes-media-text>
 
 		<grantcodes-media-text>
 			<img slot="media" src="https://picsum.photos/seed/studio-north-support/960/720" alt="A chart showing continuous product iteration over time" width="960" height="720" />
 			<h2>We ship, then we stick around</h2>
 			<p>Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team.</p>
-			<grantcodes-button href="/services" .text=${'Engagement options'}></grantcodes-button>
+			<grantcodes-button><a href="/services">Engagement options</a></grantcodes-button>
 		</grantcodes-media-text>
 
 		<hr />

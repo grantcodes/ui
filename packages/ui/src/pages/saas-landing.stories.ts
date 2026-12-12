@@ -81,8 +81,8 @@ export const Default = {
 				${navLinks}
 			</div>
 			<div slot="actions" style="display: flex; gap: 0.5rem;">
-				<grantcodes-button variant="ghost">Sign in</grantcodes-button>
-				<grantcodes-button>Get started</grantcodes-button>
+				<grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
+				<grantcodes-button><button type="button">Get started</button></grantcodes-button>
 			</div>
 		  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 		</grantcodes-app-bar>
@@ -93,7 +93,7 @@ export const Default = {
 		>
 			<h1>Project tracking for small dev teams</h1>
 			<p>Flowbase brings your team's tasks, docs, and deploys into one workspace. Free for up to 3 people.</p>
-			<grantcodes-button href="/signup" .text=${'Start for free'}></grantcodes-button>
+			<grantcodes-button><a href="/signup">Start for free</a></grantcodes-button>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<img
 				slot="media"

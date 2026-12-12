@@ -10,7 +10,7 @@ import { startViewTransition } from '../../lib/view-transition.js';
  * <grantcodes-notice variant="warning">
  *   <h2>Heads up</h2>
  *   <p>Your trial ends tomorrow.</p>
- *   <grantcodes-button slot="dismiss" variant="ghost" color="inherit" label="Dismiss" icon="…"></grantcodes-button>
+ *   <grantcodes-button slot="dismiss" variant="ghost" color="inherit"><button type="button" aria-label="Dismiss"><svg …></svg></button></grantcodes-button>
  * </grantcodes-notice>
  * ```
  *

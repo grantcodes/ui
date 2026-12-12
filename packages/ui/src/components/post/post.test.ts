@@ -62,7 +62,7 @@ describe('grantcodes-post', () => {
     const compact = parse(compactHtml).properties;
     assert.deepEqual(compact.summary, ['Why short feedback loops change how software is made.']);
     assert.equal(compact.content, undefined);
-    assert.match(compactHtml, /<grantcodes-button href="https:\/\/ada.example\/articles\/small-tools"/);
+    assert.match(compactHtml, /<grantcodes-button variant="outline"[^>]*><a href="https:\/\/ada.example\/articles\/small-tools"/);
   });
 
   it('keeps the name of a named response and its content in compact cards', () => {

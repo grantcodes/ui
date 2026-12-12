@@ -120,7 +120,7 @@ export const InAForm = {
         <label>Name</label>
         <input name="name" required />
       </grantcodes-form-field>
-      <grantcodes-button type="submit" .text=${'Send'}></grantcodes-button>
+      <grantcodes-button><button type="submit">Send</button></grantcodes-button>
     </form>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {

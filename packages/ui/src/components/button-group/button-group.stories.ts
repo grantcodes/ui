@@ -1,5 +1,6 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, nothing } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, within } from 'storybook/test';
 import { Bookmark, Heart, Share2 } from '../../icons.js';
 import type { GrantCodesButtonGroup } from './button-group.component.js';
@@ -20,9 +21,9 @@ const meta = {
   argTypes,
   render: ({ variant, orientation }: Partial<GrantCodesButtonGroup>) => html`
     <grantcodes-button-group aria-label="Actions" variant=${variant ?? nothing} orientation=${orientation ?? nothing}>
-      <grantcodes-button .text=${'Button 1'}></grantcodes-button>
-      <grantcodes-button .text=${'Button 2'}></grantcodes-button>
-      <grantcodes-button .text=${'Button 3'}></grantcodes-button>
+      <grantcodes-button><button type="button">Button 1</button></grantcodes-button>
+      <grantcodes-button><button type="button">Button 2</button></grantcodes-button>
+      <grantcodes-button><button type="button">Button 3</button></grantcodes-button>
     </grantcodes-button-group>
   `,
   parameters: { actions: { handles: events } },
@@ -48,9 +49,9 @@ export const ButtonGroup = {
 export const GhostIcons = {
   render: () => html`
     <grantcodes-button-group aria-label="Post actions" variant="spaced">
-      <grantcodes-button variant="ghost" color="neutral" icon=${Heart} label="Like post"></grantcodes-button>
-      <grantcodes-button variant="ghost" color="neutral" icon=${Bookmark} label="Bookmark post"></grantcodes-button>
-      <grantcodes-button variant="ghost" color="neutral" icon=${Share2} label="Share post"></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Like post">${unsafeSVG(Heart)}</button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Bookmark post">${unsafeSVG(Bookmark)}</button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Share post">${unsafeSVG(Share2)}</button></grantcodes-button>
     </grantcodes-button-group>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {

@@ -63,7 +63,7 @@ describe('ChatComposer Component', () => {
     textarea.value = 'Hello';
     press(textarea, { key: 'Enter' });
     assert.deepEqual(sent, []);
-    const buttons = element.querySelectorAll('grantcodes-button');
+    const buttons = element.querySelectorAll('grantcodes-button > button');
     assert.equal(buttons?.length, 2);
     click(buttons?.[1] as HTMLElement);
     assert.equal(stops, 1);

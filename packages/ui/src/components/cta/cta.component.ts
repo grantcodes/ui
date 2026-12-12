@@ -1,5 +1,4 @@
 import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
-import { restoreNested } from '../../lib/restore-nested.js';
 import '../button/button.js';
 
 export interface CtaAction {
@@ -54,16 +53,12 @@ export class GrantCodesCta extends Elena(HTMLElement) {
 
   /** @internal */
   renderAction(action: CtaAction, index: number) {
-    const secondary = index ? html`variant="ghost" color="inherit"` : nothing;
-    return html`<grantcodes-button href="${safeHref(action.href)}" ${secondary}
-      >${action.label}</grantcodes-button
-    >`;
+    const link = html`<a href="${safeHref(action.href)}">${action.label}</a>`;
+    return index
+      ? html`<grantcodes-button variant="ghost" color="inherit">${link}</grantcodes-button>`
+      : html`<grantcodes-button>${link}</grantcodes-button>`;
   }
 
-  updated() {
-    super.updated();
-    restoreNested(this);
-  }
 
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {

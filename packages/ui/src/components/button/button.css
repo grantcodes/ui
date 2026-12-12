@@ -108,10 +108,7 @@
     display: flex;
   }
 
-  /* The host before hydration and the rendered control share one box, so hydrating does not
-     shift layout. */
-  :scope:not([hydrated]),
-  .button {
+  :scope > :is(button, a) {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -119,8 +116,8 @@
     gap: var(--_button-icon-gap);
     padding-block: var(--_button-padding-block);
     padding-inline: var(--_button-padding-inline);
-    /* Trimming the label removes the font leading, so the block size is held open to an icon's
-       height plus padding. */
+    /* The line holds to the cap height, so min-block-size sets the height: an icon's height plus
+       padding, whatever the font's leading. */
     min-block-size: calc(1em + 2 * var(--_button-padding-block) + 2 * var(--g-border-width-md));
     margin: 0;
     background: var(--_button-background);
@@ -134,87 +131,82 @@
     font: var(--g-typography-body-sm-font);
     font-size: var(--_button-font-size);
     font-weight: var(--g-button-font-weight);
+    line-height: 1cap;
     text-decoration: none;
     text-align: center;
     cursor: pointer;
+    outline: 0 solid transparent;
+    outline-offset: var(--g-focus-ring-offset-default);
     transition-property: color, border-color, background-color, outline;
+    transition-duration: var(--g-animation-move-quick);
   }
 
-  /* text-box trim does not reach the host's anonymous text box, so hold the line to the cap
-     height instead; min-block-size then sets the height, as it does for the trimmed label. */
-  :scope:not([hydrated]) {
-    line-height: 1cap;
-  }
-
-  :scope[block] .button {
+  :scope[block] > :is(button, a) {
     inline-size: 100%;
   }
 
-  .button:hover,
-  .button:focus-visible {
+  :scope > :is(button, a):hover,
+  :scope > :is(button, a):focus-visible {
     color: var(--_button-color-hover);
     background: var(--_button-background-hover);
     border-color: var(--_button-border-hover);
     text-decoration: none;
   }
 
-  .button:active {
+  /* --_surface-content is set by coloured surfaces such as a primary app bar. */
+  :scope > :is(button, a):focus-visible {
+    outline: var(--g-focus-ring-width-default) solid
+      var(--_surface-content, var(--g-focus-ring-color-default));
+  }
+
+  @media (prefers-contrast: more) {
+    :scope > :is(button, a):focus-visible {
+      outline-color: var(--_surface-content, var(--g-focus-ring-color-contrast));
+      box-shadow: 0 0 0
+        calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
+        var(--g-focus-ring-color-contrast-shadow);
+    }
+  }
+
+  :scope > :is(button, a):active {
     color: var(--_button-color-active);
     background: var(--_button-background-active);
     border-color: var(--_button-border-active);
     transform: translateY(1px);
   }
 
-  :scope[disabled]:not([hydrated]),
-  .button:is(:disabled, [aria-disabled="true"]) {
+  :scope > :is(button:disabled, [aria-disabled="true"]) {
     cursor: not-allowed;
     filter: grayscale(70%);
     opacity: 0.8;
   }
 
-  .button:is(:disabled, [aria-disabled="true"]):active {
+  :scope > :is(button:disabled, [aria-disabled="true"]):active {
     transform: none;
   }
 
-  .text {
-    /* Lets a constrained button shrink the label so it can truncate. */
-    min-inline-size: 0;
-    text-box: trim-both cap alphabetic;
-  }
-
-  .icon {
-    display: inline-flex;
+  :scope > :is(button, a) > svg {
     flex-shrink: 0;
-  }
-
-  .icon svg {
     inline-size: 1em;
     block-size: 1em;
   }
 
-  .button:has(.icon + .text) {
+  /* A leading icon pulls the start padding in, so icon and text look centred. */
+  :scope > :is(button, a):has(> svg:first-child):not(:has(> svg:only-child)) {
     padding-inline-start: calc(
       var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
       2
     );
   }
 
-  /* An icon with no text: a square (or, with round, a circle). Before hydration the host only
-     has the icon attribute, so the placeholder holds the same square. */
-  .button.square,
-  :scope[icon]:not([hydrated]):empty {
+  /* An icon with no text: a square (or, with round, a circle). */
+  :scope > :is(button, a):has(> svg:only-child) {
     padding-inline: var(--_button-padding-block);
     aspect-ratio: 1;
   }
 
-  :scope[icon]:not([hydrated])::before {
-    content: "";
-    inline-size: 1em;
-    block-size: 1em;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .button:active {
+    :scope > :is(button, a):active {
       transform: none;
     }
   }

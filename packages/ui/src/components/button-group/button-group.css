@@ -50,7 +50,7 @@
     display: flex;
   }
 
-  :scope[orientation="vertical"] > grantcodes-button .button {
+  :scope[orientation="vertical"] > grantcodes-button > :is(button, a) {
     inline-size: 100%;
   }
 

@@ -49,13 +49,13 @@ export const LayerOverrideDemo = {
 
 			<div>
 				<h3>Component with override</h3>
-				<grantcodes-button>Default button</grantcodes-button>
+				<grantcodes-button><button type="button">Default button</button></grantcodes-button>
 				<style>
 					.custom-btn::part(button) {
 						border-radius: 999px;
 					}
 				</style>
-				<grantcodes-button class="custom-btn">Custom border radius (unlayered override)</grantcodes-button>
+				<grantcodes-button class="custom-btn"><button type="button">Custom border radius (unlayered override)</button></grantcodes-button>
 			</div>
 		</div>
 	`,

@@ -101,8 +101,8 @@ export const Default = {
         <grantcodes-nav-link><a href="/pricing">Pricing</a></grantcodes-nav-link>
       </div>
       <div slot="actions" style="display: flex; gap: 0.5rem;">
-        <grantcodes-button variant="ghost">Sign in</grantcodes-button>
-        <grantcodes-button>Get started</grantcodes-button>
+        <grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
+        <grantcodes-button><button type="button">Get started</button></grantcodes-button>
       </div>
       <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
     </grantcodes-app-bar>

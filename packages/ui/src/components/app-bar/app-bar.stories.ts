@@ -1,4 +1,5 @@
 import { html, nothing } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { User } from '../../icons.js';
 import type { GrantCodesAppBar } from './app-bar.component.js';
@@ -32,7 +33,7 @@ const bar = (
   <grantcodes-app-bar color=${options.color ?? nothing} ?sticky=${options.sticky} ?transparent=${options.transparent}>
     <a slot="logo" href="/">MyApp</a>
     <nav slot="nav" aria-label="Main"><ul>${links(options.labels ?? ['Home', 'About', 'Features', 'Pricing'])}</ul></nav>
-    <div slot="actions">${options.actions ?? html`<grantcodes-button .text=${'Sign in'}></grantcodes-button>`}</div>
+    <div slot="actions">${options.actions ?? html`<grantcodes-button><button type="button">Sign in</button></grantcodes-button>`}</div>
     <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
   </grantcodes-app-bar>
 `;
@@ -113,7 +114,7 @@ export const Primary = {
       labels: ['Home', 'About'],
       actions: html`
         <grantcodes-dropdown placement="bottom-end">
-          <grantcodes-button slot="trigger" variant="ghost" color="neutral" icon=${User} label="Account menu"></grantcodes-button>
+          <grantcodes-button slot="trigger" variant="ghost" color="neutral"><button type="button" aria-label="Account menu">${unsafeSVG(User)}</button></grantcodes-button>
           <div slot="menu">
             <button type="button">Account</button>
             <button type="button">Sign out</button>
@@ -154,9 +155,9 @@ export const WithMultipleActions = {
   render: () =>
     bar({
       actions: html`
-        <grantcodes-button .text=${'Notifications'}></grantcodes-button>
-        <grantcodes-button .text=${'Settings'}></grantcodes-button>
-        <grantcodes-button .text=${'Profile'}></grantcodes-button>
+        <grantcodes-button><button type="button">Notifications</button></grantcodes-button>
+        <grantcodes-button><button type="button">Settings</button></grantcodes-button>
+        <grantcodes-button><button type="button">Profile</button></grantcodes-button>
       `,
     }),
 };

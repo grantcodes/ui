@@ -16,7 +16,7 @@ const section = (attrs: { reverse?: boolean; variant?: string } = {}) => html`
     <img slot="media" src="https://picsum.photos/seed/grantcodes-media-text/960/720" alt="A workshop space with benches" width="960" height="720" />
     <h2>Room to build together</h2>
     <p>A shared workshop with tools, benches and people who know how to use them.</p>
-    <grantcodes-button href="/visit" .text=${'Plan a visit'}></grantcodes-button>
+    <grantcodes-button><a href="/visit">Plan a visit</a></grantcodes-button>
   </grantcodes-media-text>
 `;
 

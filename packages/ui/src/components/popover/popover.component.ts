@@ -8,7 +8,7 @@ import { firstFocusable, isOpen, linkPopover, syncPopover } from '../../lib/anch
  *
  * ```html
  * <grantcodes-popover>
- *   <grantcodes-button slot="trigger">Filters</grantcodes-button>
+ *   <grantcodes-button slot="trigger"><button type="button">Filters</button></grantcodes-button>
  *   <div slot="panel">…</div>
  * </grantcodes-popover>
  * ```

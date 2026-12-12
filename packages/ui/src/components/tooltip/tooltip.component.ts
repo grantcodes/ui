@@ -10,7 +10,7 @@ import { controlOf } from '../../lib/anchored-popover.js';
  *
  * ```html
  * <grantcodes-tooltip>
- *   <grantcodes-button icon="…" label="Share"></grantcodes-button>
+ *   <grantcodes-button><button type="button" aria-label="Share"><svg …></svg></button></grantcodes-button>
  *   <span slot="tooltip">Copies a link to this post</span>
  * </grantcodes-tooltip>
  * ```
@@ -63,11 +63,6 @@ export class GrantCodesTooltip extends Elena(HTMLElement) {
     tip.id ||= generateId('tooltip');
     const label = this.kind === 'label';
 
-    // grantcodes-button re-renders its control, so it takes the relationship as a property.
-    if ('describedby' in trigger) {
-      Object.assign(trigger, label ? { label: tip.textContent?.trim() ?? '' } : { describedby: tip.id });
-      return;
-    }
     controlOf(trigger).setAttribute(label ? 'aria-labelledby' : 'aria-describedby', tip.id);
   }
 

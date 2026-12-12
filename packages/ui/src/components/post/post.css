@@ -113,6 +113,15 @@
     display: none;
   }
 
+  /* One chevron, turned to point up once expanded. */
+  .post-content__toggle svg {
+    transition: rotate var(--g-animation-move-quick, 0.3s) ease-out;
+  }
+
+  .post-content__toggle [aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+
   /* A full-width section under a divider, like the card footer (no bleed outside a card). */
   .post-responses {
     display: grid;
@@ -171,7 +180,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .post-content[data-collapsible] .post-content__body {
+    .post-content[data-collapsible] .post-content__body,
+    .post-content__toggle svg {
       transition: none;
     }
   }

@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, waitFor } from 'storybook/test';
 import { Share2 } from '../../icons.js';
 import type { GrantCodesTooltip } from './tooltip.component.js';
@@ -43,7 +44,7 @@ export const Tooltip = {
 export const Label = {
   render: () => html`
     <grantcodes-tooltip kind="label">
-      <grantcodes-button icon=${Share2} variant="ghost" color="neutral"></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button">${unsafeSVG(Share2)}</button></grantcodes-button>
       <span slot="tooltip">Share</span>
     </grantcodes-tooltip>
   `,
@@ -57,7 +58,7 @@ export const Label = {
 export const ButtonDescription = {
   render: () => html`
     <grantcodes-tooltip>
-      <grantcodes-button .text=${'Export'}></grantcodes-button>
+      <grantcodes-button><button type="button">Export</button></grantcodes-button>
       <span slot="tooltip">Downloads a CSV file</span>
     </grantcodes-tooltip>
   `,

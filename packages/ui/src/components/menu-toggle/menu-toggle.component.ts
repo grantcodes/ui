@@ -25,7 +25,9 @@ export class GrantCodesMenuToggle extends Elena(HTMLElement) {
    */
   controls = '';
 
-  // Own methods so Elena skips installing forwarders onto the prototype (see grantcodes-button).
+  // Own methods so Elena skips installing its forwarders: it assigns them onto the prototype, and
+  // where something up the chain defines `focus` as an accessor (test instrumentation does), the
+  // assignment patches every element's focus instead.
   focus(options?: FocusOptions) {
     this.element?.focus(options);
   }

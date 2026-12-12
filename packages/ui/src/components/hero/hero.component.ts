@@ -10,7 +10,7 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
  *   <grantcodes-shape slot="background"></grantcodes-shape>
  *   <h1>Build something great</h1>
  *   <p>A personal component library.</p>
- *   <grantcodes-button href="/docs">Get started</grantcodes-button>
+ *   <grantcodes-button><a href="/docs">Get started</a></grantcodes-button>
  *   <img slot="media" src="/screenshot.png" alt="" />
  * </grantcodes-hero>
  * ```
