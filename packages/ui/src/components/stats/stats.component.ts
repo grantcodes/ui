@@ -2,6 +2,8 @@ import { html, LitElement } from 'lit';
 import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import statsStyles from './stats.css' with { type: 'css' };
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
 
 interface StatItem {
   value?: string;
@@ -15,7 +17,7 @@ export class GrantCodesStats extends LitElement {
   declare items: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, statsStyles];
+  static styles = [sectionStyles, statsStyles, containerStyles];
 
   static properties = {
     /**

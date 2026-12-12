@@ -2,6 +2,8 @@ import { html, LitElement } from 'lit';
 import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
 import '../button/button.js';
 import chatComposerStyles from './chat-composer.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-button styles do not reach its shadow root.
+import buttonStyles from '../button/button.css' with { type: 'css' };
 
 /**
  * The message field with Send and, while a reply is busy, Stop. Enter sends; Shift+Enter adds a
@@ -12,7 +14,7 @@ import chatComposerStyles from './chat-composer.css' with { type: 'css' };
 export class GrantCodesChatComposer extends LitElement {
   // Page-level input styles can't reach into shadow DOM, so the field uses the same public
   // focus ring as grantcodes-button and the --g-form-* tokens.
-  static styles = [focusRingStyles, chatComposerStyles];
+  static styles = [focusRingStyles, chatComposerStyles, buttonStyles];
 
   static properties = { busy: { type: Boolean }, placeholder: { type: String } };
 

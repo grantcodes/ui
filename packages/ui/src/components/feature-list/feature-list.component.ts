@@ -5,6 +5,10 @@ import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import featureListStyles from './feature-list.css' with { type: 'css' };
 import '../icon/icon.js';
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
 
 interface FeatureItem {
   title?: string;
@@ -20,7 +24,7 @@ export class GrantCodesFeatureList extends LitElement {
   declare subtitle: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, featureListStyles];
+  static styles = [sectionStyles, featureListStyles, iconStyles, containerStyles];
 
   static properties = {
     /**

@@ -2,6 +2,8 @@ import { html, LitElement } from 'lit';
 import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import logoCloudStyles from './logo-cloud.css' with { type: 'css' };
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
 
 interface LogoItem {
   name?: string;
@@ -15,7 +17,7 @@ export class GrantCodesLogoCloud extends LitElement {
   declare logos: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, logoCloudStyles];
+  static styles = [sectionStyles, logoCloudStyles, containerStyles];
 
   static properties = {
     /**

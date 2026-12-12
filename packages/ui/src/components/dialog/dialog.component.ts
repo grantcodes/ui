@@ -6,6 +6,8 @@ import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
 import '../button/button.js';
 import '../icon/icon.js';
 import dialogStyles from './dialog.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
 
 // Safari does not implement closedby; the attribute is only added when supported.
 const supportsClosedBy =
@@ -32,7 +34,7 @@ export class GrantCodesDialog extends LitElement {
   /** Opens the native dialog modally and reflects its open state. */
   declare open: boolean;
 
-  static styles = [dialogStyles];
+  static styles = [dialogStyles, iconStyles];
 
   static properties = {
     open: { type: Boolean, reflect: true },

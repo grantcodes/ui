@@ -5,6 +5,8 @@ import { AlertCircle, CheckCircle2, Info, X, XCircle } from '../../icons.js';
 import noticeStyles from '../notice/notice.css' with { type: 'css' };
 import toastStyles from './toast.css' with { type: 'css' };
 import '../button/button.js';
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
 
 // A live region created together with its text is often not read, so the container's regions exist first.
 const ANNOUNCE_DELAY = 100;
@@ -26,7 +28,7 @@ export class GrantCodesToast extends LitElement {
   declare variant: string;
 
   // Toast wears Notice's variant colours; its own sheet comes last to override layout and motion.
-  static styles = [noticeStyles, toastStyles];
+  static styles = [noticeStyles, toastStyles, iconStyles];
 
   static properties = {
     variant: { type: String },

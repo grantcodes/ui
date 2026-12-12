@@ -4,6 +4,8 @@ import testimonialsStyles from './testimonials.css' with { type: 'css' };
 import '../card/card.js';
 import '../person/person.js';
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
 
 interface TestimonialItem {
   quote?: string;
@@ -19,7 +21,7 @@ export class GrantCodesTestimonials extends LitElement {
   declare layout: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, testimonialsStyles];
+  static styles = [sectionStyles, testimonialsStyles, containerStyles];
 
   static properties = {
     /**

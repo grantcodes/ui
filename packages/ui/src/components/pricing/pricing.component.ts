@@ -6,6 +6,10 @@ import pricingStyles from './pricing.css' with { type: 'css' };
 import '../button/button.js';
 import '../icon/icon.js';
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-button styles do not reach its shadow root.
+import buttonStyles from '../button/button.css' with { type: 'css' };
 
 interface PricingFeature {
   text?: string;
@@ -28,7 +32,7 @@ export class GrantCodesPricing extends LitElement {
   declare tiers: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, pricingStyles];
+  static styles = [sectionStyles, pricingStyles, containerStyles, buttonStyles];
 
   static properties = {
     /**

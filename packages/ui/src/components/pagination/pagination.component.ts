@@ -2,6 +2,8 @@ import { LitElement, nothing } from 'lit';
 import { html } from 'lit/static-html.js';
 import paginationStyles from './pagination.css' with { type: 'css' };
 import '../button/button.js';
+// Until this component moves to Elena: light-DOM grantcodes-button styles do not reach its shadow root.
+import buttonStyles from '../button/button.css' with { type: 'css' };
 
 export class GrantCodesPagination extends LitElement {
   declare nextHref: string;
@@ -9,7 +11,7 @@ export class GrantCodesPagination extends LitElement {
   declare pages: number;
   declare previousHref: string;
 
-  static styles = [paginationStyles];
+  static styles = [paginationStyles, buttonStyles];
 
   static properties = {
     previousHref: { attribute: 'previous-href' },

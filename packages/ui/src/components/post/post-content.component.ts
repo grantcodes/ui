@@ -4,6 +4,8 @@ import { ChevronDown, ChevronUp } from 'lucide-static';
 import postContentStyles from './post-content.css' with { type: 'css' };
 import '../button/button.js';
 import '../icon/icon.js';
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
 
 /**
  * A post's body. With `collapsible`, long content is clipped to a few lines behind a
@@ -26,7 +28,7 @@ export class GrantCodesPostContent extends LitElement {
     _ready: { state: true },
   };
 
-  static styles = [postContentStyles];
+  static styles = [postContentStyles, iconStyles];
 
   constructor() {
     super();

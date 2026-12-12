@@ -6,6 +6,8 @@ import { AlertCircle, CheckCircle2, Info, X, XCircle } from '../../icons.js';
 import { generateId } from '../../lib/generate-id.js';
 import { startViewTransition } from '../../lib/view-transition.js';
 import noticeStyles from './notice.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
 
 const ICONS: Record<string, string> = {
   info: Info,
@@ -19,7 +21,7 @@ export class GrantCodesNotice extends LitElement {
   declare dismissable: boolean;
   declare variant: string;
 
-  static styles = [noticeStyles];
+  static styles = [noticeStyles, iconStyles];
 
   static properties = {
     variant: { type: String },

@@ -3,6 +3,8 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { Bookmark, CalendarCheck, Heart, Quote, Repeat2, Reply } from 'lucide-static';
 import postContextStyles from './post-context.css' with { type: 'css' };
 import '../icon/icon.js';
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
 
 const icons: Record<string, string> = {
   reply: Reply,
@@ -31,7 +33,7 @@ export class GrantCodesPostContext extends LitElement {
     type: { type: String, reflect: true },
   };
 
-  static styles = [postContextStyles];
+  static styles = [postContextStyles, iconStyles];
 
   constructor() {
     super();

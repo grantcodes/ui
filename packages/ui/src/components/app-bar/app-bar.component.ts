@@ -3,6 +3,8 @@ import { classMap } from 'lit/directives/class-map.js';
 import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
 import appBarStyles from './app-bar.css' with { type: 'css' };
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
 
 export class GrantCodesAppBar extends LitElement {
   declare _hasNav: boolean;
@@ -13,7 +15,7 @@ export class GrantCodesAppBar extends LitElement {
   declare sticky: boolean;
   declare transparent: boolean;
 
-  static styles = [appBarStyles];
+  static styles = [appBarStyles, containerStyles];
 
   static properties = {
     color: { type: String, reflect: true },

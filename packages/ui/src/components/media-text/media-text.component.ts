@@ -4,6 +4,10 @@ import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
 import mediaTextStyles from './media-text.css' with { type: 'css' };
 import '../button/button.js';
 import '../container/container.js';
+// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
+import containerStyles from '../container/container.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-button styles do not reach its shadow root.
+import buttonStyles from '../button/button.css' with { type: 'css' };
 
 export class GrantCodesMediaText extends LitElement {
   declare cta: string;
@@ -12,7 +16,7 @@ export class GrantCodesMediaText extends LitElement {
   declare text: string;
   declare variant: 'page' | 'raised' | 'brand';
 
-  static styles = [sectionStyles, mediaTextStyles];
+  static styles = [sectionStyles, mediaTextStyles, containerStyles, buttonStyles];
 
   static properties = {
     /**

@@ -7,6 +7,10 @@ import '../chat-message/chat-message.js';
 import type { PartRenderer } from '../chat-message/chat-message.component.js';
 import '../icon/icon.js';
 import chatThreadStyles from './chat-thread.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-icon styles do not reach its shadow root.
+import iconStyles from '../icon/icon.css' with { type: 'css' };
+// Until this component moves to Elena: light-DOM grantcodes-button styles do not reach its shadow root.
+import buttonStyles from '../button/button.css' with { type: 'css' };
 
 /**
  * The conversation: follows new content only while the reader is near the bottom.
@@ -14,7 +18,7 @@ import chatThreadStyles from './chat-thread.css' with { type: 'css' };
  * @fires chat-retry - When Retry is pressed after an error or a stop.
  */
 export class GrantCodesChatThread extends LitElement {
-  static styles = [chatThreadStyles];
+  static styles = [chatThreadStyles, iconStyles, buttonStyles];
 
   static properties = {
     messages: { type: Array },
