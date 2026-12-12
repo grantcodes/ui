@@ -24,7 +24,7 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 | Branded surface, no components | style-dictionary only | No UI or Astro dependency needed | [Tokens and theming](references/theming.md) |
 | HTML components and global styles | Specific register files, one theme; base styles separately | Native HTML for unsupported behaviour | [HTML setup](references/setup-html-lit.md) |
 | React components | Tags directly in React 19, typed via `@grantcodes/ui/custom-elements`; Lucide icons from `icons/react` | Not an SSR/Next.js compatibility promise | [React setup](references/setup-react.md) |
-| Astro site | `ui()` plus chosen blocks or UI constructors | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
+| Astro site | `ui()` plus chosen blocks, or UI tags with a register script | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
 | Individual / grouped actions | Button / ButtonGroup | Anchors navigate; ButtonGroup is not a toolbar or segmented selector | [Actions](references/ui-actions.md) |
 | Site navigation | AppBar, Sidebar, Breadcrumb, Pagination, Footer | Native nav/anchors for custom routing | [Catalogue](references/catalogue.md) |
 | Theme divider, photo crop, background shape | `<hr>`, Blob, Shape | Decorative only; design rules in `grantcodes-design-taste` | [Signatures](references/ui-signatures.md) |
