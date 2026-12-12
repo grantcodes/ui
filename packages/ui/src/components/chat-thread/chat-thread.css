@@ -1,48 +1,42 @@
-:host {
-  display: block;
-  position: relative;
-  min-block-size: 0;
-}
+@scope (grantcodes-chat-thread) {
+  :scope {
+    display: block;
+    position: relative;
+    min-block-size: 0;
+  }
 
-.thread {
-  block-size: 100%;
-  overflow: auto;
-  padding: var(--g-spacing-md);
-  box-sizing: border-box;
-}
+  .thread {
+    block-size: 100%;
+    overflow: auto;
+    padding: var(--g-spacing-md);
+    box-sizing: border-box;
+  }
 
-.items {
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-sm);
-  min-block-size: 100%;
-}
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-sm);
+    min-block-size: 100%;
+  }
 
-.empty {
-  margin: auto;
-  max-inline-size: 32rem;
-  color: var(--g-color-content-subtle);
-  text-align: center;
-}
+  .empty {
+    margin: auto;
+    max-inline-size: 32rem;
+    color: var(--g-color-content-subtle);
+    text-align: center;
+  }
 
-.retry {
-  align-self: start;
-}
+  .retry {
+    align-self: start;
+  }
 
-.latest {
-  position: absolute;
-  inset-inline-end: var(--g-spacing-md);
-  inset-block-end: var(--g-spacing-md);
-}
+  .latest {
+    position: absolute;
+    inset-inline-end: var(--g-spacing-md);
+    inset-block-end: var(--g-spacing-md);
+  }
 
-.sr-only {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  :is(.empty, .retry, .latest)[hidden] {
+    display: none;
+  }
 }

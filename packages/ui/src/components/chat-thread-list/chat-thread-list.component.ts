@@ -1,43 +1,40 @@
-import { html, LitElement, nothing } from 'lit';
+import { Elena, type ElenaPropObject, html } from '@elenajs/core';
 import type { ChatThreadSummary } from '../../chat/types.js';
-import chatThreadListStyles from './chat-thread-list.css' with { type: 'css' };
 
-/** Past conversations as links; `href` builds each thread's URL. Emits nothing: navigation is the app's. */
-export class GrantCodesChatThreadList extends LitElement {
-  static styles = [chatThreadListStyles];
+/**
+ * Past conversations as links; `href` builds each thread's URL. Emits nothing: navigation is the
+ * app's.
+ *
+ * @displayName Chat thread list
+ * @status beta
+ */
+export class GrantCodesChatThreadList extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-chat-thread-list';
+  static props: (string | ElenaPropObject)[] = [{ name: 'threads', reflect: false }, 'selected'];
 
-  static properties = {
-    threads: { type: Array },
-    selected: { type: String },
-    href: { attribute: false },
-  };
+  /**
+   * Conversations, newest first.
+   * @property
+   */
+  threads: ChatThreadSummary[] = [];
 
-  /** Conversations, newest first. */
-  declare threads: ChatThreadSummary[];
+  /**
+   * Id of the open conversation, marked `aria-current="page"`.
+   * @property
+   */
+  selected = '';
 
-  /** Id of the open conversation, marked `aria-current="page"`. */
-  declare selected: string;
+  /** Builds a thread's link; defaults to `?thread=<id>`. Set it before `threads`. */
+  href: (id: string) => string = (id) => `?thread=${encodeURIComponent(id)}`;
 
-  /** Builds a thread's link; defaults to `?thread=<id>`. */
-  declare href: (id: string) => string;
-
-  constructor() {
-    super();
-    this.threads = [];
-    this.selected = '';
-    this.href = (id) => `?thread=${encodeURIComponent(id)}`;
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    if (!this.threads.length) return html`<p>No conversations yet.</p>`;
+    const threads = Array.isArray(this.threads) ? this.threads : [];
+    if (!threads.length) return html`<p>No conversations yet.</p>`;
     const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-    return html`<ul>${this.threads.map(
-      (thread) => html`<li>
-      <a href=${this.href(thread.id)} aria-current=${thread.id === this.selected ? 'page' : nothing}>
-        <span class="title">${thread.title || 'Untitled'}</span>
-        <time datetime=${thread.updatedAt}>${when.format(new Date(thread.updatedAt))}</time>
-      </a>
-    </li>`,
+    return html`<ul>${threads.map(
+      (thread) =>
+        html`<li><a href="${this.href(thread.id)}" aria-current="${thread.id === this.selected ? 'page' : 'false'}"><span class="title">${thread.title || 'Untitled'}</span><time datetime="${thread.updatedAt}">${when.format(new Date(thread.updatedAt))}</time></a></li>`,
     )}</ul>`;
   }
 }

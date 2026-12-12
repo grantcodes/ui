@@ -16,7 +16,7 @@ describe('ChatComposer Component', () => {
     element.addEventListener('chat-submit', (event) =>
       sent.push((event as CustomEvent<{ content: string }>).detail.content),
     );
-    return element.shadowRoot?.querySelector('textarea') as HTMLTextAreaElement;
+    return element.querySelector('textarea') as HTMLTextAreaElement;
   }
 
   const press = (target: HTMLElement, init: KeyboardEventInit) => {
@@ -28,8 +28,8 @@ describe('ChatComposer Component', () => {
   it('labels the field with its placeholder', async () => {
     const textarea = await setup({ placeholder: 'Ask anything…' });
     assert.equal(textarea.placeholder, 'Ask anything…');
-    assert.equal(element.shadowRoot?.querySelector('label')?.textContent, 'Ask anything…');
-    assert.ok(textarea.classList.contains('focus-ring'));
+    assert.equal(element.querySelector('label')?.textContent, 'Ask anything…');
+    assert.equal(element.querySelector('label')?.htmlFor, textarea.id);
   });
 
   it('sends on Enter and clears the field', async () => {
@@ -63,7 +63,7 @@ describe('ChatComposer Component', () => {
     textarea.value = 'Hello';
     press(textarea, { key: 'Enter' });
     assert.deepEqual(sent, []);
-    const buttons = element.shadowRoot?.querySelectorAll('grantcodes-button');
+    const buttons = element.querySelectorAll('grantcodes-button');
     assert.equal(buttons?.length, 2);
     click(buttons?.[1] as HTMLElement);
     assert.equal(stops, 1);

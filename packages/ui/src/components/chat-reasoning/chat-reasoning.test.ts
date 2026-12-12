@@ -11,16 +11,16 @@ describe('ChatReasoning Component', () => {
 
   it('is collapsed and labelled Reasoning once finished', async () => {
     element = await fixture('grantcodes-chat-reasoning', { text: 'Because' });
-    const details = element.shadowRoot?.querySelector('details');
+    const details = element.querySelector('details');
     assert.equal(details?.open, false);
-    assert.equal(element.shadowRoot?.querySelector('summary')?.textContent, 'Reasoning');
-    assert.equal(element.shadowRoot?.querySelector('.shimmer'), null);
+    assert.equal(element.querySelector('summary')?.textContent, 'Reasoning');
+    assert.equal(element.querySelector('.shimmer'), null);
   });
 
   it('shows a shimmering Thinking… while streaming', async () => {
     element = await fixture('grantcodes-chat-reasoning', { text: 'Hmm', streaming: true });
-    assert.equal(element.shadowRoot?.querySelector('.shimmer')?.textContent, 'Thinking…');
-    const markdown = element.shadowRoot?.querySelector('grantcodes-chat-markdown') as
+    assert.equal(element.querySelector('.shimmer')?.textContent, 'Thinking…');
+    const markdown = element.querySelector('grantcodes-chat-markdown') as
       | (HTMLElement & { streaming: boolean })
       | null;
     assert.equal(markdown?.streaming, true);

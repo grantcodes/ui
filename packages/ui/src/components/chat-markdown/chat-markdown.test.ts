@@ -48,9 +48,9 @@ describe('ChatMarkdown Component', () => {
 
   it('renders one block per top-level Markdown block', async () => {
     element = await fixture('grantcodes-chat-markdown', { text: 'One\n\nSome *text*' });
-    const blocks = element.shadowRoot?.querySelectorAll('.block') ?? [];
+    const blocks = element.querySelectorAll('.block') ?? [];
     assert.equal(blocks.length, 2);
-    assert.ok(element.shadowRoot?.querySelector('em'));
+    assert.ok(element.querySelector('em'));
   });
 
   it('marks only the last block as streaming', async () => {
@@ -58,11 +58,11 @@ describe('ChatMarkdown Component', () => {
       text: 'First\n\nSecond **bo',
       streaming: true,
     });
-    const blocks = [...(element.shadowRoot?.querySelectorAll('.block') ?? [])];
+    const blocks = [...(element.querySelectorAll('.block') ?? [])];
     assert.deepEqual(
       blocks.map((block) => block.classList.contains('streaming')),
       [false, true],
     );
-    assert.ok(element.shadowRoot?.querySelector('strong'));
+    assert.ok(element.querySelector('strong'));
   });
 });

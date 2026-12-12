@@ -81,7 +81,7 @@ export async function POST(request: Request) {
 Browser:
 
 ```html
-<grantcodes-chat-thread assistant-name="Helper"><p slot="empty">Ask anything.</p></grantcodes-chat-thread>
+<grantcodes-chat-thread assistant="Helper" empty="Ask anything."></grantcodes-chat-thread>
 <grantcodes-chat-composer></grantcodes-chat-composer>
 
 <script type="module">
@@ -110,11 +110,15 @@ Browser:
 </script>
 ```
 
-Render a custom `data` part by setting `renderPart` on the thread; return `undefined` to keep the default rendering:
+Render a custom `data` part by setting `renderPart` on the thread before its messages; return a DOM node, or `undefined` to keep the default rendering. It runs on every update, so return the same node to keep its state:
 
 ```ts
-thread.renderPart = (part) =>
-  part.type === 'data' && part.name === 'tasks'
-    ? html`<my-task-list .tasks=${part.data}></my-task-list>`
-    : undefined;
+const lists = new Map();
+thread.renderPart = (part) => {
+  if (part.type !== 'data' || part.name !== 'tasks') return undefined;
+  const list = lists.get(part) ?? document.createElement('my-task-list');
+  lists.set(part, list);
+  list.tasks = part.data;
+  return list;
+};
 ```

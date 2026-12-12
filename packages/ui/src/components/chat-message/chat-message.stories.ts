@@ -20,7 +20,7 @@ export const UserAndAssistant = {
         }}
       ></grantcodes-chat-message>
       <grantcodes-chat-message
-        assistant-name="Helper"
+        assistant="Helper"
         .message=${{
           id: 'a',
           role: 'assistant',

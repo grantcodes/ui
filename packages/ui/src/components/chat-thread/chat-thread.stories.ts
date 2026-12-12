@@ -69,9 +69,7 @@ const thread = (
   state: ChatState = 'ready',
   renderPart?: PartRenderer,
 ) => html`
-  <grantcodes-chat-thread .messages=${messages} state=${state} .renderPart=${renderPart}>
-    <p slot="empty">Ask a question to start.</p>
-  </grantcodes-chat-thread>
+  <grantcodes-chat-thread .renderPart=${renderPart} .messages=${messages} state=${state} empty="Ask a question to start."></grantcodes-chat-thread>
 `;
 
 const conversation = [
@@ -143,15 +141,35 @@ export const ErrorWithRetry = {
     let retries = 0;
     element.addEventListener('chat-retry', () => retries++);
     const retry = await waitFor(() => {
-      const button = element.shadowRoot
-        ?.querySelector('.retry')
-        ?.shadowRoot?.querySelector('button');
-      expect(button).toBeTruthy();
+      const button = element.querySelector<HTMLButtonElement>('.retry button');
+      expect(button).toBeVisible();
       return button as HTMLButtonElement;
     });
     await userEvent.click(retry);
     await expect(retries).toBe(1);
   },
+};
+
+/** An opened tool chip and reasoning stay open while the reply updates. */
+const keepsActivityOpen = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const element = canvasElement.querySelector('grantcodes-chat-thread')!;
+  const chip = await waitFor(() => {
+    const details = element.querySelector<HTMLDetailsElement>('grantcodes-chat-tool details');
+    expect(details).toBeTruthy();
+    return details as HTMLDetailsElement;
+  });
+  const reasoning = element.querySelector<HTMLDetailsElement>('grantcodes-chat-reasoning details')!;
+  await userEvent.click(chip.querySelector('summary')!);
+  await userEvent.click(reasoning.querySelector('summary')!);
+  await expect(chip.open).toBe(true);
+  // A streamed update to the same reply keeps both open.
+  const [first, second] = element.messages;
+  const parts = second!.parts.map((part) => (part.type === 'reasoning' && part.id === 'r2' ? { ...part, text: `${part.text} Retrying now.` } : part));
+  element.messages = [first!, { ...second!, parts }];
+  await waitFor(() => expect(element.querySelector('grantcodes-chat-reasoning')).toHaveTextContent('Retrying now.'));
+  await expect(chip.open).toBe(true);
+  await expect(reasoning.open).toBe(true);
+  await expect(element.querySelector('grantcodes-chat-tool details')).toBe(chip);
 };
 
 export const ActivityGroup = {
@@ -205,6 +223,7 @@ export const ActivityGroup = {
         'streaming',
       ),
     ),
+  play: keepsActivityOpen,
 };
 
 export const LongMarkdown = {
@@ -223,17 +242,17 @@ export const CustomDataPart = {
           ]),
         ],
         'ready',
-        (part) =>
-          part.type === 'data' && part.name === 'tasks'
-            ? html`<ul class="tasks">${(part.data as string[]).map((task) => html`<li>☐ ${task}</li>`)}</ul>`
-            : undefined,
+        (part) => {
+          if (part.type !== 'data' || part.name !== 'tasks') return undefined;
+          const list = document.createElement('ul');
+          list.className = 'tasks';
+          for (const task of part.data as string[]) list.append(Object.assign(document.createElement('li'), { textContent: `☐ ${task}` }));
+          return list;
+        },
       ),
     ),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const message = canvasElement
-      .querySelector('grantcodes-chat-thread')
-      ?.shadowRoot?.querySelectorAll('grantcodes-chat-message')[1];
-    await waitFor(() => expect(message?.shadowRoot?.querySelectorAll('.tasks li')).toHaveLength(2));
+    await waitFor(() => expect(canvasElement.querySelectorAll('grantcodes-chat-message .tasks li')).toHaveLength(2));
   },
 };
 
@@ -290,9 +309,7 @@ export const Conversation = {
     };
     return html`<div ${ref(wire)}>
       ${frame(html`
-        <grantcodes-chat-thread>
-          <p slot="empty">Send a message to watch a streamed reply.</p>
-        </grantcodes-chat-thread>
+        <grantcodes-chat-thread empty="Send a message to watch a streamed reply."></grantcodes-chat-thread>
         <grantcodes-chat-composer></grantcodes-chat-composer>
       `)}
     </div>`;

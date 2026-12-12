@@ -3,6 +3,7 @@ import { afterEach, describe, it } from 'node:test';
 import type { ChatMessage } from '../../chat/types.js';
 import { cleanup, click, fixture } from '../../test-utils/index.js';
 import './chat-thread.js';
+import type { GrantCodesChatMessage } from '../chat-message/chat-message.component.js';
 import type { GrantCodesChatThread } from './chat-thread.component.js';
 
 const user: ChatMessage = {
@@ -17,33 +18,36 @@ describe('ChatThread Component', () => {
 
   afterEach(() => cleanup(element));
 
-  it('shows the empty slot without messages', async () => {
-    element = await fixture('grantcodes-chat-thread');
-    assert.ok(element.shadowRoot?.querySelector('.empty slot[name="empty"]'));
-    assert.equal(element.shadowRoot?.querySelector('.retry'), null);
-    assert.equal(element.shadowRoot?.querySelector('.latest'), null);
+  it('shows the empty text without messages', async () => {
+    element = await fixture('grantcodes-chat-thread', { empty: 'Ask away' });
+    const empty = element.querySelector<HTMLElement>('.empty');
+    assert.equal(empty?.textContent, 'Ask away');
+    assert.equal(empty?.hidden, false);
+    assert.equal(element.querySelector<HTMLElement>('.retry')?.hidden, true);
+    assert.equal(element.querySelector<HTMLElement>('.latest')?.hidden, true);
   });
 
   it('renders each message with the assistant name', async () => {
     element = await fixture('grantcodes-chat-thread', {
       messages: [user],
-      assistantName: 'Helper',
+      assistant: 'Helper',
     });
-    const message = element.shadowRoot?.querySelector('grantcodes-chat-message');
-    assert.equal(message?.getAttribute('assistant-name'), 'Helper');
+    const message = element.querySelector<GrantCodesChatMessage>('grantcodes-chat-message');
+    assert.equal(message?.assistant, 'Helper');
+    assert.equal(element.querySelector<HTMLElement>('.empty')?.hidden, true);
   });
 
   it('offers Retry after an error and reports it', async () => {
     element = await fixture('grantcodes-chat-thread', { messages: [user], state: 'error' });
     let retries = 0;
     element.addEventListener('chat-retry', () => retries++);
-    click(element.shadowRoot?.querySelector('.retry') as HTMLElement);
+    click(element.querySelector('.retry') as HTMLElement);
     assert.equal(retries, 1);
   });
 
   it('shows Jump to latest only after scrolling up, and a new user message returns to the bottom', async () => {
     element = await fixture('grantcodes-chat-thread', { messages: [user] });
-    const scroller = element.shadowRoot?.querySelector('.thread') as HTMLElement;
+    const scroller = element.querySelector('.thread') as HTMLElement;
     Object.defineProperties(scroller, {
       scrollHeight: { value: 1000 },
       clientHeight: { value: 100 },
@@ -52,13 +56,13 @@ describe('ChatThread Component', () => {
     scroller.dispatchEvent(new Event('scroll'));
     scroller.scrollTop = 500;
     scroller.dispatchEvent(new Event('scroll'));
-    await element.updateComplete;
-    const latest = element.shadowRoot?.querySelector('.latest');
-    assert.ok(latest);
-    assert.equal(latest.querySelector('.sr-only')?.textContent, 'Jump to latest');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const latest = element.querySelector<HTMLElement>('.latest');
+    assert.equal(latest?.hidden, false);
+    assert.equal(latest?.getAttribute('label'), 'Jump to latest');
 
     element.messages = [...element.messages, { ...user, id: 'u2' }];
-    await element.updateComplete;
-    assert.equal(element.shadowRoot?.querySelector('.latest'), null);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(latest?.hidden, true);
   });
 });
