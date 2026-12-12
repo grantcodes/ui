@@ -5,5 +5,5 @@ export * from './list.component.js';
 export * from './list-item.component.js';
 export default GrantCodesList;
 
-customElements.define('grantcodes-list', GrantCodesList);
-customElements.define('grantcodes-list-item', GrantCodesListItem);
+GrantCodesList.define();
+GrantCodesListItem.define();

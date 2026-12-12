@@ -1,177 +1,111 @@
-/* Inlined component-base mixin */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-card) {
+  :scope {
+    --g-card-padding: var(--g-spacing-md);
+    /* A card is its own surface: reset colours a brand-variant section or app bar sets around it. */
+    --_surface-content: initial;
+    --_surface-action: initial;
 
-:host {
-  display: block;
-  flex-grow: 1;
-  /* Enable container queries for responsive card layouts */
-  container-type: inline-size;
-  container-name: card;
-  --g-card-padding: var(--g-spacing-md);
-}
-
-.card {
-  display: flex;
-  inline-size: 100%;
-  min-block-size: 100%;
-  flex-direction: column;
-  justify-content: flex-start;
-  overflow: hidden;
-  /* A card is its own surface: reset colours a brand-variant section or app bar sets around it. */
-  --_surface-content: initial;
-  --_surface-action: initial;
-  color: var(--g-color-content-default);
-  background: var(--g-color-background-default);
-  border-style: solid;
-  border-width: var(--g-border-width-sm);
-  border-color: var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md);
-  /* One elevation at rest: the border. A shadow only appears when a clickable card is hovered. */
-  transition:
-    box-shadow 0.2s ease,
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
-}
-
-/* Image support - images in header or content will be styled appropriately */
-.card__header img,
-.card__content img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  border-radius: inherit;
-}
-
-.card__header {
-  padding-inline: var(--g-card-padding);
-  padding-block: var(--g-spacing-sm);
-  border-block-end: 1px solid var(--g-color-border-subtle);
-}
-
-:host(:not([hasheader])) .card__header {
-  display: none;
-}
-
-/* Base heading styles on the page beat ::slotted, so a slotted h2/h3 would render at section size. */
-.card__header ::slotted(*) {
-  margin: 0 !important;
-  font: var(--g-typography-h5-font) !important;
-}
-
-.card__content {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: var(--g-spacing-md);
-  padding: var(--g-card-padding);
-}
-
-.card__content:has(::slotted(:empty)) {
-  display: none;
-}
-
-.card__content > * {
-  margin: 0;
-}
-
-.card__footer {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: var(--g-spacing-sm);
-  padding-inline: var(--g-card-padding);
-  padding-block: var(--g-spacing-sm);
-  border-block-start: 1px solid var(--g-color-border-subtle);
-  background: var(--g-color-background-default);
-}
-
-:host(:not([hasfooter])) .card__footer {
-  display: none;
-}
-
-.card__footer ::slotted(grantcodes-button-group) {
-  width: 100%;
-  justify-content: flex-end;
-}
-
-.card__meta {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--g-spacing-md);
-  margin: 0;
-  padding-inline: var(--g-spacing-md);
-  padding-block: 1em;
-  font-size: var(--g-typography-font-size-xs);
-  /* Use color-mix() for modern color manipulation */
-  background-color: color-mix(
-    in srgb,
-    var(--g-color-background-default) 90%,
-    var(--g-color-primary-500) 10%
-  );
-  color: var(--g-color-content-default);
-}
-
-.card__meta__item {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 0.3em;
-}
-
-.card__meta__item dt,
-.card__meta__item dd {
-  display: block;
-  margin: 0;
-  padding: 0;
-}
-
-.card__meta__item dt::after {
-  content: ":";
-}
-
-:host([flat]) .card {
-  background: transparent;
-  border-width: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-:host([flat]) .card__footer {
-  background: transparent;
-}
-
-:host(.is-clickable) .card {
-  cursor: pointer;
-}
-
-:host(.is-clickable:hover) .card {
-  transform: translateY(-2px);
-  box-shadow: var(--g-box-shadow-md);
-  border-color: var(--g-color-border-default);
-}
-
-:host(.is-clickable:active) .card {
-  transform: translateY(-1px);
-  border-color: var(--g-color-border-primary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--g-spacing-md);
+    min-block-size: 100%;
+    padding: var(--g-card-padding);
+    overflow: hidden;
+    color: var(--g-color-content-default);
+    background: var(--g-color-background-default);
+    border: var(--g-border-width-sm) solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    /* One elevation at rest: the border. A shadow only appears when a linked card is hovered. */
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease,
+      border-color 0.2s ease;
   }
 
-  :host(.is-clickable:hover) .card,
-  :host(.is-clickable:active) .card {
-    transform: none;
+  :scope > * {
+    margin-block: 0;
+  }
+
+  :scope > [slot="header"],
+  :scope > [slot="footer"] {
+    margin-inline: calc(-1 * var(--g-card-padding));
+    padding-inline: var(--g-card-padding);
+    padding-block: var(--g-spacing-sm);
+  }
+
+  :scope > [slot="header"] {
+    order: -1;
+    margin-block-start: calc(-1 * var(--g-card-padding));
+    border-block-end: 1px solid var(--g-color-border-subtle);
+  }
+
+  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  :scope > [slot="header"]:is(h1, h2, h3, h4, h5, h6),
+  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
+    font: var(--g-typography-h5-font);
+  }
+
+  /* Media in the header bleeds to the card's edges. */
+  :scope > img[slot="header"],
+  :scope > [slot="header"]:has(> img:only-child) {
+    padding: 0;
+    border-block-end: 0;
+  }
+
+  :scope img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  :scope > [slot="footer"] {
+    order: 1;
+    margin-block: auto calc(-1 * var(--g-card-padding));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    border-block-start: 1px solid var(--g-color-border-subtle);
+  }
+
+  :scope > [slot="footer"] > grantcodes-button-group {
+    inline-size: 100%;
+    justify-content: flex-end;
+  }
+
+  :scope[flat] {
+    background: transparent;
+    border-width: 0;
+    border-radius: 0;
+  }
+
+  /* A card that is the content of a link. */
+  :scope:is(a > *) {
+    cursor: pointer;
+  }
+
+  :scope:is(a:hover > *) {
+    transform: translateY(-2px);
+    box-shadow: var(--g-box-shadow-md);
+  }
+
+  :scope:is(a:active > *) {
+    transform: translateY(-1px);
+    border-color: var(--g-color-border-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      transition: none;
+    }
+
+    :scope:is(a:hover > *, a:active > *) {
+      transform: none;
+    }
   }
 }

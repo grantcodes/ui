@@ -1,15 +1,12 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import footerColumnStyles from './footer-column.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesFooterColumn extends LitElement {
-  static styles = [footerColumnStyles];
-
-  render() {
-    return html`
-			<div class="footer-column">
-				<slot></slot>
-			</div>
-		`;
-  }
+/**
+ * One column of footer links: a heading and a list.
+ *
+ * @displayName Footer column
+ * @status beta
+ * @slot - A heading and a `<ul>` of links, or a paragraph.
+ */
+export class GrantCodesFooterColumn extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-footer-column';
 }

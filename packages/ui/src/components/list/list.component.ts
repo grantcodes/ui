@@ -1,27 +1,28 @@
-import { html, LitElement } from 'lit';
-import listStyles from './list.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesList extends LitElement {
-  declare plain: boolean;
+/**
+ * A list of rows, divided by lines. Its children are grantcodes-list-items.
+ *
+ * @displayName List
+ * @status beta
+ * @slot - grantcodes-list-item rows.
+ */
+export class GrantCodesList extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-list';
+  static props: (string | ElenaPropObject)[] = ['plain'];
 
-  static styles = [listStyles];
+  /**
+   * Removes the dividers between items, e.g. for navigation lists.
+   * @property
+   */
+  plain = false;
 
-  static properties = {
-    /**
-     * Removes the dividers between items, e.g. for navigation lists.
-     * @type {boolean}
-     */
-    plain: { type: Boolean, reflect: true },
-  };
+  // A default on internals, so a consumer's own role still wins.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  constructor() {
-    super();
-    this.plain = false;
-    // The SSR DOM shim has no attachInternals().
-    if (typeof this.attachInternals === 'function') this.attachInternals().role = 'list';
-  }
-
-  render() {
-    return html`<slot></slot>`;
+  connectedCallback() {
+    super.connectedCallback();
+    if (this._internals) this._internals.role = 'list';
   }
 }
