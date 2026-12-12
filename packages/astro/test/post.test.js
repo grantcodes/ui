@@ -122,9 +122,9 @@ describe('@grantcodes/astro Post mf2 output', () => {
     assert.deepEqual(category, ['walks', 'harbour']);
     assert.deepEqual(syndication, ['https://social.example/@ada/1']);
     // The section components are server-rendered with declarative shadow DOM.
-    assert.match(html('note'), /<grantcodes-post-footer[^>]*slot="footer"[^>]*><template shadowroot/);
-    // Without hydration the card cannot detect its footer slot, so the attribute must be in the SSR HTML.
-    assert.match(html('note'), /<grantcodes-card[^>]*hasfooter/);
+    assert.match(html('note'), /<footer slot="footer">\s*<grantcodes-post-footer[^>]*><template shadowroot/);
+    // The card's footer region is plain markup, so it is there without hydration.
+    assert.match(html('note'), /<grantcodes-card[^>]*>[\s\S]*<footer slot="footer">/);
   });
 
   it('renders content as plain text without sanitize', () => {
@@ -193,6 +193,6 @@ describe('@grantcodes/astro Post mf2 output', () => {
     // EntryHeader's children become the header's meta line; the author h-card stays.
     assert.match(html('overrides'), /<span slot="meta">\s*<a href="\/source\/1">View in feed<\/a>/);
     assert.equal(parse('overrides').properties.author[0].properties.name[0], 'Ada Lovelace');
-    assert.match(html('overrides'), /<div slot="footer">\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
+    assert.match(html('overrides'), /<footer slot="footer">[\s\S]*?<div>\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
   });
 });

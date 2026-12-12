@@ -48,9 +48,9 @@ declare namespace astroHTML.JSX {
     cooperativeGestures?: boolean;
     corner?: unknown;
     cta?: string;
-    current?: string | boolean;
+    current?: string;
     "days-label"?: string;
-    description?: string;
+    describedby?: string;
     "directions-url"?: string;
     disabled?: boolean;
     disclaimer?: string;
@@ -64,8 +64,6 @@ declare namespace astroHTML.JSX {
     form?: string;
     fullscreen?: boolean;
     fullscreenOnDrag?: boolean;
-    hasFooter?: boolean;
-    hasHeader?: boolean;
     haspopup?: string;
     heading?: string;
     height?: number | string;
@@ -77,6 +75,7 @@ declare namespace astroHTML.JSX {
     index?: number;
     initials?: string;
     items?: string;
+    kind?: 'description' | 'label';
     label?: string;
     lang?: string;
     language?: string;
@@ -100,7 +99,7 @@ declare namespace astroHTML.JSX {
     pages?: number;
     "past-message"?: string;
     placeholder?: string;
-    placement?: string | unknown;
+    placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
     plain?: boolean;
     popovertarget?: string;
     popovertargetaction?: string;
@@ -108,7 +107,7 @@ declare namespace astroHTML.JSX {
     pressed?: '' | 'true' | 'false' | 'mixed';
     "previous-href"?: string;
     previousHref?: string;
-    rel?: string | unknown;
+    rel?: string;
     renderPart?: unknown;
     reverse?: boolean;
     role?: string;
@@ -127,7 +126,7 @@ declare namespace astroHTML.JSX {
     style?: string | Record<string, unknown>;
     subtitle?: string;
     tabindex?: number | string;
-    target?: string | unknown;
+    target?: string;
     text?: string;
     theme?: string;
     threads?: unknown[];
@@ -243,6 +242,7 @@ declare module "@grantcodes/ui/components/button/index.js" {
     commandfor?: string;
     controls?: string;
     current?: string;
+    describedby?: string;
     disabled?: boolean;
     download?: boolean;
     expanded?: '' | 'true' | 'false';
@@ -273,8 +273,6 @@ declare module "@grantcodes/ui/components/card/index.js" {
 
   export interface CardProps {
     flat?: boolean;
-    hasFooter?: boolean;
-    hasHeader?: boolean;
   }
 
   export function GrantCodesCard(props: CardProps & import("astro").AstroBuiltinAttributes): any;
@@ -430,7 +428,6 @@ declare module "@grantcodes/ui/components/cta/index.js" {
 declare module "@grantcodes/ui/components/dialog/index.js" {
 
   export interface DialogProps {
-    dismissible?: boolean;
     fullscreen?: boolean;
     open?: boolean;
   }
@@ -444,19 +441,12 @@ declare module "@grantcodes/ui/components/dropdown/index.js" {
 
   export interface DropdownProps {
     open?: boolean;
-    placement?: string;
+    placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
   }
 
   export function GrantCodesDropdown(props: DropdownProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface DropdownItemProps {
-    disabled?: boolean;
-  }
-
-  export function GrantCodesDropdownItem(props: DropdownItemProps & import("astro").AstroBuiltinAttributes): any;
-
   export { GrantCodesDropdown };
-  export { GrantCodesDropdownItem };
 }
 
 declare module "@grantcodes/ui/components/dropzone/index.js" {
@@ -571,10 +561,7 @@ declare module "@grantcodes/ui/components/list/index.js" {
   export function GrantCodesList(props: ListProps & import("astro").AstroBuiltinAttributes): any;
 
   export interface ListItemProps {
-    current?: boolean;
-    href?: unknown;
-    rel?: unknown;
-    target?: unknown;
+    [key: string]: unknown;
   }
 
   export function GrantCodesListItem(props: ListItemProps & import("astro").AstroBuiltinAttributes): any;
@@ -731,7 +718,7 @@ declare module "@grantcodes/ui/components/popover/index.js" {
 
   export interface PopoverProps {
     open?: boolean;
-    placement?: unknown;
+    placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
   }
 
   export function GrantCodesPopover(props: PopoverProps & import("astro").AstroBuiltinAttributes): any;
@@ -930,8 +917,7 @@ declare module "@grantcodes/ui/components/toast/index.js" {
 declare module "@grantcodes/ui/components/tooltip/index.js" {
 
   export interface TooltipProps {
-    description?: string;
-    label?: string;
+    kind?: 'description' | 'label';
   }
 
   export function GrantCodesTooltip(props: TooltipProps & import("astro").AstroBuiltinAttributes): any;

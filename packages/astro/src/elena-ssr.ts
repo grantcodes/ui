@@ -1,3 +1,5 @@
+// Before @elenajs/ssr, whose own shim would otherwise install a bare HTMLElement.
+import './elena-shim.ts';
 import { register, ssr } from '@elenajs/ssr';
 import { DomUtils, parseDocument } from 'htmlparser2';
 

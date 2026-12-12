@@ -1,5 +1,4 @@
 ---
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 interface CardItem {
   title: string
@@ -21,19 +20,19 @@ const { cards } = Astro.props
       {cards.map((card) => (
         card.href ? (
           <a href={card.href} class="card-link">
-            <GrantCodesCard class="is-clickable">
+            <grantcodes-card>
               {card.image && <img slot="header" src={card.image} alt="" loading="lazy" class="card__image" />}
               <h3 class="card__title">{card.title}</h3>
               {card.description && <p class="card__description">{card.description}</p>}
-            </GrantCodesCard>
+            </grantcodes-card>
           </a>
         ) : (
           <div class="card-link">
-            <GrantCodesCard>
+            <grantcodes-card>
               {card.image && <img slot="header" src={card.image} alt="" loading="lazy" class="card__image" />}
               <h3 class="card__title">{card.title}</h3>
               {card.description && <p class="card__description">{card.description}</p>}
-            </GrantCodesCard>
+            </grantcodes-card>
           </div>
         )
       ))}

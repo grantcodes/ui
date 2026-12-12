@@ -3,7 +3,6 @@ import Layout from '@layouts/Page.astro'
 import { Hero } from '@grantcodes/astro/blocks'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { defaultLang } from '@i18n/ui'
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 
 interface Props {
   title: string
@@ -27,10 +26,10 @@ const metadata = { title }
                     <a href={getRelativeLocaleUrl(lang, entry.id, {
                         prependWith: urlPrependWith,
                     })}>
-                        <GrantCodesCard class="is-clickable">
+                        <grantcodes-card>
                             <h2>{entry.data.title}</h2>
                             <p>{entry.body.substring(0, 100)}</p>
-                        </GrantCodesCard>
+                        </grantcodes-card>
                     </a>
                 </li>
             ))}
