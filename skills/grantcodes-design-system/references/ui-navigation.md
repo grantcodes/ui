@@ -34,8 +34,8 @@ import '@grantcodes/ui/components/footer/footer.js';
 - NavLink: a light-DOM wrapper that styles its anchor child like a ghost button; no href property or routing API. Set `aria-current="page"` on that anchor.
 - Breadcrumb: a light-DOM navigation landmark named "Breadcrumb" (from ElementInternals; your own `aria-label` wins) around an `<ol>` of `<li>` items you write. Put `aria-current="page"` on the current link or item. The separator is the CSS string `--g-breadcrumb-separator` (default `"/"`). Narrow screens show the last two items. There is no BreadcrumbItem.
 - Pagination: previousHref/nextHref properties map to previous-href/next-href. Empty URLs omit buttons. page/pages exist but do not generate numbered links or compute URLs. No change event.
-- Footer: columns number default 3; default slot for FooterColumns and bottom slot. FooterColumn has only a default slot; headings/links are consumer content. footer.js registers both.
+- Footer: light DOM, a `contentinfo` landmark (from ElementInternals). `columns` (default 3) is the most columns side by side; narrower footers wrap to fewer. Children are FooterColumns (a heading and a `<ul>` of links) plus an optional `slot="bottom"` row. footer.js registers both.
 
-In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. React exports MenuToggle (use expanded/onClick), AppBar, Pagination, Footer, FooterColumn; AppBar maps onMenuToggle (Event-typed).
+In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. In React write `grantcodes-footer` too. React exports MenuToggle (use expanded/onClick), AppBar, Pagination; AppBar maps onMenuToggle (Event-typed).
 
 AppBar and MenuToggle declare parts here. Tokens: AppBar uses background-default, border-subtle, content-default and spacing (primary: primary-500 and content-primary-knockout); NavLink uses content-default and focus-ring tokens; Breadcrumb uses content-subtle/default and primary-700; Footer uses background-subtle, border-subtle/default, content-subtle; Pagination has no direct token hook (its Button descendants do). Maintain heading order and distinguish multiple navigation landmarks.

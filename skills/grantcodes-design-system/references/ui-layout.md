@@ -16,8 +16,8 @@ import '@grantcodes/ui/components/container/container.js';
 </grantcodes-container>
 ```
 
-Card slots: header/default/footer. hasHeader/hasFooter are internally derived from slots, not consumer switches. Card is a div, not a button/link; give navigation a real anchor and avoid nested interactive surfaces. No custom events.
+Card is a light-DOM component and needs no JS. Region markers: `slot="header"` (always drawn on top, edge to edge; header media bleeds to the edges) and `slot="footer"` (always at the bottom); everything else is padded content. `flat` drops the frame. A card inside a link (`<a href><grantcodes-card>`) lifts on hover; give navigation that real anchor and avoid nested interactive surfaces. No custom events.
 
 Container: light DOM, no JS needed. `width` wide/full/prose/viewport (page width when unset; `align` was renamed); nopad boolean false. Not a landmark. No custom methods/events.
 
-In React write `grantcodes-container` directly; React exports Card until it migrates. Neither declares parts. Card consumes `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-box-shadow-md`, `--g-spacing-md`. Container uses `--g-spacing-md`; do not invent max-width tokens.
+In React write both tags directly. Neither declares parts. `--g-card-padding` (default `--g-spacing-md`) sets the card's padding. Card consumes `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-box-shadow-md`, `--g-spacing-md`. Container uses `--g-spacing-md`; do not invent max-width tokens.

@@ -39,7 +39,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
 | `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Light DOM; one SVG child |
 | `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
-| `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | start/description/end slots; `href`, `current` |
+| `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | Light DOM; start/description/end regions; link title |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Light DOM; busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | JSON logos |
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `cooperative-gestures`; edge to edge in a card; React `MapEmbed` |
