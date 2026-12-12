@@ -5,6 +5,7 @@ Use AppBar for primary navigation, Breadcrumb for hierarchy, Pagination for prev
 ```js
 import '@grantcodes/ui/components/app-bar/app-bar.js';
 import '@grantcodes/ui/components/app-bar/nav-link.js';
+import '@grantcodes/ui/components/menu-toggle/menu-toggle.js';
 import '@grantcodes/ui/components/breadcrumb/breadcrumb.js';
 import '@grantcodes/ui/components/pagination/pagination.js';
 import '@grantcodes/ui/components/footer/footer.js';
@@ -12,8 +13,11 @@ import '@grantcodes/ui/components/footer/footer.js';
 ```html
 <grantcodes-app-bar sticky>
   <a slot="logo" href="/">Example</a>
-  <grantcodes-nav-link slot="nav"><a href="/docs" aria-current="page">Docs</a></grantcodes-nav-link>
-  <button slot="actions" type="button">Sign in</button>
+  <nav slot="nav" aria-label="Main">
+    <ul><li><grantcodes-nav-link><a href="/docs" aria-current="page">Docs</a></grantcodes-nav-link></li></ul>
+  </nav>
+  <div slot="actions"><grantcodes-button>Sign in</grantcodes-button></div>
+  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 </grantcodes-app-bar>
 <grantcodes-breadcrumb>
   <ol>
@@ -29,13 +33,13 @@ import '@grantcodes/ui/components/footer/footer.js';
 </grantcodes-footer>
 ```
 
-- AppBar: sticky/transparent booleans, both false; `color="default|primary"` (reflected, default `default`). `primary` fills the bar and open mobile menu with `--g-color-primary-500` and switches the slotted `a[slot="logo"]`, NavLinks, `color="neutral"` Buttons, the mobile menu toggle and focus rings to `--g-color-content-primary-knockout`; other slotted content inherits it as the text colour (use `color: inherit` on custom links). Dropdown and Popover panels opened from the bar keep the normal surface colours. Slots logo/nav/actions. The mobile menu button and overlay render only when the nav slot has content; the empty nav landmark is hidden. Mobile toggle emits `menu-toggle` with { open }; Escape and desktop breakpoint close it. No public mobile-open property. Part `nav`; native trigger/menu names are built in, but label your actions. Mobile navigation is not a modal focus trap.
-- MenuToggle: import `@grantcodes/ui/components/menu-toggle/menu-toggle.js`. The app bar and default SidebarToggle reuse its hamburger-to-X animation. `expanded` defaults false; listen for native `click` and update it yourself. `controlsElement` accepts the target Element and uses feature-detected ARIA element references across shadow roots (no invalid cross-root ID fallback). Labels are Open menu / Close menu. `focus()` forwards to the native button; parts `button`/`icon`; reduced motion disables transitions. No independent toggle event or panel behaviour.
+- AppBar: a light-DOM `banner` landmark (from ElementInternals). sticky/transparent booleans, both false; `color="default|primary"` (default `default`). `primary` fills the bar and open menu with `--g-color-primary-500` and switches `a[slot="logo"]`, NavLinks, `color="neutral"` Buttons, the toggle and focus rings to `--g-color-content-primary-knockout`; dropdown and popover panels opened from the bar keep the surface colours. Regions you write: `slot="logo"`, `slot="nav"` (a `<ul>` or a `<nav>` holding one; give a `<nav>` its own label), `slot="actions"` and `slot="toggle"` (a grantcodes-menu-toggle or button). Below 768px the toggle opens the nav as a panel under the bar (the component wires the toggle's `aria-controls`/`aria-expanded`); Escape, a click on the backdrop and widening past 768px close it, and `menu-toggle` fires with { open }. Without JS, or without a toggle, the nav stays visible and wraps. `setMenuOpen(open)` and `menuOpen` control it from script. Not a modal focus trap.
+- MenuToggle: an Elena primitive rendering one button with the hamburger-to-X animation. `expanded` (false) and `controls` (the id it opens, as `aria-controls`). Listen for native `click` and update `expanded` yourself (AppBar and SidebarToggle do it for theirs). Labels are Open menu / Close menu. `focus()` forwards to the button; reduced motion disables transitions. No parts.
 - NavLink: a light-DOM wrapper that styles its anchor child like a ghost button; no href property or routing API. Set `aria-current="page"` on that anchor.
 - Breadcrumb: a light-DOM navigation landmark named "Breadcrumb" (from ElementInternals; your own `aria-label` wins) around an `<ol>` of `<li>` items you write. Put `aria-current="page"` on the current link or item. The separator is the CSS string `--g-breadcrumb-separator` (default `"/"`). Narrow screens show the last two items. There is no BreadcrumbItem.
 - Pagination: previousHref/nextHref properties map to previous-href/next-href. Empty URLs omit buttons. page/pages exist but do not generate numbered links or compute URLs. No change event.
 - Footer: light DOM, a `contentinfo` landmark (from ElementInternals). `columns` (default 3) is the most columns side by side; narrower footers wrap to fewer. Children are FooterColumns (a heading and a `<ul>` of links) plus an optional `slot="bottom"` row. footer.js registers both.
 
-In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. In React write `grantcodes-footer` too. React exports MenuToggle (use expanded/onClick), AppBar, Pagination; AppBar maps onMenuToggle (Event-typed).
+In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. In React write these tags directly. React exports Pagination; 
 
-AppBar and MenuToggle declare parts here. Tokens: AppBar uses background-default, border-subtle, content-default and spacing (primary: primary-500 and content-primary-knockout); NavLink uses content-default and focus-ring tokens; Breadcrumb uses content-subtle/default and primary-700; Footer uses background-subtle, border-subtle/default, content-subtle; Pagination has no direct token hook (its Button descendants do). Maintain heading order and distinguish multiple navigation landmarks.
+No declared parts. Tokens: AppBar uses background-default, border-subtle, content-default and spacing (primary: primary-500 and content-primary-knockout); NavLink uses content-default and focus-ring tokens; Breadcrumb uses content-subtle/default and primary-700; Footer uses background-subtle, border-subtle/default, content-subtle; Pagination has no direct token hook (its Button descendants do). Maintain heading order and distinguish multiple navigation landmarks.

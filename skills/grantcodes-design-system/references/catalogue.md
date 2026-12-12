@@ -7,7 +7,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
 | `grantcodes-accordion` | `components/accordion/index.js` | [Disclosure](ui-disclosure.md) | Light DOM; styles native details |
-| `grantcodes-app-bar` | `components/app-bar/app-bar.js` | [Navigation](ui-navigation.md) | Logo/nav/actions slots |
+| `grantcodes-app-bar` | `components/app-bar/app-bar.js` | [Navigation](ui-navigation.md) | Light DOM; logo/nav/actions/toggle regions |
 | `grantcodes-nav-link` | `components/app-bar/nav-link.js` | [Navigation](ui-navigation.md) | Light DOM; wraps a native anchor |
 | `grantcodes-avatar` | `components/avatar/avatar.js` | [Media](ui-media.md) | Image or initials |
 | `grantcodes-badge` | `components/badge/badge.js` | [Feedback](ui-feedback.md) | Light DOM; compact status |
@@ -59,7 +59,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-post-title` | `components/post/post-title.js` | [Posts](ui-post.md) | Card-sized heading; `level` |
 | `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | JSON tiers |
 | `grantcodes-shape` | `components/shape/shape.js` | [Signatures](ui-signatures.md) | Theme background shape, decorative |
-| `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Responsive drawer |
+| `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Light DOM; your dialog, responsive drawer |
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |
 | `grantcodes-split-bar` | `components/split-bar/split-bar.js` | [SplitBar](ui-split-bar.md) | Array segments |
 | `grantcodes-stats` | `components/stats/stats.js` | [Content](ui-content.md) | JSON items |
