@@ -1,31 +1,29 @@
-import { html } from 'lit';
-import { createElement } from 'react';
-import { createRoot } from 'react-dom/client';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { jf2ToMf2, type Mf2Item, type PostOptions } from '../../mf2.js';
 import * as fixtures from '../../test-utils/mf2-fixtures.js';
-import { Post, type PostProps } from './post.react.js';
-import './index.js';
-import '../avatar/avatar.js';
-import '../card/card.js';
+import type { GrantCodesPost } from './post.component.js';
+import './post.js';
 
 // The fixtures are trusted, so the stories pass their HTML through unchanged.
 const sanitize = (markup: string) => markup;
 
-/** Renders the React `Post` renderer, the same markup the Astro renderer produces. */
-const renderPost = (entry: Mf2Item, options: PostOptions = {}, props: Partial<PostProps> = {}) => {
-  const container = document.createElement('div');
-  container.style.maxInlineSize = '36rem';
-  createRoot(container).render(createElement(Post, { entry, options: { sanitize, ...options }, ...props }));
-  return container;
+const renderPost = (entry: Mf2Item, options: PostOptions = {}, flat = false) => {
+  const post = document.createElement('grantcodes-post') as GrantCodesPost;
+  post.style.maxInlineSize = '36rem';
+  post.options = { sanitize, ...options };
+  post.flat = flat;
+  post.entry = entry;
+  return post;
 };
 
 const meta = {
   title: 'Components/Post',
+  component: 'grantcodes-post',
   parameters: {
     docs: {
       description: {
         component:
-          'mf2 post renderers (`Post` from `@grantcodes/ui/react` and `@grantcodes/astro/post`) built from the `grantcodes-post-*` section components and `grantcodes-card`. All microformats are in light DOM.',
+          'An mf2 entry as a card. Set `options` then `entry`; the Astro Post renderer writes the same markup on the server. All microformats are in light DOM.',
       },
     },
   },
@@ -100,40 +98,29 @@ export const Collapsible = {
       },
       { collapsible: true },
     ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const body = canvasElement.querySelector<HTMLElement>('.post-content__body')!;
+    const toggle = canvasElement.querySelector<HTMLElement>('.post-content__toggle')!;
+    await waitFor(() => expect(toggle).toBeVisible());
+    await expect(body).toHaveAttribute('data-clipped');
+    const button = toggle.querySelector('button')!;
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(button);
+    await waitFor(() => expect(body).not.toHaveAttribute('data-clipped'));
+    await expect(toggle.querySelector('button')).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle.querySelector('button')).toHaveTextContent('Show less');
+  },
 };
 
 /** A Microsub jf2 item converted with `jf2ToMf2`, its `refs` becoming the citation. */
 export const FromJf2 = { render: () => renderPost(jf2ToMf2(fixtures.jf2Reply)) };
 
-/** `flat` drops the card frame; `actions` go in the card footer after the post footer. */
-export const FlatWithActions = {
+/** `flat` drops the card frame. */
+export const FlatPost = {
   render: () => {
     const wrapper = document.createElement('div');
     wrapper.style.cssText = 'padding: 1rem; background: var(--g-color-background-subtle);';
-    wrapper.append(
-      renderPost(fixtures.note, {}, { flat: true, actions: createElement('button', { type: 'button' }, 'Like') }),
-    );
+    wrapper.append(renderPost(fixtures.note, {}, true));
     return wrapper;
   },
-};
-
-/** The section components are usable on their own with hand-written mf2 markup. */
-export const SectionsOnly = {
-  render: () => html`
-    <div style="display: grid; gap: 1rem; max-inline-size: 36rem;">
-      <grantcodes-post-header>
-        <grantcodes-avatar slot="avatar" name="Ada Lovelace"></grantcodes-avatar>
-        <a class="p-author h-card" href="https://ada.example/">Ada Lovelace</a>
-        <span slot="meta">ada.example</span>
-      </grantcodes-post-header>
-      <grantcodes-post-context type="bookmark">
-        Bookmarked <a class="u-bookmark-of" href="https://example.com/">example.com</a>
-      </grantcodes-post-context>
-      <grantcodes-post-footer>
-        <span>Posted <a class="u-url" href="#"><time class="dt-published" datetime="2026-01-08">8 Jan 2026</time></a></span>
-        <span>#<span class="p-category">walks</span></span>
-        <span>Also on <a class="u-syndication" href="#">social.example</a></span>
-      </grantcodes-post-footer>
-    </div>
-  `,
 };

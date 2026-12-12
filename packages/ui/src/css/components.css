@@ -43,6 +43,7 @@
 @import "../components/pagination/pagination.css" layer(components);
 @import "../components/person/person.css" layer(components);
 @import "../components/popover/popover.css" layer(components);
+@import "../components/post/post.css" layer(components);
 @import "../components/pricing/pricing.css" layer(components);
 @import "../components/shape/shape.css" layer(components);
 @import "../components/sidebar/sidebar.css" layer(components);
