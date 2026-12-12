@@ -38,7 +38,6 @@ describe('React Wrappers', () => {
     assert.ok(react.FooterColumn, 'FooterColumn wrapper should be exported');
     assert.ok(react.Gallery, 'Gallery wrapper should be exported');
     assert.ok(react.MapEmbed, 'MapEmbed wrapper should be exported');
-    assert.ok(react.MapMarker, 'MapMarker wrapper should be exported');
     assert.ok(react.Tabs, 'Tabs wrapper should be exported');
     assert.ok(react.ToastContainer, 'ToastContainer wrapper should be exported');
   });
