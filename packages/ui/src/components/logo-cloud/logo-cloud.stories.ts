@@ -1,4 +1,7 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { expect, waitFor } from 'storybook/test';
+import { html, nothing } from 'lit';
+import type { GrantCodesLogoCloud } from './logo-cloud.component.js';
 import './logo-cloud.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-logo-cloud');
@@ -8,6 +11,15 @@ const meta = {
   component: 'grantcodes-logo-cloud',
   args,
   argTypes,
+  // Arrays as properties: the helpers' default render would set the JSON string as the property.
+  render: (props: Partial<GrantCodesLogoCloud>) => html`
+    <grantcodes-logo-cloud
+    heading=${props.heading ?? nothing}
+    variant=${props.variant ?? nothing}
+      ?center=${props.center}
+      .logos=${props.logos ?? []}
+    ></grantcodes-logo-cloud>
+  `,
   parameters: {
     actions: {
       handles: events,
@@ -18,7 +30,7 @@ const meta = {
 
 export default meta;
 
-const sampleLogos = JSON.stringify([
+const sampleLogos = ([
   {
     name: 'Acme Corp',
     src: 'https://placehold.co/120x40?text=Acme',
@@ -52,7 +64,7 @@ const sampleLogos = JSON.stringify([
 export const Default = {
   args: {
     heading: 'Trusted by teams at',
-    logos: JSON.stringify([
+    logos: ([
       {
         name: 'Acme Corp',
         src: 'https://placehold.co/120x40?text=Acme',
@@ -84,6 +96,10 @@ export const Default = {
         href: 'https://example.com',
       },
     ]),
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const cloud = canvasElement.querySelector('grantcodes-logo-cloud')!;
+    await waitFor(() => expect(cloud.querySelectorAll('img')).toHaveLength(5));
   },
 };
 

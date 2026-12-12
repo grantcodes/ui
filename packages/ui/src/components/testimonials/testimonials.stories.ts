@@ -1,5 +1,7 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { expect, waitFor } from 'storybook/test';
+import { html, nothing } from 'lit';
+import type { GrantCodesTestimonials } from './testimonials.component.js';
 import './testimonials.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-testimonials');
@@ -9,6 +11,16 @@ const meta = {
   component: 'grantcodes-testimonials',
   args,
   argTypes,
+  // Arrays as properties: the helpers' default render would set the JSON string as the property.
+  render: (props: Partial<GrantCodesTestimonials>) => html`
+    <grantcodes-testimonials
+    heading=${props.heading ?? nothing}
+    layout=${props.layout ?? nothing}
+    variant=${props.variant ?? nothing}
+      ?center=${props.center}
+      .items=${props.items ?? []}
+    ></grantcodes-testimonials>
+  `,
   parameters: {
     actions: {
       handles: events,
@@ -19,7 +31,7 @@ const meta = {
 
 export default meta;
 
-const sampleItems = JSON.stringify([
+const sampleItems = ([
   {
     quote:
       'This component library saved us weeks of design work. The theming system is incredibly flexible.',

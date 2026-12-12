@@ -1,4 +1,7 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { html, nothing } from 'lit';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesPricing } from './pricing.component.js';
 import './pricing.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-pricing');
@@ -8,6 +11,16 @@ const meta = {
   component: 'grantcodes-pricing',
   args,
   argTypes,
+  // Arrays as properties: the helpers' default render would set the JSON string as the property.
+  render: (props: Partial<GrantCodesPricing>) => html`
+    <grantcodes-pricing
+    heading=${props.heading ?? nothing}
+    subtitle=${props.subtitle ?? nothing}
+    variant=${props.variant ?? nothing}
+      ?center=${props.center}
+      .tiers=${props.tiers ?? []}
+    ></grantcodes-pricing>
+  `,
   parameters: {
     actions: {
       handles: events,
@@ -18,7 +31,7 @@ const meta = {
 
 export default meta;
 
-const tiers = JSON.stringify([
+const tiers = ([
   {
     name: 'Starter',
     price: '$0',
@@ -75,6 +88,10 @@ export const Default = {
     subtitle: 'No hidden fees. Cancel any time.',
     tiers,
   },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const block = canvasElement.querySelector('grantcodes-pricing')!;
+    await waitFor(() => expect(block.querySelectorAll('li.pricing__tier').length).toBeGreaterThan(0));
+  },
 };
 
 /**
@@ -92,7 +109,7 @@ export const NoHeading = {
 export const TwoTiers = {
   args: {
     heading: 'Choose a plan',
-    tiers: JSON.stringify([
+    tiers: ([
       {
         name: 'Free',
         price: '$0',

@@ -1,4 +1,7 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { html, nothing } from 'lit';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesFeatureList } from './feature-list.component.js';
 import './feature-list.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-feature-list');
@@ -8,6 +11,17 @@ const meta = {
   component: 'grantcodes-feature-list',
   args,
   argTypes,
+  // Arrays as properties: the helpers' default render would set the JSON string as the property.
+  render: (props: Partial<GrantCodesFeatureList>) => html`
+    <grantcodes-feature-list
+    heading=${props.heading ?? nothing}
+    subtitle=${props.subtitle ?? nothing}
+    columns=${props.columns ?? nothing}
+    variant=${props.variant ?? nothing}
+      ?center=${props.center}
+      .items=${props.items ?? []}
+    ></grantcodes-feature-list>
+  `,
   parameters: {
     actions: {
       handles: events,
@@ -18,7 +32,7 @@ const meta = {
 
 export default meta;
 
-const sampleItems = JSON.stringify([
+const sampleItems = ([
   {
     title: 'Fast by default',
     description: 'Zero-runtime CSS with design tokens baked in at build time.',
@@ -61,6 +75,10 @@ export const Default = {
     items: sampleItems,
     columns: 3,
   },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const block = canvasElement.querySelector('grantcodes-feature-list')!;
+    await waitFor(() => expect(block.querySelectorAll('li.feature-list__item').length).toBeGreaterThan(0));
+  },
 };
 
 /**
@@ -69,7 +87,7 @@ export const Default = {
 export const TwoColumn = {
   args: {
     heading: 'Key features',
-    items: JSON.stringify([
+    items: ([
       {
         title: 'Design tokens',
         description: 'Consistent spacing, colour, and typography across your entire UI.',
@@ -91,7 +109,7 @@ export const TwoColumn = {
 export const WithLinks = {
   args: {
     heading: 'Explore components',
-    items: JSON.stringify([
+    items: ([
       {
         title: 'Button',
         description: 'Primary, secondary, ghost variants.',
