@@ -1,7 +1,4 @@
 ---
-import { GrantCodesFormField } from '@grantcodes/ui/components/form-field/index.js'
-import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js'
-
 interface Props {
   title?: string
   submitText?: string
@@ -25,19 +22,22 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
       data-success-message={successMessage || 'Thank you for your message!'}
     >
       <div class="form__fields">
-        <GrantCodesFormField label="Name">
+        <grantcodes-form-field>
+          <label>Name</label>
           <input type="text" name="name" required />
-        </GrantCodesFormField>
-        <GrantCodesFormField label="Email">
-          <input type="email" name="email" required />
-        </GrantCodesFormField>
-        <GrantCodesFormField label="Message">
+        </grantcodes-form-field>
+        <grantcodes-form-field>
+          <label>Email</label>
+          <input type="email" name="email" autocomplete="email" required />
+        </grantcodes-form-field>
+        <grantcodes-form-field>
+          <label>Message</label>
           <textarea name="message" required></textarea>
-        </GrantCodesFormField>
+        </grantcodes-form-field>
       </div>
       
       <div class="form__actions">
-        <GrantCodesButton type="submit">{buttonText || 'Send Message'}</GrantCodesButton>
+        <grantcodes-button type="submit">{buttonText || 'Send Message'}</grantcodes-button>
       </div>
       
       <div class="form__status" hidden></div>
@@ -46,6 +46,9 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
 </div>
 
 <script>
+  import '@grantcodes/ui/components/button/button.js'
+  import '@grantcodes/ui/components/form-field/form-field.js'
+
   const forms = document.querySelectorAll('.form-block form');
   
   forms.forEach(form => {
