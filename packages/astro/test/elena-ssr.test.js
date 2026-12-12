@@ -55,6 +55,11 @@ describe('Elena SSR', () => {
     assert.match(html, /Analyst/);
   });
 
+  it('renders a seeded shape, and nothing for an unseeded one, so the browser draws it', () => {
+    assert.match(renderTag('grantcodes-shape', { seed: 7 }), /<svg[^>]*viewBox/);
+    assert.doesNotMatch(renderTag('grantcodes-shape', {}), /<svg/);
+  });
+
   it('escapes props and drops script URLs', () => {
     const html = renderTag('grantcodes-cta', {
       heading: '<img src=x onerror=alert(1)>',

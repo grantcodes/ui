@@ -44,7 +44,6 @@ declare namespace astroHTML.JSX {
     cooperativeGestures?: boolean;
     corner?: unknown;
     current?: string;
-    "days-label"?: string;
     describedby?: string;
     description?: string;
     "directions-url"?: string;
@@ -53,6 +52,7 @@ declare namespace astroHTML.JSX {
     dismissible?: boolean;
     download?: boolean;
     duration?: number;
+    ended?: string;
     expanded?: '' | 'true' | 'false' | boolean;
     flat?: boolean;
     for?: string;
@@ -62,7 +62,6 @@ declare namespace astroHTML.JSX {
     heading?: string;
     height?: string;
     hidden?: boolean | string;
-    "hours-label"?: string;
     href?: string | unknown;
     icon?: string;
     id?: string;
@@ -71,6 +70,7 @@ declare namespace astroHTML.JSX {
     job?: string;
     kind?: 'description' | 'label';
     label?: string;
+    labels?: unknown;
     lang?: string;
     language?: string;
     lat?: string;
@@ -81,13 +81,11 @@ declare namespace astroHTML.JSX {
     message?: unknown;
     messages?: unknown[];
     method?: 'get' | 'post';
-    "minutes-label"?: string;
     name?: string;
     next?: string;
     nopad?: boolean;
     open?: boolean;
     orientation?: 'horizontal' | 'vertical';
-    "past-message"?: string;
     placeholder?: string;
     placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
     plain?: boolean;
@@ -100,11 +98,10 @@ declare namespace astroHTML.JSX {
     renderPart?: unknown;
     reverse?: boolean;
     round?: boolean;
-    "seconds-label"?: string;
-    seed?: number | unknown;
+    seconds?: boolean;
+    seed?: number;
     segments?: unknown[];
     selected?: string | number;
-    "show-seconds"?: boolean;
     size?: 'small' | 'medium' | 'large' | 'sm' | 'md' | 'lg';
     slot?: string;
     src?: string;
@@ -384,12 +381,9 @@ declare module "@grantcodes/ui/components/container/index.js" {
 declare module "@grantcodes/ui/components/countdown/index.js" {
 
   export interface CountdownProps {
-    "days-label"?: string;
-    "hours-label"?: string;
-    "minutes-label"?: string;
-    "past-message"?: string;
-    "seconds-label"?: string;
-    "show-seconds"?: boolean;
+    ended?: string;
+    labels?: unknown;
+    seconds?: boolean;
     target?: string;
   }
 
@@ -759,7 +753,7 @@ declare module "@grantcodes/ui/components/shape/index.js" {
   export interface ShapeProps {
     animated?: boolean;
     corner?: unknown;
-    seed?: unknown;
+    seed?: number;
   }
 
   export function GrantCodesShape(props: ShapeProps & import("astro").AstroBuiltinAttributes): any;
