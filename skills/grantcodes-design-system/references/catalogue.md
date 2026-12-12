@@ -91,7 +91,7 @@ All are exported from `@grantcodes/astro/blocks` (source `blocks/index.ts`), alo
 | `LogoCloud` | [LogoCloud](astro-logo-cloud.md) | logos |
 | `Testimonials` | [Testimonials](astro-testimonials.md) | items |
 | `Pricing` | [Pricing](astro-pricing.md) | tiers |
-| `Newsletter` | [Newsletter](astro-newsletter.md) | title, action |
+| `Newsletter` | [Newsletter](astro-newsletter.md) | heading, action |
 | `MediaText` | [MediaText](astro-media-text.md) | title, text, media |
 | `MapEmbed` | [MapEmbed](astro-map.md) | lat, lng |
 | `Countdown` | [Countdown](astro-countdown.md) | target |
