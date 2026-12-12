@@ -125,7 +125,7 @@ export function EntryContexts({
 
 /** A `grantcodes-gallery` with a fixed column count, so the grid is right before any JS runs. */
 const gallery = (columns: number, children: ReactNode, key?: string) =>
-  h('grantcodes-gallery', { key, style: { '--gallery-columns': columns } }, children);
+  h('grantcodes-gallery', { key, style: { '--g-gallery-columns': columns } }, children);
 
 /** The featured image, photos, videos and audio, each kind in its own edge-to-edge gallery. */
 export function EntryMedia({ entry }: EntryProps) {

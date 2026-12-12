@@ -13,6 +13,7 @@ const document: Document = window.document as unknown as Document;
 Object.assign(globalThis, {
   window,
   document,
+  Element: window.Element,
   HTMLElement: window.HTMLElement,
   customElements: window.customElements,
   CustomEvent: window.CustomEvent,

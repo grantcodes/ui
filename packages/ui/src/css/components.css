@@ -17,6 +17,7 @@
 @import "../components/dropzone/dropzone.css" layer(components);
 @import "../components/footer/footer.css" layer(components);
 @import "../components/form-field/form-field.css" layer(components);
+@import "../components/gallery/gallery.css" layer(components);
 @import "../components/hero/hero.css" layer(components);
 @import "../components/icon/icon.css" layer(components);
 @import "../components/list/list.css" layer(components);
@@ -26,5 +27,6 @@
 @import "../components/notice/notice.css" layer(components);
 @import "../components/popover/popover.css" layer(components);
 @import "../components/sidebar/sidebar.css" layer(components);
+@import "../components/tabs/tabs.css" layer(components);
 @import "../components/toast/toast.css" layer(components);
 @import "../components/tooltip/tooltip.css" layer(components);

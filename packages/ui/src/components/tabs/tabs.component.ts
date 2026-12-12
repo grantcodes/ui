@@ -1,148 +1,144 @@
-import { html, LitElement } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
-import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
-import { GrantCodesTabsButton } from './internal/tabs-button.component.js';
-import { GrantCodesTab } from './tab.component.js';
-import tabsStyles from './tabs.css' with { type: 'css' };
-import './internal/tabs-button.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 import { generateId } from '../../lib/generate-id.js';
 
-export class GrantCodesTabs extends LitElement {
-  declare _focusedTabIndex: number;
-  declare label: string;
+/**
+ * Turns a row of buttons and the panels after it into tabs. Write one `<button>` per panel in a
+ * `slot="tabs"` element, then the panels in the same order.
+ *
+ * ```html
+ * <grantcodes-tabs label="Plans">
+ *   <div slot="tabs">
+ *     <button type="button">Monthly</button>
+ *     <button type="button">Yearly</button>
+ *   </div>
+ *   <section>Monthly prices</section>
+ *   <section>Yearly prices</section>
+ * </grantcodes-tabs>
+ * ```
+ *
+ * The component sets the tab roles, ids and ARIA links. Arrow keys, Home and End move focus
+ * between tabs; Enter, Space or a click selects one. Without JS the panels show stacked.
+ *
+ * @displayName Tabs
+ * @status beta
+ * @slot - The panels, one per tab button, in order.
+ * @slot tabs - An element holding one `<button>` per panel.
+ * @event change - When a tab is selected by the user; `detail.selected` is its index.
+ */
+export class GrantCodesTabs extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-tabs';
+  static props: (string | ElenaPropObject)[] = ['label', { name: 'selected', reflect: false }];
 
-  static styles = [focusRingStyles, tabsStyles];
+  /**
+   * Names the tab list.
+   * @property
+   */
+  label = '';
 
-  static properties = {
-    label: { type: String },
-    _focusedTabIndex: { type: Number, state: true },
-  };
+  /**
+   * Index of the selected tab.
+   * @property
+   */
+  selected = 0;
 
-  constructor() {
-    super();
+  /** @internal */
+  _observer?: MutationObserver;
 
-    this.label = '';
-    this._focusedTabIndex = -1;
+  /** The tab buttons, in order. */
+  get tabs(): HTMLElement[] {
+    const row = this.querySelector(':scope > [slot="tabs"]');
+    return row ? Array.from(row.children).filter((el): el is HTMLElement => el instanceof HTMLElement) : [];
   }
 
-  connectedCallback() {
-    super.connectedCallback();
-    // Not in the constructor: a custom element that gains an attribute there is never upgraded.
-    if (!this.id) {
-      this.id = generateId('tabs');
-    }
-  }
-
-  /** @type {import("./tab.component.js").GrantCodesTab[]} */
-  tabs: GrantCodesTab[] = [];
-
-  /** @type {import("./internal/tabs-button.component.js").GrantCodesTabsButton[]} */
-  tabButtons: GrantCodesTabsButton[] = [];
-
-  get activeTab() {
-    return this.tabs.find((tab) => tab.active) || null;
-  }
-
-  set activeTab(tab: GrantCodesTab | null) {
-    // Ignore setting activeTab to null. As long as there are children, one tab
-    // must be selected.
-    this.tabs.forEach((t, i) => {
-      if (t === tab) {
-        t.active = true;
-        this._focusedTabIndex = i;
-      } else {
-        t.active = false;
-      }
-    });
-    this.requestUpdate();
-  }
-
-  initializeTabs() {
-    this.tabs.forEach((tab, i) => {
-      tab.index = i;
-      tab.containerId = this.id;
-    });
-
-    // If no tab is active, default to the first tab.
-    if (this.tabs.length > 0 && this.activeTab == null) {
-      this._focusedTabIndex = 0;
-      this.activeTab = this.tabs[0];
-    }
-    this.requestUpdate();
-  }
-
-  firstUpdated() {
-    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
-    this.tabs = slot
-      ? slot.assignedElements().filter((el): el is GrantCodesTab => el.tagName === 'GRANTCODES-TAB')
-      : [];
-    this.initializeTabs();
-  }
-
-  updated() {
-    this.tabButtons = Array.from(this.renderRoot.querySelectorAll('grantcodes-tabs-button'));
-  }
-
-  handleTabKeyDown(e: KeyboardEvent) {
-    // Alt+Arrow and friends belong to the browser (history, text selection).
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const tabs = this.tabs;
-      const nextIndex =
-        e.key === 'ArrowRight'
-          ? (this._focusedTabIndex + 1) % tabs.length
-          : (this._focusedTabIndex - 1 + tabs.length) % tabs.length;
-
-      // Focus the next tab button.
-      const tabButton = this.tabButtons[nextIndex];
-      if (tabButton) {
-        tabButton.focus();
-        this._focusedTabIndex = nextIndex;
-      }
-    }
-  }
-
-  _handleSlotChange(e: Event) {
-    const slot = e.target as HTMLSlotElement;
-    this.tabs = slot
-      .assignedElements()
-      .filter((el): el is GrantCodesTab => el.tagName === 'GRANTCODES-TAB');
-    this.initializeTabs();
-  }
-
-  renderTabButtons() {
-    return this.tabs.map(
-      (tab, i) => html`
-				<grantcodes-tabs-button
-					index=${i}
-					label="${tab.label}"
-					containerId="${this.id}"
-					.active=${tab.active}
-					@click=${() => {
-            this.activeTab = tab;
-          }}
-					@keydown=${this.handleTabKeyDown}
-				></grantcodes-tabs-button>
-			`,
+  /** The panels, in order. */
+  get panels(): HTMLElement[] {
+    return Array.from(this.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el.getAttribute('slot') !== 'tabs',
     );
   }
 
-  render() {
-    return html`
-			<div class="tabs" id="${this.id}">
-				<div role="tablist" class="tabs__tablist" aria-label=${ifDefined(this.label)}>
-					<div class="tabs__tablist__inner">
-						${this.renderTabButtons()}
-					</div>
-				</div>
+  connectedCallback() {
+    this.addEventListener('click', this._onClick);
+    this.addEventListener('keydown', this._onKeydown);
+    // Tabs added or removed later are linked on the next update.
+    this._observer ??= new MutationObserver(() => this.requestUpdate());
+    this._observer.observe(this, { childList: true, subtree: true });
+    super.connectedCallback();
+  }
 
-				<div class="tabs__panels">
-					<slot @slotchange=${this._handleSlotChange}></slot>
-				</div>
-			</div>
-		`;
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('click', this._onClick);
+    this.removeEventListener('keydown', this._onKeydown);
+    this._observer?.disconnect();
+  }
+
+  updated() {
+    super.updated();
+    this._link();
+  }
+
+  /** @internal Sets roles, ids, links and selection; only writes what changed, so the observer settles. */
+  _link() {
+    const tabs = this.tabs;
+    const panels = this.panels;
+    const row = this.querySelector<HTMLElement>(':scope > [slot="tabs"]');
+    if (!row) return;
+    const selected = Math.min(Math.max(this.selected, 0), Math.max(tabs.length - 1, 0));
+    set(row, 'role', 'tablist');
+    set(row, 'aria-label', this.label || null);
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      tab.id ||= generateId('tab');
+      set(tab, 'role', 'tab');
+      set(tab, 'aria-selected', String(index === selected));
+      set(tab, 'tabindex', index === selected ? '0' : '-1');
+      if (!panel) return;
+      panel.id ||= generateId('tabpanel');
+      set(tab, 'aria-controls', panel.id);
+      set(panel, 'role', 'tabpanel');
+      set(panel, 'aria-labelledby', tab.id);
+      set(panel, 'tabindex', '0');
+      if (index === selected) panel.removeAttribute('hidden');
+      else set(panel, 'hidden', '');
+    });
+  }
+
+  /** @internal */
+  _onClick = (event: Event) => {
+    const index = this._indexOf(event.target);
+    if (index < 0 || index === this.selected) return;
+    this.selected = index;
+    this.dispatchEvent(new CustomEvent('change', { detail: { selected: index }, bubbles: true }));
+  };
+
+  /** @internal Moves focus only; selection follows Enter, Space or a click. */
+  _onKeydown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const index = this._indexOf(event.target);
+    if (index < 0) return;
+    const tabs = this.tabs;
+    const forward = window.getComputedStyle(this).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    const backward = forward === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight';
+    const next = {
+      [forward]: (index + 1) % tabs.length,
+      [backward]: (index - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next]?.focus();
+  };
+
+  /** @internal */
+  _indexOf(target: EventTarget | null) {
+    const tabs = this.tabs;
+    return target instanceof Element ? tabs.findIndex((tab) => tab.contains(target)) : -1;
   }
 }
 
-export { GrantCodesTab, GrantCodesTabsButton };
+function set(element: Element, name: string, value: string | null) {
+  if (value === null) element.removeAttribute(name);
+  else if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+}
