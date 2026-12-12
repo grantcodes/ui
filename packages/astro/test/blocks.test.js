@@ -21,12 +21,9 @@ function buildFixture() {
   fs.mkdirSync(path.join(directory, 'node_modules', '@grantcodes'), { recursive: true });
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'astro'), path.join(directory, 'node_modules', 'astro'), 'dir');
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'marked'), path.join(directory, 'node_modules', 'marked'), 'dir');
-  fs.symlinkSync(path.join(packageRoot, 'node_modules', 'lit'), path.join(directory, 'node_modules', 'lit'), 'dir');
   fs.symlinkSync(path.join(packageRoot, 'node_modules', 'htmlparser2'), path.join(directory, 'node_modules', 'htmlparser2'), 'dir');
   fs.mkdirSync(path.join(directory, 'node_modules', '@elenajs'), { recursive: true });
   fs.symlinkSync(path.join(packageRoot, 'node_modules', '@elenajs', 'ssr'), path.join(directory, 'node_modules', '@elenajs', 'ssr'), 'dir');
-  fs.mkdirSync(path.join(directory, 'node_modules', '@lit-labs'), { recursive: true });
-  fs.symlinkSync(path.join(packageRoot, 'node_modules', '@lit-labs', 'ssr-dom-shim'), path.join(directory, 'node_modules', '@lit-labs', 'ssr-dom-shim'), 'dir');
   fs.symlinkSync(packageRoot, path.join(directory, 'node_modules', '@grantcodes', 'astro'), 'dir');
   fs.symlinkSync(path.join(monorepoRoot, 'packages', 'ui'), path.join(directory, 'node_modules', '@grantcodes', 'ui'), 'dir');
   fs.symlinkSync(path.join(monorepoRoot, 'packages', 'style-dictionary'), path.join(directory, 'node_modules', '@grantcodes', 'style-dictionary'), 'dir');

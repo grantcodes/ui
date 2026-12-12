@@ -2,23 +2,17 @@
   "name": "@grantcodes/astro",
   "version": "1.13.0",
   "type": "module",
-  "description": "Zero-config Astro integration for @grantcodes/ui Lit web components — Lit SSR and Vite config in one import",
+  "description": "Zero-config Astro integration for @grantcodes/ui Lit web components \u2014 Lit SSR and Vite config in one import",
   "exports": {
     ".": "./src/index.ts",
-    "./server": "./src/server.ts",
-    "./client": "./client/entry.ts",
     "./blocks": "./src/blocks.ts",
-    "./post": "./src/post.ts",
-    "./hydration-support": "./shims/hydration-support.ts",
-    "./elena-shim": "./src/elena-shim.ts"
+    "./post": "./src/post.ts"
   },
   "scripts": {
-    "build": "echo 'No build step required — source-based imports'",
+    "build": "echo 'No build step required \u2014 source-based imports'",
     "fix": "echo 'No lint configured'",
-    "gen:props": "tsx scripts/generate-astro-typings-from-cem.ts",
-    "pretest": "tsx scripts/generate-astro-typings-from-cem.ts",
     "test:package": "tsx --test test/package.test.js",
-    "test": "tsx --import @lit-labs/ssr-dom-shim/register-css-hook.js --test test/package.test.js test/smoke.test.js test/ssr-constructor-diagnostics.test.js test/ssr-ui-components.test.js test/og-images.test.js test/astro-check-typings.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js"
+    "test": "tsx --test test/package.test.js test/smoke.test.js test/og-images.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js"
   },
   "keywords": [
     "astro",
@@ -44,8 +38,6 @@
   "license": "MIT",
   "files": [
     "src/**/*",
-    "client/**/*",
-    "shims/**/*",
     "tsconfig.json",
     "README.md",
     "CHANGELOG.md",
@@ -58,9 +50,6 @@
     "@elenajs/ssr": "1.0.0-alpha.11",
     "@grantcodes/style-dictionary": "workspace:^",
     "@grantcodes/ui": "workspace:^",
-    "@lit-labs/ssr": "^4.1.0",
-    "@lit-labs/ssr-client": "^1.1.8",
-    "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "colorjs.io": "^0.7.1",
     "htmlparser2": "12.0.0",
@@ -69,8 +58,7 @@
     "satori": "^0.63.2"
   },
   "peerDependencies": {
-    "astro": "^7.0.0",
-    "lit": "^3.2.0"
+    "astro": "^7.0.0"
   },
   "devDependencies": {
     "astro": "^7.4.14",

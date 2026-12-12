@@ -28,21 +28,6 @@ function packPackages(tarballDirectory) {
   );
 }
 
-function findInjectedTypes(directory) {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory() && findInjectedTypes(entryPath)) return true;
-    if (
-      entry.isFile() &&
-      entry.name.endsWith('.d.ts') &&
-      fs.readFileSync(entryPath, 'utf8').includes('grantcodes-ui-component-props')
-    ) {
-      return true;
-    }
-  }
-  return false;
-}
-
 function buildConsumer(astroVersion) {
   const tempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'astro-smoke-test-'));
 
@@ -67,7 +52,6 @@ function buildConsumer(astroVersion) {
           dependencies: {
             ...localDependencies,
             astro: astroVersion,
-            lit: '^3.2.0',
           },
           overrides: localDependencies,
         },
@@ -83,30 +67,15 @@ function buildConsumer(astroVersion) {
         'export default defineConfig({ integrations: [ui()] });',
       ].join('\n'),
     );
-    fs.mkdirSync(path.join(tempDirectory, 'src', 'components'));
-    fs.writeFileSync(
-      path.join(tempDirectory, 'src', 'components', 'smoke-button.js'),
-      [
-        "import { LitElement, html } from 'lit';",
-        'export class SmokeButton extends LitElement {',
-        '  render() {',
-        '    return html`<button><slot></slot></button>`;',
-        '  }',
-        '}',
-        "customElements.define('smoke-button', SmokeButton);",
-        '',
-      ].join('\n'),
-    );
     fs.writeFileSync(
       path.join(tempDirectory, 'src', 'pages', 'index.astro'),
       [
         '---',
-        "import type { Hero } from '@grantcodes/astro/blocks';",
-        "import { SmokeButton } from '../components/smoke-button.js';",
+        "import { Cta } from '@grantcodes/astro/blocks';",
         '---',
         '<html>',
         '  <body>',
-        '    <SmokeButton client:load>Smoke Test</SmokeButton>',
+        '    <Cta heading="Smoke test" actions={[{ label: "Go", href: "/go" }]} />',
         '  </body>',
         '</html>',
         '',
@@ -121,8 +90,9 @@ function buildConsumer(astroVersion) {
     });
 
     const html = fs.readFileSync(path.join(tempDirectory, 'dist', 'index.html'), 'utf8');
-    assert.match(html, /<template shadowroot="open" shadowrootmode="open">/);
-    assert.ok(findInjectedTypes(path.join(tempDirectory, '.astro')));
+    // Elena SSR expands the block and the button inside it.
+    assert.match(html, /<grantcodes-cta[^>]*hydrated[^>]*>[\s\S]*<h2 class="title">Smoke test<\/h2>/);
+    assert.match(html, /<grantcodes-button[^>]*hydrated[^>]*>[\s\S]*<a [^>]*href="\/go"/);
   } finally {
     fs.rmSync(tempDirectory, { recursive: true, force: true });
   }
