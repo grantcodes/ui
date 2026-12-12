@@ -1,0 +1,10 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "elena": {
+      "command": "npx",
+      "args": ["--no-install", "@elenajs/mcp", "packages/ui"],
+      "description": "Elena web component authoring guides, scaffolding and component lookup from packages/ui's manifest"
+    }
+  }
+}
