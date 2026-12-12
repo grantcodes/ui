@@ -19,7 +19,6 @@
     "@sveltia/cms": "^0.267.0",
     "astro": "^7.4.14",
     "astro-seo": "^1.2.0",
-    "lit": "^3.3.3",
     "marked": "^18.4.0"
   },
   "devDependencies": {
