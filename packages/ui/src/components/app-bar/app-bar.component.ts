@@ -1,182 +1,115 @@
-import { html, LitElement, nothing } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
-import appBarStyles from './app-bar.css' with { type: 'css' };
-import '../container/container.js';
-// Until this component moves to Elena: light-DOM grantcodes-container styles do not reach its shadow root.
-import containerStyles from '../container/container.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
+import { generateId } from '../../lib/generate-id.js';
 
-export class GrantCodesAppBar extends LitElement {
-  declare _hasNav: boolean;
-  declare _mobileMenuOpen: boolean;
-  declare _navPresence: SlotPresenceController;
-  declare _resizeObserver: null | ResizeObserver;
-  declare color: 'default' | 'primary';
-  declare sticky: boolean;
-  declare transparent: boolean;
+// Matches the 768px container query in app-bar.css.
+const DESKTOP = 768;
 
-  static styles = [appBarStyles, containerStyles];
+/**
+ * The top bar of a page. You write a `slot="logo"` link, a `slot="nav"` list or `<nav>` of
+ * links, `slot="actions"` and, for narrow screens, a `slot="toggle"` button (usually a
+ * grantcodes-menu-toggle). Below 768px the toggle opens the nav as a panel under the bar;
+ * without JS the nav stays visible and wraps.
+ *
+ * @displayName App bar
+ * @status beta
+ * @slot logo - The site name or logo link.
+ * @slot nav - Navigation links: a `<ul>` or a `<nav>` holding one.
+ * @slot actions - Buttons at the end of the bar.
+ * @slot toggle - The button that opens the nav on narrow screens.
+ * @event menu-toggle - When the narrow-screen nav opens or closes; `detail.open` is the new state.
+ */
+export class GrantCodesAppBar extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-app-bar';
+  static props: (string | ElenaPropObject)[] = ['color', 'sticky', 'transparent'];
 
-  static properties = {
-    color: { type: String, reflect: true },
-    sticky: { type: Boolean, reflect: true },
-    transparent: { type: Boolean, reflect: true },
-    _mobileMenuOpen: { type: Boolean, state: true },
-    _hasNav: { state: true },
-  };
+  /**
+   * `primary` fills the bar with the theme's primary colour and knockout content.
+   * @property
+   */
+  color: 'default' | 'primary' = 'default';
 
-  constructor() {
-    super();
+  /**
+   * Sticks to the top of the page while it scrolls.
+   * @property
+   */
+  sticky = false;
 
-    /**
-     * Bar colour: `primary` fills it with the theme primary and knockout content
-     * @type {'default' | 'primary'}
-     */
-    this.color = 'default';
+  /**
+   * Drops the background and border.
+   * @property
+   */
+  transparent = false;
 
-    /**
-     * Whether the app bar is sticky
-     * @type {boolean}
-     */
-    this.sticky = false;
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-    /**
-     * Whether the app bar has transparent background
-     * @type {boolean}
-     */
-    this.transparent = false;
+  /** @internal */
+  _resize?: ResizeObserver;
 
-    /**
-     * Mobile menu open state
-     * @type {boolean}
-     */
-    this._mobileMenuOpen = false;
-
-    /**
-     * Whether the nav slot has content; without it the menu button and
-     * overlay would drive an empty panel.
-     * @type {boolean}
-     */
-    this._hasNav = false;
-    this._navPresence = new SlotPresenceController(this, 'nav', (present) => {
-      this._hasNav = present;
-    });
-
-    /**
-     * Close mobile menu when the component crosses the desktop breakpoint.
-     * Matches the 768px container query in app-bar.css.
-     */
-    this._resizeObserver =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver((entries) => {
-            for (const entry of entries) {
-              if (entry.contentBoxSize[0].inlineSize >= 768 && this._mobileMenuOpen) {
-                this._closeMobileMenu();
-              }
-            }
-          })
-        : null;
-    this._handleEscape = this._handleEscape.bind(this);
-    this._handleSlotChange = this._handleSlotChange.bind(this);
+  get toggle(): HTMLElement | null {
+    return this.querySelector(':scope > [slot="toggle"]');
   }
 
-  _handleSlotChange() {
-    this._navPresence.refresh();
+  get nav(): HTMLElement | null {
+    return this.querySelector(':scope > [slot="nav"]');
+  }
+
+  /** Whether the narrow-screen nav is open. */
+  get menuOpen() {
+    return Boolean(this._internals?.states.has('menu-open'));
   }
 
   connectedCallback() {
     super.connectedCallback();
-    this._resizeObserver?.observe(this);
-    document.addEventListener('keydown', this._handleEscape);
+    if (this._internals) this._internals.role = 'banner';
+    const { toggle, nav } = this;
+    if (toggle && nav) {
+      nav.id ||= generateId('app-bar-nav');
+      this._sync(toggle, nav.id, false);
+    }
+    this.addEventListener('click', this._onClick);
+    document.addEventListener('keydown', this._onKeydown);
+    this._resize ??= new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width >= DESKTOP) this.setMenuOpen(false);
+    });
+    this._resize.observe(this);
   }
 
   disconnectedCallback() {
-    document.removeEventListener('keydown', this._handleEscape);
-    this._resizeObserver?.disconnect();
     super.disconnectedCallback();
+    this.removeEventListener('click', this._onClick);
+    document.removeEventListener('keydown', this._onKeydown);
+    this._resize?.disconnect();
   }
 
-  _handleEscape(event: KeyboardEvent) {
-    if (event.key === 'Escape') this._closeMobileMenu();
+  /** Opens or closes the narrow-screen nav. */
+  setMenuOpen(open: boolean) {
+    if (open === this.menuOpen || !this._internals) return;
+    if (open) this._internals.states.add('menu-open');
+    else this._internals.states.delete('menu-open');
+    const { toggle, nav } = this;
+    if (toggle && nav) this._sync(toggle, nav.id, open);
+    this.dispatchEvent(new CustomEvent('menu-toggle', { detail: { open }, bubbles: true, composed: true }));
   }
 
-  _closeMobileMenu() {
-    if (!this._mobileMenuOpen) return;
-    this._mobileMenuOpen = false;
-    this._dispatchMenuToggle();
+  /** @internal */
+  _sync(toggle: HTMLElement, navId: string, open: boolean) {
+    if ('expanded' in toggle) Object.assign(toggle, { expanded: open, controls: navId });
+    else {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-controls', navId);
+    }
   }
 
-  _toggleMobileMenu() {
-    this._mobileMenuOpen = !this._mobileMenuOpen;
-    this._dispatchMenuToggle();
-  }
+  /** @internal */
+  _onClick = (event: Event) => {
+    // A click on the toggle, or on the backdrop (the host's own pseudo-element) while open.
+    if (this.toggle?.contains(event.target as Node)) this.setMenuOpen(!this.menuOpen);
+    else if (event.target === this && this.menuOpen) this.setMenuOpen(false);
+  };
 
-  _dispatchMenuToggle() {
-    this.dispatchEvent(
-      new CustomEvent('menu-toggle', {
-        detail: { open: this._mobileMenuOpen },
-        bubbles: true,
-        composed: true,
-      }),
-    );
-  }
-
-  render() {
-    const navClasses = classMap({
-      'app-bar__nav': true,
-      'app-bar__nav--open': this._mobileMenuOpen,
-    });
-
-    return html`
-			<header class="app-bar">
-				<grantcodes-container>
-				<div class="app-bar__bar">
-					<div class="app-bar__logo">
-						<slot name="logo"></slot>
-					</div>
-
-					<!-- Navigation (inline on desktop, overlay on mobile) -->
-					<nav
-						part="nav"
-						class=${navClasses}
-						aria-label="Main navigation"
-						?hidden=${!this._hasNav}
-					>
-						<slot name="nav" @slotchange=${this._handleSlotChange}></slot>
-					</nav>
-
-					<!-- Actions (right side) -->
-					<div class="app-bar__actions">
-						<slot name="actions"></slot>
-					</div>
-
-					${
-						this._hasNav
-							? html`
-								<!-- Mobile Menu Button -->
-								<grantcodes-menu-toggle
-									class="app-bar__menu-button"
-									.expanded=${this._mobileMenuOpen}
-									@click=${this._toggleMobileMenu}
-								></grantcodes-menu-toggle>
-							`
-							: nothing
-					}
-				</div>
-				</grantcodes-container>
-
-				<!-- Mobile overlay backdrop -->
-				${
-					this._hasNav
-						? html`
-								<div
-									class="app-bar__overlay ${this._mobileMenuOpen ? 'app-bar__overlay--visible' : ''}"
-									@click=${this._toggleMobileMenu}
-								></div>
-							`
-						: nothing
-				}
-			</header>
-		`;
-  }
+  /** @internal */
+  _onKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') this.setMenuOpen(false);
+  };
 }

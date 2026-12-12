@@ -1,109 +1,102 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:host {
-  display: flex;
-  --sidebar-width: 17.5rem;
-  --sidebar-breakpoint: 900px;
-}
-
-:host(:not([data-compact])) {
-  flex: 0 0 var(--sidebar-width);
-  /* Wide nowrap content would otherwise raise the automatic minimum above the width. */
-  min-inline-size: 0;
-}
-
-:host([data-compact]) {
-  flex: 0 0 auto;
-}
-
-.sidebar__breakpoint {
-  position: fixed;
-  visibility: hidden;
-  pointer-events: none;
-  inline-size: min(100vw, calc(var(--sidebar-breakpoint) - 1px));
-  block-size: 0;
-}
-
-.sidebar__panel {
-  display: flex;
-  flex-direction: column;
-  inline-size: 100%;
-  min-inline-size: 0;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  color: var(--g-color-content-default);
-  background: var(--g-color-background-default);
-  border: 0;
-  border-inline-end: var(--g-border-width-sm) solid var(--g-color-border-default);
-  overflow: hidden;
-}
-
-.sidebar__header,
-.sidebar__footer {
-  flex: none;
-  padding: var(--g-spacing-md);
-}
-
-.sidebar__content {
-  flex: 1 1 auto;
-  min-block-size: 0;
-  padding: var(--g-spacing-md);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-
-.sidebar__header[hidden],
-.sidebar__content[hidden],
-.sidebar__footer[hidden] {
-  display: none;
-}
-
-dialog.sidebar__panel {
-  display: none;
-  position: fixed;
-  inset: 0 auto 0 0;
-  inline-size: var(--sidebar-width);
-  max-inline-size: min(var(--sidebar-width), 100vw);
-  max-block-size: none;
-}
-
-dialog.sidebar__panel[open] {
-  display: flex;
-}
-
-dialog.sidebar__panel::backdrop {
-  background: rgb(0 0 0 / 0.4);
-}
-
-@supports (transition-behavior: allow-discrete) {
-  dialog.sidebar__panel {
-    opacity: 0;
-    transform: translateX(-100%);
-    transition:
-      display 200ms allow-discrete,
-      overlay 200ms allow-discrete,
-      opacity 200ms ease,
-      transform 200ms ease;
+@scope (grantcodes-sidebar) {
+  :scope {
+    display: flex;
+    flex: 0 0 var(--g-sidebar-width, 17.5rem);
+    /* Wide nowrap content would otherwise raise the automatic minimum above the width. */
+    min-inline-size: 0;
   }
 
-  dialog.sidebar__panel[open] {
-    opacity: 1;
-    transform: translateX(0);
+  :scope:state(compact) {
+    flex: 0 0 auto;
+  }
 
-    @starting-style {
+  :scope > dialog {
+    position: static;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: none;
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    color: var(--g-color-content-default);
+    background: var(--g-color-background-default);
+    border: 0;
+    border-inline-end: var(--g-border-width-sm) solid var(--g-color-border-default);
+    overflow: hidden;
+  }
+
+  :scope > dialog > [slot="header"],
+  :scope > dialog > [slot="footer"] {
+    flex: none;
+    margin: 0;
+    padding: var(--g-spacing-md);
+  }
+
+  :scope > dialog > [slot="content"] {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    margin: 0;
+    padding: var(--g-spacing-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* As a drawer: hidden until opened modally, then sliding in from the start edge. */
+  :scope:state(compact) > dialog {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    inline-size: var(--g-sidebar-width, 17.5rem);
+    max-inline-size: min(var(--g-sidebar-width, 17.5rem), 100vw);
+  }
+
+  :scope:state(compact) > dialog[open] {
+    display: flex;
+  }
+
+  :scope > dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    :scope:state(compact) > dialog {
       opacity: 0;
-      transform: translateX(-100%);
+      translate: -100% 0;
+      transition:
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete,
+        opacity 200ms ease,
+        translate 200ms ease;
+    }
+
+    :scope:state(compact) > dialog[open] {
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: -100% 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope:state(compact) > dialog {
+      transition: none;
     }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  dialog.sidebar__panel {
-    transition: none;
+@scope (grantcodes-sidebar-toggle) {
+  :scope {
+    display: contents;
+  }
+
+  :scope[hidden] {
+    display: none;
   }
 }

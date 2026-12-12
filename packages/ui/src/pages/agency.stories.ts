@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
+import '../components/menu-toggle/menu-toggle.js';
 import '../components/app-bar/nav-link.js';
 import '../components/blob/blob.js';
 import '../components/button/button.js';
@@ -64,6 +65,7 @@ export const Default = {
 			<div slot="actions">
 				<grantcodes-button>Get in touch</grantcodes-button>
 			</div>
+		  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 		</grantcodes-app-bar>
 
 		<grantcodes-hero

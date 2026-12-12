@@ -1,46 +1,51 @@
-import { html, LitElement } from 'lit';
-import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
-import menuToggleStyles from './menu-toggle.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
 
 /**
- * A controlled animated menu button. Listen for click and update expanded.
- * @csspart button - The native button.
- * @csspart icon - The animated hamburger icon.
+ * An animated hamburger button for opening a menu. It is controlled: listen for `click` and set
+ * `expanded`.
+ *
+ * @displayName Menu toggle
+ * @status beta
+ * @event click - From the button.
  */
-export class GrantCodesMenuToggle extends LitElement {
-  declare expanded: boolean;
-  declare controlsElement: Element | null;
+export class GrantCodesMenuToggle extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-menu-toggle';
+  static events = ['click', 'focus', 'blur'];
+  static props: (string | ElenaPropObject)[] = ['expanded', 'controls'];
 
-  static styles = [focusRingStyles, menuToggleStyles];
-  static properties = {
-    expanded: { type: Boolean, reflect: true },
-    controlsElement: { attribute: false },
-  };
+  /**
+   * Whether the menu it controls is open; turns the icon into a cross.
+   * @property
+   */
+  expanded = false;
 
-  constructor() {
-    super();
-    this.expanded = false;
-    this.controlsElement = null;
-  }
+  /**
+   * `id` of the menu it opens, rendered as `aria-controls`.
+   * @property
+   */
+  controls = '';
 
-  updated() {
-    const button = this.renderRoot.querySelector('button');
-    if (button && 'ariaControlsElements' in button) {
-      button.ariaControlsElements = this.controlsElement ? [this.controlsElement] : [];
-    }
-  }
-
+  // Own methods so Elena skips installing forwarders onto the prototype (see grantcodes-button).
   focus(options?: FocusOptions) {
-    this.renderRoot.querySelector('button')?.focus(options);
+    this.element?.focus(options);
   }
 
+  blur() {
+    this.element?.blur();
+  }
+
+  click() {
+    this.element?.click();
+  }
+
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    return html`
-      <button type="button" part="button" class="menu-toggle focus-ring"
-        aria-label=${this.expanded ? 'Close menu' : 'Open menu'}
-        aria-expanded=${this.expanded}>
-        <span part="icon" class="menu-toggle__icon" aria-hidden="true"></span>
-      </button>
-    `;
+    return html`<button
+      type="button"
+      class="menu-toggle focus-ring"
+      aria-label="${this.expanded ? 'Close menu' : 'Open menu'}"
+      aria-expanded="${String(this.expanded)}"
+      ${this.controls ? html`aria-controls="${this.controls}"` : nothing}
+    ><span class="icon" aria-hidden="true"></span></button>`;
   }
 }

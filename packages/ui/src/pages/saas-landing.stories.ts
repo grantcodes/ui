@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
+import '../components/menu-toggle/menu-toggle.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
 import '../components/hero/hero.js';
@@ -83,6 +84,7 @@ export const Default = {
 				<grantcodes-button variant="ghost">Sign in</grantcodes-button>
 				<grantcodes-button>Get started</grantcodes-button>
 			</div>
+		  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 		</grantcodes-app-bar>
 
 		<grantcodes-hero

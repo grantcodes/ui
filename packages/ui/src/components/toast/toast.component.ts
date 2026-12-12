@@ -1,5 +1,6 @@
 import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
 import { CircleAlert, CircleCheck, CircleX, Info, X } from '../../icons.js';
+import { restoreNested } from '../../lib/restore-nested.js';
 import '../button/button.js';
 
 // A live region created together with its text is often not read, so the text arrives after it.
@@ -143,6 +144,11 @@ export class GrantCodesToast extends Elena(HTMLElement) {
   _onClick = (event: Event) => {
     if ((event.target as Element).closest?.('.close')) this.dismiss();
   };
+
+  updated() {
+    super.updated();
+    restoreNested(this);
+  }
 
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {

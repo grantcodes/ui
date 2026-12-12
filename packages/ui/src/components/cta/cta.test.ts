@@ -54,6 +54,17 @@ describe('grantcodes-cta', () => {
     assert.equal(element.querySelector('grantcodes-button b'), null);
   });
 
+  it('keeps its buttons rendered when it re-renders (Elena issue #7)', async () => {
+    element = mount({ heading: 'Ready?', actions: JSON.stringify([{ label: 'Sign up', href: '/signup' }]) });
+    element.heading = 'Still ready?';
+    element.center = true;
+    await element.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const button = element.querySelector('grantcodes-button');
+    assert.ok(button?.hasAttribute('hydrated'));
+    assert.equal(button?.querySelector('a')?.textContent?.trim(), 'Sign up');
+  });
+
   it('renders no actions row without actions', () => {
     element = mount({ heading: 'Hello' });
     assert.equal(element.querySelector('.actions'), null);
