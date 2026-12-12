@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (60 public)
+## UI components (55 public)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -49,12 +49,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-pagination` | `components/pagination/pagination.js` | [Navigation](ui-navigation.md) | `previous`/`next` URLs |
 | `grantcodes-person` | `components/person/person.js` | [Media](ui-media.md) | Name/job/avatar |
 | `grantcodes-popover` | `components/popover/popover.js` | [Popover](ui-popover.md) | Interactive panel |
-| `grantcodes-post-header` | `components/post/post-header.js` | [Posts](ui-post.md) | Author row |
-| `grantcodes-post-context` | `components/post/post-context.js` | [Posts](ui-post.md) | Reply/like/repost band |
-| `grantcodes-post-content` | `components/post/post-content.js` | [Posts](ui-post.md) | Optional "Show more" |
-| `grantcodes-post-footer` | `components/post/post-footer.js` | [Posts](ui-post.md) | Meta row |
-| `grantcodes-post-responses` | `components/post/post-responses.js` | [Posts](ui-post.md) | Likes/comments group |
-| `grantcodes-post-title` | `components/post/post-title.js` | [Posts](ui-post.md) | Card-sized heading; `level` |
+| `grantcodes-post` | `components/post/post.js` | [Posts](ui-post.md) | mf2 entry as a card; `entry`, `options` |
 | `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | JSON tiers |
 | `grantcodes-shape` | `components/shape/shape.js` | [Signatures](ui-signatures.md) | Theme background shape, decorative |
 | `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Light DOM; your dialog, responsive drawer |
@@ -103,7 +98,7 @@ There is no `Cards items` prop despite stale README text; use `cards`. There is 
 
 ## Post renderers
 
-`Post` and the `Entry*` sections render a microformats2 entry: `@grantcodes/astro/post` for Astro, `@grantcodes/ui/react` for React, with shared helpers in `@grantcodes/ui/mf2`. See [Posts](ui-post.md).
+`grantcodes-post` and the Astro `Post`/`Entry*` sections (`@grantcodes/astro/post`) render a microformats2 entry, with shared helpers in `@grantcodes/ui/mf2`. See [Posts](ui-post.md).
 
 ## Choosing beyond this catalogue
 
