@@ -1,234 +1,217 @@
-/* Inlined component-base mixin */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-button) {
+  /* Colour: a brand-coloured surface (hero, brand section) sets --_surface-action so primary
+     buttons invert instead of disappearing into it; cards and panels reset it. */
+  :scope {
+    --_button-base: var(--_surface-action, var(--g-button-color-background));
+    --_button-border: var(--_surface-action, var(--g-button-color-border));
 
-:host {
-  display: block;
-}
-
-/* Color variants */
-/* A brand-coloured surface (hero, brand-variant section) sets --_surface-action so primary buttons
-   invert instead of disappearing into it; cards and panels reset it. */
-:host {
-  --_button-base: var(--_surface-action, var(--g-button-color-background));
-  --_button-border: var(--_surface-action, var(--g-button-color-border));
-}
-:host([color="secondary"]) {
-  --_button-base: var(--g-button-secondary-color-background);
-  --_button-border: var(--g-button-secondary-color-border);
-}
-/* A coloured surface such as a primary app bar sets --_surface-content. */
-:host([color="neutral"]) {
-  --_button-base: var(--_surface-content, var(--g-button-neutral-color-background));
-  --_button-border: var(--_surface-content, var(--g-button-neutral-color-border));
-}
-:host([color="danger"]) {
-  --_button-base: var(--g-button-danger-color-background);
-  --_button-border: var(--g-button-danger-color-border);
-}
-/* Follows the surrounding text colour, for buttons on coloured surfaces such as toasts. */
-:host([color="inherit"]) {
-  --_button-base: currentColor;
-  --_button-border: currentColor;
-}
-
-/* Style variants */
-:host {
-  --_button-color: contrast-color(var(--_button-base));
-  --_button-background: var(--_button-base);
-}
-
-:host([variant="outline"]) {
-  --_button-color: var(--_button-base);
-  --_button-background: transparent;
-  --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
-  --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
-}
-:host([variant="ghost"]) {
-  --_button-color: var(--_button-base);
-  --_button-background: transparent;
-  --_button-border: transparent;
-  --_button-border-hover: transparent;
-  --_button-border-active: transparent;
-  --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
-  --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
-}
-
-:host {
-  --_button-action-tint: var(--_button-color);
-  --_button-border-radius-start: var(--g-border-radius-md);
-  --_button-border-radius-end: var(--g-border-radius-md);
-  --_button-background-hover: color-mix(
-    in oklab,
-    var(--_button-background),
-    var(--_button-action-tint) 10%
-  );
-  --_button-border-hover: color-mix(
-    in oklab,
-    var(--_button-border),
-    var(--_button-action-tint) 10%
-  );
-  --_button-color-hover: color-mix(in oklab, var(--_button-color), var(--_button-action-tint) 10%);
-  --_button-background-active: color-mix(
-    in oklab,
-    var(--_button-background-hover),
-    var(--_button-action-tint) 10%
-  );
-  --_button-border-active: color-mix(
-    in oklab,
-    var(--_button-border-hover),
-    var(--_button-action-tint) 10%
-  );
-  --_button-color-active: color-mix(
-    in oklab,
-    var(--_button-color-hover),
-    var(--_button-action-tint) 10%
-  );
-}
-
-.button {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--_button-icon-gap);
-  background: var(--_button-background);
-  color: var(--_button-color);
-  border-width: var(--g-border-width-md);
-  border-style: solid;
-  border-color: var(--_button-border);
-  border-start-start-radius: var(
-    --_button-border-radius-start-start,
-    var(--_button-border-radius-start)
-  );
-  border-start-end-radius: var(--_button-border-radius-start-end, var(--_button-border-radius-end));
-  border-end-start-radius: var(
-    --_button-border-radius-end-start,
-    var(--_button-border-radius-start)
-  );
-  border-end-end-radius: var(--_button-border-radius-end-end, var(--_button-border-radius-end));
-  font: var(--g-typography-body-sm-font);
-  font-weight: var(--g-button-font-weight);
-  text-decoration: none;
-  text-align: center;
-  transition-property: color, border-color, background-color, outline;
-}
-
-.button:hover,
-.button:focus-visible {
-  color: var(--_button-color-hover);
-  background: var(--_button-background-hover);
-  border-color: var(--_button-border-hover);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.button:active {
-  color: var(--_button-color-active);
-  background: var(--_button-background-active);
-  border-color: var(--_button-border-active);
-}
-
-.button:active {
-  transform: translateY(1px);
-}
-
-.button[disabled] {
-  cursor: not-allowed;
-  filter: grayscale(70%);
-  opacity: 0.8;
-}
-
-:host([round]) {
-  --_button-border-radius-start: calc(infinity * 1px);
-  --_button-border-radius-end: calc(infinity * 1px);
-}
-
-:host([block]) .button {
-  inline-size: 100%;
-  justify-content: center;
-}
-
-/* Size variants */
-:host .button {
-  --_button-padding-block: var(--g-spacing-sm);
-  --_button-padding-inline: var(--g-spacing-md);
-  --_button-icon-padding-inline: calc(
-    var(--_button-padding-block) +
-    (var(--_button-padding-inline) - var(--_button-padding-block)) /
-    2
-  );
-  --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-2xs));
-  padding-block: var(--_button-padding-block);
-  padding-inline: var(--_button-padding-inline);
-  /* Trimming the label removes the font leading, so the block size is held open
-     to an icon's height plus padding. Sizes stay visually equal and an icon-only
-     button matches its height with its width. */
-  min-block-size: calc(1em + 2 * var(--_button-padding-block) + 2 * var(--g-border-width-md));
-  font-size: var(--g-typography-font-size-sm);
-}
-
-:host([size="sm"]) .button {
-  --_button-padding-block: var(--g-spacing-xs);
-  --_button-padding-inline: var(--g-spacing-sm);
-  --_button-icon-gap: var(--g-spacing-xs);
-  font-size: var(--g-typography-font-size-xs);
-}
-
-:host([size="lg"]) .button {
-  --_button-padding-inline: var(--g-spacing-lg);
-  --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-xs));
-  font-size: var(--g-typography-font-size-md);
-}
-
-:host(:has(> [slot="start"])) .button {
-  padding-inline-start: var(--_button-icon-padding-inline);
-}
-
-:host(:has(> [slot="end"])) .button {
-  padding-inline-end: var(--_button-icon-padding-inline);
-}
-
-/* Borders snap to device pixels but the min-block-size calc does not, so pin the square. */
-:host(:has(> grantcodes-icon:is(:not([slot]), [slot=""]))) .button {
-  --_button-label-line-height: 0;
-  --_button-label-trim: none;
-  padding-inline: var(--_button-padding-block);
-  aspect-ratio: 1;
-  justify-content: center;
-}
-
-/* Chromium needs the implicit scope root to query the host's light DOM. */
-@scope {
-  :scope:has(> [slot="start"]) .button {
-    padding-inline-start: var(--_button-icon-padding-inline);
+    /* Flex, not inline-block, so the host is exactly the control's height rather than a line box. */
+    display: inline-flex;
+    vertical-align: middle;
   }
 
-  :scope:has(> [slot="end"]) .button {
-    padding-inline-end: var(--_button-icon-padding-inline);
+  :scope[color="secondary"] {
+    --_button-base: var(--g-button-secondary-color-background);
+    --_button-border: var(--g-button-secondary-color-border);
   }
 
-  :scope:has(> grantcodes-icon:is(:not([slot]), [slot=""])) .button {
-    --_button-label-line-height: 0;
-    --_button-label-trim: none;
+  /* A coloured surface such as a primary app bar sets --_surface-content. */
+  :scope[color="neutral"] {
+    --_button-base: var(--_surface-content, var(--g-button-neutral-color-background));
+    --_button-border: var(--_surface-content, var(--g-button-neutral-color-border));
+  }
+
+  :scope[color="danger"] {
+    --_button-base: var(--g-button-danger-color-background);
+    --_button-border: var(--g-button-danger-color-border);
+  }
+
+  /* Follows the surrounding text colour, for buttons on coloured surfaces such as toasts. */
+  :scope[color="inherit"] {
+    --_button-base: currentColor;
+    --_button-border: currentColor;
+  }
+
+  /* Fill */
+  :scope {
+    --_button-color: contrast-color(var(--_button-base));
+    --_button-background: var(--_button-base);
+    --_button-action-tint: var(--_button-color);
+    --_button-radius: var(--g-border-radius-md);
+    --_button-background-hover: color-mix(
+      in oklab,
+      var(--_button-background),
+      var(--_button-action-tint) 10%
+    );
+    --_button-border-hover: color-mix(in oklab, var(--_button-border), var(--_button-action-tint) 10%);
+    --_button-color-hover: color-mix(in oklab, var(--_button-color), var(--_button-action-tint) 10%);
+    --_button-background-active: color-mix(
+      in oklab,
+      var(--_button-background-hover),
+      var(--_button-action-tint) 10%
+    );
+    --_button-border-active: color-mix(
+      in oklab,
+      var(--_button-border-hover),
+      var(--_button-action-tint) 10%
+    );
+    --_button-color-active: color-mix(
+      in oklab,
+      var(--_button-color-hover),
+      var(--_button-action-tint) 10%
+    );
+  }
+
+  :scope[variant="outline"] {
+    --_button-color: var(--_button-base);
+    --_button-background: transparent;
+    --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
+    --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
+  }
+
+  :scope[variant="ghost"] {
+    --_button-color: var(--_button-base);
+    --_button-background: transparent;
+    --_button-border: transparent;
+    --_button-border-hover: transparent;
+    --_button-border-active: transparent;
+    --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
+    --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
+  }
+
+  :scope[round] {
+    --_button-radius: calc(infinity * 1px);
+  }
+
+  /* Size */
+  :scope {
+    --_button-padding-block: var(--g-spacing-sm);
+    --_button-padding-inline: var(--g-spacing-md);
+    --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-2xs));
+    --_button-font-size: var(--g-typography-font-size-sm);
+  }
+
+  :scope[size="sm"] {
+    --_button-padding-block: var(--g-spacing-xs);
+    --_button-padding-inline: var(--g-spacing-sm);
+    --_button-icon-gap: var(--g-spacing-xs);
+    --_button-font-size: var(--g-typography-font-size-xs);
+  }
+
+  :scope[size="lg"] {
+    --_button-padding-inline: var(--g-spacing-lg);
+    --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-xs));
+    --_button-font-size: var(--g-typography-font-size-md);
+  }
+
+  :scope[block] {
+    display: flex;
+  }
+
+  /* The host before hydration and the rendered control share one box, so hydrating does not
+     shift layout. */
+  :scope:not([hydrated]),
+  .button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_button-icon-gap);
+    padding-block: var(--_button-padding-block);
+    padding-inline: var(--_button-padding-inline);
+    /* Trimming the label removes the font leading, so the block size is held open to an icon's
+       height plus padding. */
+    min-block-size: calc(1em + 2 * var(--_button-padding-block) + 2 * var(--g-border-width-md));
+    margin: 0;
+    background: var(--_button-background);
+    color: var(--_button-color);
+    border: var(--g-border-width-md) solid var(--_button-border);
+    border-radius: var(--_button-radius);
+    font: var(--g-typography-body-sm-font);
+    font-size: var(--_button-font-size);
+    font-weight: var(--g-button-font-weight);
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition-property: color, border-color, background-color, outline;
+  }
+
+  /* text-box trim does not reach the host's anonymous text box, so hold the line to the cap
+     height instead; min-block-size then sets the height, as it does for the trimmed label. */
+  :scope:not([hydrated]) {
+    line-height: 1cap;
+  }
+
+  :scope[block] .button {
+    inline-size: 100%;
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    color: var(--_button-color-hover);
+    background: var(--_button-background-hover);
+    border-color: var(--_button-border-hover);
+    text-decoration: none;
+  }
+
+  .button:active {
+    color: var(--_button-color-active);
+    background: var(--_button-background-active);
+    border-color: var(--_button-border-active);
+    transform: translateY(1px);
+  }
+
+  :scope[disabled]:not([hydrated]),
+  .button:is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+    filter: grayscale(70%);
+    opacity: 0.8;
+  }
+
+  .button:is(:disabled, [aria-disabled="true"]):active {
+    transform: none;
+  }
+
+  .text {
+    /* Lets a constrained button shrink the label so it can truncate. */
+    min-inline-size: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .icon svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  .button:has(.icon + .text) {
+    padding-inline-start: calc(
+      var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
+      2
+    );
+  }
+
+  /* An icon with no text: a square (or, with round, a circle). Before hydration the host only
+     has the icon attribute, so the placeholder holds the same square. */
+  .button.square,
+  :scope[icon]:not([hydrated]):empty {
     padding-inline: var(--_button-padding-block);
     aspect-ratio: 1;
-    justify-content: center;
   }
-}
 
-.button > span ::slotted(grantcodes-icon) {
-  display: inline-block;
-  /* Centres the icon on the cap height of the trimmed label. */
-  vertical-align: calc(0.5cap - 0.5em);
-}
+  :scope[icon]:not([hydrated])::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+  }
 
-.button > span {
-  /* Lets a constrained button shrink the label so slotted content can truncate. */
-  min-inline-size: 0;
-  line-height: var(--_button-label-line-height, inherit);
-  text-box-edge: cap alphabetic;
-  text-box-trim: var(--_button-label-trim, trim-both);
+  @media (prefers-reduced-motion: reduce) {
+    .button:active {
+      transform: none;
+    }
+  }
 }
