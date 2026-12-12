@@ -101,7 +101,7 @@ describe('@grantcodes/astro blocks', () => {
 
     assert.match(html, /<grantcodes-cta(?=[^>]*variant="brand")(?=[^>]*center)(?=[^>]*hydrated)[^>]*>/);
     assert.match(html, /<h2 class="title">Schema CTA<\/h2>/);
-    assert.match(html, /<grantcodes-button href="\/signup" hydrated><a [^>]*href="\/signup"/);
+    assert.match(html, /<grantcodes-button><a href="\/signup">/);
   });
 
   it('server-renders the hero heading and button as plain markup', () => {

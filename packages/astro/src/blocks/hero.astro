@@ -1,5 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
 
 interface Props {
   title: string
@@ -19,7 +18,7 @@ const { title, subtitle, image, id, button, href, size, center, variant } = Astr
 <grantcodes-hero id={id} size={size} center={center} variant={variant}>
   <h1>{title}</h1>
   {subtitle && <p>{subtitle}</p>}
-  {button && href && <Fragment set:html={renderTag('grantcodes-button', { href, text: button })} />}
+  {button && href && <grantcodes-button><a href={href}>{button}</a></grantcodes-button>}
   {image && <img slot="media" src={image} alt="" />}
   {/* Astro treats slot="…" children as named slots, so these must be forwarded or they are dropped. */}
   <slot name="media" slot="media" />

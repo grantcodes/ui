@@ -37,7 +37,7 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
       </div>
       
       <div class="form__actions">
-        <grantcodes-button type="submit">{buttonText || 'Send Message'}</grantcodes-button>
+        <grantcodes-button><button type="submit">{buttonText || 'Send Message'}</button></grantcodes-button>
       </div>
       
       <div class="form__status" hidden></div>
@@ -46,7 +46,6 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
 </div>
 
 <script>
-  import '@grantcodes/ui/components/button/button.js'
   import '@grantcodes/ui/components/form-field/form-field.js'
 
   const forms = document.querySelectorAll('.form-block form');

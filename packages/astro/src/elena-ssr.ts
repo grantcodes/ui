@@ -6,7 +6,6 @@ import { DomUtils, parseDocument } from 'htmlparser2';
 // Component classes extend HTMLElement, which @elenajs/ssr shims when it loads, so import them after it.
 const components = await Promise.all([
   import('@grantcodes/ui/components/avatar/avatar.component.js').then((m) => m.GrantCodesAvatar),
-  import('@grantcodes/ui/components/button/button.component.js').then((m) => m.GrantCodesButton),
   import('@grantcodes/ui/components/card/card.component.js').then((m) => m.GrantCodesCard),
   import('@grantcodes/ui/components/code-preview/code-preview.component.js').then((m) => m.GrantCodesCodePreview),
   import('@grantcodes/ui/components/cta/cta.component.js').then((m) => m.GrantCodesCta),

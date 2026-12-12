@@ -3,7 +3,6 @@
 // given, else plain text. Compact articles show their summary and a link to the full post instead. The default slot is
 // rendered after the content.
 import { ChevronDown } from '@grantcodes/ui/icons'
-import { renderTag } from '../elena-ssr.ts'
 import { contentOf, first, hasTitle, isArticle, text, urlOf, type Mf2Item, type PostOptions } from '@grantcodes/ui/mf2'
 
 interface Props {
@@ -40,10 +39,11 @@ const hasBody = Boolean(html !== undefined || plain || ((preview || !content) &&
     </div>
     {collapsible && (
       <div class="post-content__toggle" hidden>
-        <Fragment set:html={renderTag('grantcodes-button', { variant: 'outline', color: 'neutral', controls: bodyId, expanded: 'false', text: 'Show more', icon: ChevronDown })} />
+        <grantcodes-button variant="outline" color="neutral">
+          <button type="button" aria-controls={bodyId} aria-expanded="false"><span>Show more</span><Fragment set:html={ChevronDown} /></button>
+        </grantcodes-button>
       </div>
     )}
   </div>
 )}
-{/* Spread works around grantcodes/ui#231 (global `variant` typing). */}
-{preview && content && url && <Fragment set:html={renderTag('grantcodes-button', { href: url, variant: 'outline', text: 'Read full post' })} />}
+{preview && content && url && <grantcodes-button variant="outline"><a href={url}>Read full post</a></grantcodes-button>}

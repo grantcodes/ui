@@ -24,7 +24,7 @@ describe('Elena SSR', () => {
     assert.match(dependencies['@elenajs/ssr'], /^\d+\.\d+\.\d+(-[\w.]+)?$/);
   });
 
-  it('expands a cta and the buttons inside its render output', () => {
+  it('expands a cta with its links styled by grantcodes-button', () => {
     const html = renderTag('grantcodes-cta', {
       heading: 'Ready?',
       text: 'Try it free.',
@@ -38,9 +38,8 @@ describe('Elena SSR', () => {
     assert.match(html, /^<grantcodes-cta [^>]*text="Try it free\."[^>]*hydrated>/);
     assert.match(html, /<h2 class="title">Ready\?<\/h2>/);
     assert.match(html, /<p class="lead">Try it free\.<\/p>/);
-    assert.match(html, /<grantcodes-button href="\/signup" hydrated><a class="button focus-ring" href="\/signup">/);
-    assert.match(html, /<grantcodes-button href="\/contact" variant="ghost" color="inherit" hydrated><a [^>]*href="\/contact"/);
-    assert.doesNotMatch(html, /<grantcodes-button(?![^>]*hydrated)[^>]*>/);
+    assert.match(html, /<grantcodes-button><a href="\/signup">Sign up<\/a><\/grantcodes-button>/);
+    assert.match(html, /<grantcodes-button variant="ghost" color="inherit"><a href="\/contact">Contact<\/a><\/grantcodes-button>/);
   });
 
   it('renders avatar initials under its image, so they show without JS when the image fails', () => {
@@ -72,7 +71,8 @@ describe('Elena SSR', () => {
   });
 
   it('expands primitives inside page markup and leaves other tags alone', () => {
-    const html = renderElena('<main><p>Hi</p><grantcodes-button type="submit">Send</grantcodes-button></main>');
-    assert.match(html, /^<main><p>Hi<\/p><grantcodes-button type="submit" hydrated><button class="button focus-ring" type="submit"\s*>/);
+    const html = renderElena('<main><p>Hi</p><grantcodes-avatar name="Ada Lovelace"></grantcodes-avatar><grantcodes-button><button>Send</button></grantcodes-button></main>');
+    assert.match(html, /^<main><p>Hi<\/p><grantcodes-avatar name="Ada Lovelace" hydrated><span class="initials"/);
+    assert.match(html, /<grantcodes-button><button>Send<\/button><\/grantcodes-button><\/main>$/);
   });
 });
