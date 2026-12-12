@@ -19,7 +19,6 @@ declare namespace astroHTML.JSX {
   interface IntrinsicAttributes {
     action?: string;
     actions?: unknown[];
-    active?: boolean;
     align?: 'start' | 'center';
     alt?: string;
     animated?: boolean;
@@ -31,7 +30,6 @@ declare namespace astroHTML.JSX {
     busy?: boolean;
     "button-label"?: string;
     buttonLabel?: string;
-    caption?: string;
     center?: boolean;
     class?: string;
     collapsible?: boolean;
@@ -40,21 +38,17 @@ declare namespace astroHTML.JSX {
     command?: string;
     commandfor?: string;
     company?: string;
-    containerId?: string;
     controlled?: boolean;
     controls?: string;
-    controlsElement?: unknown;
     "cooperative-gestures"?: boolean;
     cooperativeGestures?: boolean;
     corner?: unknown;
-    cta?: string;
     current?: string;
     "days-label"?: string;
     describedby?: string;
     "directions-url"?: string;
     disabled?: boolean;
     disclaimer?: string;
-    dismissable?: boolean;
     dismissible?: boolean;
     download?: boolean;
     duration?: number;
@@ -63,16 +57,14 @@ declare namespace astroHTML.JSX {
     for?: string;
     form?: string;
     fullscreen?: boolean;
-    fullscreenOnDrag?: boolean;
     haspopup?: string;
     heading?: string;
-    height?: number | string;
+    height?: string;
     hidden?: boolean | string;
     "hours-label"?: string;
     href?: string | unknown;
     icon?: string;
     id?: string;
-    index?: number;
     initials?: string;
     items?: string;
     kind?: 'description' | 'label';
@@ -84,7 +76,6 @@ declare namespace astroHTML.JSX {
     level?: number;
     lng?: string;
     logos?: string;
-    media?: string;
     message?: unknown;
     messages?: unknown[];
     method?: 'get' | 'post';
@@ -113,9 +104,9 @@ declare namespace astroHTML.JSX {
     role?: string;
     round?: boolean;
     "seconds-label"?: string;
-    seed?: unknown;
+    seed?: number | unknown;
     segments?: unknown[];
-    selected?: string;
+    selected?: string | number;
     "show-seconds"?: boolean;
     size?: string | 'sm' | 'md' | 'lg';
     slot?: string;
@@ -130,15 +121,14 @@ declare namespace astroHTML.JSX {
     text?: string;
     theme?: string;
     threads?: unknown[];
-    thumbnail?: string;
     tiers?: string;
     title?: string;
     tool?: unknown;
     transparent?: boolean;
     type?: 'button' | 'submit' | 'reset' | string;
     value?: string;
-    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | string | 'plain' | 'error';
-    width?: '' | 'wide' | 'full' | 'prose' | 'viewport' | number;
+    variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'joined' | 'spaced' | 'solid' | 'outline' | 'ghost' | 'page' | 'raised' | 'brand' | 'default' | 'filmstrip' | 'plain' | string | unknown;
+    width?: '' | 'wide' | 'full' | 'prose' | 'viewport';
     zoom?: number;
   }
 }
@@ -202,7 +192,7 @@ declare module "@grantcodes/ui/components/blob/index.js" {
 
   export interface BlobProps {
     animated?: boolean;
-    seed?: unknown;
+    seed?: number;
   }
 
   export function GrantCodesBlob(props: BlobProps & import("astro").AstroBuiltinAttributes): any;
@@ -452,7 +442,7 @@ declare module "@grantcodes/ui/components/dropdown/index.js" {
 declare module "@grantcodes/ui/components/dropzone/index.js" {
 
   export interface DropzoneProps {
-    fullscreenOnDrag?: boolean;
+    fullscreen?: boolean;
   }
 
   export function GrantCodesDropzone(props: DropzoneProps & import("astro").AstroBuiltinAttributes): any;
@@ -508,24 +498,12 @@ declare module "@grantcodes/ui/components/form-field/index.js" {
 declare module "@grantcodes/ui/components/gallery/index.js" {
 
   export interface GalleryProps {
-    variant?: string;
+    variant?: 'default' | 'filmstrip';
   }
 
   export function GrantCodesGallery(props: GalleryProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface GalleryImageProps {
-    alt?: string;
-    caption?: string;
-    height?: number;
-    src?: string;
-    thumbnail?: string;
-    width?: number;
-  }
-
-  export function GrantCodesGalleryImage(props: GalleryImageProps & import("astro").AstroBuiltinAttributes): any;
-
   export { GrantCodesGallery };
-  export { GrantCodesGalleryImage };
 }
 
 declare module "@grantcodes/ui/components/hero/index.js" {
@@ -624,11 +602,7 @@ declare module "@grantcodes/ui/components/map/index.js" {
 declare module "@grantcodes/ui/components/media-text/index.js" {
 
   export interface MediaTextProps {
-    cta?: string;
-    media?: string;
     reverse?: boolean;
-    text?: string;
-    title?: string;
     variant?: 'page' | 'raised' | 'brand';
   }
 
@@ -640,7 +614,7 @@ declare module "@grantcodes/ui/components/media-text/index.js" {
 declare module "@grantcodes/ui/components/menu-toggle/index.js" {
 
   export interface MenuToggleProps {
-    controlsElement?: unknown;
+    controls?: string;
     expanded?: boolean;
   }
 
@@ -672,9 +646,7 @@ declare module "@grantcodes/ui/components/newsletter/index.js" {
 declare module "@grantcodes/ui/components/notice/index.js" {
 
   export interface NoticeProps {
-    dismissable?: boolean;
-    title?: string;
-    variant?: string;
+    variant?: 'info' | 'success' | 'warning' | 'danger';
   }
 
   export function GrantCodesNotice(props: NoticeProps & import("astro").AstroBuiltinAttributes): any;
@@ -848,33 +820,14 @@ declare module "@grantcodes/ui/components/stats/index.js" {
 
 declare module "@grantcodes/ui/components/tabs/index.js" {
 
-  export interface TabProps {
-    active?: boolean;
-    containerId?: string;
-    index?: number;
-    label?: string;
-  }
-
-  export function GrantCodesTab(props: TabProps & import("astro").AstroBuiltinAttributes): any;
-
   export interface TabsProps {
     label?: string;
+    selected?: number;
   }
 
   export function GrantCodesTabs(props: TabsProps & import("astro").AstroBuiltinAttributes): any;
 
-  export interface TabsButtonProps {
-    active?: boolean;
-    containerId?: string;
-    index?: number;
-    label?: string;
-  }
-
-  export function GrantCodesTabsButton(props: TabsButtonProps & import("astro").AstroBuiltinAttributes): any;
-
-  export { GrantCodesTab };
   export { GrantCodesTabs };
-  export { GrantCodesTabsButton };
 }
 
 declare module "@grantcodes/ui/components/testimonials/index.js" {
@@ -897,9 +850,9 @@ declare module "@grantcodes/ui/components/toast/index.js" {
   export interface ToastProps {
     dismissible?: boolean;
     duration?: number;
+    heading?: string;
     position?: 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
-    title?: string;
-    variant?: 'info' | 'success' | 'warning' | 'error';
+    variant?: unknown;
   }
 
   export function GrantCodesToast(props: ToastProps & import("astro").AstroBuiltinAttributes): any;

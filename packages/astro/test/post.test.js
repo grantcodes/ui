@@ -142,7 +142,7 @@ describe('@grantcodes/astro Post mf2 output', () => {
 
   it('renders photos, contexts, RSVPs and events', () => {
     assert.deepEqual(parse('photo').properties.photo[0], { value: 'https://picsum.photos/seed/harbour-1/1200/800', alt: 'Boats at dusk' });
-    assert.match(html('photo'), /<grantcodes-gallery[^>]*style="--gallery-columns: 3"/);
+    assert.match(html('photo'), /<grantcodes-gallery[^>]*style="--g-gallery-columns: 3"/);
     const [cite] = parse('reply').properties['in-reply-to'];
     assert.deepEqual(cite.type, ['h-cite']);
     assert.equal(cite.properties.author[0].properties.name[0], 'Grace Hopper');

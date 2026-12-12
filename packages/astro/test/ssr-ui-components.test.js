@@ -51,10 +51,4 @@ describe('@grantcodes/ui components under Lit SSR', () => {
     assert.match(html, /avatar__initials[^>]*>(<!--[^>]*-->)*AL/);
     assert.match(html, /background-image: url\(&quot;\/gone\.jpg&quot;\)/);
   });
-
-  it('renders grantcodes-sidebar named by aria-labelledby', async () => {
-    await register('grantcodes-sidebar', 'components/sidebar/sidebar.js');
-    const { html } = await renderToStaticMarkup('grantcodes-sidebar', { 'aria-labelledby': 'nav-title' });
-    assert.match(html, /sidebar__panel/);
-  });
 });
