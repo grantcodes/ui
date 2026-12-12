@@ -1,17 +1,73 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-cta) {
+  :scope {
+    --_section-background: transparent;
+    --_section-content: var(--g-color-content-default);
+    --_section-content-subtle: var(--g-color-content-subtle);
+    --_section-gutter: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
 
-.cta__header {
-  margin-block-end: 0;
-}
+    display: block;
+  }
 
-.cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--g-spacing-md);
-  align-items: center;
-  margin-block-start: var(--g-spacing-md);
+  :scope[variant="raised"] {
+    --_section-background: var(--g-color-background-default);
+  }
+
+  :scope[variant="brand"] {
+    --_section-background: var(--g-color-background-primary-knockout);
+    --_section-content: var(--g-color-content-primary-knockout);
+    --_section-content-subtle: var(--g-color-content-primary-knockout);
+    /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
+    --_surface-content: var(--g-color-content-primary-knockout);
+    --_surface-action: var(--g-color-content-primary-knockout);
+  }
+
+  /* Before hydration the host holds only the body copy; the heading comes from its attribute. */
+  :scope:not([hydrated]),
+  .section {
+    padding-block: var(--g-spacing-3xl);
+    padding-inline: var(--_section-gutter);
+    background: var(--_section-background);
+    color: var(--_section-content-subtle);
+    font: var(--g-typography-body-lg-font);
+    text-wrap: pretty;
+  }
+
+  :scope:not([hydrated])::before,
+  .title {
+    display: block;
+    margin: 0 0 var(--g-spacing-sm);
+    font: var(--g-typography-h3-font);
+    color: var(--_section-content);
+    text-wrap: balance;
+  }
+
+  :scope:not([hydrated])::before {
+    content: attr(heading);
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    max-inline-size: 60ch;
+  }
+
+  :scope[center]:not([hydrated]),
+  :scope[center] .container {
+    align-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .lead {
+    margin: 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--g-spacing-md);
+    align-items: center;
+    margin-block-start: var(--g-spacing-lg);
+  }
 }

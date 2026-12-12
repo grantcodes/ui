@@ -1,108 +1,77 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit';
+import { html, nothing } from 'lit';
+import { expect } from 'storybook/test';
+import type { GrantCodesHero } from './hero.component.js';
 import './hero.js';
+import '../button/button.js';
+import '../shape/shape.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-hero');
+
+type StoryArgs = Partial<GrantCodesHero>;
+
+const render = (props: StoryArgs, media: unknown = nothing) => html`
+  <grantcodes-hero size=${props.size ?? nothing} ?center=${props.center} variant=${props.variant ?? nothing}>
+    <h1>Build something great</h1>
+    <p>A personal web component library with a custom design system.</p>
+    <grantcodes-button href="/docs" .text=${'Get started'}></grantcodes-button>
+    ${media}
+  </grantcodes-hero>
+`;
 
 const meta = {
   title: 'Blocks/Hero',
   component: 'grantcodes-hero',
   args,
   argTypes,
-  parameters: {
-    actions: {
-      handles: events,
-    },
-    layout: 'fullscreen',
-  },
+  render: (props: StoryArgs) => render(props),
+  parameters: { actions: { handles: events }, layout: 'fullscreen' },
 };
 
 export default meta;
 
-/**
- * Default hero with title, subtitle, and CTA.
- */
-export const Default = {
-  args: {
-    title: 'Build something great',
-    subtitle: 'A personal web component library with a custom design system.',
-    button: 'Get started',
-    href: '/docs',
-    size: 'md',
-  },
-};
+export const Default = {};
+
+export const Centered = { args: { center: true } };
+
+/** Small: for inner page headers. */
+export const Small = { args: { size: 'sm' } };
+
+/** The page background instead of the brand surface, for a light, type-led hero. */
+export const Plain = { args: { variant: 'plain' } };
 
 /**
- * Centered hero — explicitly center-aligns text content.
- */
-export const Centered = {
-  args: {
-    title: 'Build something great',
-    subtitle: 'A personal web component library with a custom design system.',
-    button: 'Get started',
-    href: '/docs',
-    size: 'md',
-    center: true,
-  },
-};
-
-/**
- * Hero with slotted content — custom HTML inside the hero.
- */
-export const WithSlottedContent = {
-  render: () => html`
-		<grantcodes-hero
-			title="Event countdown"
-			subtitle="Something exciting is coming soon."
-			center
-		>
-			<p style="font-size: 1.5rem; margin-top: 1rem;">Custom slotted content here</p>
-		</grantcodes-hero>
-	`,
-};
-
-/**
- * Small hero — useful for inner page headers.
- */
-export const Small = {
-  args: {
-    title: 'About this project',
-    subtitle: "A brief overview of what we're building.",
-    size: 'sm',
-  },
-};
-
-/**
- * Plain variant — the page background instead of the brand surface, for a light, type-led hero.
- */
-export const Plain = {
-  args: {
-    title: 'Hi! I\u2019m Grant',
-    subtitle:
-      'I\u2019m a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites.',
-    variant: 'plain',
-  },
-};
-
-/**
- * Media in the `media` slot sits beside the text on wide screens and below it on narrow ones.
+ * Media sits beside the text on wide screens and below it on narrow ones. The text stays
+ * vertically centred, with its own spacing, however tall the media is.
  */
 export const WithMedia = {
-  render: () => html`
-		<grantcodes-hero
-			title="Project tracking for small dev teams"
-			subtitle="Tasks, docs and deploys in one place, from \u20ac4 per person a month."
-			button="Start a free trial"
-			href="/signup"
-			size="lg"
-		>
-			<img
-				slot="media"
-				src="https://picsum.photos/seed/grantcodes-hero/1200/900"
-				alt="A laptop on a desk showing a task board"
-				width="1200"
-				height="900"
-			/>
-		</grantcodes-hero>
-	`,
+  args: { size: 'lg' },
+  render: (props: StoryArgs) =>
+    render(
+      props,
+      html`<img
+        slot="media"
+        src="https://picsum.photos/seed/grantcodes-hero/1200/900"
+        alt="A laptop on a desk showing a task board"
+        width="1200"
+        height="900"
+      />`,
+    ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const hero = canvasElement.querySelector('grantcodes-hero')!;
+    const heading = hero.querySelector('h1')!.getBoundingClientRect();
+    const text = hero.querySelector('p')!.getBoundingClientRect();
+    const gap = Number.parseFloat(getComputedStyle(hero.querySelector('p')!).marginBlockStart);
+    await expect(text.top - heading.bottom).toBeCloseTo(gap, 0);
+    if (window.innerWidth >= 768) {
+      const media = hero.querySelector('img')!.getBoundingClientRect();
+      await expect(media.left).toBeGreaterThan(heading.right);
+    }
+  },
+};
+
+/** A decorative shape behind the content. */
+export const WithBackground = {
+  render: (props: StoryArgs) =>
+    render(props, html`<grantcodes-shape slot="background"></grantcodes-shape>`),
 };

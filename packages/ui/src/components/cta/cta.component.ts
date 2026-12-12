@@ -1,114 +1,75 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import ctaStyles from './cta.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
 import '../button/button.js';
-import '../container/container.js';
 
-export class GrantCodesCta extends LitElement {
-  declare align: 'start' | 'center';
-  declare primaryAction: string;
-  declare secondaryAction: string;
-  declare text: string;
-  declare variant: 'page' | 'raised' | 'brand';
+export interface CtaAction {
+  label: string;
+  href: string;
+}
 
-  static styles = [sectionStyles, ctaStyles];
+// html escaping does not stop script URLs, so drop them before they reach an href.
+const safeHref = (href: string) => (/^\s*(javascript|data|vbscript):/i.test(href) ? '#' : href);
 
-  static properties = {
-    /**
-     * Main heading text.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Supporting paragraph text.
-     * @type {string}
-     */
-    text: { type: String },
-    /**
-     * Primary CTA as a JSON string: `{"label":"...","href":"..."}`.
-     * @type {string}
-     */
-    primaryAction: { type: String, attribute: 'primary-action' },
-    /**
-     * Secondary CTA as a JSON string: `{"label":"...","href":"..."}`.
-     * @type {string}
-     */
-    secondaryAction: { type: String, attribute: 'secondary-action' },
-    /**
-     * Alignment of the heading, text and actions.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
+/**
+ * A call-to-action section: a heading, body copy (the text child) and up to two links. The
+ * first action is a solid button, the rest are ghost buttons.
+ *
+ * ```html
+ * <grantcodes-cta
+ *   heading="Ready to start?"
+ *   actions='[{"label":"Sign up","href":"/signup"},{"label":"Contact us","href":"/contact"}]'
+ * >Try it free for 30 days.</grantcodes-cta>
+ * ```
+ *
+ * @displayName Call to action
+ * @status beta
+ */
+export class GrantCodesCta extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-cta';
+  static props: (string | ElenaPropObject)[] = ['heading', 'center', 'variant', 'actions'];
 
-  constructor() {
-    super();
-    this.title = '';
-    this.text = '';
-    this.primaryAction = '';
-    this.secondaryAction = '';
-    this.align = 'start';
-    this.variant = 'page';
+  /**
+   * Section heading. Also shown before hydration.
+   * @property
+   */
+  heading = '';
+
+  /**
+   * Centres the heading, text and actions.
+   * @property
+   */
+  center = false;
+
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
+
+  /**
+   * Links shown as buttons, as JSON in the attribute: `[{"label":"…","href":"…"}]`.
+   * @property
+   */
+  actions: CtaAction[] = [];
+
+  /** @internal */
+  renderAction(action: CtaAction, index: number) {
+    const secondary = index ? html`variant="ghost" color="inherit"` : nothing;
+    return html`<grantcodes-button href="${safeHref(action.href)}" ${secondary}
+      >${action.label}</grantcodes-button
+    >`;
   }
 
-  get _primaryAction() {
-    try {
-      return this.primaryAction ? JSON.parse(this.primaryAction) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  get _secondaryAction() {
-    try {
-      return this.secondaryAction ? JSON.parse(this.secondaryAction) : null;
-    } catch {
-      return null;
-    }
-  }
-
+  /** @internal */
   render() {
-    const primary = this._primaryAction;
-    const secondary = this._secondaryAction;
+    const actions = this.actions ?? [];
     return html`
-			<section class="section cta">
-				<grantcodes-container>
-					<div class="section__header cta__header">
-						<h2 class="section__title">${this.title}</h2>
-						${this.text ? html`<p class="section__lead">${this.text}</p>` : null}
-						${
-              primary || secondary
-                ? html`
-									<div class="cta__actions">
-										${
-                      primary
-                        ? html`<grantcodes-button href=${primary.href}
-													>${primary.label}</grantcodes-button
-												>`
-                        : null
-                    }
-										${
-                      secondary
-                        ? html`<grantcodes-button
-													variant="ghost"
-													color="inherit"
-													href=${secondary.href}
-													>${secondary.label}</grantcodes-button
-												>`
-                        : null
-                    }
-									</div>
-								`
-                : null
-            }
-					</div>
-				</grantcodes-container>
-			</section>
-		`;
+      <section class="section">
+        <div class="container">
+          <h2 class="title">${this.heading}</h2>
+          ${this.text ? html`<p class="lead">${this.text}</p>` : nothing}
+          ${actions.length ? html`<div class="actions">${actions.map((a, i) => this.renderAction(a, i))}</div>` : nothing}
+        </div>
+      </section>
+    `;
   }
 }

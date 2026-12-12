@@ -1,108 +1,126 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-hero) {
+  :scope {
+    --_hero-background: var(--g-color-background-primary-knockout);
+    --_hero-content: var(--g-color-content-primary-knockout);
+    /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
+    --_surface-content: var(--g-color-content-primary-knockout);
+    --_surface-action: var(--g-color-content-primary-knockout);
+    --_hero-gutter: var(--g-spacing-md);
+    --_hero-gap: var(--g-spacing-3xl);
+    --_hero-inner: calc(1200px - 2 * var(--_hero-gutter));
 
-:host {
-  display: block;
-  container-type: inline-size;
-  --_hero-background: var(--g-color-background-primary-knockout);
-  --_hero-content: var(--g-color-content-primary-knockout);
-  /* Recolour neutral/ghost buttons and focus rings, and invert primary buttons, on the brand surface. */
-  --_surface-content: var(--g-color-content-primary-knockout);
-  --_surface-action: var(--g-color-content-primary-knockout);
-}
-
-:host([variant="plain"]) {
-  --_hero-background: transparent;
-  --_hero-content: var(--g-color-content-default);
-  --_surface-content: initial;
-  --_surface-action: initial;
-}
-
-.hero {
-  display: grid;
-  /* minmax(0, …) stops the container's fixed 1200px inline-size from widening the track. */
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  min-height: 50vh;
-  padding-block: var(--g-spacing-2xl);
-  background: var(--_hero-background);
-  color: var(--_hero-content);
-  /* Contains slotted background shapes behind the content. */
-  position: relative;
-  isolation: isolate;
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--g-spacing-2xl);
-  align-items: center;
-}
-
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--g-spacing-lg);
-  max-inline-size: 40rem;
-}
-
-:host([center]) .hero__content {
-  align-items: center;
-  margin-inline: auto;
-  text-align: center;
-}
-
-@container (min-width: 48rem) {
-  .hero--media .hero__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--g-spacing-3xl);
+    /* Text children stack between two flexible rows, which centre them and absorb a taller
+       media item; ::before and ::after hold the outer rows. */
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--_hero-gutter), 1fr)
+      [text-start] minmax(0, calc((var(--_hero-inner) - var(--_hero-gap)) / 2))
+      [text-end] var(--_hero-gap)
+      [media-start] minmax(0, calc((var(--_hero-inner) - var(--_hero-gap)) / 2))
+      [media-end] minmax(var(--_hero-gutter), 1fr)
+      [full-end];
+    grid-template-rows: 1fr repeat(10, auto) 1fr;
+    min-block-size: 50vh;
+    padding-block: var(--g-spacing-2xl);
+    background: var(--_hero-background);
+    color: var(--_hero-content);
+    position: relative;
+    isolation: isolate;
   }
 
-  /* Half the width, one step down the scale, so the title does not stack word by word. */
-  .hero--media .hero__title {
-    font: var(--g-typography-h2-font);
+  :scope::before,
+  :scope::after {
+    content: "";
+    grid-column: text;
   }
-}
 
-.hero__media[hidden] {
-  display: none;
-}
+  :scope::before {
+    grid-row: 1;
+  }
 
-::slotted([slot="media"]) {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
+  :scope::after {
+    grid-row: -2;
+  }
 
-/* Plain media gets the default radius; grantcodes-blob brings its own shape. */
-::slotted(:is(img, video, picture)[slot="media"]) {
-  border-radius: var(--g-border-radius-md);
-}
+  :scope[variant="plain"] {
+    --_hero-background: transparent;
+    --_hero-content: var(--g-color-content-default);
+    --_surface-content: initial;
+    --_surface-action: initial;
+  }
 
-.hero__title {
-  margin: 0;
-  font: var(--g-typography-h1-font);
-  color: inherit;
-  text-wrap: balance;
-}
+  :scope[size="sm"] {
+    min-block-size: 30vh;
+    padding-block: var(--g-spacing-xl);
+  }
 
-.hero__text {
-  margin: 0;
-  font: var(--g-typography-body-lg-font);
-  color: inherit;
-  text-wrap: pretty;
-}
+  :scope[size="lg"] {
+    min-block-size: 70vh;
+    padding-block: var(--g-spacing-3xl);
+  }
 
-:host([size="sm"]) .hero {
-  min-height: 30vh;
-  padding-block: var(--g-spacing-xl);
-}
+  :scope > :not([slot]) {
+    grid-column: text-start / media-end;
+    justify-self: start;
+    max-inline-size: 40rem;
+    margin: 0;
+  }
 
-:host([size="lg"]) .hero {
-  min-height: 70vh;
-  padding-block: var(--g-spacing-3xl);
+  :scope > :not([slot]) + :not([slot]) {
+    margin-block-start: var(--g-spacing-lg);
+  }
+
+  :scope[center] > :not([slot]) {
+    justify-self: center;
+    text-align: center;
+  }
+
+  :scope > :is(h1, h2) {
+    font: var(--g-typography-h1-font);
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  :scope > p {
+    font: var(--g-typography-body-lg-font);
+    color: inherit;
+    text-wrap: pretty;
+  }
+
+  :scope > [slot="background"] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  :scope > [slot="media"] {
+    grid-column: text-start / media-end;
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: var(--g-spacing-2xl);
+  }
+
+  /* Plain media gets the default radius; grantcodes-blob brings its own shape. */
+  :scope > :is(img, video, picture)[slot="media"] {
+    border-radius: var(--g-border-radius-md);
+  }
+
+  @media (width >= 48rem) {
+    :scope:has(> [slot="media"]) > :not([slot]) {
+      grid-column: text;
+    }
+
+    :scope > [slot="media"] {
+      grid-column: media;
+      grid-row: 1 / -1;
+      align-self: center;
+      margin-block-start: 0;
+    }
+
+    /* Half the width, one step down the scale, so the heading does not stack word by word. */
+    :scope:has(> [slot="media"]) > :is(h1, h2) {
+      font: var(--g-typography-h2-font);
+    }
+  }
 }
