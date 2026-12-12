@@ -49,7 +49,10 @@
       "require": "./dist/css/themes/*"
     },
     "./styles/focus-ring.css": "./dist/lib/styles/focus-ring.css",
-    "./styles/all.css": "./dist/lib/styles/all.css",
+    "./styles/all.css": {
+      "import": "./dist/css/all.css",
+      "require": "./dist/css/all.css"
+    },
     "./components/*": {
       "types": "./dist/components/*",
       "import": "./dist/components/*",
@@ -61,6 +64,10 @@
     "./vite-plugin": {
       "types": "./dist/vite-plugin-css-import-attributes.d.ts",
       "import": "./dist/vite-plugin-css-import-attributes.js"
+    },
+    "./styles/components.css": {
+      "import": "./dist/css/components.css",
+      "require": "./dist/css/components.css"
     }
   },
   "scripts": {

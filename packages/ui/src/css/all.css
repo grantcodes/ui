@@ -1,9 +1,3 @@
-/* Basically the same as base.css but with component styles included */
-
-@layer reset, base, utilities, components;
-
-@import "./reset.css" layer(reset);
-@import "./typography.css" layer(base);
-@import "./elements.css" layer(base);
-@import "./util/index.css" layer(utilities);
-@import "./helpers.css" layer(utilities);
+/* Everything a page needs apart from a theme: base.css plus the light-DOM component styles. */
+@import "./base.css";
+@import "./components.css";
