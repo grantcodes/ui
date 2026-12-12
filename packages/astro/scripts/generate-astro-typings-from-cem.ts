@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = resolve(__dirname, "..");
 const MONOREPO_ROOT = resolve(PACKAGE_ROOT, "..", "..");
-const CEM_PATH = resolve(MONOREPO_ROOT, "packages", "ui", "custom-elements.json");
+const CEM_PATH = resolve(MONOREPO_ROOT, "packages", "ui", "dist", "custom-elements.json");
 const OUTPUT_PATH = resolve(PACKAGE_ROOT, "src", "generated", "ui-component-props.d.ts");
 
 // ---------------------------------------------------------------------------

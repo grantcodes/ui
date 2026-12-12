@@ -69,7 +69,7 @@
     "storybook": "run-s dev",
     "storybook:dev": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "cem": "cem analyze --config custom-elements-manifest.config.js --litelement",
+    "cem": "cem analyze --config custom-elements-manifest.config.js",
     "copy:assets": "node scripts/copy-assets.mjs",
     "tsc": "tsc -p tsconfig.json",
     "build:lib": "run-s cem tsc copy:assets test:cem",
@@ -90,6 +90,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@elenajs/core": "1.0.1",
     "@grantcodes/style-dictionary": "workspace:^",
     "@lit/react": "^1.0.8",
     "dompurify": "^3.5.1",
@@ -105,6 +106,9 @@
     "@arcmantle/vite-plugin-import-css-sheet": "^1.0.14",
     "@biomejs/biome": "2.6.10",
     "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@elenajs/plugin-cem-define": "1.0.1",
+    "@elenajs/plugin-cem-prop": "1.0.1",
+    "@elenajs/plugin-cem-tag": "1.0.1",
     "@grantcodes/commit": "^2.0.0",
     "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@playwright/test": "^1.65.2",
@@ -121,6 +125,7 @@
     "@wc-toolkit/cem-validator": "^1.3.0",
     "@wc-toolkit/module-path-resolver": "^1.0.1",
     "@wc-toolkit/storybook-helpers": "^10.7.7",
+    "custom-element-jsx-integration": "1.6.0",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "microformats-parser": "^2.0.6",
@@ -136,13 +141,13 @@
   },
   "files": [
     "dist/**/*",
-    "custom-elements.json",
+    "dist/custom-elements.json",
     "css-import-attributes.d.ts",
     "CHANGELOG.md",
     "README.md",
     "LICENCE"
   ],
-  "customElements": "custom-elements.json",
+  "customElements": "dist/custom-elements.json",
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"
   },

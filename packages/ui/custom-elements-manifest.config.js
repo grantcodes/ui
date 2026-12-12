@@ -2,6 +2,10 @@ import { cemValidatorPlugin } from '@wc-toolkit/cem-validator';
 import { cemSorterPlugin } from '@wc-toolkit/cem-sorter';
 import { cemInheritancePlugin } from '@wc-toolkit/cem-inheritance';
 import { modulePathResolverPlugin } from '@wc-toolkit/module-path-resolver';
+import { elenaDefinePlugin } from '@elenajs/plugin-cem-define';
+import { elenaPropPlugin } from '@elenajs/plugin-cem-prop';
+import { elenaTagPlugin } from '@elenajs/plugin-cem-tag';
+import { customElementJsxPlugin } from 'custom-element-jsx-integration';
 
 /** @type {import('@custom-elements-manifest/analyzer').AnalyzerConfig} */
 export default {
@@ -17,7 +21,13 @@ export default {
     '**/*.styles.ts',
   ],
   litelement: true,
+  // The Elena MCP reads dist/custom-elements.json.
+  outdir: 'dist',
   plugins: [
+    elenaDefinePlugin(),
+    elenaPropPlugin(),
+    elenaTagPlugin('status'),
+    elenaTagPlugin('displayName'),
     modulePathResolverPlugin({
       modulePathTemplate: (modulePath) =>
         modulePath.replace(/^\/?src\//, 'dist/').replace(/\.ts$/, '.js'),
@@ -36,5 +46,6 @@ export default {
         manifest: { exportTypes: 'off' },
       },
     }),
+    customElementJsxPlugin({ outdir: 'dist', fileName: 'custom-elements.d.ts' }),
   ],
 };

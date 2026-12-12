@@ -1,0 +1,4 @@
+/* Light-DOM component styles. Each component's CSS is @scope'd to its tag. */
+@layer reset, base, utilities, components;
+
+@import "../components/button/button.css" layer(components);

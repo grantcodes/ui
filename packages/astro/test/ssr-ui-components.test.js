@@ -17,7 +17,7 @@ litCE.define = (tagName, Ctr) => {
 const { renderToStaticMarkup } = await import('../src/ssr/lit-renderer.ts');
 
 const uiRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'ui');
-const manifest = JSON.parse(fs.readFileSync(path.join(uiRoot, 'custom-elements.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(uiRoot, 'dist', 'custom-elements.json'), 'utf8'));
 const definitions = manifest.modules.flatMap((module) =>
   (module.exports ?? [])
     .filter((entry) => entry.kind === 'custom-element-definition')

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const manifest = JSON.parse(readFileSync(new URL('custom-elements.json', root), 'utf8'));
+const manifest = JSON.parse(readFileSync(new URL('dist/custom-elements.json', root), 'utf8'));
 const modules = new Map(manifest.modules.map((module) => [module.path, module]));
 
 assert.equal(modules.size, manifest.modules.length, 'Duplicate CEM module paths');

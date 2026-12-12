@@ -1,7 +1,7 @@
 import { setCustomElementsManifest } from "@storybook/web-components-vite";
 import { setStorybookHelpersConfig } from "@wc-toolkit/storybook-helpers";
 import { withThemeByClassName } from "@storybook/addon-themes";
-import manifest from "../custom-elements.json" with { type: "json" };
+import manifest from "../dist/custom-elements.json" with { type: "json" };
 
 setCustomElementsManifest(manifest);
 
