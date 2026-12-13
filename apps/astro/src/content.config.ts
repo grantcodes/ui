@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content'
 import { glob, file } from 'astro/loaders'
+import { docsLoader } from '@astrojs/starlight/loaders'
 import { docsSchema } from '@astrojs/starlight/schema'
 import {
   blogSchema,
@@ -14,6 +15,7 @@ const blogCollection = defineCollection({
 })
 
 const docsCollection = defineCollection({
+  loader: docsLoader(),
   schema: docsSchema(),
 })
 

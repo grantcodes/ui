@@ -6,7 +6,7 @@ blocks:
     title: About Us
     subtitle: We're on a mission to build amazing things
     size: md
-    center: true
+    align: center
   - type: text
     content: |
       ## Who We Are

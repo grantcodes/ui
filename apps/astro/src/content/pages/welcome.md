@@ -8,7 +8,7 @@ blocks:
     button: Learn More
     href: "/about"
     size: lg
-    center: true
+    align: center
   - type: cards
     cards:
       - title: About Us

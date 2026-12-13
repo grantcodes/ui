@@ -1,9 +1,23 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@i18n/utils'
+import { getCollection } from 'astro:content'
+import { defaultLang } from '@i18n/ui'
+import { getLangFromUrl, useTranslatedPath } from '@i18n/utils'
 
 const lang = getLangFromUrl(Astro.url)
-const t = useTranslations(lang)
 const translatePath = useTranslatedPath(lang)
+
+// Edited in the CMS (Settings → Navigation). A locale without its own items links to the
+// default locale's pages as they are.
+const navigation = await getCollection('navigation')
+const forLocale = (locale: string) => navigation.filter((item) => item.data.locale === locale)
+const localized = forLocale(lang).length > 0
+const items = (localized ? forLocale(lang) : forLocale(defaultLang))
+  .map((item) => ({ ...item.data, href: localized ? translatePath(item.data.href) : item.data.href }))
+  .sort((a, b) => a.order - b.order)
+
+const current = (path: string) => {
+  return Astro.url.pathname === path || (path !== '/' && Astro.url.pathname.startsWith(`${path.replace(/\/$/, '')}/`))
+}
 ---
 
 <grantcodes-app-bar sticky>
@@ -12,16 +26,13 @@ const translatePath = useTranslatedPath(lang)
   </a>
 
   <ul slot="nav">
-    <li>
-      <grantcodes-nav-link>
-        <a href={translatePath('/docs')}>{t('header.docs')}</a>
-      </grantcodes-nav-link>
-    </li>
-    <li>
-      <grantcodes-nav-link>
-        <a href={translatePath('/blog')}>{t('header.blog')}</a>
-      </grantcodes-nav-link>
-    </li>
+    {items.map((item) => (
+      <li>
+        <grantcodes-nav-link>
+          <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+        </grantcodes-nav-link>
+      </li>
+    ))}
   </ul>
   <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 </grantcodes-app-bar>

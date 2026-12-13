@@ -6,7 +6,7 @@ blocks:
     title: Our Services
     subtitle: Comprehensive solutions for your digital needs
     size: md
-    center: true
+    align: center
   - type: cards
     cards:
       - title: Web Development

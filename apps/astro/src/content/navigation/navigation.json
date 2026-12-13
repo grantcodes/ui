@@ -1,5 +1,7 @@
 [
-  { "id": "home", "label": "Home", "href": "/", "order": 0, "locale": "en" },
   { "id": "about", "label": "About", "href": "/about", "order": 1, "locale": "en" },
-  { "id": "blog", "label": "Blog", "href": "/blog", "order": 3, "locale": "en" }
+  { "id": "services", "label": "Services", "href": "/services", "order": 2, "locale": "en" },
+  { "id": "docs", "label": "Docs", "href": "/docs", "order": 3, "locale": "en" },
+  { "id": "blog", "label": "Blog", "href": "/blog", "order": 4, "locale": "en" },
+  { "id": "contact", "label": "Contact", "href": "/contact", "order": 5, "locale": "en" }
 ]
