@@ -1,12 +1,15 @@
 ---
+import type { CollectionEntry } from 'astro:content'
 import Layout from '@layouts/Page.astro'
 import { Hero } from '@grantcodes/astro/blocks'
+import { Post } from '@grantcodes/astro/post'
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { defaultLang } from '@i18n/ui'
+import { toEntry } from '../lib/blog-entry'
 
 interface Props {
   title: string
-  entries: any[]
+  entries: CollectionEntry<'blog'>[]
   urlPrependWith: string
   lang?: string
 }
@@ -14,35 +17,37 @@ interface Props {
 const { title, entries, lang = defaultLang, urlPrependWith } = Astro.props
 
 const metadata = { title }
+const newestFirst = [...entries].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 ---
 
 <Layout metadata={metadata}>
-    <Hero title={title} size="sm" />
+  <Hero title={title} size="sm" />
 
-    <grantcodes-container>
-        <ol>
-            {entries.map((entry) => (
-                <li>
-                    <a href={getRelativeLocaleUrl(lang, entry.id, {
-                        prependWith: urlPrependWith,
-                    })}>
-                        <grantcodes-card>
-                            <h2>{entry.data.title}</h2>
-                            <p>{entry.body.substring(0, 100)}</p>
-                        </grantcodes-card>
-                    </a>
-                </li>
-            ))}
-        </ol>
-    </grantcodes-container>
+  <grantcodes-container width="prose">
+    <ol>
+      {newestFirst.map((entry) => (
+        <li>
+          <Post
+            entry={toEntry(entry, getRelativeLocaleUrl(lang, entry.id, { prependWith: urlPrependWith }), { card: true })}
+            options={{ compact: true }}
+          />
+        </li>
+      ))}
+    </ol>
+  </grantcodes-container>
 </Layout>
 
 <style>
   grantcodes-container {
-    padding-block: calc(var(--size-space-unit) * 4);
+    padding-block: var(--g-spacing-2xl);
   }
+
   ol {
-    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-md);
+    list-style: none;
     padding: 0;
+    margin: 0;
   }
 </style>

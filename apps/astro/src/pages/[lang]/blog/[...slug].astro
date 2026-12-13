@@ -2,7 +2,8 @@
 import { getCollection, render } from 'astro:content'
 import Layout from '@layouts/Page.astro'
 import { defaultLang, getEntryStaticPaths } from '@i18n/utils'
-import { Hero } from '@grantcodes/astro/blocks'
+import { EntryContent, Post } from '@grantcodes/astro/post'
+import { toEntry } from '../../../lib/blog-entry'
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog')
@@ -19,13 +20,22 @@ if (!entry) {
 }
 const { Content } = await render(entry)
 const metadata = { title: entry.data.title }
+const post = toEntry(entry, Astro.url.pathname)
+const options = { headingLevel: 1 } as const
 ---
 
 <Layout metadata={metadata}>
-  <article style="background: none;">
-    <Hero title={entry.data.title} center />
-    <div class="container" style="max-width: 34rem">
-      <Content />
-    </div>
-  </article>
+  <grantcodes-container width="prose">
+    <Post entry={post} options={options}>
+      <EntryContent slot="content" entry={post} options={options}>
+        <div class="e-content"><Content /></div>
+      </EntryContent>
+    </Post>
+  </grantcodes-container>
 </Layout>
+
+<style>
+  grantcodes-container {
+    padding-block: var(--g-spacing-2xl);
+  }
+</style>
