@@ -18,12 +18,12 @@ The required prop is **block**, singular. Renderer switches on type and forwards
 All schemas are exported from the same subpath:
 heroBlock, textBlock, galleryBlock, accordionItem, accordionBlock, cardItem, cardsBlock, ctaBlock, featureListBlock, statsBlock, logoCloudBlock, testimonialsBlock, pricingBlock, newsletterBlock, mediaTextBlock, mapBlock, countdownBlock, blockSchema.
 
-blockSchema is a discriminated union of the fifteen block types. Reuse it rather than copying a local CMS schema. For an Astro content collection, integrate with the app's existing loader:
+blockSchema is a discriminated union of the fifteen block types. Reuse it rather than copying a local CMS schema. For an Astro content collection, import the schemas from `@grantcodes/astro/schemas`, which loads no components (importing `@grantcodes/astro/blocks` from `content.config.ts` breaks content loading in `astro dev`):
 
 ```ts
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { blockSchema } from '@grantcodes/astro/blocks';
+import { blockSchema } from '@grantcodes/astro/schemas';
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
