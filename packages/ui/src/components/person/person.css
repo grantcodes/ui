@@ -5,16 +5,19 @@
     gap: var(--g-spacing-sm);
   }
 
+  /* The name and its lines read as one compact block beside the avatar. */
   .meta {
     display: flex;
     flex-direction: column;
-    gap: var(--g-spacing-xs);
+    gap: var(--g-spacing-2xs);
     min-inline-size: 0;
   }
 
   .name {
     font: var(--g-typography-body-font);
     font-style: normal;
+    font-weight: var(--g-typography-font-weight-bold);
+    line-height: var(--g-typography-body-sm-line-height);
     color: var(--g-color-content-default);
   }
 
@@ -22,5 +25,20 @@
   .description {
     font: var(--g-typography-body-sm-font);
     color: var(--g-color-content-subtle);
+    text-wrap: pretty;
+  }
+
+  /* A description is a sentence, not a label: a little air above it. */
+  .description {
+    margin-block-start: var(--g-spacing-2xs);
+  }
+
+  :scope[size="small"] .name {
+    font: var(--g-typography-body-sm-font);
+    font-weight: var(--g-typography-font-weight-bold);
+  }
+
+  :scope[size="small"] :is(.details, .description) {
+    font-size: var(--g-typography-font-size-xs);
   }
 }

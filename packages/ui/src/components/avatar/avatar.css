@@ -3,6 +3,8 @@
      one cell: an unloaded or broken image leaves the initials visible. */
   :scope {
     display: grid;
+    /* Never squeezed by text beside it in a flex row. */
+    flex-shrink: 0;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     inline-size: var(--g-spacing-2xl);
