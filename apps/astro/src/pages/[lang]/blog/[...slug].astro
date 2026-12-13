@@ -30,8 +30,8 @@ const post = toEntry(entry, Astro.url.pathname)
     <Post entry={post} flat>
       <!-- The hero shows the title, so the post states it for parsers only. -->
       <Fragment slot="content">
-        <data class="p-name" value={entry.data.title}></data>
         <div class="post-content">
+          <data class="p-name" value={entry.data.title}></data>
           <div class="post-content__body"><div class="e-content"><Content /></div></div>
         </div>
       </Fragment>
