@@ -1,15 +1,15 @@
 # Structured content components
 
-Use these for fixed content patterns; compose Card/Container/native HTML when the structure doesn't fit. In Astro prefer the corresponding block from the [catalogue](catalogue.md): blocks take objects/arrays; these UI components take arrays as properties or JSON in attributes.
+Use these for fixed content patterns; compose Card/Container/native HTML when the structure doesn't fit. In Astro prefer the corresponding block from the [catalogue](catalogue.md): blocks take objects/arrays and write the markup below for you.
 
-Each section gives an exact register import and minimum HTML. JSON examples use single-quoted attributes containing valid JSON. From script or React set the arrays as properties. Malformed JSON in an attribute becomes `null` and renders nothing; valid JSON with the wrong shape can still throw. Validate data and safe URLs first. None of these supplies custom events or declared parts. Except Hero, they render from data rather than child markup. Hero and Cta are light-DOM Elena components: load `styles/all.css` for their styles, and set Cta's `actions` as an array property (or JSON in the attribute).
+Each section gives an exact register import and minimum HTML. Hero, MediaText and the section blocks are HTML-first: you write the content as children and `styles/all.css` styles it. Map and Countdown render from props: set arrays as properties, or JSON in attributes. None of these supplies custom events or declared parts.
 
 ## Hero
 
 Import `@grantcodes/ui/components/hero/hero.js`; in React use the tag directly.
 
 ```html
-<grantcodes-hero size="md" center>
+<grantcodes-hero size="md" align="center">
   <h1>Build together</h1>
   <p>Tools for local teams</p>
   <grantcodes-button><a href="/projects">Explore</a></grantcodes-button>
@@ -17,81 +17,140 @@ Import `@grantcodes/ui/components/hero/hero.js`; in React use the tag directly.
 </grantcodes-hero>
 ```
 
-A composite: you write the heading, text and actions as children, and they stack in order, vertically centred. Props: size sm/md/lg (md), center, variant brand/plain (brand: flat brand surface; plain: page background). A `slot="media"` child sits beside the text on wide screens (the heading steps down one size) and below it on narrow ones; a `slot="background"` child (such as grantcodes-shape) fills the area behind. Works without JS. Write an h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
+A composite: you write the heading, text and actions as children, and they stack in order, vertically centred. Props: size sm/md/lg (md), align start/center (start), variant brand/plain (brand: flat brand surface; plain: page background). A `slot="media"` child sits beside the text on wide screens (the heading steps down one size) and below it on narrow ones; a `slot="background"` child (such as grantcodes-shape) fills the area behind. Works without JS. Write an h1: use an appropriate page heading hierarchy, not multiple decorative h1s. Alternatives: Cta for an in-page call to action, MediaText for paired media. Tokens include `--g-color-background-primary-knockout`, `--g-color-content-primary-knockout`, `--g-typography-h1-font`, `--g-spacing-2xl`.
 
 ## Section blocks
 
-Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaText share one section layout: the same container edges, `--g-spacing-3xl` vertical padding, an h2 at `--g-typography-h3-font` and a `--g-typography-body-lg-font` lead. They are light-DOM Elena primitives taking `heading` (not `title`) and JSON array props. The boolean `center` (MediaText has none) centres the header; `align` is gone; `variant="page|raised|brand"` sets the surface (page is transparent, raised `--g-color-background-default`, brand `--g-color-background-primary-knockout` with knockout text; Newsletter defaults to brand). Primary buttons invert to `--g-color-content-primary-knockout` on a brand section or brand Hero; cards inside keep their own colours.
+Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsletter and MediaText are CSS-only, HTML-first sections: you write a heading, an optional lead `<p>` and the block's content (a list, form or button group) inside the tag, and the tag lays it out. They need no JS and no data props. They share one layout: content held to 1200px, `--g-spacing-3xl` vertical padding, the heading at `--g-typography-h3-font` and the lead at `--g-typography-body-lg-font`. `align="start|center"` (start) aligns the heading, text and content (MediaText has none); `variant="page|raised|brand"` sets the surface (page is transparent, raised `--g-color-background-default`, brand `--g-color-background-primary-knockout` with knockout text; Newsletter defaults to brand). Primary buttons invert to `--g-color-content-primary-knockout` on a brand section or brand Hero; cards inside keep their own colours. The old `heading`, `subtitle`, `items`, `logos`, `tiers`, `actions`, `center` and newsletter form props are gone.
 
 ## Cta
 
-Import `@grantcodes/ui/components/cta/cta.js`; in React use the tag directly.
+Import `@grantcodes/ui/components/cta/cta.js` (optional: the tag only styles).
 
 ```html
-<grantcodes-cta heading="Join the project" actions='[{"label":"Join","href":"/join"}]' center>Help your neighbourhood</grantcodes-cta>
+<grantcodes-cta align="center" variant="brand">
+  <h2>Join the project</h2>
+  <p>Help your neighbourhood.</p>
+  <grantcodes-button-group variant="spaced">
+    <grantcodes-button><a href="/join">Join</a></grantcodes-button>
+    <grantcodes-button variant="ghost" color="inherit"><a href="/about">Learn more</a></grantcodes-button>
+  </grantcodes-button-group>
+</grantcodes-cta>
 ```
 
-A primitive: props heading, actions (array of { label, href }; the first is a solid button, the rest ghost buttons that follow the section's text colour), center, variant; the text child is the body copy (in React set `text`). The heading shows before hydration; the actions appear when the script loads. There is no eyebrow. Script URLs are replaced with `#`. Renders h2 and links, not form actions. Use ButtonGroup for actual command buttons. Tokens: section tokens above.
+A heading, paragraphs and a button group (or one button), spaced apart. There is no eyebrow. Tokens: section tokens above.
 
 ## FeatureList
 
-Import `@grantcodes/ui/components/feature-list/feature-list.js`; React: FeatureList.
+Import `@grantcodes/ui/components/feature-list/feature-list.js`.
 
 ```html
-<grantcodes-feature-list heading="Included" items='[{"title":"Private projects","description":"Invite your team","icon":"lock","href":"/privacy"}]' columns="3"></grantcodes-feature-list>
+<grantcodes-feature-list columns="3">
+  <h2>Included</h2>
+  <ul>
+    <li>
+      <grantcodes-icon aria-hidden="true"><svg …></svg></grantcodes-icon>
+      <h3><a href="/privacy">Private projects</a></h3>
+      <p>Invite your team.</p>
+    </li>
+  </ul>
+</grantcodes-feature-list>
 ```
 
-Properties title/subtitle, items JSON array of { title, description?, icon?, href? }, columns (3 default; choose 1–4). Icon resolves a bundled Lucide kebab-case name; unknown names render no icon. This is not Icon's API. Optional section h2 and item h3; provide meaningful headings/link text. Alternatives: plain list or Cards for richer content. The icon renders as a plain glyph in `--g-color-content-primary`, not a tile. Plus section attributes and tokens.
+A `<ul>` of features, each an optional icon, a heading and a description. `columns` (3; 1–4) is the most per row, fewer when narrow. A link in an item's heading covers the whole item. The icon is a plain glyph in `--g-color-content-primary`, not a tile. Alternatives: a plain list, or Cards for richer content.
 
 ## Stats
 
-Import `@grantcodes/ui/components/stats/stats.js`; React: Stats.
+Import `@grantcodes/ui/components/stats/stats.js`.
 
 ```html
-<grantcodes-stats heading="Our impact" items='[{"label":"Projects","value":"42","context":"This year"}]' columns="4"></grantcodes-stats>
+<grantcodes-stats columns="4">
+  <h2>Our impact</h2>
+  <dl>
+    <div><dt>Projects</dt><dd>42</dd><dd>This year</dd></div>
+  </dl>
+</grantcodes-stats>
 ```
 
-Properties heading, items JSON array of { label, value, context? }, columns (4 default; choose 1–6). Value is display text, not a calculated number. Pair every value with a meaningful label/context. Alternative: SplitBar for proportions, table for comparisons. Values use `--g-typography-h3-font`. Plus section attributes and tokens.
+A `<dl>` of groups: the label (`<dt>`), the value (first `<dd>`, shown large above the label at `--g-typography-h3-font`, read after it) and optional context (a second `<dd>`). `columns` (4; 1–6). The value is display text. Alternative: SplitBar for proportions, a table for comparisons.
 
 ## LogoCloud
 
-Import `@grantcodes/ui/components/logo-cloud/logo-cloud.js`; React: LogoCloud.
+Import `@grantcodes/ui/components/logo-cloud/logo-cloud.js`.
 
 ```html
-<grantcodes-logo-cloud heading="Partners" logos='[{"name":"Example","src":"/example.svg","alt":"Example","href":"/partners/example"}]'></grantcodes-logo-cloud>
+<grantcodes-logo-cloud>
+  <p>Partners</p>
+  <ul>
+    <li><a href="/partners/example"><img src="/example.svg" alt="Example" /></a></li>
+  </ul>
+</grantcodes-logo-cloud>
 ```
 
-Properties heading and logos JSON array of { name, src, alt?, href? }. Name labels linked logos; alt falls back to name. Check image rights and useful accessible names. Alternative: Gallery for photos/captions. The title is a sentence-case label in `--g-color-content-subtle`. Plus section attributes and tokens.
+An optional label paragraph and a `<ul>` of logos. Linked logos are greyscale and faded until hovered or focused; unlinked ones show in colour. Give each image useful alt text and check image rights. Alternative: Gallery for photos with captions.
 
 ## Testimonials
 
-Import `@grantcodes/ui/components/testimonials/testimonials.js`; React: Testimonials.
+Import `@grantcodes/ui/components/testimonials/testimonials.js` and `person/person.js`.
 
 ```html
-<grantcodes-testimonials heading="From our community" items='[{"quote":"Easy to collaborate","name":"Ada","company":"Example"}]' layout="cards"></grantcodes-testimonials>
+<grantcodes-testimonials layout="cards">
+  <h2>From our community</h2>
+  <ul>
+    <li>
+      <figure>
+        <blockquote><p>Easy to collaborate.</p></blockquote>
+        <figcaption><grantcodes-person name="Ada" company="Example" size="small"></grantcodes-person></figcaption>
+      </figure>
+    </li>
+  </ul>
+</grantcodes-testimonials>
 ```
 
-Properties heading, items JSON array { quote, name, role? (job title), company?, avatar? }, layout cards/list (cards). Composes Card and Person. Keep attribution meaningful and quotes as text; no HTML injection. Alternative: native blockquote for a bespoke testimonial. The quote sits in the card body at `--g-typography-body-lg-font`. Plus section attributes and tokens.
+A `<ul>` of `<figure>`s, each drawn as a card: a `<blockquote>` (quote marks added) and a `<figcaption>` under a divider. `layout` is `cards` (a grid) or `list` (one readable column). Keep quotes as text.
 
 ## Pricing
 
-Import `@grantcodes/ui/components/pricing/pricing.js`; React: Pricing.
+Import `@grantcodes/ui/components/pricing/pricing.js`.
 
 ```html
-<grantcodes-pricing heading="Plans" tiers='[{"name":"Community","price":"Free","features":[{"text":"Shared projects","included":true}],"cta":{"label":"Start","href":"/join"},"highlighted":false}]'></grantcodes-pricing>
+<grantcodes-pricing>
+  <h2>Plans</h2>
+  <ul>
+    <li data-highlighted>
+      <h3>Community</h3>
+      <p><strong>Free</strong> / month</p>
+      <p>For small groups.</p>
+      <ul>
+        <li>Shared projects</li>
+        <li data-excluded>Custom domain</li>
+      </ul>
+      <grantcodes-button block><a href="/join">Start</a></grantcodes-button>
+    </li>
+  </ul>
+</grantcodes-pricing>
 ```
 
-Properties heading/subtitle and tiers JSON array: { name, price, period?, description?, features: [{ text, included }], cta: { label, href }, highlighted? }. Include cta and explicit included booleans; raw UI data does not apply Astro schema defaults. Textual “Not included” accompanies excluded features. No billing/toggle/checkout logic. Alternative: table for detailed comparisons. A highlighted tier gets a heavier `--g-color-border-primary` border; excluded features show a minus icon. Plus section attributes and tokens.
+A `<ul>` of tier cards: a heading, the price line (the price in `<strong>`), an optional description, a `<ul>` of features and a button at the bottom. `data-highlighted` gives one tier a heavier `--g-color-border-primary` border. Features get a check; `data-excluded` ones get a dash and are announced as "Not included" (CSS generated-content alt text). No billing toggle or checkout logic. Alternative: a table for detailed comparisons.
 
 ## Newsletter
 
-Import `@grantcodes/ui/components/newsletter/newsletter.js`; React: Newsletter.
+Import `@grantcodes/ui/components/newsletter/newsletter.js`.
 
 ```html
-<grantcodes-newsletter heading="Stay informed" action="/subscribe" method="post" button="Subscribe" disclaimer="Unsubscribe at any time.">Monthly news, no spam.</grantcodes-newsletter>
+<grantcodes-newsletter>
+  <h2>Stay informed</h2>
+  <p>Monthly news, no spam.</p>
+  <form action="/subscribe" method="post">
+    <label for="newsletter-email">Email address</label>
+    <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+    <grantcodes-button><button type="submit">Subscribe</button></grantcodes-button>
+  </form>
+  <small>Unsubscribe at any time.</small>
+</grantcodes-newsletter>
 ```
 
-Properties heading/action, body copy as the text child (or `text`), method get/post (post), placeholder (“Your email address”), button (“Subscribe”), disclaimer. Contains a labelled required native email control named email and native submit button. Supply a real endpoint with server validation/abuse protection; this is not a subscription service. Alternative: FormField composition for custom fields or consent. Defaults to `variant="brand"`. Tokens: `--g-button-color-background`, `--g-button-color-border`, plus section attributes and tokens.
+Your own native form: the label is visually hidden, and the field and button share a row (stacked under 480px). A `<small>` after the form is the disclaimer. Supply a real endpoint with server validation and abuse protection. Defaults to `variant="brand"`. Alternative: FormField composition for custom fields or consent.
 
 ## MediaText
 

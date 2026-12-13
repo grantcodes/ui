@@ -26,11 +26,11 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-code-preview` | `components/code-preview/code-preview.js` | [Media](ui-media.md) | Escaped text, Shiki |
 | `grantcodes-container` | `components/container/container.js` | [Layout](ui-layout.md) | Light DOM; width/padding wrapper |
 | `grantcodes-countdown` | `components/countdown/countdown.js` | [Content](ui-content.md) | Client timestamp display |
-| `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | Light DOM; `actions` array |
+| `grantcodes-cta` | `components/cta/cta.js` | [Content](ui-content.md) | CSS only; your heading, text and buttons |
 | `grantcodes-dialog` | `components/dialog/dialog.js` | [Dialog](ui-dialog.md) | Modal task |
 | `grantcodes-dropdown` | `components/dropdown/dropdown.js` | [Dropdown](ui-dropdown.md) | Action menu |
 | `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Light DOM; wraps a file input |
-| `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | JSON items |
+| `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | CSS only; your list of features |
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
 | `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | `footer/index.js` does not register it |
 | `grantcodes-form-field` | `components/form-field/form-field.js` | [Forms](ui-forms.md) | Light DOM; you write label, control, help, error |
@@ -40,24 +40,24 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
 | `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | Light DOM; start/description/end regions; link title |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Light DOM; busy indicator |
-| `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | JSON logos |
+| `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | CSS only; your list of logos |
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `markers` array; edge to edge in a card |
 | `grantcodes-menu-toggle` | `components/menu-toggle/menu-toggle.js` | [Navigation](ui-navigation.md) | Controlled animated menu button |
 | `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | Light DOM; your media and text |
-| `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | Native email form |
+| `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | CSS only; your native email form |
 | `grantcodes-notice` | `components/notice/notice.js` | [Feedback](ui-feedback.md) | Light DOM; persistent message |
 | `grantcodes-pagination` | `components/pagination/pagination.js` | [Navigation](ui-navigation.md) | `previous`/`next` URLs |
 | `grantcodes-person` | `components/person/person.js` | [Media](ui-media.md) | Name/job/avatar |
 | `grantcodes-popover` | `components/popover/popover.js` | [Popover](ui-popover.md) | Interactive panel |
 | `grantcodes-post` | `components/post/post.js` | [Posts](ui-post.md) | mf2 entry as a card; `entry`, `options` |
-| `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | JSON tiers |
+| `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | CSS only; your list of tiers |
 | `grantcodes-shape` | `components/shape/shape.js` | [Signatures](ui-signatures.md) | Theme background shape, decorative |
 | `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Light DOM; your dialog, responsive drawer |
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |
 | `grantcodes-split-bar` | `components/split-bar/split-bar.js` | [SplitBar](ui-split-bar.md) | Array segments |
-| `grantcodes-stats` | `components/stats/stats.js` | [Content](ui-content.md) | JSON items |
+| `grantcodes-stats` | `components/stats/stats.js` | [Content](ui-content.md) | CSS only; your `<dl>` of stats |
 | `grantcodes-tabs` | `components/tabs/tabs.js` | [Disclosure](ui-disclosure.md) | Light DOM; your button row and panels |
-| `grantcodes-testimonials` | `components/testimonials/testimonials.js` | [Content](ui-content.md) | JSON items |
+| `grantcodes-testimonials` | `components/testimonials/testimonials.js` | [Content](ui-content.md) | CSS only; your list of quotes |
 | `grantcodes-toast` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Transient; removes itself |
 | `grantcodes-toast-container` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Positioning wrapper |
 | `grantcodes-tooltip` | `components/tooltip/tooltip.js` | [Tooltip](ui-tooltip.md) | Brief text |
