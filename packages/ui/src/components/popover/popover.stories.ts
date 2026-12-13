@@ -40,6 +40,10 @@ export const InteractiveForm = {
     await userEvent.click(button);
     await waitFor(() => expect(popover.open).toBe(true));
     await expect(document.activeElement).toBe(popover.querySelector('input'));
+    // Only a dialog dims and blurs the page.
+    const backdrop = getComputedStyle(popover.panel!, '::backdrop');
+    await expect(backdrop.backdropFilter).toBe('none');
+    await expect(backdrop.backgroundColor).toBe('rgba(0, 0, 0, 0)');
 
     // Synthetic key events skip default actions; hidePopover() is what Escape runs.
     popover.panel!.hidePopover();
