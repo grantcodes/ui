@@ -28,7 +28,7 @@
   background: var(--g-form-color-background-focus);
 }
 
-:where(input, textarea, select):focus:invalid {
+:where(input, textarea, select):user-invalid {
   border-color: var(--g-form-color-border-error);
 }
 
