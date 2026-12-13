@@ -63,6 +63,23 @@
     block-size: auto;
   }
 
+  /* Media in the content runs edge to edge, like a gallery or map; first or last, it also meets the
+     card's top or bottom edge. */
+  :scope > :is(img, picture, video):not([slot]) {
+    display: block;
+    inline-size: auto;
+    max-inline-size: none;
+    margin-inline: calc(-1 * var(--g-card-padding));
+  }
+
+  :scope > :is(img, picture, video):not([slot]):nth-child(1 of :not([slot])) {
+    margin-block-start: calc(-1 * var(--g-card-padding));
+  }
+
+  :scope > :is(img, picture, video):not([slot]):nth-last-child(1 of :not([slot])) {
+    margin-block-end: calc(-1 * var(--g-card-padding));
+  }
+
   :scope > [slot="footer"] {
     order: 1;
     margin-block: auto calc(-1 * var(--g-card-padding));

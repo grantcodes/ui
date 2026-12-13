@@ -57,14 +57,24 @@ export const HeaderAfterContent = {
   },
 };
 
+/** Media in the content runs edge to edge. */
 export const CardWithWideImage = {
   render: () => html`
     <grantcodes-card style="max-inline-size: 320px;">
       <h3 slot="header">Card with a wide image</h3>
       <img src="https://placehold.co/1200x400" width="1200" height="400" alt="" />
-      <p>The image is capped at the card's width and keeps its aspect ratio.</p>
+      <p>The image runs edge to edge and keeps its aspect ratio.</p>
     </grantcodes-card>
   `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const card = canvasElement.querySelector('grantcodes-card')!.getBoundingClientRect();
+    const header = canvasElement.querySelector('[slot="header"]')!.getBoundingClientRect();
+    const image = canvasElement.querySelector('img')!.getBoundingClientRect();
+    await expect(image.left).toBeCloseTo(card.left + 1, 0);
+    await expect(image.right).toBeCloseTo(card.right - 1, 0);
+    await expect(image.top).toBeCloseTo(header.bottom, 0);
+    await expect(image.height / image.width).toBeCloseTo(400 / 1200, 2);
+  },
 };
 
 /** A map runs edge to edge inside a card and drops its own border and radius. */
