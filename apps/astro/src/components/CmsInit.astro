@@ -14,7 +14,7 @@ import { registerBlockPreviews } from '@grantcodes/astro/sveltia'
 // The site's own form block, as src/components/blocks/FormBlock.astro writes it.
 const form: BlockPreview = (block, { html, path }) => html`
   <div className="form-block" data-key-path=${path}>
-    <div className="form-block__container">
+    <grantcodes-container width="prose">
       ${block.title && html`<h2>${block.title}</h2>`}
       <form>
         <div className="form__fields">
@@ -26,7 +26,7 @@ const form: BlockPreview = (block, { html, path }) => html`
           <grantcodes-button><button type="submit">${block.buttonText || 'Send Message'}</button></grantcodes-button>
         </div>
       </form>
-    </div>
+    </grantcodes-container>
   </div>
 `
 
