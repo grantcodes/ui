@@ -1,63 +1,55 @@
 @scope (grantcodes-logo-cloud) {
-  .logo-cloud {
+  :scope {
     padding-block: var(--g-spacing-2xl);
   }
 
-  .logo-cloud__title {
-    margin: 0 0 var(--g-spacing-lg);
+  :scope > p {
     font: var(--g-typography-body-font);
-    color: var(--_section-content-subtle);
   }
 
-  :scope[center] .logo-cloud__title {
-    text-align: center;
-  }
-
-  .logo-cloud__grid {
+  :scope > ul {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--g-spacing-lg) var(--g-spacing-2xl);
-    padding: 0;
-    margin: 0;
-    list-style: none;
+    margin-block-start: var(--g-spacing-md);
   }
 
-  :scope[center] .logo-cloud__grid {
+  :scope[align="center"] > ul {
     justify-content: center;
   }
 
-  .logo-cloud__link {
-    display: block;
-    opacity: 0.7;
-    transition: opacity var(--g-animation-fade-quick) var(--g-animation-ease);
-  }
-
-  .logo-cloud__link:hover {
-    opacity: 1;
-  }
-
-  .logo-cloud__logo {
+  img {
     display: block;
     block-size: var(--g-spacing-xl);
     inline-size: auto;
     max-inline-size: 140px;
     object-fit: contain;
+  }
+
+  /* Linked logos stay quiet until hovered. */
+  a {
+    display: block;
+    opacity: 0.7;
+    transition: opacity var(--g-animation-fade-quick) var(--g-animation-ease);
+  }
+
+  a img {
     filter: grayscale(1);
     transition: filter var(--g-animation-fade-quick) var(--g-animation-ease);
   }
 
-  .logo-cloud__link:hover .logo-cloud__logo {
-    filter: none;
+  a:is(:hover, :focus-visible) {
+    opacity: 1;
   }
 
-  .logo-cloud__item:not(:has(.logo-cloud__link)) .logo-cloud__logo {
+  a:is(:hover, :focus-visible) img {
     filter: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .logo-cloud__link,
-    .logo-cloud__logo {
+    a,
+    a img {
       transition: none;
     }
   }

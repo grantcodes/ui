@@ -23,7 +23,7 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
  */
 export class GrantCodesHero extends Elena(HTMLElement) {
   static tagName = 'grantcodes-hero';
-  static props: (string | ElenaPropObject)[] = ['size', 'center', 'variant'];
+  static props: (string | ElenaPropObject)[] = ['size', 'align', 'variant'];
 
   /**
    * Minimum height and vertical padding.
@@ -32,10 +32,10 @@ export class GrantCodesHero extends Elena(HTMLElement) {
   size: 'sm' | 'md' | 'lg' = 'md';
 
   /**
-   * Centres the text and actions.
+   * Alignment of the text and actions.
    * @property
    */
-  center = false;
+  align: 'start' | 'center' = 'start';
 
   /**
    * Surface: a flat brand colour, or the plain page background.

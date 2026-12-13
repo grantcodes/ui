@@ -11,7 +11,7 @@ const { events, args, argTypes } = getStorybookHelpers('grantcodes-hero');
 type StoryArgs = Partial<GrantCodesHero>;
 
 const render = (props: StoryArgs, media: unknown = nothing) => html`
-  <grantcodes-hero size=${props.size ?? nothing} ?center=${props.center} variant=${props.variant ?? nothing}>
+  <grantcodes-hero size=${props.size ?? nothing} align=${props.align ?? nothing} variant=${props.variant ?? nothing}>
     <h1>Build something great</h1>
     <p>A personal web component library with a custom design system.</p>
     <grantcodes-button><a href="/docs">Get started</a></grantcodes-button>
@@ -32,7 +32,7 @@ export default meta;
 
 export const Default = {};
 
-export const Centered = { args: { center: true } };
+export const Centered = { args: { align: 'center' } };
 
 /** Small: for inner page headers. */
 export const Small = { args: { size: 'sm' } };

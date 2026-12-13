@@ -1,102 +1,39 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
-import { generateId } from '../../lib/generate-id.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
 /**
- * An email signup section: heading, body copy (the text child), a form posting the email to
- * `action`, and an optional disclaimer.
+ * An email signup section around a form you write: a heading, body copy, the form and an optional
+ * `<small>` disclaimer. The form's label is visually hidden; the field and button sit on one row.
  *
  * ```html
- * <grantcodes-newsletter heading="Stay in touch" action="/subscribe">One email a month.</grantcodes-newsletter>
+ * <grantcodes-newsletter>
+ *   <h2>Stay in touch</h2>
+ *   <p>One email a month.</p>
+ *   <form action="/subscribe" method="post">
+ *     <label for="newsletter-email">Email address</label>
+ *     <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+ *     <grantcodes-button><button type="submit">Subscribe</button></grantcodes-button>
+ *   </form>
+ *   <small>Unsubscribe any time.</small>
+ * </grantcodes-newsletter>
  * ```
  *
  * @displayName Newsletter
  * @status beta
+ * @slot - A heading, paragraphs, a form and an optional small print.
  */
 export class GrantCodesNewsletter extends Elena(HTMLElement) {
   static tagName = 'grantcodes-newsletter';
-  static props: (string | ElenaPropObject)[] = [
-    'heading',
-    'action',
-    'method',
-    'placeholder',
-    'button',
-    'disclaimer',
-    'center',
-    'variant',
-  ];
+  static props: (string | ElenaPropObject)[] = ['align', 'variant'];
 
   /**
-   * Section heading.
+   * Alignment of the heading, text and content.
    * @property
    */
-  heading = '';
-
-  /**
-   * URL the form posts to.
-   * @property
-   */
-  action = '';
-
-  /**
-   * Form method.
-   * @property
-   */
-  method = 'post';
-
-  /**
-   * Placeholder of the email field.
-   * @property
-   */
-  placeholder = 'Your email address';
-
-  /**
-   * Label of the submit button.
-   * @property
-   */
-  button = 'Subscribe';
-
-  /**
-   * Small print under the form.
-   * @property
-   */
-  disclaimer = '';
-
-  /**
-   * Centres the heading, text and form.
-   * @property
-   */
-  center = false;
+  align: 'start' | 'center' = 'start';
 
   /**
    * Background surface of the section.
    * @property
    */
   variant: 'page' | 'raised' | 'brand' = 'brand';
-
-  /** @internal */
-  _id = generateId('newsletter-email');
-
-  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
-  render() {
-    return html`
-      <section class="section newsletter">
-        <div class="container">
-          <div class="section__header newsletter__body">
-            <h2 class="section__title">${this.heading}</h2>
-            ${this.text ? html`<p class="section__lead">${this.text}</p>` : nothing}
-            <form class="newsletter__form" action="${this.action}" method="${this.method}">
-              <div class="newsletter__field">
-                <label for="${this._id}" class="newsletter__label">Email address</label>
-                <div class="newsletter__input-wrap">
-                  <input id="${this._id}" type="email" name="email" class="newsletter__input" placeholder="${this.placeholder}" required autocomplete="email" />
-                  <button class="newsletter__submit" type="submit">${this.button}</button>
-                </div>
-              </div>
-            </form>
-            ${this.disclaimer ? html`<p class="newsletter__disclaimer">${this.disclaimer}</p>` : nothing}
-          </div>
-        </div>
-      </section>
-    `;
-  }
 }

@@ -70,7 +70,7 @@
     margin-block-start: var(--g-spacing-lg);
   }
 
-  :scope[center] > :not([slot]) {
+  :scope[align="center"] > :not([slot]) {
     justify-self: center;
     text-align: center;
   }

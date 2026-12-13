@@ -1,40 +1,69 @@
 @scope (grantcodes-stats) {
-  .stats__grid {
-    display: grid;
-    /* At most --columns tracks, dropping to fewer when a track would be under 8rem. */
-    grid-template-columns: repeat(
-      auto-fill,
-      minmax(max(min(8rem, 100%), (100% - (var(--columns, 4) - 1) * var(--g-spacing-xl)) / var(--columns, 4)), 1fr)
-    );
-    gap: var(--g-spacing-xl);
-    padding: 0;
-    margin: 0;
-    list-style: none;
+  :scope {
+    --_columns: 4;
   }
 
-  :scope[center] .stats__grid {
+  :scope[columns="1"] {
+    --_columns: 1;
+  }
+
+  :scope[columns="2"] {
+    --_columns: 2;
+  }
+
+  :scope[columns="3"] {
+    --_columns: 3;
+  }
+
+  :scope[columns="4"] {
+    --_columns: 4;
+  }
+
+  :scope[columns="5"] {
+    --_columns: 5;
+  }
+
+  :scope[columns="6"] {
+    --_columns: 6;
+  }
+
+  /* At most --_columns tracks, dropping to fewer when a track would be under 8rem. */
+  :scope > :is(ul, dl) {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(min(8rem, 100%), (100% - (var(--_columns) - 1) * var(--g-spacing-xl)) / var(--_columns)), 1fr)
+    );
+    gap: var(--g-spacing-2xl) var(--g-spacing-xl);
+  }
+
+  :scope[align="center"] > dl {
     text-align: center;
   }
 
-  .stats__item {
+  :scope > dl > div {
     display: flex;
     flex-direction: column;
     gap: var(--g-spacing-xs);
   }
 
-  .stats__value {
-    font: var(--g-typography-h3-font);
-    white-space: nowrap;
-    line-height: 1;
-    color: var(--_section-content);
+  dd {
+    margin: 0;
   }
 
-  .stats__label {
+  dt {
     font: var(--g-typography-h5-font);
-    color: var(--_section-content);
   }
 
-  .stats__context {
+  /* The value reads after its label but shows first, large. */
+  :scope > dl > div > dd:first-of-type {
+    order: -1;
+    font: var(--g-typography-h3-font);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  :scope > dl > div > dd + dd {
     font: var(--g-typography-body-sm-font);
     color: var(--_section-content-subtle);
   }

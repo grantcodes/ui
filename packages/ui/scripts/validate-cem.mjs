@@ -36,7 +36,7 @@ for (const { tagName } of declarations.filter((declaration) => declaration.tagNa
 }
 
 // Elena maps each prop to the attribute of the same name, and some names belong to HTMLElement or Elena.
-const RESERVED = new Set(['text', 'title', 'align', 'hidden', 'id', 'lang', 'dir', 'slot', 'part', 'style', 'popover', 'role']);
+const RESERVED = new Set(['text', 'title', 'hidden', 'id', 'lang', 'dir', 'slot', 'part', 'style', 'popover', 'role']);
 for (const declaration of declarations.filter((item) => item.mixins?.some((mixin) => mixin.name === 'Elena'))) {
   for (const { name } of declaration.attributes ?? []) {
     assert.match(name, /^[a-z]+$/, `${declaration.tagName}: prop "${name}" must be one lowercase word`);

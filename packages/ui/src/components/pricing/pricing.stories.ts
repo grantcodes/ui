@@ -1,140 +1,136 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, nothing } from 'lit';
+import '../button/button.js';
 import { expect, waitFor } from 'storybook/test';
 import type { GrantCodesPricing } from './pricing.component.js';
 import './pricing.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-pricing');
 
+type StoryArgs = Partial<GrantCodesPricing>;
+
 const meta = {
   title: 'Blocks/Pricing',
   component: 'grantcodes-pricing',
   args,
   argTypes,
-  // Arrays as properties: the helpers' default render would set the JSON string as the property.
-  render: (props: Partial<GrantCodesPricing>) => html`
-    <grantcodes-pricing
-    heading=${props.heading ?? nothing}
-    subtitle=${props.subtitle ?? nothing}
-    variant=${props.variant ?? nothing}
-      ?center=${props.center}
-      .tiers=${props.tiers ?? []}
-    ></grantcodes-pricing>
+  render: (props: StoryArgs) => html`
+    <grantcodes-pricing align=${props.align ?? nothing} variant=${props.variant ?? nothing}>
+      <h2>Simple, transparent pricing</h2>
+      <p>No hidden fees. Cancel any time.</p>
+      <ul>
+        <li>
+          <h3>Starter</h3>
+          <p><strong>$0</strong> / month</p>
+          <p>For individuals and small projects.</p>
+          <ul>
+            <li>5 projects</li>
+            <li>Community support</li>
+            <li>Basic analytics</li>
+            <li data-excluded>Custom domain</li>
+            <li data-excluded>Priority support</li>
+          </ul>
+          <grantcodes-button block variant="outline"><a href="#starter">Get started</a></grantcodes-button>
+        </li>
+        <li data-highlighted>
+          <h3>Pro</h3>
+          <p><strong>$19</strong> / month</p>
+          <p>For growing teams that need more.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Priority support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domain</li>
+            <li data-excluded>SLA guarantee</li>
+          </ul>
+          <grantcodes-button block><a href="#pro">Start trial</a></grantcodes-button>
+        </li>
+        <li>
+          <h3>Enterprise</h3>
+          <p><strong>$99</strong> / month</p>
+          <p>For organisations with advanced needs.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Dedicated support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domain</li>
+            <li>SLA guarantee</li>
+          </ul>
+          <grantcodes-button block variant="outline"><a href="#enterprise">Contact sales</a></grantcodes-button>
+        </li>
+      </ul>
+    </grantcodes-pricing>
   `,
-  parameters: {
-    actions: {
-      handles: events,
-    },
-    layout: 'fullscreen',
-  },
+  parameters: { actions: { handles: events }, layout: 'fullscreen' },
 };
 
 export default meta;
 
-const tiers = ([
-  {
-    name: 'Starter',
-    price: '$0',
-    period: 'month',
-    description: 'Perfect for side projects and open source.',
-    features: [
-      { text: '5 projects', included: true },
-      { text: 'Community support', included: true },
-      { text: 'Basic analytics', included: true },
-      { text: 'Custom domain', included: false },
-      { text: 'Priority support', included: false },
-    ],
-    cta: { label: 'Get started free', href: '/signup' },
-    highlighted: false,
-  },
-  {
-    name: 'Pro',
-    price: '$19',
-    period: 'month',
-    description: 'Everything you need for a growing team.',
-    features: [
-      { text: 'Unlimited projects', included: true },
-      { text: 'Priority support', included: true },
-      { text: 'Advanced analytics', included: true },
-      { text: 'Custom domain', included: true },
-      { text: 'SLA guarantee', included: false },
-    ],
-    cta: { label: 'Start free trial', href: '/signup?plan=pro' },
-    highlighted: true,
-  },
-  {
-    name: 'Enterprise',
-    price: '$99',
-    period: 'month',
-    description: 'Dedicated support and compliance features.',
-    features: [
-      { text: 'Unlimited projects', included: true },
-      { text: 'Dedicated support', included: true },
-      { text: 'Advanced analytics', included: true },
-      { text: 'Custom domain', included: true },
-      { text: 'SLA guarantee', included: true },
-    ],
-    cta: { label: 'Contact sales', href: '/contact' },
-    highlighted: false,
-  },
-]);
-
-/**
- * Three-tier pricing with one highlighted plan.
- */
+/** Excluded features show a dash and are announced as "Not included". */
 export const Default = {
-  args: {
-    heading: 'Simple, transparent pricing',
-    subtitle: 'No hidden fees. Cancel any time.',
-    tiers,
-  },
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const block = canvasElement.querySelector('grantcodes-pricing')!;
-    await waitFor(() => expect(block.querySelectorAll('li.pricing__tier').length).toBeGreaterThan(0));
+    await waitFor(() => expect(canvasElement.querySelectorAll('grantcodes-pricing > ul > li')).toHaveLength(3));
+    const excluded = canvasElement.querySelector('[data-excluded]')!;
+    await expect(getComputedStyle(excluded, '::before').content).toContain('Not included');
   },
 };
 
-/**
- * Pricing without the section heading.
- */
 export const NoHeading = {
-  args: {
-    tiers,
-  },
+  render: () => html`<grantcodes-pricing><ul>
+        <li>
+          <h3>Starter</h3>
+          <p><strong>$0</strong> / month</p>
+          <p>For individuals and small projects.</p>
+          <ul>
+            <li>5 projects</li>
+            <li>Community support</li>
+            <li>Basic analytics</li>
+            <li data-excluded>Custom domain</li>
+            <li data-excluded>Priority support</li>
+          </ul>
+          <grantcodes-button block variant="outline"><a href="#starter">Get started</a></grantcodes-button>
+        </li>
+        <li data-highlighted>
+          <h3>Pro</h3>
+          <p><strong>$19</strong> / month</p>
+          <p>For growing teams that need more.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Priority support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domain</li>
+            <li data-excluded>SLA guarantee</li>
+          </ul>
+          <grantcodes-button block><a href="#pro">Start trial</a></grantcodes-button>
+        </li></ul></grantcodes-pricing>`,
 };
 
-/**
- * Two-tier pricing — free vs paid.
- */
 export const TwoTiers = {
-  args: {
-    heading: 'Choose a plan',
-    tiers: ([
-      {
-        name: 'Free',
-        price: '$0',
-        description: 'Get started at no cost.',
-        features: [
-          { text: '3 projects', included: true },
-          { text: 'Community support', included: true },
-          { text: 'Custom domain', included: false },
-        ],
-        cta: { label: 'Sign up free', href: '/signup' },
-        highlighted: false,
-      },
-      {
-        name: 'Paid',
-        price: '$9',
-        period: 'month',
-        description: 'Unlock the full platform.',
-        features: [
-          { text: 'Unlimited projects', included: true },
-          { text: 'Email support', included: true },
-          { text: 'Custom domain', included: true },
-        ],
-        cta: { label: 'Upgrade', href: '/upgrade' },
-        highlighted: true,
-      },
-    ]),
-  },
+  render: () => html`<grantcodes-pricing align="center"><h2>Plans</h2><ul>
+        <li data-highlighted>
+          <h3>Pro</h3>
+          <p><strong>$19</strong> / month</p>
+          <p>For growing teams that need more.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Priority support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domain</li>
+            <li data-excluded>SLA guarantee</li>
+          </ul>
+          <grantcodes-button block><a href="#pro">Start trial</a></grantcodes-button>
+        </li>
+        <li>
+          <h3>Enterprise</h3>
+          <p><strong>$99</strong> / month</p>
+          <p>For organisations with advanced needs.</p>
+          <ul>
+            <li>Unlimited projects</li>
+            <li>Dedicated support</li>
+            <li>Advanced analytics</li>
+            <li>Custom domain</li>
+            <li>SLA guarantee</li>
+          </ul>
+          <grantcodes-button block variant="outline"><a href="#enterprise">Contact sales</a></grantcodes-button>
+        </li></ul></grantcodes-pricing>`,
 };

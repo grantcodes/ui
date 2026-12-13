@@ -1,76 +1,36 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
-import '../button/button.js';
-
-export interface CtaAction {
-  label: string;
-  href: string;
-}
-
-// html escaping does not stop script URLs, so drop them before they reach an href.
-const safeHref = (href: string) => (/^\s*(javascript|data|vbscript):/i.test(href) ? '#' : href);
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
 /**
- * A call-to-action section: a heading, body copy (the text child) and up to two links. The
- * first action is a solid button, the rest are ghost buttons.
+ * A call-to-action section: a heading, body copy and buttons you write.
  *
  * ```html
- * <grantcodes-cta
- *   heading="Ready to start?"
- *   actions='[{"label":"Sign up","href":"/signup"},{"label":"Contact us","href":"/contact"}]'
- * >Try it free for 30 days.</grantcodes-cta>
+ * <grantcodes-cta variant="brand">
+ *   <h2>Ready to start?</h2>
+ *   <p>Try it free for 30 days.</p>
+ *   <grantcodes-button-group variant="spaced">
+ *     <grantcodes-button><a href="/signup">Sign up</a></grantcodes-button>
+ *     <grantcodes-button variant="ghost" color="inherit"><a href="/contact">Contact us</a></grantcodes-button>
+ *   </grantcodes-button-group>
+ * </grantcodes-cta>
  * ```
  *
  * @displayName Call to action
  * @status beta
+ * @slot - A heading, paragraphs and a button group or button.
  */
 export class GrantCodesCta extends Elena(HTMLElement) {
   static tagName = 'grantcodes-cta';
-  static props: (string | ElenaPropObject)[] = ['heading', 'center', 'variant', 'actions'];
+  static props: (string | ElenaPropObject)[] = ['align', 'variant'];
 
   /**
-   * Section heading. Also shown before hydration.
+   * Alignment of the heading, text and content.
    * @property
    */
-  heading = '';
-
-  /**
-   * Centres the heading, text and actions.
-   * @property
-   */
-  center = false;
+  align: 'start' | 'center' = 'start';
 
   /**
    * Background surface of the section.
    * @property
    */
   variant: 'page' | 'raised' | 'brand' = 'page';
-
-  /**
-   * Links shown as buttons, as JSON in the attribute: `[{"label":"…","href":"…"}]`.
-   * @property
-   */
-  actions: CtaAction[] = [];
-
-  /** @internal */
-  renderAction(action: CtaAction, index: number) {
-    const link = html`<a href="${safeHref(action.href)}">${action.label}</a>`;
-    return index
-      ? html`<grantcodes-button variant="ghost" color="inherit">${link}</grantcodes-button>`
-      : html`<grantcodes-button>${link}</grantcodes-button>`;
-  }
-
-
-  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
-  render() {
-    const actions = this.actions ?? [];
-    return html`
-      <section class="section">
-        <div class="container">
-          <h2 class="title">${this.heading}</h2>
-          ${this.text ? html`<p class="lead">${this.text}</p>` : nothing}
-          ${actions.length ? html`<div class="actions">${actions.map((a, i) => this.renderAction(a, i))}</div>` : nothing}
-        </div>
-      </section>
-    `;
-  }
 }

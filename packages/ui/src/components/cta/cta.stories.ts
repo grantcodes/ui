@@ -1,6 +1,8 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, nothing } from 'lit';
-import { expect } from 'storybook/test';
+import '../button/button.js';
+import '../button-group/button-group.js';
+import { expect, waitFor } from 'storybook/test';
 import type { GrantCodesCta } from './cta.component.js';
 import './cta.js';
 
@@ -8,67 +10,54 @@ const { events, args, argTypes } = getStorybookHelpers('grantcodes-cta');
 
 type StoryArgs = Partial<GrantCodesCta>;
 
-const ACTIONS = [
-  { label: 'Read the setup guide', href: '/docs' },
-  { label: 'Browse components', href: '/components' },
-];
-
 const meta = {
   title: 'Blocks/CTA',
   component: 'grantcodes-cta',
-  args: {
-    ...args,
-    heading: 'Start building with Grantcodes',
-    text: 'Install the components, pick a theme and ship your first page today.',
-    actions: ACTIONS,
-  },
-  argTypes: { ...argTypes, text: { control: 'text', description: 'Body copy (the `text` property)' } },
+  args,
+  argTypes,
   render: (props: StoryArgs) => html`
-    <grantcodes-cta
-      heading=${props.heading ?? nothing}
-      ?center=${props.center}
-      variant=${props.variant ?? nothing}
-      .actions=${props.actions ?? []}
-      .text=${props.text ?? ''}
-    ></grantcodes-cta>
+    <grantcodes-cta align=${props.align ?? nothing} variant=${props.variant ?? nothing}>
+      <h2>Start building with Grantcodes</h2>
+      <p>Install the components, pick a theme and ship your first page today.</p>
+      <grantcodes-button-group variant="spaced">
+        <grantcodes-button><a href="/docs">Read the setup guide</a></grantcodes-button>
+        <grantcodes-button variant="ghost" color="inherit"><a href="/components">Browse components</a></grantcodes-button>
+      </grantcodes-button-group>
+    </grantcodes-cta>
   `,
   parameters: { actions: { handles: events }, layout: 'fullscreen' },
 };
 
 export default meta;
 
+/** A heading, a paragraph and a group of buttons, all written as HTML. */
 export const Default = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const links = canvasElement.querySelectorAll('grantcodes-cta a');
-    await expect([...links].map((link) => link.getAttribute('href'))).toEqual(['/docs', '/components']);
-    await expect(canvasElement.querySelector('h2')).toHaveTextContent('Start building with Grantcodes');
+    const cta = canvasElement.querySelector('grantcodes-cta')!;
+    await expect(cta.querySelector('h2')).toHaveTextContent('Start building with Grantcodes');
+    await expect(cta.querySelectorAll('a')).toHaveLength(2);
   },
 };
 
-/** Centred: for a single short statement with one action. */
 export const Centered = {
-  args: {
-    heading: 'Say hello',
-    text: '',
-    actions: [{ label: 'Send me an email', href: 'mailto:hello@example.com' }],
-    center: true,
+  args: { align: 'center' },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const cta = canvasElement.querySelector<HTMLElement>('grantcodes-cta')!;
+    await expect(getComputedStyle(cta).alignItems).toBe('center');
   },
 };
 
-/** Brand: the one bold band on a page, usually the closing call to action. */
+/** On the brand surface primary buttons invert and ghost buttons follow the text colour. */
 export const Brand = { args: { variant: 'brand' } };
 
-/** Written as plain HTML, as a server or Astro page would send it: JSON in the attribute, copy as text. */
+/** Any markup works: here a single button and two paragraphs. */
 export const FromHtml = {
   render: () => html`
-    <grantcodes-cta
-      heading="Ready to start?"
-      actions='[{"label":"Sign up","href":"/signup"}]'
-      >Try it free for 30 days.</grantcodes-cta
-    >
+    <grantcodes-cta variant="raised">
+      <h2>Questions?</h2>
+      <p>We answer within a day.</p>
+      <p>Or read the FAQ first.</p>
+      <grantcodes-button><a href="mailto:hello@example.com">Email us</a></grantcodes-button>
+    </grantcodes-cta>
   `,
-  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    await expect(canvasElement.querySelector('.lead')).toHaveTextContent('Try it free for 30 days.');
-    await expect(canvasElement.querySelector('grantcodes-cta a')).toHaveAttribute('href', '/signup');
-  },
 };

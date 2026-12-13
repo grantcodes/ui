@@ -1,36 +1,25 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
-
-export interface StatItem {
-  value?: string;
-  label?: string;
-  context?: string;
-}
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
 /**
- * Headline numbers in a grid: each a value, a label and optional context.
+ * Headline numbers in a grid. Write a heading and a `<dl>` of groups, each a label (`<dt>`), its
+ * value (`<dd>`, shown large above the label) and optional context (a second `<dd>`).
  *
  * ```html
- * <grantcodes-stats heading="In numbers" items='[{"value":"99.9%","label":"Uptime"}]'></grantcodes-stats>
+ * <grantcodes-stats>
+ *   <h2>In numbers</h2>
+ *   <dl>
+ *     <div><dt>Uptime</dt><dd>99.9%</dd><dd>Last 12 months</dd></div>
+ *   </dl>
+ * </grantcodes-stats>
  * ```
  *
  * @displayName Stats
  * @status beta
+ * @slot - An optional heading and a description list of stats.
  */
 export class GrantCodesStats extends Elena(HTMLElement) {
   static tagName = 'grantcodes-stats';
-  static props: (string | ElenaPropObject)[] = ['heading', 'items', 'columns', 'center', 'variant'];
-
-  /**
-   * Optional section heading.
-   * @property
-   */
-  heading = '';
-
-  /**
-   * Stats, as JSON in the attribute: `[{"value":"…","label":"…","context":"…"}]`.
-   * @property
-   */
-  items: StatItem[] = [];
+  static props: (string | ElenaPropObject)[] = ['columns', 'align', 'variant'];
 
   /**
    * Most columns in the grid (1-6); fewer when the space is narrow.
@@ -39,35 +28,14 @@ export class GrantCodesStats extends Elena(HTMLElement) {
   columns = 4;
 
   /**
-   * Centres the heading and stats.
+   * Alignment of the heading, text and content.
    * @property
    */
-  center = false;
+  align: 'start' | 'center' = 'start';
 
   /**
    * Background surface of the section.
    * @property
    */
   variant: 'page' | 'raised' | 'brand' = 'page';
-
-  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
-  render() {
-    const items = Array.isArray(this.items) ? this.items : [];
-    return html`
-      <section class="section">
-        <div class="container">
-          ${this.heading ? html`<div class="section__header"><h2 class="section__title">${this.heading}</h2></div>` : nothing}
-          <ul class="stats__grid" style="${`--columns: ${this.columns}`}" role="list">
-            ${items.map(
-              (item) => html`<li class="stats__item">
-                <span class="stats__value">${item.value ?? ''}</span>
-                <span class="stats__label">${item.label ?? ''}</span>
-                ${item.context ? html`<span class="stats__context">${item.context}</span>` : nothing}
-              </li>`,
-            )}
-          </ul>
-        </div>
-      </section>
-    `;
-  }
 }

@@ -1,11 +1,22 @@
-/* Shared layout for section blocks: surface variant, vertical rhythm, container, header alignment and
-   heading roles. Blocks reflect `variant` (page | raised | brand) and `center`. */
-@scope (grantcodes-feature-list, grantcodes-logo-cloud, grantcodes-newsletter, grantcodes-pricing, grantcodes-stats, grantcodes-testimonials) {
+/* Shared layout for section blocks. The block is the section: you write a heading, an optional
+   lead paragraph and the block's content (a list, form or button group) inside it. Blocks reflect
+   `variant` (page | raised | brand) and `align` (start | center). */
+@scope (grantcodes-cta, grantcodes-feature-list, grantcodes-logo-cloud, grantcodes-newsletter, grantcodes-pricing, grantcodes-stats, grantcodes-testimonials) {
   :scope {
-    display: block;
     --_section-background: transparent;
     --_section-content: var(--g-color-content-default);
     --_section-content-subtle: var(--g-color-content-subtle);
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--g-spacing-sm);
+    padding-block: var(--g-spacing-3xl);
+    /* The content keeps to 1200px, the background runs edge to edge. */
+    padding-inline: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
+    background: var(--_section-background);
+    color: var(--_section-content);
   }
 
   :scope[variant="raised"] {
@@ -21,45 +32,33 @@
     --_surface-action: var(--g-color-content-primary-knockout);
   }
 
-  .section {
-    padding-block: var(--g-spacing-3xl);
-    background: var(--_section-background);
-    color: var(--_section-content);
-  }
-
-  .container {
-    box-sizing: border-box;
-    inline-size: 1200px;
-    max-inline-size: 100%;
-    padding-inline: var(--g-spacing-md);
-    margin-inline: auto;
-  }
-
-  .section__header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--g-spacing-sm);
-    max-inline-size: 60ch;
-    margin-block-end: var(--g-spacing-2xl);
-  }
-
-  :scope[center] .section__header {
+  :scope[align="center"] {
     align-items: center;
-    margin-inline: auto;
     text-align: center;
   }
 
-  .section__title {
+  :scope > :is(h1, h2, h3, h4, h5, h6) {
+    max-inline-size: 60ch;
     margin: 0;
     font: var(--g-typography-h3-font);
     color: var(--_section-content);
     text-wrap: balance;
   }
 
-  .section__lead {
+  :scope > p {
+    max-inline-size: 60ch;
     margin: 0;
     font: var(--g-typography-body-lg-font);
     color: var(--_section-content-subtle);
     text-wrap: pretty;
+  }
+
+  /* The block's content takes the full width, below the heading and lead. */
+  :scope > :is(ul, ol, dl) {
+    align-self: stretch;
+    margin: var(--g-spacing-xl) 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
   }
 }
