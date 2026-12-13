@@ -1,6 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
-
 interface Action {
   label: string
   href: string
@@ -10,11 +8,25 @@ interface Props {
   heading: string
   text?: string
   actions?: Action[]
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, text, actions, center, variant } = Astro.props
+const { heading, text, actions = [], align, variant } = Astro.props
+// Astro escapes text, not script URLs, so drop them before they reach an href.
+const safeHref = (href: string) => (/^\s*(javascript|data|vbscript):/i.test(href) ? '#' : href)
 ---
 
-<Fragment set:html={renderTag('grantcodes-cta', { heading, text, actions, center, variant })} />
+<grantcodes-cta align={align} variant={variant}>
+  <h2>{heading}</h2>
+  {text && <p>{text}</p>}
+  {actions.length > 0 && (
+    <grantcodes-button-group variant="spaced">
+      {actions.map((action, index) => (
+        <grantcodes-button variant={index ? 'ghost' : undefined} color={index ? 'inherit' : undefined}>
+          <a href={safeHref(action.href)}>{action.label}</a>
+        </grantcodes-button>
+      ))}
+    </grantcodes-button-group>
+  )}
+</grantcodes-cta>

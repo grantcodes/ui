@@ -42,10 +42,12 @@ import BlockRenderer from '${fileUrl(directory, 'src', 'blocks', 'renderer.astro
 import { blockSchema } from '${fileUrl(directory, 'src', 'blocks', 'schemas', 'index.ts')}';
 const gallery = blockSchema.parse({ type: 'gallery', filmstrip: true, images: [{ src: '/renderer.jpg', alt: 'Renderer image', caption: 'Renderer caption' }] });
 const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg' });
-const cta = blockSchema.parse({ type: 'cta', heading: 'Schema CTA', text: 'CTA body', center: true, variant: 'brand', actions: [{ label: 'Sign up', href: '/signup' }] });
+const features = blockSchema.parse({ type: 'feature-list', heading: 'Features', items: [{ title: 'Fast', icon: 'zap', href: '/fast' }] });
+const testimonials = blockSchema.parse({ type: 'testimonials', items: [{ quote: 'Lovely', name: 'Ada Lovelace', role: 'Analyst' }] });
+const cta = blockSchema.parse({ type: 'cta', heading: 'Schema CTA', text: 'CTA body', align: 'center', variant: 'brand', actions: [{ label: 'Sign up', href: '/signup' }, { label: 'Bad', href: 'javascript:alert(1)' }] });
 ---
 <Gallery filmstrip images={[{ src: '/direct.jpg', alt: 'Direct image', caption: 'Direct caption' }]} />
-<Newsletter title="Subscribe" action="/subscribe" />
+<Newsletter heading="Subscribe" action="/subscribe" disclaimer="No spam." />
 <Hero title="Slotted hero" variant="plain">
   <grantcodes-shape slot="background" seed="7"></grantcodes-shape>
   <grantcodes-blob slot="media"><img src="/me.jpg" alt="Portrait of Grant" /></grantcodes-blob>
@@ -54,6 +56,8 @@ const cta = blockSchema.parse({ type: 'cta', heading: 'Schema CTA', text: 'CTA b
 <BlockRenderer block={gallery} />
 <BlockRenderer block={hero} />
 <BlockRenderer block={cta} />
+<BlockRenderer block={features} />
+<BlockRenderer block={testimonials} />
 `,
   );
 
@@ -96,12 +100,12 @@ describe('@grantcodes/astro blocks', () => {
     assert.match(html, /Hero body/);
   });
 
-  it('server-renders the cta and its buttons through the block renderer', () => {
+  it('writes the cta as a heading, text and button group, dropping script URLs', () => {
     const html = getFixtureHtml();
 
-    assert.match(html, /<grantcodes-cta(?=[^>]*variant="brand")(?=[^>]*center)(?=[^>]*hydrated)[^>]*>/);
-    assert.match(html, /<h2 class="title">Schema CTA<\/h2>/);
-    assert.match(html, /<grantcodes-button><a href="\/signup">/);
+    assert.match(html, /<grantcodes-cta(?=[^>]*align="center")(?=[^>]*variant="brand")[^>]*>\s*<h2>Schema CTA<\/h2>\s*<p>CTA body<\/p>\s*<grantcodes-button-group variant="spaced">/);
+    assert.match(html, /<grantcodes-button>\s*<a href="\/signup">Sign up<\/a>/);
+    assert.doesNotMatch(html, /javascript:/);
   });
 
   it('server-renders the hero heading and button as plain markup', () => {
@@ -110,10 +114,25 @@ describe('@grantcodes/astro blocks', () => {
     assert.match(html, /<grantcodes-hero[^>]*id="schema-hero"[^>]*>[\s\S]*?<h1>Schema hero<\/h1>/);
   });
 
-  it('renders a native newsletter submit button for SSR', () => {
+  it('writes feature items with their Lucide icon and a heading link', () => {
     const html = getFixtureHtml();
 
-    assert.match(html, /<form[^>]*class="newsletter__form"[^>]*>/);
-    assert.match(html, /<button[^>]*class="newsletter__submit"[^>]*type="submit"[^>]*>/);
+    assert.match(html, /<li>\s*<grantcodes-icon aria-hidden="true">\s*<svg\s+class="lucide lucide-zap"/);
+    assert.match(html, /<h3><a href="\/fast">Fast<\/a><\/h3>/);
+  });
+
+  it('writes testimonials as figures with a server-rendered person', () => {
+    const html = getFixtureHtml();
+
+    assert.match(html, /<blockquote><p>Lovely<\/p><\/blockquote>/);
+    assert.match(html, /<grantcodes-person[^>]*hydrated[^>]*>[\s\S]*?class="initials"[^>]*>AL</);
+  });
+
+  it('writes the newsletter as a native form with a labelled email field', () => {
+    const html = getFixtureHtml();
+
+    assert.match(html, /<form action="\/subscribe" method="post">\s*<label for="(newsletter-email-\w+)">Email address<\/label>\s*<input id="\1" type="email"/);
+    assert.match(html, /<grantcodes-button><button type="submit">Subscribe<\/button><\/grantcodes-button>/);
+    assert.match(html, /<small>No spam\.<\/small>/);
   });
 });

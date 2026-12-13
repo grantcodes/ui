@@ -8,14 +8,14 @@ interface Props {
   button?: string
   href?: string
   size?: 'sm' | 'md' | 'lg'
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'brand' | 'plain'
 }
 
-const { title, subtitle, image, id, button, href, size, center, variant } = Astro.props
+const { title, subtitle, image, id, button, href, size, align, variant } = Astro.props
 ---
 
-<grantcodes-hero id={id} size={size} center={center} variant={variant}>
+<grantcodes-hero id={id} size={size} align={align} variant={variant}>
   <h1>{title}</h1>
   {subtitle && <p>{subtitle}</p>}
   {button && href && <grantcodes-button><a href={href}>{button}</a></grantcodes-button>}

@@ -90,9 +90,9 @@ function buildConsumer(astroVersion) {
     });
 
     const html = fs.readFileSync(path.join(tempDirectory, 'dist', 'index.html'), 'utf8');
-    // Elena SSR expands the block; its action is a link styled by grantcodes-button.
-    assert.match(html, /<grantcodes-cta[^>]*hydrated[^>]*>[\s\S]*<h2 class="title">Smoke test<\/h2>/);
-    assert.match(html, /<grantcodes-button><a href="\/go">Go<\/a><\/grantcodes-button>/);
+    // The block writes plain markup: a heading and a link styled by grantcodes-button.
+    assert.match(html, /<grantcodes-cta[^>]*>\s*<h2>Smoke test<\/h2>/);
+    assert.match(html, /<grantcodes-button>\s*<a href="\/go">Go<\/a>\s*<\/grantcodes-button>/);
   } finally {
     fs.rmSync(tempDirectory, { recursive: true, force: true });
   }

@@ -24,24 +24,6 @@ describe('Elena SSR', () => {
     assert.match(dependencies['@elenajs/ssr'], /^\d+\.\d+\.\d+(-[\w.]+)?$/);
   });
 
-  it('expands a cta with its links styled by grantcodes-button', () => {
-    const html = renderTag('grantcodes-cta', {
-      heading: 'Ready?',
-      text: 'Try it free.',
-      variant: 'brand',
-      actions: [
-        { label: 'Sign up', href: '/signup' },
-        { label: 'Contact', href: '/contact' },
-      ],
-    });
-
-    assert.match(html, /^<grantcodes-cta [^>]*text="Try it free\."[^>]*hydrated>/);
-    assert.match(html, /<h2 class="title">Ready\?<\/h2>/);
-    assert.match(html, /<p class="lead">Try it free\.<\/p>/);
-    assert.match(html, /<grantcodes-button><a href="\/signup">Sign up<\/a><\/grantcodes-button>/);
-    assert.match(html, /<grantcodes-button variant="ghost" color="inherit"><a href="\/contact">Contact<\/a><\/grantcodes-button>/);
-  });
-
   it('renders avatar initials under its image, so they show without JS when the image fails', () => {
     const html = renderTag('grantcodes-avatar', { src: '/gone.jpg', name: 'Ada Lovelace' });
     assert.match(html, /class="initials"[^>]*>AL</);
@@ -59,15 +41,10 @@ describe('Elena SSR', () => {
     assert.doesNotMatch(renderTag('grantcodes-shape', {}), /<svg/);
   });
 
-  it('escapes props and drops script URLs', () => {
-    const html = renderTag('grantcodes-cta', {
-      heading: '<img src=x onerror=alert(1)>',
-      actions: [{ label: 'Go', href: 'javascript:alert(1)' }],
-    });
-
+  it('escapes props', () => {
+    const html = renderTag('grantcodes-person', { name: '<img src=x onerror=alert(1)>' });
     assert.doesNotMatch(html, /<img/);
-    assert.doesNotMatch(html, /href="javascript:/);
-    assert.match(html, /<a [^>]*href="#"/);
+    assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
   });
 
   it('expands primitives inside page markup and leaves other tags alone', () => {

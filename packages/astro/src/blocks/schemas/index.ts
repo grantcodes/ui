@@ -6,7 +6,7 @@ const baseBlockFields = z.object({
 
 // Shared by section blocks; omitted values fall back to each component's default.
 const sectionFields = {
-  center: z.boolean().optional(),
+  align: z.enum(['start', 'center']).optional(),
   variant: z.enum(['page', 'raised', 'brand']).optional(),
 };
 
@@ -18,7 +18,7 @@ export const heroBlock = baseBlockFields.extend({
   button: z.string().optional(),
   href: z.string().optional(),
   size: z.enum(['sm', 'md', 'lg']).default('md'),
-  center: z.boolean().default(false),
+  align: z.enum(['start', 'center']).optional(),
   variant: z.enum(['brand', 'plain']).optional(),
 });
 
@@ -80,7 +80,7 @@ export const ctaBlock = baseBlockFields.extend({
   heading: z.string(),
   text: z.string().optional(),
   actions: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-  center: z.boolean().optional(),
+  align: sectionFields.align,
   variant: sectionFields.variant,
 });
 

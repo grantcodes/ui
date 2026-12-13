@@ -1,5 +1,5 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
+import * as icons from '@grantcodes/ui/icons'
 
 interface FeatureItem {
   title: string
@@ -13,11 +13,31 @@ interface Props {
   subtitle?: string
   items: FeatureItem[]
   columns?: number
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, subtitle, items, columns, center, variant } = Astro.props
+const { heading, subtitle, items, columns, align, variant } = Astro.props
+
+// A Lucide icon name in kebab case, such as `shield-check`.
+const iconSvg = (name?: string) => {
+  if (!name) return undefined
+  const key = name.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')
+  const svg = (icons as Record<string, unknown>)[key]
+  return typeof svg === 'string' ? svg : undefined
+}
 ---
 
-<Fragment set:html={renderTag('grantcodes-feature-list', { heading, subtitle, items, columns, center, variant })} />
+<grantcodes-feature-list columns={columns} align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  {subtitle && <p>{subtitle}</p>}
+  <ul>
+    {items.map((item) => (
+      <li>
+        {iconSvg(item.icon) && <grantcodes-icon aria-hidden="true" set:html={iconSvg(item.icon)} />}
+        <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+        {item.description && <p>{item.description}</p>}
+      </li>
+    ))}
+  </ul>
+</grantcodes-feature-list>

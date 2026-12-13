@@ -13,11 +13,25 @@ interface Props {
   heading?: string
   items: TestimonialItem[]
   layout?: 'cards' | 'list'
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, items, layout, center, variant } = Astro.props
+const { heading, items, layout, align, variant } = Astro.props
 ---
 
-<Fragment set:html={renderTag('grantcodes-testimonials', { heading, items, layout, center, variant })} />
+<grantcodes-testimonials layout={layout} align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  <ul>
+    {items.map((item) => (
+      <li>
+        <figure>
+          <blockquote><p>{item.quote}</p></blockquote>
+          <figcaption>
+            <Fragment set:html={renderTag('grantcodes-person', { name: item.name, job: item.role, company: item.company, avatar: item.avatar, size: 'small' })} />
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</grantcodes-testimonials>

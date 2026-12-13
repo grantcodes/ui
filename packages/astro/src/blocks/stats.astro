@@ -1,6 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
-
 interface StatItem {
   label: string
   value: string
@@ -11,11 +9,22 @@ interface Props {
   heading?: string
   items: StatItem[]
   columns?: number
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, items, columns, center, variant } = Astro.props
+const { heading, items, columns, align, variant } = Astro.props
 ---
 
-<Fragment set:html={renderTag('grantcodes-stats', { heading, items, columns, center, variant })} />
+<grantcodes-stats columns={columns} align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  <dl>
+    {items.map((item) => (
+      <div>
+        <dt>{item.label}</dt>
+        <dd>{item.value}</dd>
+        {item.context && <dd>{item.context}</dd>}
+      </div>
+    ))}
+  </dl>
+</grantcodes-stats>

@@ -1,6 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
-
 interface LogoItem {
   name: string
   src: string
@@ -11,11 +9,24 @@ interface LogoItem {
 interface Props {
   heading?: string
   logos: LogoItem[]
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, logos, center, variant } = Astro.props
+const { heading, logos, align, variant } = Astro.props
 ---
 
-<Fragment set:html={renderTag('grantcodes-logo-cloud', { heading, logos, center, variant })} />
+<grantcodes-logo-cloud align={align} variant={variant}>
+  {heading && <p>{heading}</p>}
+  <ul>
+    {logos.map((logo) => (
+      <li>
+        {logo.href ? (
+          <a href={logo.href}><img src={logo.src} alt={logo.alt ?? logo.name} loading="lazy" /></a>
+        ) : (
+          <img src={logo.src} alt={logo.alt ?? logo.name} loading="lazy" />
+        )}
+      </li>
+    ))}
+  </ul>
+</grantcodes-logo-cloud>

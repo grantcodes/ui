@@ -1,6 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
-
 interface PricingFeature {
   text: string
   included: boolean
@@ -20,11 +18,29 @@ interface Props {
   heading?: string
   subtitle?: string
   tiers: PricingTier[]
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, subtitle, tiers, center, variant } = Astro.props
+const { heading, subtitle, tiers, align, variant } = Astro.props
 ---
 
-<Fragment set:html={renderTag('grantcodes-pricing', { heading, subtitle, tiers, center, variant })} />
+<grantcodes-pricing align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  {subtitle && <p>{subtitle}</p>}
+  <ul>
+    {tiers.map((tier) => (
+      <li data-highlighted={tier.highlighted || undefined}>
+        <h3>{tier.name}</h3>
+        <p><strong>{tier.price}</strong>{tier.period && ` / ${tier.period}`}</p>
+        {tier.description && <p>{tier.description}</p>}
+        <ul>
+          {tier.features.map((feature) => <li data-excluded={!feature.included || undefined}>{feature.text}</li>)}
+        </ul>
+        <grantcodes-button block variant={tier.highlighted ? undefined : 'outline'}>
+          <a href={tier.cta.href}>{tier.cta.label}</a>
+        </grantcodes-button>
+      </li>
+    ))}
+  </ul>
+</grantcodes-pricing>

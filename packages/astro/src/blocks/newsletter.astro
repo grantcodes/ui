@@ -1,6 +1,4 @@
 ---
-import { renderTag } from '../elena-ssr.ts'
-
 interface Props {
   heading: string
   text?: string
@@ -9,11 +7,31 @@ interface Props {
   placeholder?: string
   button?: string
   disclaimer?: string
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { heading, text, action, method, placeholder, button, disclaimer, center, variant } = Astro.props
+const {
+  heading,
+  text,
+  action,
+  method = 'post',
+  placeholder = 'Your email address',
+  button = 'Subscribe',
+  disclaimer,
+  align,
+  variant,
+} = Astro.props
+const id = `newsletter-email-${crypto.randomUUID().slice(0, 8)}`
 ---
 
-<Fragment set:html={renderTag('grantcodes-newsletter', { heading, text, action, method, placeholder, button, disclaimer, center, variant })} />
+<grantcodes-newsletter align={align} variant={variant}>
+  <h2>{heading}</h2>
+  {text && <p>{text}</p>}
+  <form action={action} method={method}>
+    <label for={id}>Email address</label>
+    <input id={id} type="email" name="email" placeholder={placeholder} autocomplete="email" required />
+    <grantcodes-button><button type="submit">{button}</button></grantcodes-button>
+  </form>
+  {disclaimer && <small>{disclaimer}</small>}
+</grantcodes-newsletter>
