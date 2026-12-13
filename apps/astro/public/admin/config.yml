@@ -2,10 +2,12 @@ backend:
   name: github
   repo: grantcodes/ui
 
-media_folder: public/media
+# Paths are from the repository root; the site lives in apps/astro.
+media_folder: apps/astro/public/media
 public_folder: /media
 
-# English sits at the folder root and other locales in a folder of their own: blog/es/post.md.
+# English sits at the folder root, other locales in their own folder:
+# blog/es/post.md.
 i18n:
   structure: multiple_folders
   omit_default_locale_from_file_path: true
@@ -18,7 +20,7 @@ collections:
   - name: pages
     label: Pages
     label_singular: Page
-    folder: src/content/pages
+    folder: apps/astro/src/content/pages
     create: true
     slug: "{{slug}}"
     fields:
@@ -257,7 +259,7 @@ collections:
   - name: blog
     label: Blog
     label_singular: Post
-    folder: src/content/blog
+    folder: apps/astro/src/content/blog
     create: true
     slug: "{{slug}}"
     i18n: true
@@ -274,7 +276,7 @@ collections:
     files:
       - name: navigation
         label: Navigation
-        file: src/content/navigation/navigation.json
+        file: apps/astro/src/content/navigation/navigation.json
         fields:
           - label: Items
             name: items
@@ -287,7 +289,7 @@ collections:
               - { label: Locale, name: locale, widget: string, default: en }
       - name: site
         label: Site Settings
-        file: src/content/settings/settings.json
+        file: apps/astro/src/content/settings/settings.json
         fields:
           - { label: Site Title, name: title, widget: string }
           - { label: Description, name: description, widget: text, required: false }
