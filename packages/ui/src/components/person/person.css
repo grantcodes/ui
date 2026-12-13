@@ -5,11 +5,10 @@
     gap: var(--g-spacing-sm);
   }
 
-  /* The name and its lines read as one compact block beside the avatar. */
+  /* The name and job sit tight together; the description is a sentence, so it gets some air. */
   .meta {
     display: flex;
     flex-direction: column;
-    gap: var(--g-spacing-2xs);
     min-inline-size: 0;
   }
 
@@ -17,28 +16,32 @@
     font: var(--g-typography-body-font);
     font-style: normal;
     font-weight: var(--g-typography-font-weight-bold);
-    line-height: var(--g-typography-body-sm-line-height);
+    line-height: var(--g-typography-h6-line-height);
     color: var(--g-color-content-default);
   }
 
   .details,
   .description {
     font: var(--g-typography-body-sm-font);
+    line-height: var(--g-typography-h6-line-height);
     color: var(--g-color-content-subtle);
     text-wrap: pretty;
   }
 
-  /* A description is a sentence, not a label: a little air above it. */
   .description {
-    margin-block-start: var(--g-spacing-2xs);
+    margin-block-start: var(--g-spacing-xs);
+    font-size: var(--g-typography-font-size-xs);
   }
 
   :scope[size="small"] .name {
-    font: var(--g-typography-body-sm-font);
-    font-weight: var(--g-typography-font-weight-bold);
+    font-size: var(--g-typography-body-sm-font-size);
   }
 
-  :scope[size="small"] :is(.details, .description) {
+  :scope[size="small"] .details {
     font-size: var(--g-typography-font-size-xs);
+  }
+
+  :scope[size="small"] .description {
+    font-size: var(--g-typography-font-size-2xs);
   }
 }
