@@ -58,8 +58,10 @@
     display: flex;
   }
 
+  /* A drawer at the side only dims the page; centred dialogs also blur it. */
   :scope > dialog::backdrop {
     background: rgb(0 0 0 / 0.4);
+    backdrop-filter: none;
   }
 
   @supports (transition-behavior: allow-discrete) {

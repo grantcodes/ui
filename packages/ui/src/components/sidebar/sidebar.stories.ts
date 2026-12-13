@@ -49,6 +49,8 @@ export const Drawer = {
     await waitFor(() => expect(sidebar.open).toBe(true));
     await expect(sidebar.dialog!.matches(':modal')).toBe(true);
     await expect(sidebar.dialog).toHaveAccessibleName('Navigation');
+    // A drawer at the side dims the page without blurring it.
+    await expect(getComputedStyle(sidebar.dialog!, '::backdrop').backdropFilter).toBe('none');
     await waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'true'));
 
     // Synthetic Escape does not reach the native dialog; its cancel event is what Escape fires.

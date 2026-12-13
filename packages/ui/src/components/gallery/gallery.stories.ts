@@ -40,6 +40,8 @@ export const Gallery = {
     await userEvent.click(gallery.querySelector('figure:nth-of-type(2) img')!);
     const lightbox = gallery.lightbox!;
     await waitFor(() => expect(lightbox.open).toBe(true));
+    // A centred full-screen view blurs the page behind it.
+    await expect(getComputedStyle(lightbox, '::backdrop').backdropFilter).toBe('blur(6px)');
     await expect(lightbox.querySelector('img')).toHaveAttribute('src', photos[1]!.full);
     await expect(lightbox.querySelector('img')).toHaveAttribute('alt', 'Photo 2');
     await expect(lightbox.querySelector('figcaption')).toHaveTextContent('Photo 2');

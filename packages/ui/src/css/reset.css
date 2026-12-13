@@ -264,7 +264,8 @@ pre {
   background-color: var(--g-color-background-primary);
 }
 
-/* Dim the page behind a modal dialog. Popovers get no backdrop, and only grantcodes-dialog blurs. */
+/* Dim and blur the page behind a modal dialog, which the browser centres. Popovers get no backdrop. */
 dialog:modal::backdrop {
   background-color: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(6px);
 }
