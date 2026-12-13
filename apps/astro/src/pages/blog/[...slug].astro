@@ -2,7 +2,8 @@
 import { getCollection, render } from 'astro:content'
 import Layout from '@layouts/Page.astro'
 import { defaultLang, getEntryStaticPaths } from '@i18n/utils'
-import { EntryContent, Post } from '@grantcodes/astro/post'
+import { Hero } from '@grantcodes/astro/blocks'
+import { Post } from '@grantcodes/astro/post'
 import { toEntry } from '../../lib/blog-entry'
 
 export async function getStaticPaths() {
@@ -24,15 +25,19 @@ const metadata = {
   description: entry.data.description,
 }
 const post = toEntry(entry, Astro.url.pathname)
-const options = { headingLevel: 1 } as const
 ---
 
 <Layout metadata={metadata}>
+  <Hero title={entry.data.title} align="center" />
   <grantcodes-container width="prose">
-    <Post entry={post} options={options}>
-      <EntryContent slot="content" entry={post} options={options}>
-        <div class="e-content"><Content /></div>
-      </EntryContent>
+    <Post entry={post} flat>
+      <!-- The hero shows the title, so the post states it for parsers only. -->
+      <Fragment slot="content">
+        <data class="p-name" value={entry.data.title}></data>
+        <div class="post-content">
+          <div class="post-content__body"><div class="e-content"><Content /></div></div>
+        </div>
+      </Fragment>
     </Post>
   </grantcodes-container>
 </Layout>
