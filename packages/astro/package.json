@@ -2,18 +2,19 @@
   "name": "@grantcodes/astro",
   "version": "1.13.0",
   "type": "module",
-  "description": "Zero-config Astro integration for @grantcodes/ui Lit web components \u2014 Lit SSR and Vite config in one import",
+  "description": "Zero-config Astro integration for @grantcodes/ui Lit web components — Lit SSR and Vite config in one import",
   "exports": {
     ".": "./src/index.ts",
     "./blocks": "./src/blocks.ts",
     "./schemas": "./src/blocks/schemas/index.ts",
-    "./post": "./src/post.ts"
+    "./post": "./src/post.ts",
+    "./sveltia": "./src/sveltia/index.ts"
   },
   "scripts": {
-    "build": "echo 'No build step required \u2014 source-based imports'",
+    "build": "echo 'No build step required — source-based imports'",
     "fix": "echo 'No lint configured'",
     "test:package": "tsx --test test/package.test.js",
-    "test": "tsx --test test/package.test.js test/smoke.test.js test/og-images.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js"
+    "test": "tsx --test test/package.test.js test/smoke.test.js test/og-images.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js test/sveltia.test.js"
   },
   "keywords": [
     "astro",
@@ -63,6 +64,7 @@
   },
   "devDependencies": {
     "astro": "^7.4.14",
+    "htm": "^3.1.1",
     "microformats-parser": "^2.0.6",
     "playwright": "^1.65.2",
     "tsx": "^4.23.15"

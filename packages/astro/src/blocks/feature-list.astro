@@ -1,5 +1,5 @@
 ---
-import * as icons from '@grantcodes/ui/icons'
+import { iconSvg } from './helpers.ts'
 
 interface FeatureItem {
   title: string
@@ -19,13 +19,6 @@ interface Props {
 
 const { heading, subtitle, items, columns, align, variant } = Astro.props
 
-// A Lucide icon name in kebab case, such as `shield-check`.
-const iconSvg = (name?: string) => {
-  if (!name) return undefined
-  const key = name.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('')
-  const svg = (icons as Record<string, unknown>)[key]
-  return typeof svg === 'string' ? svg : undefined
-}
 ---
 
 <grantcodes-feature-list columns={columns} align={align} variant={variant}>

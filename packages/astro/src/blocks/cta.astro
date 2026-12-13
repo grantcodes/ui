@@ -1,4 +1,6 @@
 ---
+import { safeHref } from './helpers.ts'
+
 interface Action {
   label: string
   href: string
@@ -13,8 +15,6 @@ interface Props {
 }
 
 const { heading, text, actions = [], align, variant } = Astro.props
-// Astro escapes text, not script URLs, so drop them before they reach an href.
-const safeHref = (href: string) => (/^\s*(javascript|data|vbscript):/i.test(href) ? '#' : href)
 ---
 
 <grantcodes-cta align={align} variant={variant}>

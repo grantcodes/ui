@@ -184,6 +184,20 @@ import { Hero, Cards, Cta } from '@grantcodes/astro/blocks';
 
 Available blocks: `accordion`, `cards`, `countdown`, `cta`, `feature-list`, `gallery`, `hero`, `logo-cloud`, `map`, `media-text`, `newsletter`, `pricing`, `stats`, `testimonials`, `text`
 
+### Sveltia CMS previews
+
+`@grantcodes/astro/sveltia` previews block pages in Sveltia CMS as the `BlockRenderer` renders them, in your theme. Call it before `CMS.init()`:
+
+```js
+import CMS from '@sveltia/cms'
+import { registerBlockPreviews } from '@grantcodes/astro/sveltia'
+
+await registerBlockPreviews(CMS, { collection: 'pages', theme: 'grantcodes' })
+CMS.init()
+```
+
+Pass `blocks: { type: preview }` to preview your own block types. The map, countdown and testimonial people show labelled placeholders, as the preview runs no component scripts.
+
 ## Known Limitations
 
 ### Async Components Not SSRable

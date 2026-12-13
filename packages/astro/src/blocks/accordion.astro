@@ -1,4 +1,5 @@
 ---
+import './blocks.css'
 
 interface AccordionItem {
   title: string
@@ -13,7 +14,7 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<div class="accordion">
+<div class="block-accordion">
   <grantcodes-container width="prose">
     <grantcodes-accordion>
       {items.map((item) => (
@@ -28,9 +29,3 @@ const { items } = Astro.props
   </grantcodes-container>
 </div>
 
-<style>
-  .accordion {
-    padding-block: var(--g-spacing-2xl);
-    font: var(--g-typography-body-font);
-  }
-</style>

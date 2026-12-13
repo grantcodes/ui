@@ -1,4 +1,6 @@
 ---
+import './blocks.css'
+
 interface GalleryImage {
   src: string
   alt?: string
@@ -13,7 +15,7 @@ interface Props {
 const { images, filmstrip = false } = Astro.props
 ---
 
-<div class:list={['gallery', { 'gallery--filmstrip': filmstrip }]}>
+<div class:list={['block-gallery', { 'block-gallery--filmstrip': filmstrip }]}>
   {filmstrip ? (
     <grantcodes-gallery variant="filmstrip">
       {images.map((image) => (
@@ -42,13 +44,3 @@ const { images, filmstrip = false } = Astro.props
   import '@grantcodes/ui/components/gallery/gallery.js'
 </script>
 
-<style>
-  .gallery {
-    padding-block: var(--g-spacing-2xl);
-  }
-
-  .gallery--filmstrip {
-    padding-block: var(--g-spacing-xl);
-    overflow: hidden;
-  }
-</style>
