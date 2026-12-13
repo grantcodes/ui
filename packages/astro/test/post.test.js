@@ -27,6 +27,7 @@ const pages = {
   responses: 'fixtures.withResponses',
   jf2: 'jf2ToMf2(fixtures.jf2Reply)',
   overrides: 'fixtures.photo',
+  scoped: 'fixtures.note',
   hiddenAuthor: 'fixtures.note',
   hiddenFallback: 'fixtures.repost',
   hiddenCitation: 'fixtures.reply',
@@ -60,7 +61,7 @@ function buildFixture() {
   );
   fs.writeFileSync(
     path.join(directory, 'astro.config.mjs'),
-    `import { defineConfig } from 'astro/config';\nimport ui from '${pathToFileURL(path.join(packageRoot, 'src', 'index.ts')).href}';\nexport default defineConfig({ integrations: [ui()] });\n`,
+    `import { defineConfig } from 'astro/config';\nimport ui from '${pathToFileURL(path.join(packageRoot, 'src', 'index.ts')).href}';\nexport default defineConfig({ scopedStyleStrategy: 'where', integrations: [ui()] });\n`,
   );
 
   const post = pathToFileURL(path.join(directory, 'src', 'post', 'post.astro')).href;
@@ -80,6 +81,7 @@ import { jf2ToMf2 } from '@grantcodes/ui/mf2';
 const sanitize = (html) => html.replace(/<script[\\s\\S]*?<\\/script>/gi, '');
 ---
 <Post entry={${entry}} options={${options[name] ?? '{ sanitize }'}}>${slots}</Post>
+${name === 'scoped' ? '<style>p { color: red; }</style>' : ''}
 `,
     );
   }
@@ -187,6 +189,10 @@ describe('@grantcodes/astro Post mf2 output', () => {
     const reply = parse('hiddenCitation').properties;
     assert.equal(reply['in-reply-to'][0].properties.author[0].properties.name[0], 'Grace Hopper');
     assert.match(html('hiddenCitation'), /class="post-header"[\s\S]*Grace Hopper/);
+  });
+
+  it('keeps h-entry when a page with scoped styles passes its class', () => {
+    assert.deepEqual(parse('scoped').type, ['h-entry']);
   });
 
   it('replaces sections through named slots and puts actions in the card footer', () => {

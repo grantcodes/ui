@@ -20,12 +20,15 @@ interface Props {
   flat?: boolean
 }
 
-const { entry, options = {}, class: className = 'h-entry', flat = false } = Astro.props
+const { entry, options = {}, class: className, flat = false } = Astro.props
+// A parent with a scoped <style> passes its astro-* class here, which must not replace h-entry.
+const given = (className ?? '').split(/\s+/).filter(Boolean)
+const rootClass = given.some((name) => !name.startsWith('astro-')) ? given.join(' ') : ['h-entry', ...given].join(' ')
 const has = (name: string) => Astro.slots.has(name)
 ---
 
 <grantcodes-post>
-<article class={className}>
+<article class={rootClass}>
   <grantcodes-card flat={flat || undefined}>
     {has('header') ? <slot name="header" /> : <EntryHeader entry={entry} options={options} />}
     {has('contexts') ? <slot name="contexts" /> : <EntryContexts entry={entry} options={options} />}
