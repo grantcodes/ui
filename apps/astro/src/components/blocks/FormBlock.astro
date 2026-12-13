@@ -119,21 +119,21 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
   .form__status {
     margin-top: 1rem;
     padding: 0.75rem;
-    border-radius: var(--g-theme-border-radius-md, 0.5rem);
+    border-radius: var(--g-border-radius-md, 0.5rem);
     text-align: center;
   }
   
   .form__status--loading {
-    background: var(--g-theme-color-background-default, #f3f4f6);
+    background: var(--g-color-background-default, #f3f4f6);
   }
   
   .form__status--success {
-    background: var(--g-color-utility-green-100, #dcfce7);
-    color: var(--g-color-utility-green-700, #15803d);
+    background: var(--g-color-background-utility-success);
+    color: var(--g-color-content-utility-success);
   }
   
   .form__status--error {
-    background: var(--g-color-utility-red-100, #fee2e2);
-    color: var(--g-color-utility-red-700, #b91c1c);
+    background: var(--g-color-background-utility-error);
+    color: var(--g-color-content-utility-error);
   }
 </style>
