@@ -42,6 +42,28 @@ collections:
               - { label: Size, name: size, widget: select, options: [sm, md, lg], default: md }
               - { label: Align, name: align, widget: select, options: [start, center], required: false }
               - { label: Variant, name: variant, widget: select, options: [brand, plain], required: false }
+              - label: Background Shape
+                name: shape
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - label: Corner
+                    name: corner
+                    widget: select
+                    options: [top-right, top-left, bottom-right, bottom-left]
+                    required: false
+                  - label: Seed
+                    name: seed
+                    widget: number
+                    value_type: int
+                    min: 0
+                    required: false
+                    hint: Fixes the rings; leave empty for new rings each load
+                  - label: Animated
+                    name: animated
+                    widget: boolean
+                    required: false
           - label: Text
             name: text
             widget: object
