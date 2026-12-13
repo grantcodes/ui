@@ -24,7 +24,7 @@
       },
       "utility": {
         "error": {
-          "value": "light-dark({ref.color.red.900}, {ref.color.red.400})"
+          "value": "light-dark({ref.color.red.900}, {ref.color.red.500})"
         },
         "warning": {
           "value": "light-dark({ref.color.yellow.900}, {ref.color.yellow.400})"
