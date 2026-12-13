@@ -16,7 +16,7 @@ import '@grantcodes/ui/components/container/container.js';
 </grantcodes-container>
 ```
 
-Card is a light-DOM component and needs no JS. Region markers: `slot="header"` (always drawn on top, edge to edge; header media bleeds to the edges) and `slot="footer"` (always at the bottom); everything else is padded content. `flat` drops the frame. A card inside a link (`<a href><grantcodes-card>`) lifts on hover; give navigation that real anchor and avoid nested interactive surfaces. No custom events.
+Card is a light-DOM component and needs no JS. Region markers: `slot="header"` (always drawn on top, edge to edge; header media bleeds to the edges) and `slot="footer"` (always at the bottom; a button group can be the footer itself); everything else is padded content, except direct `img`, `picture` and `video` children, which run edge to edge (and meet the card's edge when first or last), as a gallery or map does. `flat` drops the frame. A card inside a link (`<a href><grantcodes-card>`) lifts on hover; give navigation that real anchor and avoid nested interactive surfaces. No custom events.
 
 Container: light DOM, no JS needed. `width` wide/full/prose/viewport (page width when unset; `align` was renamed); nopad boolean false. Not a landmark. No custom methods/events.
 
