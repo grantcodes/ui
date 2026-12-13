@@ -35,9 +35,17 @@ const dialog = (id: string, content: unknown, attrs = { open: true }) => html`
   </grantcodes-dialog>
 `;
 
-/** Opened and closed by invoker buttons; `open` and `toggle` follow every route. */
+/** Header, content and footer actions; Open dialog reopens it after closing. */
 export const Dialog = {
-  render: () => dialog('story-dialog', html`<p>This is the content of the dialog.</p>`, { open: false }),
+  render: () => dialog('story-dialog', html`<p>This is the content of the dialog.</p>`),
+};
+
+/**
+ * Opened and closed by invoker buttons; `open` and `toggle` follow every route. Its play function
+ * opens and closes the dialog, so it flashes when the story loads.
+ */
+export const OpenAndClose = {
+  render: () => dialog('open-close-dialog', html`<p>This is the content of the dialog.</p>`, { open: false }),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const host = canvasElement.querySelector<GrantCodesDialog>('grantcodes-dialog')!;
     const native = host.dialog!;

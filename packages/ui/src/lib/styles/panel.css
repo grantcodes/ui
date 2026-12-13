@@ -1,0 +1,58 @@
+/* Header and footer regions shared by cards and dialogs. Each sets --_panel-padding to its own
+   padding; the regions cancel it so they run edge to edge. */
+@scope (grantcodes-card, grantcodes-dialog > dialog) {
+  :scope > [slot="header"],
+  :scope > [slot="footer"] {
+    margin-inline: calc(-1 * var(--_panel-padding));
+    padding-inline: var(--_panel-padding);
+    padding-block: var(--g-spacing-sm);
+  }
+
+  :scope > [slot="header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--g-spacing-sm);
+    border-block-end: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
+
+  /* A header with a button (a dialog's close button) stays as tall as one without. */
+  :scope > [slot="header"]:has(> grantcodes-button, > button) {
+    padding-block: var(--g-spacing-xs);
+    padding-inline-end: var(--g-spacing-xs);
+  }
+
+  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  :scope > [slot="header"]:is(h1, h2, h3, h4, h5, h6),
+  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
+    font: var(--g-typography-h5-font);
+  }
+
+  :scope > [slot="footer"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
+
+  /* A button group spaces its own buttons (none when joined). */
+  :scope > [slot="footer"]:not(grantcodes-button-group) {
+    gap: var(--g-spacing-sm);
+  }
+
+  :scope > [slot="footer"] > grantcodes-button-group {
+    inline-size: 100%;
+    justify-content: flex-end;
+  }
+
+  /* A button group can be the footer itself: it runs edge to edge as a plain row. */
+  :scope > grantcodes-button-group[slot="footer"] {
+    max-inline-size: none;
+    justify-content: flex-end;
+    background: transparent;
+    border-radius: 0;
+  }
+}

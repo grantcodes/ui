@@ -1,6 +1,7 @@
 @scope (grantcodes-card) {
   :scope {
     --g-card-padding: var(--g-spacing-md);
+    --_panel-padding: var(--g-card-padding);
     /* A card is its own surface: reset colours a brand-variant section or app bar sets around it. */
     --_surface-content: initial;
     --_surface-action: initial;
@@ -28,26 +29,10 @@
     margin-block: 0;
   }
 
-  :scope > [slot="header"],
-  :scope > [slot="footer"] {
-    margin-inline: calc(-1 * var(--g-card-padding));
-    padding-inline: var(--g-card-padding);
-    padding-block: var(--g-spacing-sm);
-  }
-
+  /* Header and footer look: lib/styles/panel.css. */
   :scope > [slot="header"] {
     order: -1;
     margin-block-start: calc(-1 * var(--g-card-padding));
-    border-block-end: 1px solid var(--g-color-border-subtle);
-  }
-
-  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
-    margin: 0;
-  }
-
-  :scope > [slot="header"]:is(h1, h2, h3, h4, h5, h6),
-  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
-    font: var(--g-typography-h5-font);
   }
 
   /* Media in the header bleeds to the card's edges. */
@@ -83,28 +68,6 @@
   :scope > [slot="footer"] {
     order: 1;
     margin-block: auto calc(-1 * var(--g-card-padding));
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    border-block-start: 1px solid var(--g-color-border-subtle);
-  }
-
-  /* A button group spaces its own buttons (none when joined). */
-  :scope > [slot="footer"]:not(grantcodes-button-group) {
-    gap: var(--g-spacing-sm);
-  }
-
-  :scope > [slot="footer"] > grantcodes-button-group {
-    inline-size: 100%;
-    justify-content: flex-end;
-  }
-
-  /* A button group can be the footer itself: it runs edge to edge as a plain row. */
-  :scope > grantcodes-button-group[slot="footer"] {
-    max-inline-size: none;
-    justify-content: flex-end;
-    background: transparent;
-    border-radius: 0;
   }
 
   :scope[flat] {

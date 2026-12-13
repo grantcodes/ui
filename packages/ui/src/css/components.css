@@ -1,6 +1,7 @@
 /* Light-DOM component styles. Each component's CSS is @scope'd to its tag. */
 @layer reset, base, utilities, components;
 
+@import "../lib/styles/panel.css" layer(components);
 @import "../lib/styles/section.css" layer(components);
 @import "../components/accordion/accordion.css" layer(components);
 @import "../components/app-bar/app-bar.css" layer(components);

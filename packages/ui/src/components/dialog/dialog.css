@@ -37,9 +37,11 @@
     }
   }
 
-  /* One padded column that scrolls; the header and footer stick to its edges. */
+  /* One padded column that scrolls; the header and footer stick to its edges. Their look is
+     shared with cards: lib/styles/panel.css. */
   :scope > dialog {
     --_dialog-pad: var(--g-spacing-md);
+    --_panel-padding: var(--_dialog-pad);
 
     gap: var(--_dialog-pad);
     padding: var(--_dialog-pad);
@@ -55,31 +57,17 @@
     position: sticky;
     z-index: 1;
     flex-shrink: 0;
-    margin-inline: calc(-1 * var(--_dialog-pad));
     background: inherit;
   }
 
   :scope > dialog > [slot="header"] {
     inset-block-start: calc(-1 * var(--_dialog-pad));
     margin-block-start: calc(-1 * var(--_dialog-pad));
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--g-spacing-md);
-    padding: var(--g-spacing-xs) var(--g-spacing-xs) var(--g-spacing-xs) var(--_dialog-pad);
-    border-block-end: var(--g-border-width-sm) solid var(--g-color-border-default);
-  }
-
-  :scope > dialog > [slot="header"] > :is(h1, h2, h3, h4, h5, h6) {
-    margin: 0;
-    font: var(--g-typography-h4-font);
   }
 
   :scope > dialog > [slot="footer"] {
     inset-block-end: calc(-1 * var(--_dialog-pad));
     margin-block: auto calc(-1 * var(--_dialog-pad));
-    padding: var(--_dialog-pad);
-    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-default);
   }
 
   :scope[fullscreen] > dialog {
