@@ -11,8 +11,6 @@
     display: flex;
     align-items: center;
     gap: var(--g-spacing-sm);
-    /* No longer sized to the longest option, so it follows the selected one. */
-    inline-size: fit-content;
     padding-inline-end: 1em;
   }
 
@@ -24,7 +22,7 @@
     background-image: none;
   }
 
-  /* The library chevron, as in the fallback, turned up while open. */
+  /* The library chevron, as in the fallback, flipped over on its x axis while open. */
   :where(select:not([multiple]))::picker-icon {
     content: "";
     display: block;
@@ -37,7 +35,7 @@
   }
 
   :where(select:not([multiple])):open::picker-icon {
-    rotate: 180deg;
+    rotate: x 180deg;
   }
 
   :where(select:not([multiple]))::picker(select) {
