@@ -69,13 +69,25 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--g-spacing-sm);
     border-block-start: 1px solid var(--g-color-border-subtle);
+  }
+
+  /* A button group spaces its own buttons (none when joined). */
+  :scope > [slot="footer"]:not(grantcodes-button-group) {
+    gap: var(--g-spacing-sm);
   }
 
   :scope > [slot="footer"] > grantcodes-button-group {
     inline-size: 100%;
     justify-content: flex-end;
+  }
+
+  /* A button group can be the footer itself: it runs edge to edge as a plain row. */
+  :scope > grantcodes-button-group[slot="footer"] {
+    max-inline-size: none;
+    justify-content: flex-end;
+    background: transparent;
+    border-radius: 0;
   }
 
   :scope[flat] {

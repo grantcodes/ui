@@ -32,7 +32,14 @@ export const Card = {
     await expect(header.left).toBeCloseTo(card.left + 1, 0);
     await expect(header.top).toBeCloseTo(card.top + 1, 0);
     await expect(footer.bottom).toBeCloseTo(card.bottom - 1, 0);
+    await expect(footer.left).toBeCloseTo(card.left + 1, 0);
+    await expect(footer.right).toBeCloseTo(card.right - 1, 0);
     await expect(content.left).toBeGreaterThan(header.left);
+    // A joined group as the footer: square corners, and its buttons touch.
+    const group = canvasElement.querySelector<HTMLElement>('grantcodes-button-group')!;
+    await expect(getComputedStyle(group).borderTopLeftRadius).toBe('0px');
+    const [first, second] = [...group.querySelectorAll('button')].map((button) => button.getBoundingClientRect());
+    await expect(second!.left).toBeCloseTo(first!.right, 0);
   },
 };
 
