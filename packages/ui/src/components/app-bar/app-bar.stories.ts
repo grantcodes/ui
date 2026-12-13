@@ -59,7 +59,7 @@ export const Default = {
 
 /** Below 768px the toggle opens the nav as a panel under the bar; Escape closes it. */
 export const NarrowMenu = {
-  render: () => html`<div style="inline-size: 420px">${bar()}</div>`,
+  render: () => html`<div style="inline-size: 600px">${bar()}</div>`,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
     const nav = appBar.querySelector<HTMLElement>('[slot="nav"]')!;
@@ -80,6 +80,27 @@ export const NarrowMenu = {
     await waitFor(() => expect(nav).not.toBeVisible());
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(events).toEqual([true, false]);
+  },
+};
+
+/** On phones the bar is the logo and toggle; the actions join the menu, which opens inside the bar. */
+export const PhoneMenu = {
+  render: () => html`<div style="inline-size: 375px">${bar()}</div>`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const nav = appBar.querySelector<HTMLElement>('[slot="nav"]')!;
+    const actions = appBar.querySelector<HTMLElement>('[slot="actions"]')!;
+    const toggle = appBar.querySelector('[slot="toggle"] button')!;
+
+    await waitFor(() => expect(actions).not.toBeVisible());
+    const closed = appBar.getBoundingClientRect().height;
+    await userEvent.click(toggle);
+    await waitFor(() => expect(actions).toBeVisible());
+    await expect(actions.getBoundingClientRect().top).toBeGreaterThan(nav.getBoundingClientRect().bottom - 1);
+    await expect(actions.getBoundingClientRect().bottom).toBeLessThanOrEqual(appBar.getBoundingClientRect().bottom + 1);
+    await expect(appBar.getBoundingClientRect().height).toBeGreaterThan(closed);
+    await userEvent.click(toggle);
+    await waitFor(() => expect(actions).not.toBeVisible());
   },
 };
 

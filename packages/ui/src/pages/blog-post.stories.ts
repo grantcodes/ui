@@ -94,13 +94,13 @@ export const Default = {
       >
         Flowbase
       </a>
-      <div slot="nav" style="display: flex; gap: 0.5rem;">
+      <div slot="nav">
         <grantcodes-nav-link><a href="/">Home</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/features">Features</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/blog">Blog</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/pricing">Pricing</a></grantcodes-nav-link>
       </div>
-      <div slot="actions" style="display: flex; gap: 0.5rem;">
+      <div slot="actions">
         <grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
         <grantcodes-button><button type="button">Get started</button></grantcodes-button>
       </div>

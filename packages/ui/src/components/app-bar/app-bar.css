@@ -116,13 +116,22 @@
       flex-direction: column;
     }
 
-    /* Backdrop over the page; a click on it closes the menu. */
+    /* Backdrop over the page; a click on it closes the menu. The bar's surface is a layer above
+       it, so the backdrop dims the page but not the bar. */
     :scope:state(menu-open)::after {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-color: rgb(0 0 0 / 0.2);
+    }
+
+    :scope:state(menu-open)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--_app-bar-surface);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -132,16 +141,46 @@
     }
   }
 
-  /* Phones: logo and toggle share the first row, actions take a full-width second row. */
+  /* Phones: one row of logo and toggle. Once the toggle works the actions join the menu, which
+     opens inside the bar: the nav, then the actions, each a full row. */
   @container (width < 480px) {
     :scope > [slot="toggle"] {
       order: 2;
       margin-inline-start: auto;
     }
 
+    :scope > [slot="nav"] {
+      order: 3;
+    }
+
     :scope > [slot="actions"] {
+      order: 4;
       flex-basis: 100%;
       margin-inline-start: 0;
+    }
+
+    :scope[hydrated]:not(:state(menu-open)):has(> [slot="toggle"]) > [slot="actions"] {
+      display: none;
+    }
+
+    :scope:state(menu-open) > [slot="nav"] {
+      position: static;
+      flex-basis: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    :scope:state(menu-open) > [slot="actions"] {
+      padding-block-start: var(--g-spacing-sm);
+      border-block-start: 1px solid var(--_app-bar-border);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :scope:state(menu-open) > [slot="actions"] {
+        animation: grantcodes-app-bar-open 0.25s ease-out;
+      }
     }
   }
 

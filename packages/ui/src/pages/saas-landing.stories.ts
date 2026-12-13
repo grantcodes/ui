@@ -78,10 +78,10 @@ export const Default = {
 			<a slot="logo" href="/" style="font-weight: 700; font-size: 1.25rem; text-decoration: none; color: inherit;">
 				Flowbase
 			</a>
-			<div slot="nav" style="display: flex; gap: 0.5rem;">
+			<div slot="nav">
 				${navLinks}
 			</div>
-			<div slot="actions" style="display: flex; gap: 0.5rem;">
+			<div slot="actions">
 				<grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
 				<grantcodes-button><button type="button">Get started</button></grantcodes-button>
 			</div>
