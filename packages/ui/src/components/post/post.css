@@ -79,6 +79,17 @@
     margin-block: 0;
   }
 
+  /* Headings in the content stay below the title, which is h3-sized whatever its level. */
+  .e-content :is(h1, h2) {
+    font: var(--g-typography-h4-font);
+    font-size: calc(1rem * pow(var(--g-typography-font-scale-default), 1));
+  }
+
+  .e-content :is(h3, h4, h5, h6) {
+    font: var(--g-typography-h5-font);
+    font-size: calc(1rem * pow(var(--g-typography-font-scale-default), 0.5));
+  }
+
   .post-content__body[data-clipped] {
     max-block-size: 10lh;
     overflow: hidden;
