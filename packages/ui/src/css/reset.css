@@ -15,6 +15,28 @@
   vertical-align: inherit;
 }
 
+/* Focus ring on anything focusable. In the reset layer so element and component styles can
+   still set their own outline and transitions; `.focus-ring` (utilities) opts an element back in. */
+:where(*) {
+  outline: 0px solid transparent;
+  outline-offset: var(--g-focus-ring-offset-default);
+  transition-duration: var(--g-animation-move-quick);
+  transition-property: outline-color, width;
+}
+
+:where(*):focus-visible {
+  outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
+}
+
+@media (prefers-contrast: more) {
+  :where(*):focus-visible {
+    outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-contrast);
+    box-shadow: 0 0 0
+      calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
+      var(--g-focus-ring-color-contrast-shadow);
+  }
+}
+
 /* Root defaults */
 :where(:root) {
   font: var(--g-typography-body-font);
