@@ -56,7 +56,7 @@
   }
 
   summary:hover {
-    background: var(--g-color-background-subtle-hover, var(--g-color-background-subtle));
+    background-color: var(--g-color-background-subtle-hover, var(--g-color-background-subtle));
   }
 
   summary::-webkit-details-marker {
