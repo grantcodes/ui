@@ -94,6 +94,8 @@ All are exported from `@grantcodes/astro/blocks` (source `blocks/index.ts`), alo
 
 `blockSchema` and the individual `*Block`/item schemas are exported from the same subpath; see the renderer guide.
 
+To preview block pages in Sveltia CMS, see [Sveltia CMS previews](astro-sveltia.md) (`@grantcodes/astro/sveltia`).
+
 There is no `Cards items` prop despite stale README text; use `cards`. There is no separate `@grantcodes/astro-blocks` package in current installs.
 
 ## Post renderers
