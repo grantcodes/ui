@@ -10,7 +10,7 @@ import Newsletter from '${fileUrl(directory, 'src', 'blocks', 'newsletter.astro'
 import BlockRenderer from '${fileUrl(directory, 'src', 'blocks', 'renderer.astro')}';
 import { blockSchema } from '${fileUrl(directory, 'src', 'blocks', 'schemas', 'index.ts')}';
 const gallery = blockSchema.parse({ type: 'gallery', filmstrip: true, images: [{ src: '/renderer.jpg', alt: 'Renderer image', caption: 'Renderer caption' }] });
-const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg' });
+const hero = blockSchema.parse({ type: 'hero', id: 'schema-hero', title: 'Schema hero', image: '/hero.jpg', shape: { corner: 'bottom-left', seed: 7 } });
 const features = blockSchema.parse({ type: 'feature-list', heading: 'Features', items: [{ title: 'Fast', icon: 'zap', href: '/fast' }] });
 const testimonials = blockSchema.parse({ type: 'testimonials', items: [{ quote: 'Lovely', name: 'Ada Lovelace', role: 'Analyst' }] });
 const cta = blockSchema.parse({ type: 'cta', heading: 'Schema CTA', text: 'CTA body', align: 'center', variant: 'brand', actions: [{ label: 'Sign up', href: '/signup' }, { label: 'Bad', href: 'javascript:alert(1)' }] });
@@ -73,6 +73,16 @@ describe('@grantcodes/astro blocks', () => {
     const html = getFixtureHtml();
 
     assert.match(html, /<grantcodes-hero[^>]*id="schema-hero"[^>]*>[\s\S]*?<h1>Schema hero<\/h1>/);
+  });
+
+  it('server-renders a seeded hero shape in the background slot', () => {
+    const hero = getFixtureHtml().match(/<grantcodes-hero[^>]*id="schema-hero"[\s\S]*?<\/grantcodes-hero>/)[0];
+    const shape = hero.match(/<grantcodes-shape[^>]*>/)[0];
+
+    assert.match(shape, /slot="background"/);
+    assert.match(shape, /corner="bottom-left"/);
+    assert.match(shape, /hydrated/);
+    assert.match(hero, /<grantcodes-shape[^>]*>[\s\S]*?<svg[\s\S]*?<path/);
   });
 
   it('writes feature items with their Lucide icon and a heading link', () => {

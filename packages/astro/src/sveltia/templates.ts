@@ -36,6 +36,7 @@ export const blockPreviews: Record<string, BlockPreview> = {
       ${b.subtitle && html`<p data-key-path=${`${path}.subtitle`}>${b.subtitle}</p>`}
       ${b.button && b.href && html`<grantcodes-button data-key-path=${`${path}.button`}><a href=${b.href}>${b.button}</a></grantcodes-button>`}
       ${b.image && html`<img slot="media" src=${b.image} alt="" data-key-path=${`${path}.image`} />`}
+      ${b.shape && html`<grantcodes-shape slot="background" corner=${object(b.shape).corner || undefined} seed=${object(b.shape).seed ?? undefined} animated=${object(b.shape).animated || undefined}></grantcodes-shape>`}
     </grantcodes-hero>
   `,
 

@@ -20,6 +20,13 @@ export const heroBlock = baseBlockFields.extend({
   size: z.enum(['sm', 'md', 'lg']).default('md'),
   align: z.enum(['start', 'center']).optional(),
   variant: z.enum(['brand', 'plain']).optional(),
+  shape: z
+    .object({
+      corner: z.enum(['top-right', 'top-left', 'bottom-right', 'bottom-left']).optional(),
+      seed: z.number().int().nonnegative().optional(),
+      animated: z.boolean().optional(),
+    })
+    .optional(),
 });
 
 export const textBlock = baseBlockFields.extend({

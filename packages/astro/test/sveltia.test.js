@@ -35,7 +35,7 @@ const preview = (type, block, path = 'blocks.0') => render(blockPreviews[type](b
 
 // One of every block, parsed by the block schema in the fixture so both sides see its defaults.
 const BLOCKS = [
-  { type: 'hero', id: 'intro', title: 'Hello', subtitle: 'Sub', button: 'Go', href: '/go', image: '/hero.jpg', align: 'center' },
+  { type: 'hero', id: 'intro', title: 'Hello', subtitle: 'Sub', button: 'Go', href: '/go', image: '/hero.jpg', align: 'center', shape: { corner: 'bottom-left', seed: 7, animated: true } },
   { type: 'text', content: '## Heading\n\nSome *text*.' },
   { type: 'gallery', images: [{ src: '/a.jpg', alt: 'A', caption: 'Cap' }, { src: '/b.jpg' }] },
   { type: 'gallery', filmstrip: true, images: [{ src: '/c.jpg', alt: 'C' }] },
@@ -83,7 +83,7 @@ const blocks = ${JSON.stringify(BLOCKS)}.map((block) => blockSchema.parse(block)
 // Markup that may differ without the page looking different: Astro's own attributes, the preview's
 // edit links, whitespace, attribute order, and what server rendering adds inside primitives.
 const IGNORED = /^(data-astro-|data-key-path$|tabindex$|hydrated$)/;
-const SERVER_RENDERED = new Set(['grantcodes-person', 'grantcodes-avatar']);
+const SERVER_RENDERED = new Set(['grantcodes-person', 'grantcodes-avatar', 'grantcodes-shape']);
 function normalise(nodes) {
   return nodes
     .map((node) => {
