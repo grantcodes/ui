@@ -54,7 +54,7 @@
 
   .percentage {
     flex: 0 0 auto;
-    color: var(--g-color-content-secondary);
+    color: var(--g-color-content-subtle);
   }
 
   @container (min-width: 30rem) {
