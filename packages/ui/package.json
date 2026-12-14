@@ -94,12 +94,12 @@
     "@lit/react": "^1.0.8",
     "dompurify": "^3.5.1",
     "lit": "^3.3.3",
-    "lucide-react": "^1.88.0",
-    "lucide-static": "^1.88.0",
+    "lucide-react": "^1.91.0",
+    "lucide-static": "^1.91.0",
     "maplibre-gl": "^5.24.1",
-    "marked": "^18.4.0",
-    "remend": "^1.5.1",
-    "shiki": "^4.6.0"
+    "marked": "^18.4.1",
+    "remend": "^1.5.2",
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@arcmantle/vite-plugin-import-css-sheet": "^1.0.14",

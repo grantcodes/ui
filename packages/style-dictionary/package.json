@@ -65,10 +65,10 @@
 		"style-dictionary": "^5.8.0"
 	},
 	"dependencies": {
-		"@fontsource-variable/albert-sans": "^5.3.0",
-		"@fontsource/albert-sans": "^5.3.0",
-		"@fontsource/pinyon-script": "^5.3.0",
-		"@fontsource/vidaloka": "^5.3.0",
+		"@fontsource-variable/albert-sans": "^5.3.1",
+		"@fontsource/albert-sans": "^5.3.1",
+		"@fontsource/pinyon-script": "^5.3.1",
+		"@fontsource/vidaloka": "^5.3.1",
 		"colorjs.io": "^0.7.1"
 	},
 	"files": [
