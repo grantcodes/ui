@@ -62,7 +62,7 @@ export async function fixture<T extends HTMLElement = HTMLElement>(
   // Wait for element to be fully connected and updated
   await new Promise((resolve) => setTimeout(resolve, 0));
 
-  // If it's a LitElement, wait for updateComplete
+  // Elena components render on a microtask; wait for it
   if (isUpdatable(element)) {
     await element.updateComplete;
   }
