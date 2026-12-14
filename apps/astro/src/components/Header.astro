@@ -25,6 +25,7 @@ const current = (path: string) => {
     <img src="/favicon.svg" alt="grant.codes" width="60" height="60" />
   </a>
 
+  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
   <ul slot="nav">
     {items.map((item) => (
       <li>
@@ -34,7 +35,6 @@ const current = (path: string) => {
       </li>
     ))}
   </ul>
-  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 </grantcodes-app-bar>
 
 <script>
