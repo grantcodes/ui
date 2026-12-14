@@ -138,7 +138,8 @@
     "dist/custom-elements.json",
     "CHANGELOG.md",
     "README.md",
-    "LICENCE"
+    "LICENCE",
+    "MIGRATION.md"
   ],
   "customElements": "dist/custom-elements.json",
   "peerDependencies": {
