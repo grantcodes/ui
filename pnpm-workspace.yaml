@@ -10,9 +10,12 @@ trustPolicy: no-downgrade
 # GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g, GHSA-g3hv-75wg-m249,
 # GHSA-c859-jr93-m5j4: @bundled-es-modules/glob@13.0.6 (style-dictionary)
 # pins glob ^13 with minimatch 10.
+# GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff: svgo@4.1.0
+# and css-select@6 pin css-what ^7; 8.x only drops CommonJS.
 overrides:
   "fflate@<0.7.5": ^0.7.5
   "@bundled-es-modules/glob>glob": ^14.0.7
+  "css-what@<8.1.0": ^8.1.0
 
 allowBuilds:
   esbuild: true
