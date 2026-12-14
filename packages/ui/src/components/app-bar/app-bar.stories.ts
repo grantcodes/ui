@@ -32,9 +32,9 @@ const bar = (
 ) => html`
   <grantcodes-app-bar color=${options.color ?? nothing} ?sticky=${options.sticky} ?transparent=${options.transparent}>
     <a slot="logo" href="/">MyApp</a>
+    <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
     <nav slot="nav" aria-label="Main"><ul>${links(options.labels ?? ['Home', 'About', 'Features', 'Pricing'])}</ul></nav>
     <div slot="actions">${options.actions ?? html`<grantcodes-button><button type="button">Sign in</button></grantcodes-button>`}</div>
-    <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
   </grantcodes-app-bar>
 `;
 
@@ -80,6 +80,15 @@ export const NarrowMenu = {
     await waitFor(() => expect(nav).not.toBeVisible());
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(events).toEqual([true, false]);
+
+    // From the open toggle, Tab goes into the menu; Escape there brings focus back.
+    await userEvent.click(toggle);
+    await waitFor(() => expect(nav).toBeVisible());
+    await userEvent.tab();
+    await expect(nav.contains(document.activeElement)).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(nav).not.toBeVisible());
+    await expect(toggle).toHaveFocus();
   },
 };
 

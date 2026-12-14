@@ -94,6 +94,7 @@ export const Default = {
       >
         Flowbase
       </a>
+      <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
       <div slot="nav">
         <grantcodes-nav-link><a href="/">Home</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/features">Features</a></grantcodes-nav-link>
@@ -104,7 +105,6 @@ export const Default = {
         <grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
         <grantcodes-button><button type="button">Get started</button></grantcodes-button>
       </div>
-      <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
     </grantcodes-app-bar>
 
     <!-- Article header -->

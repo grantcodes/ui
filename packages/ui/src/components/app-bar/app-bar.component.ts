@@ -1,4 +1,5 @@
 import { Elena, type ElenaPropObject } from '@elenajs/core';
+import { controlOf } from '../../lib/anchored-popover.js';
 import { generateId } from '../../lib/generate-id.js';
 
 // Matches the 768px container query in app-bar.css.
@@ -8,7 +9,8 @@ const DESKTOP = 768;
  * The top bar of a page. You write a `slot="logo"` link, a `slot="nav"` list or `<nav>` of
  * links, `slot="actions"` and, for narrow screens, a `slot="toggle"` button (usually a
  * grantcodes-menu-toggle). Below 768px the toggle opens the nav as a panel under the bar;
- * without JS the nav stays visible and wraps.
+ * without JS the nav stays visible and wraps. Write the toggle before the nav, so Tab goes from
+ * it into the open menu; the bar places it at the end either way.
  *
  * @displayName App bar
  * @status beta
@@ -110,6 +112,10 @@ export class GrantCodesAppBar extends Elena(HTMLElement) {
 
   /** @internal */
   _onKeydown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') this.setMenuOpen(false);
+    if (event.key !== 'Escape' || !this.menuOpen) return;
+    // Focus in the nav would be lost when it hides, so it goes back to the toggle.
+    const inNav = this.nav?.contains(document.activeElement);
+    this.setMenuOpen(false);
+    if (inNav && this.toggle) controlOf(this.toggle).focus();
   };
 }

@@ -59,6 +59,7 @@ export const Default = {
 			<a slot="logo" href="/" style="font-weight: 700; font-size: 1.25rem; text-decoration: none; color: inherit;">
 				Studio North
 			</a>
+			<grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 			<div slot="nav">
 				<grantcodes-nav-link><a href="/work">Work</a></grantcodes-nav-link>
 				<grantcodes-nav-link><a href="/services">Services</a></grantcodes-nav-link>
@@ -67,7 +68,6 @@ export const Default = {
 			<div slot="actions">
 				<grantcodes-button><button type="button">Get in touch</button></grantcodes-button>
 			</div>
-		  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
