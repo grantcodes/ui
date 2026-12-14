@@ -88,6 +88,15 @@
       flex-wrap: nowrap;
     }
 
+    /* A scroller clips at its padding box, so leave room for the links' focus rings. Listed with
+       the list reset's selector so it outranks that rule's padding: 0. */
+    :scope > [slot="nav"],
+    :scope > [slot="nav"]:not(:has(> ul)) {
+      --_ring-room: calc(var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default));
+      padding: var(--_ring-room);
+      margin: calc(-1 * var(--_ring-room));
+    }
+
     :scope > [slot="toggle"] {
       display: none;
     }
