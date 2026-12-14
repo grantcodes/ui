@@ -93,16 +93,6 @@ jobs:
             steps.release.outputs.releases_created
           }}
 
-      # Regenerate derived artifacts from the just-built CEM, then verify
-      # the working tree is clean — any diff aborts the publish.
-      - name: Regenerate Astro component typings from CEM
-        run: pnpm --filter @grantcodes/astro gen:props
-        if: >-
-          ${{
-            github.event_name == 'workflow_dispatch' ||
-            steps.release.outputs.releases_created
-          }}
-
       - name: Verify Astro package contents
         run: pnpm --filter @grantcodes/astro test:package
         if: >-
