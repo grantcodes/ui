@@ -4,7 +4,7 @@
   outline: 0px solid transparent;
   outline-offset: var(--g-focus-ring-offset-default);
   transition-duration: var(--g-animation-move-quick);
-  transition-property: outline-color, width;
+  transition-property: outline-color, outline-width;
 }
 
 :where(.focus-ring):focus-visible {
