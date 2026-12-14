@@ -77,10 +77,10 @@ describe('package.json exports', () => {
       const filePath = typeof exportValue === 'string' ? exportValue : exportValue?.import;
       assert.ok(filePath, 'No file path found for ./styles/focus-ring.css');
       assert.ok(
-        filePath.endsWith('lib/styles/focus-ring.css'),
+        filePath.endsWith('css/util/focus-ring.css'),
         `Unexpected focus-ring export path: ${filePath}`,
       );
-      const sourcePath = path.resolve(pkgRoot, 'src', 'lib', 'styles', 'focus-ring.css');
+      const sourcePath = path.resolve(pkgRoot, 'src', 'css', 'util', 'focus-ring.css');
       assert.ok(fs.existsSync(sourcePath), `Source file does not exist: ${sourcePath}`);
     });
   });

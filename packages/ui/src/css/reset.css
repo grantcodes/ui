@@ -16,7 +16,8 @@
 }
 
 /* Focus ring on anything focusable. In the reset layer so element and component styles can
-   still set their own outline and transitions; `.focus-ring` (utilities) opts an element back in. */
+   still set their own outline and transitions; `.focus-ring` (utilities) opts an element back in.
+   Coloured surfaces (a primary app bar, a brand section) set --_surface-content to recolour it. */
 :where(*) {
   outline: 0px solid transparent;
   outline-offset: var(--g-focus-ring-offset-default);
@@ -25,12 +26,14 @@
 }
 
 :where(*):focus-visible {
-  outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
+  outline: var(--g-focus-ring-width-default) solid
+    var(--_surface-content, var(--g-focus-ring-color-default));
 }
 
 @media (prefers-contrast: more) {
   :where(*):focus-visible {
-    outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-contrast);
+    outline: var(--g-focus-ring-width-default) solid
+      var(--_surface-content, var(--g-focus-ring-color-contrast));
     box-shadow: 0 0 0
       calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
       var(--g-focus-ring-color-contrast-shadow);
