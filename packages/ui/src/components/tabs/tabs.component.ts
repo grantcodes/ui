@@ -60,6 +60,7 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
   connectedCallback() {
     this.addEventListener('click', this._onClick);
     this.addEventListener('keydown', this._onKeydown);
+    this.addEventListener('focusout', this._onFocusout);
     // Tabs added or removed later are linked on the next update.
     this._observer ??= new MutationObserver(() => this.requestUpdate());
     this._observer.observe(this, { childList: true, subtree: true });
@@ -70,6 +71,7 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
     super.disconnectedCallback();
     this.removeEventListener('click', this._onClick);
     this.removeEventListener('keydown', this._onKeydown);
+    this.removeEventListener('focusout', this._onFocusout);
     this._observer?.disconnect();
   }
 
@@ -112,7 +114,16 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
     this.dispatchEvent(new CustomEvent('change', { detail: { selected: index }, bubbles: true }));
   };
 
-  /** @internal Moves focus only; selection follows Enter, Space or a click. */
+  /** @internal Leaving the tab list puts the Tab stop back on the selected tab. */
+  _onFocusout = (event: FocusEvent) => {
+    const row = this.querySelector(':scope > [slot="tabs"]');
+    if (this._indexOf(event.target) >= 0 && !row?.contains(event.relatedTarget as Node | null)) this._link();
+  };
+
+  /**
+   * @internal Moves focus only; selection follows Enter, Space or a click. The Tab stop moves with
+   * focus, so Tab from any tab goes on to the panel.
+   */
   _onKeydown = (event: KeyboardEvent) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const index = this._indexOf(event.target);
@@ -128,6 +139,7 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    for (const [i, tab] of tabs.entries()) set(tab, 'tabindex', i === next ? '0' : '-1');
     tabs[next]?.focus();
   };
 

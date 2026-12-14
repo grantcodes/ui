@@ -48,6 +48,16 @@ export const Tabs = {
     // Tab leaves the tab list for the panel.
     await userEvent.tab();
     await expect(document.activeElement).toHaveAttribute('role', 'tabpanel');
+
+    // Also from a tab that has focus but is not selected; coming back lands on the selected tab.
+    await userEvent.click(tabs[2]!);
+    await userEvent.keyboard('{Home}');
+    await expect(tabs[0]).toHaveFocus();
+    await userEvent.tab();
+    await expect(document.activeElement).toHaveAccessibleName('Lifetime');
+    await expect(document.activeElement).toHaveAttribute('role', 'tabpanel');
+    await userEvent.tab({ shift: true });
+    await expect(tabs[2]).toHaveFocus();
   },
 };
 
