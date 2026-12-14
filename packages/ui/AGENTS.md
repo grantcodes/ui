@@ -1,57 +1,57 @@
 # @grantcodes/ui
 
-A personal web components library built with [Elena](https://elenajs.com) light-DOM components, with a custom design system and theming.
+Web components built with [Elena](https://elenajs.com), in light DOM, themed by `@grantcodes/style-dictionary` tokens. Consumers write native HTML inside the tags; components style it and add behaviour.
 
-## Migration state
+## Component kinds
 
-The library is moving from Lit (shadow DOM) to Elena (light DOM) in one major release; `.planning/ELENA-MIGRATION-PLAN.md` holds the plan, the tag-by-tag contract and the spike findings. Until every component has moved, Lit and Elena components live side by side:
+Every component is one of three kinds. Pick the lightest that works.
 
-- Every component is Elena. Lit remains only in `slot-presence-controller.ts`, the React wrappers and the test fixture until phase 4 removes them.
-- The CEM config keeps `litelement: true` until the last Lit component is gone; it also hides `render()` from the manifest.
-- A primitive whose `render()` contains another Elena primitive calls `restoreNested(this)` (`src/lib/restore-nested.ts`) in `updated()`: Elena 1.0.1 empties nested primitives when the parent re-renders (elena#7). Delete the helper once the fix ships.
-- Elena only patches a re-render in place when the template's strings match and every value is plain text or a whole attribute value; any nested template morphs the whole subtree, resetting `<details open>`, focus and nested components. Keep stateful parts out of the template (`lib/sync-children.ts`) or in one flat template, as chat, map and the composer do.
+- **CSS-only tag**: no JS needed to look right. Styling comes from `@scope` and attribute selectors, and any default role from `ElementInternals`, so nothing is added to the host. Examples: button, badge, container, card, the section blocks (cta, stats, pricing, …).
+- **Composite**: the consumer writes all the markup (including every control and close button); JS only sets attributes on it (roles, ARIA, `id`s, `popover`, `hidden`, `tabindex`). A composite never inserts, moves or removes its children. Examples: dialog, dropdown, tabs, form-field, app-bar.
+- **Primitive**: `render()` owns the inner markup, from props and the built-in `text`. Use it only when the component must own its DOM (map, chat, post, avatar, pagination). Pre-hydration CSS (`:scope:not([hydrated])`) gives the host the same box it will have once rendered.
+
+Region markers are `slot="…"` attributes on the consumer's children, styled with `:scope > [slot=x]`. There are no `<slot>` elements, parts or controllers.
 
 ## Authoring rules
 
-- **Elena's guidance is the source of truth.** Follow the project skills (`.agents/skills/elena-authoring`, `elena-styles`, `elena-tooling`) and the Elena MCP (`lookup-component`, `get-patterns`, `review-component`). Run `review-component` on a component before calling it done.
-- **One departure: no `all: unset` reset**, on primitives or composites. Components inherit the base styles (typography, colour scheme, focus ring) and set only what they change.
-- **Pick the shape from the plan's tag table:** a CSS-only tag (no JS needed to look right), a composite (consumer writes the markup; JS only sets attributes on it, never inserts, moves or removes children), or a primitive (`render()` owns the markup; content comes from props and `text`).
-- **Props** are one lowercase word (Elena maps a prop to the attribute of the same name) and never a reserved name (`text`, `title`, `align`, `hidden`, `id`, …). `test:cem` enforces both.
+- **Elena's guidance is the source of truth.** Follow the project skills (`.agents/skills/elena-authoring`, `elena-styles`, `elena-tooling`) and the Elena MCP (`lookup-component`, `get-patterns`; the `review-component` prompt). Review a new component against them before calling it done.
+- **One departure: no `all: unset` reset.** Components inherit the base styles (typography, colour scheme, focus ring) and set only what they change.
+- **Native elements first.** A button is the consumer's `<button>` or `<a>` inside `grantcodes-button`, so every native attribute works (`type`, `form`, `commandfor`, `popovertarget`, `href`). Overlays use `popover`, `<dialog>` and invoker commands, so they open without JS where the platform allows.
+- **Props** are one lowercase word (Elena maps a prop to the attribute of the same name) and never a reserved name (`text`, `title`, `hidden`, `id`, `lang`, `dir`, `slot`, `part`, `style`, `popover`, `role`). `test:cem` enforces both.
 - **Primitives:**
-  - Pre-hydration CSS (`:scope:not([hydrated])`) gives the host the same box as the rendered control; a play test should measure it.
   - With `static events`, define your own `focus`/`blur`/`click` that call `this.element`: Elena installs its forwarders by plain assignment, which test instrumentation turns into a global `focus` patch.
   - Leave `render()` without `@internal`, so the manifest (and the MCP) see a primitive.
   - Validate URLs before interpolating them (`html` escaping does not stop `javascript:`).
-- **Region markers** are `slot="…"` attributes on consumer children, styled with `:scope > [slot=x]`. There are no `<slot>`s, parts or controllers.
+  - Elena only patches a re-render in place when the template strings match and every value is plain text or a whole attribute value; any nested template morphs the subtree, resetting `<details open>`, focus and nested components. Keep stateful parts out of the template (`lib/sync-children.ts`) or in one flat template, as chat, map and the composer do.
+- **Known Elena bug:** 1.0.1 empties nested primitives when the parent re-renders (elena#7). A primitive whose `render()` contains another primitive calls `restoreNested(this)` (`src/lib/restore-nested.ts`) in `updated()`. Delete the helper once the fix (elena PR #8) ships.
 
 ## Build
 
 - Sources are TypeScript (`src/**/*.ts`). Relative imports keep the `.js` extension (`./dialog.js`) because `tsc` emits specifiers unchanged into `dist/`.
 - `tsc` compiles with `useDefineForClassFields: true`: Elena reads prop defaults from real class fields.
-- `pnpm build:lib` runs `cem` + `tsc` + `copy:assets` + `test:cem`. The CEM analyzer (with Elena's define/prop/tag plugins and `custom-element-jsx-integration`) writes `dist/custom-elements.json` and `dist/custom-elements.d.ts`; the Elena MCP and Storybook read them, so build before using either. `test:cem` checks published paths, declaration files, the JSX map and Elena prop names.
+- `pnpm build:lib` runs `cem` + `tsc` + `copy:assets` + `test:cem`. The CEM analyzer (with Elena's define/prop/tag plugins and `custom-element-jsx-integration`) writes `dist/custom-elements.json` and `dist/custom-elements.d.ts` (exported as `@grantcodes/ui/custom-elements` for React 19 typing); the Elena MCP and Storybook read them, so build before using either. `test:cem` checks published paths, declaration files, the JSX map and prop names.
 - `@elenajs/bundler` is not used: it flattens nested sources to `dist/<basename>`.
-- `pnpm dev` / `pnpm storybook` generate the CEM before starting Storybook. `pnpm watch` runs the CEM, TypeScript and asset watchers together.
 - `src/chat/` (`@grantcodes/ui/chat`) must stay DOM-free so it runs on a server; `exports.test.ts` checks it loads without a DOM and bundles nothing else.
 
 ## Styles
 
-- Component CSS is `@scope (grantcodes-x) { … }`, themed only through `--g-*` tokens, and imported into the `components` layer by `src/css/components.css`. A new component's CSS must be added there (the generator does it).
-- Exports: `styles/all.css` (base layers + components; the default for consumers), `styles/components.css`, `styles/base.css`, `styles/themes/*`, and each component's CSS under `components/<name>/<name>.css`. JS never imports CSS.
-- Layer order: `reset, base, utilities, components`.
+- Component CSS is `@layer components { @scope (grantcodes-x) { … } }`, themed only through `--g-*` tokens (semantic or component tier, never `--g-ref-*`), and imported by `src/css/components.css`. A new component's CSS must be added there (the generator does it). Shared pieces live in `src/lib/styles/` (`panel.css` for card and dialog regions, `section.css` for the section blocks).
+- Exports: `styles/all.css` (base + components; the default for consumers), `styles/base.css`, `styles/components.css`, `styles/themes/*`, and each component's CSS under `components/<name>/<name>.css`. JS never imports CSS.
+- Layer order: `reset, base, utilities, components`. The global focus ring is in `reset` (`:where(*)`), so element and component styles can override its outline and transitions; `.focus-ring` (utilities) restores it.
 
 ## Tests
 
-- Unit tests run as TypeScript under happy-dom: `NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --import @lit-labs/ssr-dom-shim/register-css-hook.js --test --test-concurrency=1 'src/**/*.test.ts'`. Import `test-utils` before a component so `HTMLElement` exists.
-- happy-dom ignores `:focus-visible` heuristics and DOMPurify does not sanitise correctly under it; test focus and sanitising in story play functions (Chromium via `test:storybook`).
-- Stories pass a primitive's content as a property (`.text=${…}`), never as a Lit child: Elena replaces the children and Lit loses its markers. `@wc-toolkit/storybook-helpers` still provides `args`/`argTypes` from the manifest.
-- `pnpm test:storybook` needs built tokens: run `pnpm build:style-dictionary` first in a fresh worktree; without them layout play tests fail with 0px padding.
+- Unit tests run as TypeScript under happy-dom: `pnpm test:unit`, or one file with `NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --test <file>`. Import `test-utils` before a component so `HTMLElement` exists. happy-dom has no global `getComputedStyle`/`matchMedia`; use `window.getComputedStyle`.
+- happy-dom ignores `:focus-visible` and DOMPurify does not sanitise correctly under it; test focus, keyboard and sanitising in story play functions (Chromium via `pnpm test:storybook`, which runs every story file).
+- Stories pass a primitive's content as a property (`.text=${…}`), never as a Lit child: Elena replaces the children. Story export names must be unique across all story files. `lit` is a dev dependency for stories only.
+- `pnpm test:storybook` needs built tokens (`pnpm build:style-dictionary`) and Playwright's Chromium (`pnpm exec playwright install chromium`).
 
 ## Browser Support
 
-- **Target: Baseline newly available.** The library ships modern CSS and platform APIs first (`oklch()`, `color-mix()`, `:has()`, `@scope`, container queries, anchor positioning, `::details-content`, `allow-discrete`, `popover`/`closedby`, invoker commands).
+- **Target: Baseline newly available.** The library ships modern CSS and platform APIs first (`oklch()`, `color-mix()`, `:has()`, `@scope`, container queries, anchor positioning, `::details-content`, `allow-discrete`, `popover`/`closedby`, invoker commands, `appearance: base-select`).
 - **No polyfills, no dependencies for platform gaps.** Never add a package, plugin or transform so a modern feature works in an older engine.
 - **Feature-detect, then degrade.** Guard CSS with `@supports` and JS with an `in`/`typeof` check, and keep a usable path without the feature.
-- **Motion and contrast count as support.** Every animation carries a `prefers-reduced-motion: reduce` guard; focus styles carry a `prefers-contrast: more` variant.
+- **Motion and contrast count as support.** Every animation carries a `prefers-reduced-motion` guard; focus styles carry a `prefers-contrast: more` variant.
 - **No half-working fallbacks.** If a feature has no usable fallback, gate the whole behaviour behind the guard and leave the previous behaviour in place.
 - Known `@scope` bugs, accepted: attribute selectors in Firefox 148 (fixed in 149), inputs and textareas in Safari 26.3 (fixed in 26.4). Form-control styling stays in base CSS.
 
@@ -60,9 +60,9 @@ The library is moving from Lit (shadow DOM) to Elena (light DOM) in one major re
 | Term | Meaning | Do not call it |
 |------|---------|----------------|
 | component | A `grantcodes-*` custom element and its file set | widget, control, atom/molecule, element |
-| primitive | A component whose `render()` owns its markup | atom, leaf |
-| composite | A component that enhances markup the consumer writes | wrapper, container component |
 | CSS-only tag | A component that needs no JS to look right | static component |
+| composite | A component that enhances markup the consumer writes | wrapper, container component |
+| primitive | A component whose `render()` owns its markup | atom, leaf |
 | region marker | A `slot="…"` attribute marking a consumer child's region | slot (there is no `<slot>`), placeholder |
 | control | A native form element (`input`, `select`, `textarea`) | component, field |
 | unit | One workspace package or app (`packages/*`, `apps/*`) | project, module, sub-package |
@@ -93,45 +93,37 @@ import '@grantcodes/ui/styles/themes/grantcodes.css';
 
 ## Server rendering
 
-- Composites and CSS-only tags render as plain HTML; nothing runs on the server.
-- Primitives render on the client, with pre-hydration CSS until then. `@grantcodes/astro` expands them on the server with `@elenajs/ssr` (see `packages/astro/AGENTS.md`); pass a server-rendered primitive's body copy as the `text` attribute, not a child.
+- CSS-only tags and composites render as plain HTML; nothing runs on the server.
+- Primitives render on the client, with pre-hydration CSS until then. `@grantcodes/astro` expands some of them on the server with `@elenajs/ssr` (see `packages/astro/AGENTS.md`); pass a server-rendered primitive's body copy as the `text` attribute, not a child.
 - Component modules extend `HTMLElement` when they load: on a server, load them after a DOM shim (`@elenajs/ssr/shim`).
 
 ## Theming
 
-```js
-import '@grantcodes/ui/styles/themes/grantcodes.css';
-```
+Load one theme after the styles. Components use semantic tokens such as:
 
-- `--g-color-background-default` - Main surface (cards, app bar)
-- `--g-color-background-subtle` - Page background and quiet fills
-- `--g-color-background-strong` - Highest-contrast surface (white in light, near-black in dark)
-- `--g-color-background-brand` - Brand background
-- `--g-color-content-default` - Main text color
-- `--g-color-content-secondary` - Secondary text
+- `--g-color-background-default`, `-subtle`, `-strong`, `-primary` - Surfaces
+- `--g-color-content-default`, `-subtle`, `-primary`, `-knockout` - Text
 - `--g-color-border-subtle`, `-default`, `-strong` - Border weights
-- `--g-border-radius-md` - Medium border radius
-- `--g-box-shadow-sm`, `--g-box-shadow-lg` - Shadow utilities
+- `--g-color-{background,content}-utility-{error,warning,success,info}` - Status colours
+- `--g-border-radius-md`, `--g-box-shadow-sm`, `--g-box-shadow-lg`
 
-- **No `--g-theme-*` prefix.** All semantic and component variables use plain `--g-*` names.
-- **No direct ref variables in component CSS.** Use semantic or component-level tokens (e.g. `--g-color-content-default`, not `--g-ref-color-neutral-900`).
-
-See `CSS_VARIABLES.md` for the complete reference. Tokens are defined in `packages/style-dictionary/tokens/`.
+There is no `--g-theme-*` prefix. Tokens are defined in `packages/style-dictionary/tokens/`; `packages/style-dictionary/demo.html` shows a theme's semantic tokens.
 
 ## Development
 
 ```bash
-pnpm dev          # Start Storybook
-pnpm build:lib    # Build dist/ (CEM + tsc + CSS copy + manifest checks)
-pnpm watch        # Rebuild dist/ on change
-pnpm test         # Build, lint and run unit tests
-pnpm generate     # Scaffold an Elena component (plop)
-pnpm fix:lint     # Fix linting issues
+pnpm dev             # CEM, then Storybook
+pnpm build:lib       # Build dist/ (CEM + tsc + CSS copy + manifest checks)
+pnpm watch           # Rebuild dist/ on change
+pnpm test            # Build, lint, type tests and unit tests
+pnpm test:storybook  # Every story's play function in Chromium
+pnpm generate        # Scaffold an Elena component (plop)
+pnpm fix:lint        # Fix linting issues
 ```
 
 ## Adding a component
 
 1. `pnpm generate` scaffolds `src/components/<name>/` (index, component file, register file, CSS, test, stories) as a composite and adds its CSS to `src/css/components.css`.
-2. Turn it into a primitive only if it must own its markup: add `render()` and pre-hydration CSS.
-3. Export it from `src/main.ts`, run `pnpm cem`, and check it with the MCP `lookup-component` and `review-component`.
+2. Make it CSS-only if it needs no behaviour; make it a primitive only if it must own its markup (add `render()` and pre-hydration CSS).
+3. Export it from `src/main.ts`, run `pnpm cem`, and check it with the MCP `lookup-component`.
 4. Update `skills/grantcodes-design-system/` (see the root `AGENTS.md`).
