@@ -1,6 +1,6 @@
 # Astro setup
 
-Use `@grantcodes/astro`, not the retired `@grantcodes/astro-blocks` or the older `@semantic-ui/astro-lit` integration. Check installed peers (this snapshot requires Astro ^7.0.0 and Lit ^3.2.0).
+Use `@grantcodes/astro`, not the retired `@grantcodes/astro-blocks` or the older `@semantic-ui/astro-lit` integration. Check installed peers (this snapshot requires Astro ^7.0.0; Lit is no longer needed).
 
 ```js
 import { defineConfig } from 'astro/config';
@@ -11,7 +11,7 @@ export default defineConfig({
 });
 ```
 
-The integration supplies the Lit renderer, Lit hydration support (for islands and on every page), Vite CSS import-attribute transform, `ssr.noExternal`, and `optimizeDeps.exclude`. Do not add duplicate manual config.
+The integration injects the component styles (`styles/components.css`) on every page and sets `ssr.noExternal` plus a small Vite transform that gives Elena components a server `HTMLElement`. There is no renderer, hydration script or generated typing. Do not add duplicate manual config.
 
 Only an explicit `theme` option injects the matching UI theme stylesheet. Bare `ui()` does not inject theme CSS. Import base.css yourself if you want global/native styles:
 
@@ -32,33 +32,29 @@ import { Hero, Cards } from '@grantcodes/astro/blocks';
 
 Without an explicit integration theme, import `@grantcodes/ui/styles/themes/grantcodes.css` manually. Theme and base CSS are distinct choices. `colorScheme` affects OG colour resolution, not the document's light/dark class.
 
-## Constructors, custom tags, and hydration
+## Tags and scripts
 
-For renderer-managed SSR/hydration, import a **registered constructor** and render that identifier:
+Write components as plain tags, and register the ones that need behaviour with a page `<script>`:
 
 ```astro
----
-import { GrantCodesButton } from '@grantcodes/ui/components/button/button.js';
----
-<GrantCodesButton href="/about">About</GrantCodesButton>
+<grantcodes-button><a href="/about">About</a></grantcodes-button>
+<grantcodes-dialog>
+  <dialog id="settings" closedby="any">…</dialog>
+</grantcodes-dialog>
+
+<script>
+  import '@grantcodes/ui/components/dialog/dialog.js';
+</script>
 ```
 
-A lowercase `<grantcodes-button>` tag is ordinary custom-element markup; importing a constructor or register file does not turn it into an Astro renderer component, and the renderer never server-renders it. Do not attach Astro hydration directives to lowercase tags.
+The server does not render component markup for page tags: composites and CSS-only tags (button included) are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.
 
-| Choice | When |
-| --- | --- |
-| Constructor, no directive | Static SSR output; no client lifecycle or event listeners. A body `<script>` that imports the register file hydrates it without a duplicate render; in a `<head>` script, import `@grantcodes/astro/hydration-support` first |
-| Constructor + client:load | SSR plus immediate browser interaction |
-| Constructor + client:visible | SSR plus interaction deferred until visible |
-| Constructor + client:only | Browser-only behaviour that cannot SSR; no initial SSR content |
-| Lowercase tag + script register import | Explicit client upgrade without renderer-managed SSR |
+Prefer static markup for content. Native links, forms and `<details>` work without JS; JS-dependent behaviour needs the register import. Blocks already make their own choices: MapEmbed and Countdown render in the browser, the others are server-rendered. Do not put `client:*` on the .astro block itself.
 
-Prefer static SSR for content, not blanket hydration. Native links/forms/details can work in SSR markup, but JS-dependent behaviour needs registration/hydration. Blocks already make their own decisions: Accordion hydrates its wrapper on visibility; MapEmbed and Countdown are client-only. Other blocks are static. Do not put `client:*` on the .astro block itself. Use the underlying registered UI constructor when a different lifecycle is required.
-
-`.component.js` classes alone are not registration. Avoid mixing accordion's independently registering `index.js` and `accordion.js` paths in one app; blocks use `index.js`.
+`.component.js` classes alone are not registration.
 
 ## Structured content and OG
 
-Read [BlockRenderer and schemas](astro-renderer.md) for content collections and shape validation. Astro block object/array props are serialized internally where UI expects JSON strings. Do not stringify them yourself.
+Read [BlockRenderer and schemas](astro-renderer.md) for content collections and shape validation. Astro block object/array props are serialized internally. Do not stringify them yourself.
 
 Optional OG generation: change the config to `ui({ theme: 'grantcodes', ogImages: true })`. It is off when omitted or false. A custom local logo and `titleTemplate` can be provided in `ogImages`; do not add the separate OG integration on top of it. Explicit invalid asset paths fail builds. Verify generated output in the consuming site's build.

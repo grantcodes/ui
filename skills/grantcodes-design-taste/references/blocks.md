@@ -12,7 +12,7 @@ Section blocks (Cta, FeatureList, Stats, LogoCloud, Testimonials, Pricing, Newsl
 - **Tone:** `brand` (default) is a flat brand surface, the page's one bold band; `plain` sits on the page background for a light, type-led or portrait hero.
 - **Align:** left by default; `center` only for a one-line statement with one action.
 - **Copy:** the title names what it is and for whom; the subtitle adds one concrete fact; the button is a verb plus object.
-- For the grantcodes personal hero, use `variant="plain"`, a `grantcodes-blob` portrait in the `media` slot and `grantcodes-shape` in the `background` slot ([signatures](signatures.md)).
+- For the grantcodes personal hero, use `variant="plain"`, a `grantcodes-blob` portrait in the `media` slot and `grantcodes-shape` in the `background` slot ([signatures](signatures.md)). The Hero block's `shape` option adds the shape; `animated` drifts the rings (the starter animates only the homepage hero).
 - The Astro `image` prop is decorative (`alt=""`). For meaningful media, pass your own `<img slot="media">` with alt text.
 
 ## MediaText

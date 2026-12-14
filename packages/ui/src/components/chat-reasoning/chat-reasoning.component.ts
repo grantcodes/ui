@@ -1,29 +1,35 @@
-import { html, LitElement } from 'lit';
+import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import type { GrantCodesChatMarkdown } from '../chat-markdown/chat-markdown.component.js';
 import '../chat-markdown/chat-markdown.js';
-import chatReasoningStyles from './chat-reasoning.css' with { type: 'css' };
 
-/** The agent's reasoning: collapsed (with a shimmering "Thinking…" while it streams) until opened. */
-export class GrantCodesChatReasoning extends LitElement {
-  static styles = [chatReasoningStyles];
+/**
+ * The agent's reasoning, as Markdown in `text`: collapsed (with a shimmering "Thinking…" while it
+ * streams) until opened.
+ *
+ * @displayName Chat reasoning
+ * @status beta
+ */
+export class GrantCodesChatReasoning extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-chat-reasoning';
+  static props: (string | ElenaPropObject)[] = ['streaming'];
 
-  static properties = { text: { type: String }, streaming: { type: Boolean } };
+  /**
+   * Whether the reasoning is still arriving; the summary reads "Thinking…".
+   * @property
+   */
+  streaming = false;
 
-  /** Reasoning text, as Markdown. */
-  declare text: string;
-
-  /** Whether the reasoning is still arriving; the summary reads "Thinking…". */
-  declare streaming: boolean;
-
-  constructor() {
-    super();
-    this.text = '';
-    this.streaming = false;
+  updated() {
+    super.updated();
+    const markdown = this.querySelector<GrantCodesChatMarkdown>('grantcodes-chat-markdown');
+    if (!markdown) return;
+    markdown.text = this.text ?? '';
+    markdown.streaming = this.streaming;
   }
 
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
+  // Flat, so updates patch the summary in place and an opened <details> stays open while it streams.
   render() {
-    return html`<details>
-      <summary>${this.streaming ? html`<span class="shimmer">Thinking…</span>` : 'Reasoning'}</summary>
-      <grantcodes-chat-markdown .text=${this.text} ?streaming=${this.streaming}></grantcodes-chat-markdown>
-    </details>`;
+    return html`<details><summary><span class="${this.streaming ? 'shimmer' : ''}">${this.streaming ? 'Thinking…' : 'Reasoning'}</span></summary><grantcodes-chat-markdown></grantcodes-chat-markdown></details>`;
   }
 }

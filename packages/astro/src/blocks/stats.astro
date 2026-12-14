@@ -1,6 +1,4 @@
 ---
-import {GrantCodesStats} from '@grantcodes/ui/components/stats/index.js'
-
 interface StatItem {
   label: string
   value: string
@@ -8,20 +6,25 @@ interface StatItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   items: StatItem[]
   columns?: number
   align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, items, columns = 4, align, variant } = Astro.props
+const { heading, items, columns, align, variant } = Astro.props
 ---
 
-<GrantCodesStats
-  title={title}
-  items={JSON.stringify(items)}
-  columns={columns}
-  align={align}
-  variant={variant}
-></GrantCodesStats>
+<grantcodes-stats columns={columns} align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  <dl>
+    {items.map((item) => (
+      <div>
+        <dt>{item.label}</dt>
+        <dd>{item.value}</dd>
+        {item.context && <dd>{item.context}</dd>}
+      </div>
+    ))}
+  </dl>
+</grantcodes-stats>

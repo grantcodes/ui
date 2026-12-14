@@ -129,9 +129,9 @@ function validateCatalogue(skillDir) {
     const catalogue = readFileSync(join(skillDir, 'references', 'catalogue.md'), 'utf8');
 
     // --- CEM inventory -------------------------------------------------------
-    const cemPath = join(root, 'packages/ui/custom-elements.json');
+    const cemPath = join(root, 'packages/ui/dist/custom-elements.json');
     if (!existsSync(cemPath)) {
-      fail('packages/ui/custom-elements.json missing; run `pnpm build:ui` before validating');
+      fail('packages/ui/dist/custom-elements.json missing; run `pnpm build:ui` before validating');
     } else {
       let cem;
       try {

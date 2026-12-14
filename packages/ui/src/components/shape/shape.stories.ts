@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { expect, waitFor } from 'storybook/test';
 import './shape.js';
 import '../blob/blob.js';
 import '../hero/hero.js';
@@ -19,9 +20,9 @@ export const InHero = {
   render: () => html`
 		<grantcodes-hero
 			variant="plain"
-			title="Hi! I'm Grant"
-			subtitle="I'm a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites."
 		>
+			<h1>Hi! I'm Grant</h1>
+			<p>I'm a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites.</p>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<grantcodes-blob slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=12" alt="Portrait of Grant" width="640" height="640" />
@@ -29,6 +30,11 @@ export const InHero = {
 		</grantcodes-hero>
 		<hr />
 	`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const shape = canvasElement.querySelector('grantcodes-shape')!;
+    await waitFor(() => expect(shape.querySelectorAll('svg').length).toBeGreaterThan(0));
+    await expect(getComputedStyle(shape).position).toBe('absolute');
+  },
 };
 
 /**
@@ -39,9 +45,9 @@ export const Animated = {
   render: () => html`
 		<grantcodes-hero
 			variant="plain"
-			title="Hi! I'm Grant"
-			subtitle="I'm a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites."
 		>
+			<h1>Hi! I'm Grant</h1>
+			<p>I'm a frontend engineer from Scotland, living in Barcelona. I like making fun, accessible, sustainable websites.</p>
 			<grantcodes-shape slot="background" animated></grantcodes-shape>
 			<grantcodes-blob slot="media" animated style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=12" alt="Portrait of Grant" width="640" height="640" />

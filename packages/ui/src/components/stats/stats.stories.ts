@@ -1,64 +1,49 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { html, nothing } from 'lit';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesStats } from './stats.component.js';
 import './stats.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-stats');
+
+type StoryArgs = Partial<GrantCodesStats>;
 
 const meta = {
   title: 'Blocks/Stats',
   component: 'grantcodes-stats',
   args,
   argTypes,
-  parameters: {
-    actions: {
-      handles: events,
-    },
-    layout: 'fullscreen',
-  },
+  render: (props: StoryArgs) => html`
+    <grantcodes-stats columns=${props.columns ?? nothing} align=${props.align ?? nothing} variant=${props.variant ?? nothing}>
+      <h2>By the numbers</h2>
+      <dl>
+        <div><dt>Projects shipped</dt><dd>240+</dd><dd>Since 2019</dd></div>
+        <div><dt>Uptime</dt><dd>99.9%</dd><dd>Last 12 months</dd></div>
+        <div><dt>Countries</dt><dd>32</dd></div>
+        <div><dt>Team members</dt><dd>18</dd><dd>Across 6 time zones</dd></div>
+      </dl>
+    </grantcodes-stats>
+  `,
+  parameters: { actions: { handles: events }, layout: 'fullscreen' },
 };
 
 export default meta;
 
-/**
- * Default stats block with 4 metrics.
- */
+/** Each stat is a label, its value (shown large, above the label) and optional context. */
 export const Default = {
-  args: {
-    title: 'By the numbers',
-    items: JSON.stringify([
-      { value: '10k+', label: 'Developers', context: 'using our components' },
-      { value: '99.9%', label: 'Uptime', context: 'in the last 12 months' },
-      { value: '42ms', label: 'Avg load time' },
-      { value: '24/7', label: 'Support' },
-    ]),
-    columns: 4,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await waitFor(() => expect(canvasElement.querySelectorAll('dt')).toHaveLength(4));
+    const group = canvasElement.querySelector('dl > div')!;
+    const value = group.querySelector('dd')!.getBoundingClientRect();
+    const label = group.querySelector('dt')!.getBoundingClientRect();
+    await expect(value.top).toBeLessThan(label.top);
   },
 };
 
-/**
- * Three stats — useful when you have fewer key metrics.
- */
-export const ThreeStats = {
-  args: {
-    items: JSON.stringify([
-      { value: '500+', label: 'Components' },
-      { value: '15', label: 'Themes' },
-      { value: '0', label: 'Dependencies' },
-    ]),
-    columns: 3,
-  },
-};
+export const ThreeStats = { args: { columns: 3, align: 'center' } };
 
-/**
- * Stats without a heading — embed directly into a page section.
- */
 export const NoHeading = {
-  args: {
-    items: JSON.stringify([
-      { value: '$0', label: 'Cost to start' },
-      { value: 'MIT', label: 'License' },
-      { value: '100%', label: 'Open source' },
-      { value: '∞', label: 'Customisable' },
-    ]),
-    columns: 4,
-  },
+  render: () => html`<grantcodes-stats variant="raised"><dl><div><dt>Projects shipped</dt><dd>240+</dd><dd>Since 2019</dd></div>
+        <div><dt>Uptime</dt><dd>99.9%</dd><dd>Last 12 months</dd></div>
+        <div><dt>Countries</dt><dd>32</dd></div></dl></grantcodes-stats>`,
 };

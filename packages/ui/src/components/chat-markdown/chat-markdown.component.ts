@@ -1,36 +1,37 @@
-import { html, LitElement } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import chatMarkdownStyles from './chat-markdown.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
 import { StreamingMarkdown } from './markdown.js';
 
 /**
  * Sanitised Markdown that renders cleanly while it streams in, with a caret at the end while
- * streaming. Only the last block re-renders as text arrives.
+ * streaming. The source is the element's `text`.
+ *
+ * ```html
+ * <grantcodes-chat-markdown>**Hello** there</grantcodes-chat-markdown>
+ * ```
+ *
+ * @displayName Chat markdown
+ * @status beta
  */
-export class GrantCodesChatMarkdown extends LitElement {
-  static styles = [chatMarkdownStyles];
+export class GrantCodesChatMarkdown extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-chat-markdown';
+  static props: (string | ElenaPropObject)[] = ['streaming'];
 
-  static properties = { text: { type: String }, streaming: { type: Boolean } };
+  /**
+   * Whether more text is still arriving: the last block is repaired and shows a caret.
+   * @property
+   */
+  streaming = false;
 
-  /** Markdown source. */
-  declare text: string;
+  /** @internal */
+  _renderer = new StreamingMarkdown();
 
-  /** Whether more text is still arriving: the last block is repaired and shows a caret. */
-  declare streaming: boolean;
-
-  private renderer = new StreamingMarkdown();
-
-  constructor() {
-    super();
-    this.text = '';
-    this.streaming = false;
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const blocks = this.renderer.render(this.text, this.streaming);
-    return blocks.map(
+    const blocks = this._renderer.render(this.text ?? '', this.streaming);
+    const last = blocks.length - 1;
+    return html`${blocks.map(
       (block, index) =>
-        html`<div class="block ${this.streaming && index === blocks.length - 1 ? 'streaming' : ''}">${unsafeHTML(block)}</div>`,
-    );
+        html`<div class="${this.streaming && index === last ? 'block streaming' : 'block'}">${unsafeHTML(block)}</div>`,
+    )}`;
   }
 }

@@ -1,158 +1,79 @@
-import { LitElement, type PropertyValues } from 'lit';
-import { html } from 'lit/static-html.js';
-import { GrantCodesMenuToggle } from '../menu-toggle/menu-toggle.component.js';
+import { Elena, type ElenaPropObject, html } from '@elenajs/core';
 import type { GrantCodesSidebar } from './sidebar.component.js';
-import sidebarToggleStyles from './sidebar-toggle.css' with { type: 'css' };
+import { restoreNested } from '../../lib/restore-nested.js';
+import '../menu-toggle/menu-toggle.js';
 
-const CONTROL_SELECTOR = 'button, grantcodes-button:not([href])';
+/**
+ * The menu button that opens a grantcodes-sidebar's drawer. It shows only while that sidebar
+ * is a drawer.
+ *
+ * @displayName Sidebar toggle
+ * @status beta
+ */
+export class GrantCodesSidebarToggle extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-sidebar-toggle';
+  static props: (string | ElenaPropObject)[] = ['for'];
 
-type ControlState = {
-  controls: string | null;
-  expanded: string | null;
-  element: HTMLElement;
-};
+  /**
+   * `id` of the grantcodes-sidebar it opens.
+   * @property
+   */
+  for = '';
 
-export class GrantCodesSidebarToggle extends LitElement {
-  declare _controlState: ControlState | null;
-  declare _observer: MutationObserver | undefined;
-  declare _onPresentationChange: () => void;
-  declare _rootObserver: MutationObserver | undefined;
-  declare _sidebar: GrantCodesSidebar | null;
-  declare for: string;
-
-  static styles = [sidebarToggleStyles];
-
-  static properties = {
-    for: { type: String, reflect: true },
-  };
-
-  constructor() {
-    super();
-    this.for = '';
-    this._sidebar = null;
-    this._controlState = null;
-    this._handleClick = this._handleClick.bind(this);
-    this._onPresentationChange = () => this._syncControl();
-  }
+  /** @internal */
+  _sidebar: GrantCodesSidebar | null = null;
 
   connectedCallback() {
     super.connectedCallback();
-    if (window.MutationObserver) {
-      this._rootObserver = new window.MutationObserver(() => this._syncSidebar());
-      this._rootObserver.observe(this.getRootNode(), { childList: true, subtree: true });
-    }
-    this._syncSidebar();
+    this.addEventListener('click', this._onClick);
   }
 
   disconnectedCallback() {
-    this._observer?.disconnect();
-    this._rootObserver?.disconnect();
-    this._sidebar?.removeEventListener('sidebar-presentation-change', this._onPresentationChange);
-    this._restoreControl();
-    this._sidebar = null;
     super.disconnectedCallback();
+    this.removeEventListener('click', this._onClick);
+    this._watch(null);
   }
 
-  updated(changed: PropertyValues<this>) {
-    if (changed.has('for')) this._syncSidebar();
-  }
-
-  _findSidebar() {
-    if (!this.for) return null;
+  updated() {
+    super.updated();
+    restoreNested(this);
     const root = this.getRootNode() as ParentNode;
-    const id = globalThis.CSS?.escape?.(this.for) ?? this.for;
-    return root.querySelector<GrantCodesSidebar>(`grantcodes-sidebar#${id}`);
+    const sidebar = this.for ? root.querySelector<GrantCodesSidebar>(`grantcodes-sidebar#${CSS.escape(this.for)}`) : null;
+    this._watch(sidebar);
+    this._refresh();
   }
 
-  _syncSidebar() {
-    const sidebar = this._findSidebar();
-    if (sidebar === this._sidebar) {
-      this._syncControl();
-      return;
-    }
-    this._observer?.disconnect();
-    this._sidebar?.removeEventListener('sidebar-presentation-change', this._onPresentationChange);
-    this._restoreControl();
+  /** @internal */
+  _watch(sidebar: GrantCodesSidebar | null) {
+    if (sidebar === this._sidebar) return;
+    for (const type of ['drawer-toggle', 'sidebar-presentation-change'])
+      this._sidebar?.removeEventListener(type, this._refresh);
     this._sidebar = sidebar;
-    if (!sidebar) {
-      this.hidden = true;
-      return;
-    }
-    if (window.MutationObserver) {
-      this._observer = new window.MutationObserver(() => this._syncControl());
-      this._observer.observe(sidebar, {
-        attributes: true,
-        attributeFilter: ['open', 'data-compact'],
-      });
-    }
-    sidebar.addEventListener('sidebar-presentation-change', this._onPresentationChange);
-    this._syncControl();
+    for (const type of ['drawer-toggle', 'sidebar-presentation-change'])
+      sidebar?.addEventListener(type, this._refresh);
   }
 
-  _findControl() {
-    const slot = this.renderRoot.querySelector<HTMLSlotElement>('slot');
-    if (slot?.assignedNodes().length) {
-      return slot.assignedElements({ flatten: true })
-        .find((element): element is HTMLElement => element.matches(CONTROL_SELECTOR));
-    }
-    return this.renderRoot.querySelector<GrantCodesMenuToggle>('grantcodes-menu-toggle');
-  }
+  /**
+   * @internal Updates the menu toggle in place rather than re-rendering, so its button keeps
+   * focus. A microtask, so the sidebar has applied the change first.
+   */
+  _refresh = () =>
+    queueMicrotask(() => {
+      const sidebar = this._sidebar;
+      this.hidden = !sidebar?.compact;
+      const toggle = this.querySelector<HTMLElement & { expanded: boolean }>('grantcodes-menu-toggle');
+      if (toggle) toggle.expanded = Boolean(sidebar?.open);
+    });
 
-  _restoreControl() {
-    const state = this._controlState;
-    if (!state) return;
-    state.element.removeEventListener('click', this._handleClick);
-    if (state.element instanceof GrantCodesMenuToggle) {
-      state.element.expanded = false;
-      state.element.controlsElement = null;
-    }
-    if (state.controls === null) state.element.removeAttribute('aria-controls');
-    else state.element.setAttribute('aria-controls', state.controls);
-    if (state.expanded === null) state.element.removeAttribute('aria-expanded');
-    else state.element.setAttribute('aria-expanded', state.expanded);
-    this._controlState = null;
-  }
+  /** @internal */
+  _onClick = () => {
+    const sidebar = this._sidebar;
+    const button = this.querySelector<HTMLElement>('button');
+    if (sidebar) sidebar.requestOpen(!sidebar.open, button ?? this);
+  };
 
-  _syncControl() {
-    const control = this._findControl();
-    if (this._controlState?.element !== control) this._restoreControl();
-    if (!control || !this._sidebar) {
-      this.hidden = true;
-      return;
-    }
-    if (!this._controlState) {
-      this._controlState = {
-        element: control,
-        controls: control.getAttribute('aria-controls'),
-        expanded: control.getAttribute('aria-expanded'),
-      };
-    }
-    control.addEventListener('click', this._handleClick);
-    if (control instanceof GrantCodesMenuToggle) {
-      control.expanded = this._sidebar.open;
-      control.controlsElement = this._sidebar;
-    } else {
-      control.setAttribute('aria-controls', this._sidebar.id);
-      control.setAttribute('aria-expanded', String(this._sidebar.open));
-    }
-    this.hidden = !this._sidebar.hasAttribute('data-compact');
-  }
-
-  _handleSlotChange() {
-    this._syncControl();
-  }
-
-  _handleClick() {
-    const control = this._findControl();
-    if (!control) return;
-    if (control.matches(':disabled') || ('disabled' in control && Boolean(control.disabled)))
-      return;
-    this._sidebar?.requestOpen(!this._sidebar.open, control);
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    return html`<slot @slotchange=${this._handleSlotChange}>
-      <grantcodes-menu-toggle></grantcodes-menu-toggle>
-    </slot>`;
+    return html`<grantcodes-menu-toggle controls="${this.for}"></grantcodes-menu-toggle>`;
   }
 }

@@ -34,16 +34,16 @@ JSON import-attribute support depends on the consumer toolchain; neither import 
 
 ```js
 import '@grantcodes/ui/styles/themes/grantcodes.css';
-import '@grantcodes/ui/styles/base.css';
+import '@grantcodes/ui/styles/all.css';
 ```
 
-The UI theme bundles that theme's token CSS, generated component theme rules, and fonts. Base CSS separately adds reset (including zero-specificity `max-inline-size: 100%` on img/picture/video/canvas/svg and `block-size: auto` on img/video/canvas, so media never overflows its container), typography, native element styles (a single `select` uses `appearance: none` with the library chevron; `select[multiple]` keeps its native list box), utilities, and view-transition styles (used by Notice). Import one theme at the app boundary, not repeatedly in every component.
+`all.css` is `base.css` plus `components.css`, the styles of the light-DOM components, in the layer order `reset, base, utilities, components`. Import `base.css` alone only if you use no light-DOM component. The UI theme bundles that theme's token CSS, generated component theme rules, and fonts. Base CSS separately adds reset (including zero-specificity `max-inline-size: 100%` on img/picture/video/canvas/svg and `block-size: auto` on img/video/canvas, so media never overflows its container), typography, native element styles (a single `select` uses `appearance: none` with the library chevron; `select[multiple]` keeps its native list box), utilities, and view-transition styles (used by Notice). Import one theme at the app boundary, not repeatedly in every component.
 
 A **theme** is a token set; **colour scheme** is light/dark within it. Base CSS defines `.light` and `.dark`; otherwise set `color-scheme` explicitly. In Astro, `ui({ colorScheme: 'light' })` resolves OG defaults; it does not set your document class or CSS colour scheme.
 
 ## Overrides
 
-Prefer semantic roles for the surface, component tokens for narrower changes, then declared parts for structural styling:
+Prefer semantic roles for the surface, then component tokens for narrower changes:
 
 ```css
 .checkout {
@@ -53,9 +53,11 @@ Prefer semantic roles for the surface, component tokens for narrower changes, th
 grantcodes-button-group {
   --g-button-group-gap: var(--g-spacing-lg);
 }
-grantcodes-popover::part(panel) { max-inline-size: 24rem; }
+grantcodes-popover {
+  --g-popover-max-inline-size: 24rem;
+}
 ```
 
 Choose paired foreground/background roles and check contrast in both schemes. Scoped semantic overrides inherit into descendants. Generated theme rules may set component tokens on hosts, so put targeted component overrides on that host after theme CSS. Token-authoring layer restrictions are maintainer rules; consumer overrides may supply their own brand values.
 
-Use the actual hooks listed in each family guide; CSS class names inside shadow roots are not public parts. Omitted parts mean none are declared. Never infer a token from a component name. `--g-ref-*` is the primitive/reference layer, not a consumer component styling API; `--g-theme-*` is obsolete.
+Use the actual hooks listed in each family guide. Components are light DOM, so your CSS reaches the markup you write inside them as usual; a primitive's rendered internal classes are not an API, and there are no `::part()`s. Never infer a token from a component name. `--g-ref-*` is the primitive/reference layer, not a consumer component styling API; `--g-theme-*` is obsolete.

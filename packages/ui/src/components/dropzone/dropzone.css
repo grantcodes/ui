@@ -1,73 +1,62 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:host {
-  display: block;
-}
-
-.dropzone {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--g-spacing-xl);
-  border: max(var(--g-border-width-md), 0.2rem) dashed var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md);
-  background-color: var(--g-color-background-subtle);
-}
-
-:host(:focus-within) .dropzone {
-  outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
-  outline-offset: var(--g-focus-ring-offset-default);
-}
-
-@media (prefers-contrast: more) {
-  :host(:focus-within) .dropzone {
-    outline-color: var(--g-focus-ring-color-contrast);
-    box-shadow: 0 0 0
-      calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
-      var(--g-focus-ring-color-contrast-shadow);
+@scope (grantcodes-dropzone) {
+  :scope {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--g-spacing-xl);
+    border: max(var(--g-border-width-md), 0.2rem) dashed var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    background-color: var(--g-color-background-subtle);
   }
-}
 
-.dropzone--fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background-color: var(--g-color-background-default);
-}
+  :scope > * {
+    margin: 0;
+  }
 
-.dropzone--fullscreen::after {
-  content: "";
-  display: flex;
-  position: fixed;
-  inset: var(--g-spacing-xl);
-  justify-content: center;
-  align-items: center;
-  padding: var(--g-spacing-xl);
-  border: max(calc(var(--g-border-width-md) * 2), 0.4rem) dashed var(--g-color-border-default);
-  border-radius: calc(var(--g-border-radius-md) * 2);
-  z-index: 11;
-  color: inherit;
-}
+  /* The input covers the whole zone, invisible, so a click or drop anywhere reaches it. */
+  :scope > input[type="file"] {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
 
-::slotted(input),
-.dropzone__input {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
+  :scope:focus-within {
+    outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
+    outline-offset: var(--g-focus-ring-offset-default);
+  }
 
-.dropzone--fullscreen ::slotted(input),
-.dropzone--fullscreen .dropzone__input {
-  position: fixed;
-  z-index: 12;
+  @media (prefers-contrast: more) {
+    :scope:focus-within {
+      outline-color: var(--g-focus-ring-color-contrast);
+      box-shadow: 0 0 0
+        calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
+        var(--g-focus-ring-color-contrast-shadow);
+    }
+  }
+
+  :scope:state(dragging) {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: var(--g-color-background-default);
+  }
+
+  :scope:state(dragging)::after {
+    content: "";
+    position: fixed;
+    inset: var(--g-spacing-xl);
+    border: max(calc(var(--g-border-width-md) * 2), 0.4rem) dashed var(--g-color-border-default);
+    border-radius: calc(var(--g-border-radius-md) * 2);
+    pointer-events: none;
+  }
+
+  :scope:state(dragging) > input[type="file"] {
+    position: fixed;
+    z-index: 1;
+  }
 }

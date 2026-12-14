@@ -1,6 +1,6 @@
 ---
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
 import { marked } from 'marked'
+import './blocks.css'
 
 interface Props {
   content: string
@@ -11,15 +11,9 @@ const { content } = Astro.props
 const htmlContent = marked.parse(content)
 ---
 
-<div class="text-block">
-  <GrantCodesContainer align="prose">
+<div class="block-text">
+  <grantcodes-container width="prose">
     <Fragment set:html={htmlContent} />
-  </GrantCodesContainer>
+  </grantcodes-container>
 </div>
 
-<style>
-  .text-block {
-    padding-block: var(--g-spacing-2xl);
-    font: var(--g-typography-body-font);
-  }
-</style>

@@ -1,79 +1,36 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import linkStyles from '../../css/elements/a.css' with { type: 'css' };
-import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
-import breadcrumbStyles from './breadcrumb.css' with { type: 'css' };
+import { Elena } from '@elenajs/core';
 
-export class GrantCodesBreadcrumb extends LitElement {
-  declare separator: string;
+/**
+ * A breadcrumb trail: a navigation landmark named "Breadcrumb" around an `<ol>` of links.
+ * Mark the current page's link (or item) with `aria-current="page"`. On narrow screens only
+ * the last two items show.
+ *
+ * ```html
+ * <grantcodes-breadcrumb>
+ *   <ol>
+ *     <li><a href="/">Home</a></li>
+ *     <li><a href="/blog">Blog</a></li>
+ *     <li><a href="/blog/post" aria-current="page">Post</a></li>
+ *   </ol>
+ * </grantcodes-breadcrumb>
+ * ```
+ *
+ * @displayName Breadcrumb
+ * @status beta
+ * @slot - One `<ol>` of `<li>` items.
+ * @cssprop [--g-breadcrumb-separator="/"] - The separator, as a CSS string.
+ */
+export class GrantCodesBreadcrumb extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-breadcrumb';
 
-  static styles = [focusRingStyles, breadcrumbStyles];
+  // Defaults on internals, so a consumer's own role or aria-label still wins.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  static properties = {
-    separator: { type: String },
-  };
-
-  constructor() {
-    super();
-
-    /**
-     * Custom separator between breadcrumb items
-     * @type {string}
-     */
-    this.separator = '/';
-  }
-
-  render() {
-    return html`
-			<nav aria-label="Breadcrumb" class="breadcrumb">
-				<ol
-					class="breadcrumb__list"
-					style="--component-breadcrumb-separator: ${JSON.stringify(this.separator ?? '/')}"
-				>
-					<slot></slot>
-				</ol>
-			</nav>
-		`;
-  }
-}
-
-export class GrantCodesBreadcrumbItem extends LitElement {
-  declare current: boolean;
-  declare href: string;
-
-  static styles = [linkStyles, focusRingStyles, breadcrumbStyles];
-
-  static properties = {
-    href: { type: String },
-    current: { type: Boolean },
-  };
-
-  constructor() {
-    super();
-
-    /**
-     * URL for the breadcrumb item
-     * @type {string}
-     */
-    this.href = '';
-
-    /**
-     * Whether this is the current page
-     * @type {boolean}
-     */
-    this.current = false;
-  }
-
-  render() {
-    const content =
-      this.href && !this.current
-        ? html`<a href="${this.href}" class="breadcrumb__link focus-ring"><slot></slot></a>`
-        : html`<span class="breadcrumb__text"><slot></slot></span>`;
-
-    return html`
-			<li class="breadcrumb__item" ?data-current=${this.current}>
-				${content}
-			</li>
-		`;
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this._internals) return;
+    this._internals.role = 'navigation';
+    this._internals.ariaLabel = 'Breadcrumb';
   }
 }

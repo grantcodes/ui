@@ -1,79 +1,80 @@
-:host {
-  display: inline-flex;
-}
+@scope (grantcodes-menu-toggle) {
+  :scope {
+    display: inline-flex;
+  }
 
-:host([hidden]) {
-  display: none;
-}
+  :scope[hidden] {
+    display: none;
+  }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  /* Before hydration the host holds the button's box, so nothing shifts. */
+  :scope:not([hydrated]),
+  .menu-toggle {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--g-size-touch-target);
+    block-size: var(--g-size-touch-target);
+    margin: 0;
+    padding: var(--g-spacing-sm);
+    border: 0;
+    border-radius: var(--g-border-radius-md);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
 
-.menu-toggle {
-  all: unset;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--g-size-touch-target);
-  block-size: var(--g-size-touch-target);
-  padding: var(--g-spacing-sm);
-  border-radius: var(--g-border-radius-md);
-  cursor: pointer;
-  color: var(--g-color-content-default);
-  transition: background-color 0.2s ease;
-}
+  .menu-toggle:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
 
-.menu-toggle:hover {
-  background-color: var(--g-color-background-subtle-hover);
-}
+  .icon {
+    position: relative;
+    display: block;
+    inline-size: 1.25rem;
+    block-size: 1rem;
+  }
 
-.menu-toggle__icon {
-  display: block;
-  inline-size: 1.25rem;
-  block-size: 1rem;
-  position: relative;
-}
+  .icon::before,
+  .icon::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.2s ease,
+      inset 0.2s ease;
+  }
 
-.menu-toggle__icon::before,
-.menu-toggle__icon::after {
-  content: "";
-  position: absolute;
-  inline-size: 100%;
-  block-size: 2px;
-  inset-inline-start: 0;
-  background-color: currentColor;
-  transition:
-    transform 0.2s ease,
-    inset 0.2s ease;
-}
+  .icon::before {
+    inset-block-start: 0;
+    box-shadow: 0 0.4375rem 0 currentColor;
+  }
 
-.menu-toggle__icon::before {
-  inset-block-start: 0;
-  box-shadow: 0 0.4375rem 0 currentColor;
-}
+  .icon::after {
+    inset-block-end: 0;
+  }
 
-.menu-toggle__icon::after {
-  inset-block-end: 0;
-}
+  .menu-toggle[aria-expanded="true"] .icon::before {
+    inset-block-start: calc(50% - 1px);
+    transform: rotate(45deg);
+    box-shadow: none;
+  }
 
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon::before {
-  inset-block-start: calc(50% - 1px);
-  transform: rotate(45deg);
-  box-shadow: none;
-}
+  .menu-toggle[aria-expanded="true"] .icon::after {
+    inset-block-end: calc(50% - 1px);
+    transform: rotate(-45deg);
+  }
 
-.menu-toggle[aria-expanded="true"] .menu-toggle__icon::after {
-  inset-block-end: calc(50% - 1px);
-  transform: rotate(-45deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-toggle,
-  .menu-toggle__icon::before,
-  .menu-toggle__icon::after {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle,
+    .icon::before,
+    .icon::after {
+      transition: none;
+    }
   }
 }

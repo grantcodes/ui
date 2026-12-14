@@ -13,11 +13,13 @@ const document: Document = window.document as unknown as Document;
 Object.assign(globalThis, {
   window,
   document,
+  Element: window.Element,
   HTMLElement: window.HTMLElement,
   customElements: window.customElements,
   CustomEvent: window.CustomEvent,
   Event: window.Event,
   ResizeObserver: window.ResizeObserver,
+  MutationObserver: window.MutationObserver,
 });
 
 // Polyfill requestAnimationFrame for test environment
@@ -60,7 +62,7 @@ export async function fixture<T extends HTMLElement = HTMLElement>(
   // Wait for element to be fully connected and updated
   await new Promise((resolve) => setTimeout(resolve, 0));
 
-  // If it's a LitElement, wait for updateComplete
+  // Elena components render on a microtask; wait for it
   if (isUpdatable(element)) {
     await element.updateComplete;
   }

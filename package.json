@@ -33,6 +33,7 @@
   },
   "license": "MIT",
   "devDependencies": {
+    "@elenajs/mcp": "1.0.0-alpha.11",
     "@grantcodes/commit": "^2.0.0",
     "@storybook/html-vite": "^10.6.9",
     "turbo": "^2.11.14"

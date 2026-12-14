@@ -10,5 +10,5 @@
     "noEmit": true,
     "skipLibCheck": false
   },
-  "include": ["consumer.tsx", "consumer-css.ts"]
+  "include": ["consumer.tsx"]
 }

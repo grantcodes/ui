@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const manifest = JSON.parse(readFileSync(new URL('custom-elements.json', root), 'utf8'));
+const manifest = JSON.parse(readFileSync(new URL('dist/custom-elements.json', root), 'utf8'));
 const modules = new Map(manifest.modules.map((module) => [module.path, module]));
 
 assert.equal(modules.size, manifest.modules.length, 'Duplicate CEM module paths');
@@ -27,10 +27,26 @@ for (const module of manifest.modules) {
   }
 }
 
-const dialog = manifest.modules.flatMap((module) => module.declarations ?? [])
-  .find((declaration) => declaration.tagName === 'grantcodes-dialog');
+const declarations = manifest.modules.flatMap((module) => module.declarations ?? []);
+
+// The JSX map consumers type their tags from.
+const jsxTypes = readFileSync(new URL('dist/custom-elements.d.ts', root), 'utf8');
+for (const { tagName } of declarations.filter((declaration) => declaration.tagName)) {
+  assert.ok(jsxTypes.includes(`"${tagName}": Partial<`), `Missing JSX type: ${tagName}`);
+}
+
+// Elena maps each prop to the attribute of the same name, and some names belong to HTMLElement or Elena.
+const RESERVED = new Set(['text', 'title', 'hidden', 'id', 'lang', 'dir', 'slot', 'part', 'style', 'popover', 'role']);
+for (const declaration of declarations.filter((item) => item.mixins?.some((mixin) => mixin.name === 'Elena'))) {
+  for (const { name } of declaration.attributes ?? []) {
+    assert.match(name, /^[a-z]+$/, `${declaration.tagName}: prop "${name}" must be one lowercase word`);
+    assert.ok(!RESERVED.has(name), `${declaration.tagName}: prop "${name}" is reserved`);
+  }
+}
+
+const dialog = declarations.find((declaration) => declaration.tagName === 'grantcodes-dialog');
 assert.deepEqual(dialog.slots.map((slot) => slot.name).sort(), ['', 'footer', 'header']);
-for (const name of ['open', 'dismissible']) {
+for (const name of ['open', 'fullscreen']) {
   assert.ok(dialog.attributes.find((attribute) => attribute.name === name)?.description);
 }
 

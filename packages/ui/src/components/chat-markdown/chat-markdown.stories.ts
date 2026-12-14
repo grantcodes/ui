@@ -25,7 +25,7 @@ export const Sanitised = {
     ></grantcodes-chat-markdown>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const root = canvasElement.querySelector('grantcodes-chat-markdown')?.shadowRoot;
+    const root = canvasElement.querySelector('grantcodes-chat-markdown');
     await waitFor(() => expect(root?.querySelector('table')).toBeTruthy());
     const markup = root?.innerHTML ?? '';
     await expect(markup).not.toMatch(/<script|onerror|onclick|<img|href="javascript/);

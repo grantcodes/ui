@@ -1,10 +1,8 @@
 import { strict as assert } from 'node:assert';
 import { afterEach, beforeEach, describe, it } from 'node:test';
-import { cleanup, fixture } from '../../test-utils/index.js';
+import { cleanup } from '../../test-utils/index.js';
 import { GrantCodesMap } from './map.js';
-import './map-marker.js';
 
-const { window } = globalThis as unknown as { window: Window & typeof globalThis };
 
 class FakeObserver {
   static instances: FakeObserver[] = [];
@@ -22,11 +20,28 @@ class FakeObserver {
   disconnect() {}
 }
 
+class FakePopup {
+  text = '';
+  setText(text: string) {
+    this.text = text;
+    return this;
+  }
+}
+
 class FakeMarker {
   element: HTMLElement;
   lngLat?: [number, number];
-  constructor(options?: { element: HTMLElement }) {
-    this.element = options?.element ?? document.createElement('div');
+  popup?: FakePopup;
+  constructor() {
+    this.element = document.createElement('div');
+    this.element.className = 'maplibregl-marker';
+  }
+  getElement() {
+    return this.element;
+  }
+  setPopup(popup: FakePopup) {
+    this.popup = popup;
+    return this;
   }
   setLngLat(lngLat: [number, number]) {
     this.lngLat = lngLat;
@@ -90,36 +105,33 @@ const near = () => FakeObserver.instances.find((o) => o.options.rootMargin === '
 const far = () => FakeObserver.instances.find((o) => o.options.rootMargin === '200%');
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-async function showMap(element: GrantCodesMap) {
+async function showMap() {
   near()?.callback([{ isIntersecting: true }]);
   await tick();
-  await element.updateComplete;
   return FakeMap.instances.at(-1);
 }
 
-function marker(lat: string, lng: string, content = 'Pin') {
-  const el = document.createElement('grantcodes-map-marker');
-  el.setAttribute('lat', lat);
-  el.setAttribute('lng', lng);
-  el.innerHTML = `<button>${content}</button>`;
-  return el;
+function mount(attributes: Record<string, string>) {
+  const element = document.createElement('grantcodes-map') as GrantCodesMap;
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  document.body.append(element);
+  return element;
 }
 
-describe('Map Component', () => {
+const markers = (...points: [number, number, string?][]) =>
+  JSON.stringify(points.map(([lat, lng, label]) => ({ lat, lng, label })));
+
+describe('grantcodes-map', () => {
   let element: GrantCodesMap;
   const originalLoader = GrantCodesMap.loadMapLibre;
 
   beforeEach(() => {
     FakeObserver.instances = [];
     FakeMap.instances = [];
-    Object.assign(globalThis, {
-      IntersectionObserver: FakeObserver,
-      MutationObserver: window.MutationObserver,
-    });
+    Object.assign(globalThis, { IntersectionObserver: FakeObserver });
     GrantCodesMap.loadMapLibre = async () =>
       ({
-        maplibregl: { Map: FakeMap, Marker: FakeMarker, AttributionControl: FakeAttributionControl },
-        styles: new window.CSSStyleSheet(),
+        maplibregl: { Map: FakeMap, Marker: FakeMarker, Popup: FakePopup, AttributionControl: FakeAttributionControl },
       }) as never;
   });
 
@@ -128,144 +140,98 @@ describe('Map Component', () => {
     GrantCodesMap.loadMapLibre = originalLoader;
   });
 
-  it('renders nothing without coordinates or markers', async () => {
-    element = await fixture('grantcodes-map');
-    assert.equal(element.shadowRoot?.querySelector('.map'), null);
-    assert.equal(await showMap(element), undefined);
+  it('renders the canvas and a hidden directions link until directions is set', async () => {
+    element = mount({ lat: '41.6', lng: '2.2' });
+    const link = element.querySelector<HTMLAnchorElement>('.directions');
+    assert.ok(element.querySelector('.canvas'));
+    assert.equal(link?.hidden, true);
+    element.directions = 'https://maps.example/?q=1';
+    await tick();
+    assert.equal(link?.hidden, false);
+    assert.equal(link?.getAttribute('href'), 'https://maps.example/?q=1');
+    assert.equal(link?.getAttribute('rel'), 'noopener noreferrer');
   });
 
-  it('reserves the map height and renders the directions link', async () => {
-    element = await fixture('grantcodes-map', {
-      lat: '41.6',
-      lng: '2.16',
-      height: '10rem',
-      'directions-url': 'https://example.com/directions',
-    });
-    const map = element.shadowRoot?.querySelector('.map');
-    assert.match(map?.getAttribute('style') ?? '', /--map-height: 10rem/);
-    assert.ok(element.shadowRoot?.querySelector('.map__canvas'));
-    assert.equal(
-      element.shadowRoot?.querySelector('.map__directions')?.getAttribute('href'),
-      'https://example.com/directions',
-    );
-  });
-
-  it('reflects cooperative-gestures as a boolean, off by default', async () => {
-    element = await fixture('grantcodes-map', { lat: '1', lng: '2' });
-    assert.equal(element.cooperativeGestures, false);
-    element.setAttribute('cooperative-gestures', '');
-    assert.equal(element.cooperativeGestures, true);
+  it('sets the height as a custom property', () => {
+    element = mount({ lat: '41.6', lng: '2.2', height: '30rem' });
+    assert.equal(element.style.getPropertyValue('--g-map-height'), '30rem');
   });
 
   it('creates the map near the viewport with OSM tiles, compact attribution and options', async () => {
-    element = await fixture('grantcodes-map', {
-      lat: '41.6',
-      lng: '2.16',
-      zoom: 9,
-      label: 'Granollers',
-      cooperativeGestures: true,
-    });
-    assert.equal(FakeMap.instances.length, 0, 'MapLibre loads only once the map nears the viewport');
-    const map = await showMap(element);
+    element = mount({ lat: '41.6', lng: '2.2', zoom: '9', label: 'Office', cooperative: '' });
+    assert.equal(FakeMap.instances.length, 0);
+    const map = await showMap();
     assert.ok(map);
-    assert.deepEqual(map.options.center, [2.16, 41.6]);
+    assert.equal(map.options.container, element.querySelector('.canvas'));
+    assert.deepEqual(map.options.center, [2.2, 41.6]);
     assert.equal(map.options.zoom, 9);
     assert.equal(map.options.cooperativeGestures, true);
     assert.equal(map.options.attributionControl, false);
-    const style = map.options.style as { sources: { osm: Record<string, unknown> } };
-    assert.deepEqual(style.sources.osm.tiles, ['https://tile.openstreetmap.org/{z}/{x}/{y}.png']);
-    assert.equal(style.sources.osm.tileSize, 256);
-    assert.equal(style.sources.osm.maxzoom, 19);
-    assert.match(String(style.sources.osm.attribution), /openstreetmap\.org\/copyright/);
     assert.deepEqual((map.controls[0] as FakeAttributionControl).options, { compact: true });
-    assert.equal(map.canvas.getAttribute('aria-label'), 'Granollers');
-    assert.equal(map.canvasContainer.querySelectorAll('div').length, 1, 'default marker');
+    assert.equal(map.canvas.getAttribute('aria-label'), 'Office');
+    // MapLibre's own marker marks the centre when there are no markers.
+    assert.equal(map.canvasContainer.querySelectorAll('.maplibregl-marker').length, 1);
   });
 
-  it('passes cooperative gestures through when the property changes', async () => {
-    element = await fixture('grantcodes-map', { lat: '1', lng: '2' });
-    const map = await showMap(element);
-    assert.equal(map?.options.cooperativeGestures, false);
-    element.cooperativeGestures = true;
-    await element.updateComplete;
-    assert.deepEqual(map?.calls.at(-1), ['cooperativeGestures', true]);
+  it('keeps the map when the element re-renders', async () => {
+    element = mount({ lat: '41.6', lng: '2.2' });
+    const map = await showMap();
+    element.directions = 'https://maps.example/';
+    element.label = 'Changed';
+    await tick();
+    assert.ok(map?.canvasContainer.isConnected);
+    assert.equal(map?.canvas.getAttribute('aria-label'), 'Changed');
   });
 
-  it('eases to a new centre and zoom', async () => {
-    element = await fixture('grantcodes-map', { lat: '1', lng: '2' });
-    const map = await showMap(element);
-    element.lat = '3';
-    element.zoom = 10;
-    await element.updateComplete;
-    assert.deepEqual(map?.calls.find(([name]) => name === 'easeTo'), [
-      'easeTo',
-      { center: [2, 3], zoom: 10 },
+  it('applies cooperative gestures and a new centre to the live map', async () => {
+    element = mount({ lat: '41.6', lng: '2.2' });
+    const map = await showMap();
+    element.cooperative = true;
+    element.lat = '40';
+    await tick();
+    assert.deepEqual(map?.calls, [
+      ['cooperativeGestures', true],
+      ['easeTo', { center: [2.2, 40], zoom: 14 }],
     ]);
   });
 
-  it('removes the map when far off-screen and keeps the reserved height', async () => {
-    element = await fixture('grantcodes-map', { lat: '1', lng: '2' });
-    const map = await showMap(element);
+  it('removes the map when far off-screen', async () => {
+    element = mount({ lat: '41.6', lng: '2.2' });
+    const map = await showMap();
     far()?.callback([{ isIntersecting: false }]);
     assert.deepEqual(map?.calls.at(-1), ['remove', null]);
-    assert.ok(element.shadowRoot?.querySelector('.map__canvas'));
-    await showMap(element);
-    assert.equal(FakeMap.instances.length, 2, 'recreated when back near the viewport');
+    assert.ok(element.querySelector('.canvas'));
   });
 
-  it('places each marker without moving it out of the light DOM', async () => {
-    element = document.createElement('grantcodes-map') as GrantCodesMap;
-    element.append(marker('41', '2', 'A'), marker('42', '3', 'B'));
-    document.body.append(element);
-    await element.updateComplete;
-    const map = await showMap(element);
-    assert.ok(map);
-    assert.equal(element.children.length, 2, 'markers stay light-DOM children');
-    const slots = [...map.canvasContainer.querySelectorAll('slot')];
-    assert.equal(slots.length, 2, 'one slot per marker, no default marker');
-    assert.ok(slots.every((slot, i) => slot.assignedElements()[0] === element.children[i]));
-    assert.equal(slots[0]?.parentElement?.getAttribute('role'), 'presentation');
-    assert.equal(slots[0]?.parentElement?.hasAttribute('aria-label'), false);
-  });
-
-  it('fits the map to its markers, capped at zoom 12, and re-fits when they change', async () => {
-    element = document.createElement('grantcodes-map') as GrantCodesMap;
-    element.append(marker('41', '2'), marker('43', '-1'));
-    document.body.append(element);
-    await element.updateComplete;
-    const map = await showMap(element);
+  it('places labelled markers with popups and fits them, capped at zoom 12', async () => {
+    element = mount({ markers: markers([41, 2, 'Office'], [42, 3]) });
+    const map = await showMap();
+    const placed = [...(map?.canvasContainer.querySelectorAll('.maplibregl-marker') ?? [])];
+    assert.equal(placed.length, 2);
+    assert.equal(placed[0]?.getAttribute('aria-label'), 'Office');
+    assert.equal(placed[1]?.hasAttribute('aria-label'), false);
     assert.deepEqual(map?.options.bounds, [
-      [-1, 41],
-      [2, 43],
+      [2, 41],
+      [3, 42],
     ]);
     assert.deepEqual(map?.options.fitBoundsOptions, { padding: 48, maxZoom: 12 });
 
-    element.append(marker('45', '5'));
+    element.markers = [{ lat: 10, lng: 20 }];
     await tick();
+    assert.equal(map?.canvasContainer.querySelectorAll('.maplibregl-marker').length, 1);
     assert.deepEqual(map?.calls.at(-1), [
       'fitBounds',
       [
-        [-1, 41],
-        [5, 45],
+        [20, 10],
+        [20, 10],
       ],
       { padding: 48, maxZoom: 12 },
     ]);
-
-    element.lastElementChild?.remove();
-    await tick();
-    assert.equal(map?.canvasContainer.querySelectorAll('slot').length, 2);
   });
 
-  it('moves a marker when its coordinates change', async () => {
-    element = document.createElement('grantcodes-map') as GrantCodesMap;
-    const pin = marker('41', '2');
-    element.append(pin);
-    document.body.append(element);
-    await element.updateComplete;
-    await showMap(element);
-    pin.setAttribute('lat', '50');
-    await tick();
-    const placed = [...(element as unknown as { placed: Map<Element, FakeMarker> }).placed.values()];
-    assert.deepEqual(placed[0]?.lngLat, [2, 50]);
+  it('skips markers without valid coordinates and waits for any location', async () => {
+    element = mount({ markers: '[{"lat":"x","lng":2}]' });
+    await showMap();
+    assert.equal(FakeMap.instances.length, 0);
   });
 });

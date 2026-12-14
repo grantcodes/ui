@@ -15,7 +15,7 @@ import {
   mediaTextBlock,
   mapBlock,
   countdownBlock,
-} from '@grantcodes/astro/blocks'
+} from '@grantcodes/astro/schemas'
 
 /**
  * formBlock is local-only — not defined in the @grantcodes/astro integration schemas.

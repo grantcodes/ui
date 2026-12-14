@@ -1,10 +1,12 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit';
-import { expect } from 'storybook/test';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-avatar');
-
+import { html, nothing } from 'lit';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesAvatar } from './avatar.component.js';
 import './avatar.js';
+
+const { events, args, argTypes } = getStorybookHelpers('grantcodes-avatar');
+
+type StoryArgs = Partial<GrantCodesAvatar>;
 
 const meta = {
   title: 'Components/Avatar',
@@ -17,19 +19,24 @@ const meta = {
     initials: '2T',
   },
   argTypes,
-  render: (args: any) => template(args),
-  parameters: {
-    actions: {
-      handles: events,
-    },
-  },
+  render: (props: StoryArgs) => html`
+    <grantcodes-avatar
+      src=${props.src || nothing}
+      name=${props.name || nothing}
+      alt=${props.alt || nothing}
+      initials=${props.initials || nothing}
+      size=${props.size || nothing}
+    ></grantcodes-avatar>
+  `,
+  parameters: { actions: { handles: events } },
 };
 
 export default meta;
 
-/** Returns the avatar's shadow parts and whether its src loads (background images fire no events). */
+/** Returns the avatar's parts and whether its src loads (background images fire no events). */
 async function avatarParts(canvasElement: HTMLElement, src: string) {
-  const root = canvasElement.querySelector('grantcodes-avatar')?.shadowRoot as ShadowRoot;
+  const avatar = canvasElement.querySelector<GrantCodesAvatar>('grantcodes-avatar')!;
+  await waitFor(() => expect(avatar.querySelector('.initials')).not.toBeNull());
   const probe = new Image();
   probe.src = src;
   const loaded = await probe.decode().then(
@@ -37,10 +44,10 @@ async function avatarParts(canvasElement: HTMLElement, src: string) {
     () => false,
   );
   return {
-    wrapper: root.querySelector('.avatar'),
-    image: root.querySelector('.avatar__image') as HTMLElement,
+    avatar,
+    image: avatar.querySelector<HTMLElement>('.image')!,
     loaded,
-    initials: root.querySelector('.avatar__initials'),
+    initials: avatar.querySelector('.initials'),
   };
 }
 
@@ -50,11 +57,12 @@ export const Avatar = {
     src: `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" fill="#3b82f6"/></svg>')}`,
   },
   play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: { src: string } }) => {
-    const { wrapper, image, loaded } = await avatarParts(canvasElement, args.src);
+    const { avatar, image, loaded } = await avatarParts(canvasElement, args.src);
     await expect(loaded).toBe(true);
     await expect(image).toBeVisible();
     await expect(getComputedStyle(image).backgroundImage).toContain('data:image/svg+xml');
-    await expect(wrapper).toHaveAccessibleName('Tommy Tomasco Avatar');
+    await expect(avatar._internals?.role).toBe('img');
+    await expect(avatar._internals?.ariaLabel).toBe('Tommy Tomasco Avatar');
   },
 };
 
@@ -64,13 +72,13 @@ export const BrokenImage = {
     src: '/missing-avatar.jpg',
   },
   play: async ({ canvasElement, args }: { canvasElement: HTMLElement; args: { src: string } }) => {
-    const { wrapper, image, loaded, initials } = await avatarParts(canvasElement, args.src);
+    const { avatar, image, loaded, initials } = await avatarParts(canvasElement, args.src);
     await expect(loaded).toBe(false);
     // A failed background image paints nothing; the layer itself must stay see-through.
     await expect(getComputedStyle(image).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(initials).toBeVisible();
     await expect(initials).toHaveTextContent('2T');
-    await expect(wrapper).toHaveAccessibleName('Tommy Tomasco Avatar');
+    await expect(avatar._internals?.ariaLabel).toBe('Tommy Tomasco Avatar');
   },
 };
 
@@ -91,12 +99,11 @@ export const InitialsSizes = {
     </div>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const avatars = [...canvasElement.querySelectorAll('grantcodes-avatar')];
-    await Promise.all(avatars.map((avatar) => (avatar as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete));
+    const avatars = [...canvasElement.querySelectorAll<HTMLElement>('grantcodes-avatar')];
     for (const avatar of avatars) {
-      const wrapper = avatar.shadowRoot?.querySelector('.avatar') as HTMLElement;
-      const initials = avatar.shadowRoot?.querySelector('.avatar__initials') as HTMLElement;
-      const box = wrapper.getBoundingClientRect();
+      await waitFor(() => expect(avatar.querySelector('.initials')).not.toBeNull());
+      const initials = avatar.querySelector<HTMLElement>('.initials')!;
+      const box = avatar.getBoundingClientRect();
       const text = initials.getBoundingClientRect();
       await expect(text.width).toBeLessThanOrEqual(box.width);
       await expect(text.height).toBeLessThan(box.height);

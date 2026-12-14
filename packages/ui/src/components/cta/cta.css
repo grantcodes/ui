@@ -1,17 +1,5 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.cta__header {
-  margin-block-end: 0;
-}
-
-.cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--g-spacing-md);
-  align-items: center;
-  margin-block-start: var(--g-spacing-md);
+@scope (grantcodes-cta) {
+  :scope > :is(grantcodes-button-group, grantcodes-button, div) {
+    margin-block-start: var(--g-spacing-lg);
+  }
 }

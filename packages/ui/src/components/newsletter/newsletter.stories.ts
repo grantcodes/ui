@@ -1,59 +1,58 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
+import { html, nothing } from 'lit';
+import '../button/button.js';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesNewsletter } from './newsletter.component.js';
 import './newsletter.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-newsletter');
+
+type StoryArgs = Partial<GrantCodesNewsletter>;
 
 const meta = {
   title: 'Blocks/Newsletter',
   component: 'grantcodes-newsletter',
   args,
   argTypes,
-  parameters: {
-    actions: {
-      handles: events,
-    },
-    layout: 'fullscreen',
-  },
+  render: (props: StoryArgs) => html`
+    <grantcodes-newsletter align=${props.align ?? nothing} variant=${props.variant ?? nothing}>
+      <h2>Stay in the loop</h2>
+      <p>Get the latest updates, articles and resources delivered to your inbox.</p>
+      <form action="#" method="post" @submit=${(event: Event) => event.preventDefault()}>
+        <label for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+        <grantcodes-button><button type="submit">Subscribe</button></grantcodes-button>
+      </form>
+      <small>No spam. Unsubscribe any time.</small>
+    </grantcodes-newsletter>
+  `,
+  parameters: { actions: { handles: events }, layout: 'fullscreen' },
 };
 
 export default meta;
 
-/**
- * Default newsletter signup with disclaimer.
- */
+/** A native form: an empty or invalid email blocks submission. */
 export const Default = {
-  args: {
-    title: 'Stay in the loop',
-    text: 'Get the latest updates, articles, and resources delivered straight to your inbox.',
-    action: '/subscribe',
-    method: 'post',
-    placeholder: 'you@example.com',
-    'button-label': 'Subscribe',
-    disclaimer: 'No spam. Unsubscribe at any time.',
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const input = canvasElement.querySelector('input')!;
+    await expect(input).toHaveAccessibleName('Email address');
+    await expect(input.checkValidity()).toBe(false);
+    const block = canvasElement.querySelector<HTMLElement>('grantcodes-newsletter')!;
+    await expect(getComputedStyle(block).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
   },
 };
 
-/**
- * Minimal newsletter — title and input only.
- */
 export const Minimal = {
-  args: {
-    title: 'Subscribe for updates',
-    action: '/subscribe',
-    'button-label': 'Subscribe',
-  },
+  render: () => html`
+    <grantcodes-newsletter variant="raised">
+      <h2>Subscribe for updates</h2>
+      <form action="#" method="post">
+        <label for="minimal-email">Email address</label>
+        <input id="minimal-email" type="email" name="email" autocomplete="email" required />
+        <grantcodes-button><button type="submit">Subscribe</button></grantcodes-button>
+      </form>
+    </grantcodes-newsletter>
+  `,
 };
 
-/**
- * Newsletter with a custom button label and placeholder.
- */
-export const CustomLabels = {
-  args: {
-    title: 'Join the newsletter',
-    text: 'Weekly tips on building great web experiences.',
-    action: '/newsletter',
-    placeholder: 'Enter your email',
-    'button-label': 'Join now',
-    disclaimer: 'We respect your privacy.',
-  },
-};
+export const CustomLabels = { args: { align: 'center', variant: 'page' } };

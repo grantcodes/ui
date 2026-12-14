@@ -1,94 +1,41 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import statsStyles from './stats.css' with { type: 'css' };
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-interface StatItem {
-  value?: string;
-  label?: string;
-  context?: string;
-}
+/**
+ * Headline numbers in a grid. Write a heading and a `<dl>` of groups, each a label (`<dt>`), its
+ * value (`<dd>`, shown large above the label) and optional context (a second `<dd>`).
+ *
+ * ```html
+ * <grantcodes-stats>
+ *   <h2>In numbers</h2>
+ *   <dl>
+ *     <div><dt>Uptime</dt><dd>99.9%</dd><dd>Last 12 months</dd></div>
+ *   </dl>
+ * </grantcodes-stats>
+ * ```
+ *
+ * @displayName Stats
+ * @status beta
+ * @slot - An optional heading and a description list of stats.
+ */
+export class GrantCodesStats extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-stats';
+  static props: (string | ElenaPropObject)[] = ['columns', 'align', 'variant'];
 
-export class GrantCodesStats extends LitElement {
-  declare align: 'start' | 'center';
-  declare columns: number;
-  declare items: string;
-  declare variant: 'page' | 'raised' | 'brand';
+  /**
+   * Most columns in the grid (1-6); fewer when the space is narrow.
+   * @property
+   */
+  columns = 4;
 
-  static styles = [sectionStyles, statsStyles];
+  /**
+   * Alignment of the heading, text and content.
+   * @property
+   */
+  align: 'start' | 'center' = 'start';
 
-  static properties = {
-    /**
-     * Optional section heading.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Stat items as a JSON string array: `[{"label":"...","value":"...","context":"..."}]`.
-     * @type {string}
-     */
-    items: { type: String },
-    /**
-     * Number of columns in the grid (1–6).
-     * @type {number}
-     */
-    columns: { type: Number },
-    /**
-     * Alignment of the heading and stat items.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
-
-  constructor() {
-    super();
-    this.title = '';
-    this.items = '[]';
-    this.columns = 4;
-    this.align = 'start';
-    this.variant = 'page';
-  }
-
-  get _items(): StatItem[] {
-    try {
-      return JSON.parse(this.items) as StatItem[];
-    } catch {
-      return [];
-    }
-  }
-
-  render() {
-    const items = this._items;
-    return html`
-			<section class="section stats">
-				<grantcodes-container>
-					${
-            this.title
-              ? html`<div class="section__header"><h2 class="section__title">${this.title}</h2></div>`
-              : null
-          }
-					<ul
-						class="stats__grid"
-						style="--columns: ${this.columns}"
-						role="list"
-					>
-						${items.map(
-              (item) => html`
-								<li class="stats__item">
-									<span class="stats__value">${item.value}</span>
-									<span class="stats__label">${item.label}</span>
-									${item.context ? html`<span class="stats__context">${item.context}</span>` : null}
-								</li>
-							`,
-            )}
-					</ul>
-				</grantcodes-container>
-			</section>
-		`;
-  }
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
 }

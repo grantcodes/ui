@@ -1,39 +1,37 @@
 ---
-import { GrantCodesNewsletter } from '@grantcodes/ui/components/newsletter/index.js'
-
 interface Props {
-  title: string
+  heading: string
   text?: string
   action: string
   method?: 'get' | 'post'
   placeholder?: string
-  buttonLabel?: string
+  button?: string
   disclaimer?: string
   align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
 const {
-  title,
+  heading,
   text,
   action,
   method = 'post',
   placeholder = 'Your email address',
-  buttonLabel = 'Subscribe',
+  button = 'Subscribe',
   disclaimer,
   align,
   variant,
 } = Astro.props
+const id = `newsletter-email-${crypto.randomUUID().slice(0, 8)}`
 ---
 
-<GrantCodesNewsletter
-  title={title}
-  text={text}
-  action={action}
-  method={method}
-  placeholder={placeholder}
-  button-label={buttonLabel}
-  disclaimer={disclaimer}
-  align={align}
-  variant={variant}
-></GrantCodesNewsletter>
+<grantcodes-newsletter align={align} variant={variant}>
+  <h2>{heading}</h2>
+  {text && <p>{text}</p>}
+  <form action={action} method={method}>
+    <label for={id}>Email address</label>
+    <input id={id} type="email" name="email" placeholder={placeholder} autocomplete="email" required />
+    <grantcodes-button><button type="submit">{button}</button></grantcodes-button>
+  </form>
+  {disclaimer && <small>{disclaimer}</small>}
+</grantcodes-newsletter>

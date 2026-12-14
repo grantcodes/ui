@@ -1,51 +1,78 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* MapLibre's own styles, in a nested layer so the rules below win. Resolved by the bundler. */
+@import "maplibre-gl/dist/maplibre-gl.css" layer(base);
 
-:host {
-  display: block;
-}
-
-.map {
-  position: relative;
-  /* Inside a card (--g-card-padding > 0) the map runs edge to edge, so its own frame collapses to 0. */
-  border: max(0px, 1px - 999 * var(--g-card-padding, 0px)) solid var(--g-color-border-default);
-  border-radius: max(0px, var(--g-border-radius-md, 0.5rem) - 999 * var(--g-card-padding, 0px));
-  overflow: hidden;
-}
-
-/* Keeps its height while the map is unloaded off-screen, so nothing shifts. */
-.map__canvas {
-  height: var(--map-height, 21rem);
-  background: var(--g-color-background-subtle);
-}
-
-/* Tiles only: markers sit outside the canvas and keep their colours. */
-.map__canvas .maplibregl-canvas {
-  filter: var(--g-map-filter, none);
-}
-
-/* reset.css sets --g-map-filter for the .dark/.light overrides. */
-@media (prefers-color-scheme: dark) {
-  .map__canvas .maplibregl-canvas {
-    filter: var(--g-map-filter, brightness(0.8) contrast(1.1));
+@scope (grantcodes-map) {
+  :scope {
+    position: relative;
+    display: block;
+    /* Inside a card (--g-card-padding > 0) the map runs edge to edge, so its own frame collapses to 0. */
+    border: max(0px, 1px - 999 * var(--g-card-padding, 0px)) solid var(--g-color-border-default);
+    border-radius: max(0px, var(--g-border-radius-md, 0.5rem) - 999 * var(--g-card-padding, 0px));
+    overflow: hidden;
+    margin-inline: calc(-1 * var(--g-card-padding, 0px));
   }
-}
 
-.map__directions {
-  display: block;
-  padding: var(--g-spacing-sm) var(--g-spacing-md);
-  font-size: var(--g-typography-body-sm-font-size);
-  color: var(--g-color-content-primary, #7c3aed);
-  text-decoration: none;
-  border-block-start: 1px solid var(--g-color-border-default);
-  background: var(--g-color-background-subtle);
-  transition: background-color 0.2s ease;
-}
+  :scope:nth-child(1 of :not([slot])) {
+    margin-block-start: calc(-1 * var(--g-card-padding, 0px));
+  }
 
-.map__directions:hover {
-  background: var(--g-color-background-subtle-hover);
-  text-decoration: underline;
+  :scope:nth-last-child(1 of :not([slot])) {
+    margin-block-end: calc(-1 * var(--g-card-padding, 0px));
+  }
+
+  :scope:state(empty) {
+    display: none;
+  }
+
+  /* Holds the map's height before hydration and while it is unloaded off-screen, so nothing shifts. */
+  :scope:not([hydrated]),
+  .canvas {
+    min-block-size: var(--g-map-height, 21rem);
+    background: var(--g-color-background-subtle);
+  }
+
+  .canvas {
+    block-size: var(--g-map-height, 21rem);
+  }
+
+  /* Tiles only: markers sit outside the canvas and keep their colours. */
+  .canvas .maplibregl-canvas {
+    filter: var(--g-map-filter, none);
+  }
+
+  /* reset.css sets --g-map-filter for the .dark/.light overrides. */
+  @media (prefers-color-scheme: dark) {
+    .canvas .maplibregl-canvas {
+      filter: var(--g-map-filter, brightness(0.8) contrast(1.1));
+    }
+  }
+
+  .directions {
+    display: block;
+    padding: var(--g-spacing-sm) var(--g-spacing-md);
+    font-size: var(--g-typography-body-sm-font-size);
+    color: var(--g-color-content-primary, #7c3aed);
+    text-decoration: none;
+    border-block-start: 1px solid var(--g-color-border-default);
+    background: var(--g-color-background-subtle);
+    transition: background-color 0.2s ease;
+  }
+
+  .directions[hidden] {
+    display: none;
+  }
+
+  .directions:hover {
+    background: var(--g-color-background-subtle-hover);
+    text-decoration: underline;
+  }
+
+  /* Popups take the theme's surface rather than MapLibre's white. */
+  .maplibregl-popup-content {
+    padding: var(--g-spacing-sm) var(--g-spacing-md);
+    border-radius: var(--g-border-radius-md);
+    background: var(--g-color-background-default);
+    color: var(--g-color-content-default);
+    font: var(--g-typography-body-sm-font);
+  }
 }

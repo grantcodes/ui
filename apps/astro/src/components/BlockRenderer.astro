@@ -36,9 +36,10 @@ const { block } = Astro.props
           button={block.button}
           href={block.href}
           size={block.size}
-          center={block.center}
+          align={block.align}
           image={block.image}
           variant={block.variant}
+          shape={block.shape}
         />
       )
     case 'text':
@@ -52,10 +53,9 @@ const { block } = Astro.props
     case 'cta':
       return (
         <Cta
-          title={block.title}
+          heading={block.heading}
           text={block.text}
-          primaryAction={block.primaryAction}
-          secondaryAction={block.secondaryAction}
+          actions={block.actions}
           align={block.align}
           variant={block.variant}
         />
@@ -63,7 +63,7 @@ const { block } = Astro.props
     case 'feature-list':
       return (
         <FeatureList
-          title={block.title}
+          heading={block.heading}
           subtitle={block.subtitle}
           items={block.items}
           columns={block.columns}
@@ -74,7 +74,7 @@ const { block } = Astro.props
     case 'stats':
       return (
         <Stats
-          title={block.title}
+          heading={block.heading}
           items={block.items}
           columns={block.columns}
           align={block.align}
@@ -84,7 +84,7 @@ const { block } = Astro.props
     case 'logo-cloud':
       return (
         <LogoCloud
-          title={block.title}
+          heading={block.heading}
           logos={block.logos}
           align={block.align}
           variant={block.variant}
@@ -93,7 +93,7 @@ const { block } = Astro.props
     case 'testimonials':
       return (
         <Testimonials
-          title={block.title}
+          heading={block.heading}
           items={block.items}
           layout={block.layout}
           align={block.align}
@@ -103,7 +103,7 @@ const { block } = Astro.props
     case 'pricing':
       return (
         <Pricing
-          title={block.title}
+          heading={block.heading}
           subtitle={block.subtitle}
           tiers={block.tiers}
           align={block.align}
@@ -113,12 +113,12 @@ const { block } = Astro.props
     case 'newsletter':
       return (
         <Newsletter
-          title={block.title}
+          heading={block.heading}
           text={block.text}
           action={block.action}
           method={block.method}
           placeholder={block.placeholder}
-          buttonLabel={block.buttonLabel}
+          button={block.button}
           disclaimer={block.disclaimer}
           align={block.align}
           variant={block.variant}

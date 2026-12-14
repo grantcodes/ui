@@ -1,5 +1,5 @@
 ---
-import { GrantCodesCta } from '@grantcodes/ui/components/cta/index.js'
+import { safeHref } from './helpers.ts'
 
 interface Action {
   label: string
@@ -7,23 +7,26 @@ interface Action {
 }
 
 interface Props {
-  title: string
+  heading: string
   text?: string
-  primaryAction?: Action
-  secondaryAction?: Action
-  /** `left` is the old spelling of `start`. */
-  align?: 'start' | 'center' | 'left'
+  actions?: Action[]
+  align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, text, primaryAction, secondaryAction, align, variant } = Astro.props
+const { heading, text, actions = [], align, variant } = Astro.props
 ---
 
-<GrantCodesCta
-  title={title}
-  text={text}
-  primary-action={primaryAction ? JSON.stringify(primaryAction) : undefined}
-  secondary-action={secondaryAction ? JSON.stringify(secondaryAction) : undefined}
-  align={align === 'left' ? 'start' : align}
-  variant={variant}
-></GrantCodesCta>
+<grantcodes-cta align={align} variant={variant}>
+  <h2>{heading}</h2>
+  {text && <p>{text}</p>}
+  {actions.length > 0 && (
+    <grantcodes-button-group variant="spaced">
+      {actions.map((action, index) => (
+        <grantcodes-button variant={index ? 'ghost' : undefined} color={index ? 'inherit' : undefined}>
+          <a href={safeHref(action.href)}>{action.label}</a>
+        </grantcodes-button>
+      ))}
+    </grantcodes-button-group>
+  )}
+</grantcodes-cta>

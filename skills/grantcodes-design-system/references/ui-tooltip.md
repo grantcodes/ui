@@ -6,11 +6,16 @@ Use for brief noninteractive text. Put essential instructions visibly on the pag
 import '@grantcodes/ui/components/tooltip/tooltip.js';
 ```
 ```html
-<grantcodes-tooltip description="Downloads a CSV file">
+<grantcodes-tooltip>
   <button type="button">Export</button>
+  <span slot="tooltip">Downloads a CSV file</span>
+</grantcodes-tooltip>
+<grantcodes-tooltip kind="label">
+  <grantcodes-button variant="ghost"><button type="button"><svg aria-hidden="true">…</svg></button></grantcodes-button>
+  <span slot="tooltip">Share</span>
 </grantcodes-tooltip>
 ```
 
-Choose **one** of `label` (sets the control's `aria-label`) or `description` (sets its `aria-description`); the previous value is restored when the tooltip lets go of the control. Providing both throws. The default slot contains the trigger, normally one focusable native button or link. It also locates the actual control inside supported shadow-root triggers.
+A light-DOM component: you write the trigger (one focusable element, a native control, or a grantcodes-button wrapping one) and the text in a `slot="tooltip"` element. CSS shows it on hover and focus, so it works before JS. The component gives the text `role="tooltip"` and links it to the trigger as its description (`aria-describedby`), or with `kind="label"` as its name (for icon-only buttons; a grantcodes-button gets its `label`). Escape hides it until the pointer or focus leaves.
 
-Hover/focus reveals text with a fade and slight scale (`--g-animation-move-quick` (enter), `--g-animation-fade-quick` (exit) and `--g-animation-ease`; reduced motion disables it); Escape suppresses it until exit. There is no public open property, trigger slot, rich-content slot, or event mapping. React exports Tooltip with the same properties. No declared parts; inherited tokens include `--g-spacing-sm`, `--g-border-radius-md`, `--g-typography-font-size-xs`, `--g-color-primary-900`, `--g-color-primary-100`.
+Fades and scales in (`--g-animation-move-quick`, `--g-animation-fade-quick`, `--g-animation-ease`; reduced motion disables it). No open property or events. In React write the tags directly. No declared parts; inherited tokens include `--g-spacing-sm`, `--g-border-radius-md`, `--g-typography-font-size-xs`, `--g-color-primary-900`, `--g-color-primary-100`.

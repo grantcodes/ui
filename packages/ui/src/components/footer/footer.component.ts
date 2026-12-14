@@ -1,41 +1,30 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import footerStyles from './footer.css' with { type: 'css' };
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesFooter extends LitElement {
-  declare columns: number;
+/**
+ * The page footer: a landmark with columns of links (grantcodes-footer-column) and an optional
+ * `slot="bottom"` row for copyright and social links.
+ *
+ * @displayName Footer
+ * @status beta
+ * @slot - grantcodes-footer-column children.
+ * @slot bottom - A full-width row under the columns.
+ */
+export class GrantCodesFooter extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-footer';
+  static props: (string | ElenaPropObject)[] = ['columns'];
 
-  static styles = [footerStyles];
+  /**
+   * Most columns side by side; narrower footers wrap to fewer.
+   * @property
+   */
+  columns = 3;
 
-  static properties = {
-    columns: { type: Number },
-  };
+  // A default on internals, so a consumer's own role still wins.
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-  constructor() {
-    super();
-
-    /**
-     * Number of columns in the footer
-     * @type {number}
-     */
-    this.columns = 3;
-  }
-
-  render() {
-    return html`
-			<footer class="footer">
-				<grantcodes-container>
-					<div class="footer__columns" style="--footer-columns: ${this.columns}">
-						<slot></slot>
-					</div>
-
-			
-					<div class="footer__bottom">
-						<slot name="bottom"></slot>
-					</div>
-				</grantcodes-container>
-			</footer>
-		`;
+  connectedCallback() {
+    super.connectedCallback();
+    if (this._internals) this._internals.role = 'contentinfo';
   }
 }

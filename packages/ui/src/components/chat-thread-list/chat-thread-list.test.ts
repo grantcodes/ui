@@ -16,17 +16,17 @@ describe('ChatThreadList Component', () => {
 
   it('says when there are no conversations', async () => {
     element = await fixture('grantcodes-chat-thread-list');
-    assert.equal(element.shadowRoot?.querySelector('p')?.textContent, 'No conversations yet.');
+    assert.equal(element.querySelector('p')?.textContent, 'No conversations yet.');
   });
 
   it('links each thread and marks the selected one', async () => {
     element = await fixture('grantcodes-chat-thread-list', { threads, selected: 'c' });
-    const links = [...(element.shadowRoot?.querySelectorAll('a') ?? [])];
+    const links = [...(element.querySelectorAll('a') ?? [])];
     assert.deepEqual(
       links.map((link) => link.getAttribute('href')),
       ['?thread=a%20b', '?thread=c'],
     );
-    assert.equal(links[0].hasAttribute('aria-current'), false);
+    assert.equal(links[0].getAttribute('aria-current'), 'false');
     assert.equal(links[1].getAttribute('aria-current'), 'page');
     assert.equal(links[1].querySelector('.title')?.textContent, 'Untitled');
     assert.equal(links[0].querySelector('time')?.getAttribute('datetime'), threads[0].updatedAt);
@@ -37,6 +37,6 @@ describe('ChatThreadList Component', () => {
       threads,
       href: (id: string) => `/chat/${id}`,
     });
-    assert.equal(element.shadowRoot?.querySelector('a')?.getAttribute('href'), '/chat/a b');
+    assert.equal(element.querySelector('a')?.getAttribute('href'), '/chat/a b');
   });
 });

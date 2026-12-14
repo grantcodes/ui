@@ -1,8 +1,7 @@
 ---
-// A microformats2 entry as a card. Every mf2 class is in light DOM, so parsers see it in the
-// server-rendered HTML. Each section can be replaced through the named slot of the same name;
+// A microformats2 entry as a card, in a grantcodes-post for its styles. Every mf2 class is in light DOM,
+// so parsers see it in the server-rendered HTML. Each section can be replaced through the named slot of the same name;
 // to leave one out, compose the Entry* sections yourself. `actions` goes in the card's footer.
-import { GrantCodesCard } from '@grantcodes/ui/components/card/index.js'
 import type { Mf2Item, PostOptions } from '@grantcodes/ui/mf2'
 import EntryContent from './entry-content.astro'
 import EntryContexts from './entry-contexts.astro'
@@ -21,22 +20,31 @@ interface Props {
   flat?: boolean
 }
 
-const { entry, options = {}, class: className = 'h-entry', flat = false } = Astro.props
+const { entry, options = {}, class: className, flat = false } = Astro.props
+// A parent with a scoped <style> passes its astro-* class here, which must not replace h-entry.
+const given = (className ?? '').split(/\s+/).filter(Boolean)
+const rootClass = given.some((name) => !name.startsWith('astro-')) ? given.join(' ') : ['h-entry', ...given].join(' ')
 const has = (name: string) => Astro.slots.has(name)
 ---
 
-<article class={className}>
-  {/* The card only detects its footer slot on the client; set it so the SSR HTML shows the footer. */}
-  <GrantCodesCard flat={flat} hasFooter>
+<grantcodes-post>
+<article class={rootClass}>
+  <grantcodes-card flat={flat || undefined}>
     {has('header') ? <slot name="header" /> : <EntryHeader entry={entry} options={options} />}
     {has('contexts') ? <slot name="contexts" /> : <EntryContexts entry={entry} options={options} />}
     {has('media') ? <slot name="media" /> : <EntryMedia entry={entry} options={options} />}
     {has('content') ? <slot name="content" /> : <EntryContent entry={entry} options={options} />}
     {has('details') ? <slot name="details" /> : <EntryDetails entry={entry} options={options} />}
     {has('responses') ? <slot name="responses" /> : <EntryResponses entry={entry} options={options} />}
-    <Fragment slot="footer">
+    <footer slot="footer">
       {has('footer') ? <slot name="footer" /> : <EntryFooter entry={entry} options={options} />}
       {has('actions') && <div><slot name="actions" /></div>}
-    </Fragment>
-  </GrantCodesCard>
+    </footer>
+  </grantcodes-card>
 </article>
+</grantcodes-post>
+
+<script>
+  // Adds Show more to collapsible content; everything else is plain server markup.
+  import '@grantcodes/ui/components/post/post.js'
+</script>

@@ -9,7 +9,7 @@ import '@grantcodes/ui/components/chat-thread-list/chat-thread-list.js'; // opti
 import { ChatController, readChatEventStream } from '@grantcodes/ui/chat';
 ```
 ```html
-<grantcodes-chat-thread assistant-name="Helper"><p slot="empty">Ask anything.</p></grantcodes-chat-thread>
+<grantcodes-chat-thread assistant="Helper" empty="Ask anything."></grantcodes-chat-thread>
 <grantcodes-chat-composer placeholder="Message…"></grantcodes-chat-composer>
 ```
 
@@ -19,13 +19,13 @@ A transport is `{ send(request, signal): AsyncIterable<ChatEvent>, load?(threadI
 
 Components:
 
-- `grantcodes-chat-thread`: `messages`, `state`, `assistant-name` (default `Assistant`), `renderPart`; `empty` slot; fires `chat-retry`. Follows the bottom unless the reader scrolls up; shows Jump to latest. Give it a block size.
+- `grantcodes-chat-thread`: `messages`, `state`, `assistant` (default `Assistant`), `empty` (text shown without messages), `renderPart`; fires `chat-retry`. Follows the bottom unless the reader scrolls up; shows Jump to latest. Give it a block size.
 - `grantcodes-chat-composer`: `busy`, `placeholder`; fires `chat-submit` (`detail.content`) and `chat-stop`. Enter sends, Shift+Enter is a newline, IME composition is respected.
 - `grantcodes-chat-thread-list`: `threads` (`ChatThreadSummary[]`), `selected`, `href(id)`; links only, no events.
 - `grantcodes-chat-message`, `grantcodes-chat-markdown`, `grantcodes-chat-reasoning`, `grantcodes-chat-tool`: rendered by the thread; use directly only for custom layouts.
 
-`renderPart: PartRenderer` (from `components/chat-message/chat-message.js`) returns a Lit template for a part, typically a `data` part, or `undefined` for the default. Reasoning and tool calls group into one collapsed activity block. Markdown is sanitised to a text-only allowlist (no images or raw HTML).
+`renderPart: PartRenderer` (from `components/chat-message/chat-message.js`) returns a DOM node for a part, typically a `data` part, or `undefined` for the default; set it before `messages`, and return the same node across updates to keep its state. Opened Reasoning blocks and tool chips stay open while a reply streams. Reasoning and tool calls group into one collapsed activity block. Markdown is sanitised to a text-only allowlist (no images or raw HTML).
 
-React: `ChatThread onChatRetry`, `ChatComposer onChatSubmit`/`onChatStop`, `ChatThreadList`, `ChatMessage`, `ChatMarkdown`, `ChatReasoning`, `ChatTool`.
+All seven are light-DOM Elena primitives. `assistant-name` and the `empty` slot are gone. In React write the tags and set `messages`/`renderPart` as properties.
 
 Styling: `--g-chat-message-assistant-background`; otherwise semantic tokens (`--g-color-background-subtle`, `--g-button-color-background`, `--g-form-*`, `--g-link-color-*`). All motion stops under reduced motion.

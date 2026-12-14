@@ -4,7 +4,7 @@ Monorepo for grantcodes UI packages and tools.
 
 ## Packages
 
-- [`packages/ui`](./packages/ui) - Web components library built with Lit
+- [`packages/ui`](./packages/ui) - Light-DOM web components built with Elena
 - [`packages/style-dictionary`](./packages/style-dictionary) - Design tokens and style dictionary
 
 ## Getting Started
@@ -72,7 +72,7 @@ skipped.
 
 ## Agent skills
 
-The consumer-facing `grantcodes-design-system` skill lives in [`skills/grantcodes-design-system`](./skills/grantcodes-design-system). It covers tokens, themes, UI components, React wrappers, and Astro blocks. Install it with:
+The consumer-facing `grantcodes-design-system` skill lives in [`skills/grantcodes-design-system`](./skills/grantcodes-design-system). It covers tokens, themes, UI components, React 19 usage, and Astro blocks. Install it with:
 
 ```bash
 npx skills add grantcodes/ui --skill grantcodes-design-system

@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
-import { readFile } from 'node:fs/promises';
 import { afterEach, describe, it } from 'node:test';
-import { cleanup, fixture } from '../../test-utils/index.js';
+import { cleanup } from '../../test-utils/index.js';
+import type { GrantCodesSplitBar } from './split-bar.component.js';
 import { calculateSegments } from './split-bar.calculations.js';
 import './split-bar.js';
 
@@ -43,7 +43,8 @@ describe('calculateSegments', () => {
     const original = structuredClone(
       segments.map((segment) => (segment === null ? segment : { ...segment })),
     );
-    original[4].value = Infinity;
+    const infinite = original[4];
+    if (infinite) infinite.value = Infinity;
 
     const result = calculateSegments(segments);
 
@@ -63,7 +64,7 @@ describe('calculateSegments', () => {
   });
 
   it('keeps zero entries and returns zero shares for empty or zero totals', () => {
-    assert.deepEqual(calculateSegments(), []);
+    assert.deepEqual(calculateSegments(undefined), []);
     assert.deepEqual(calculateSegments({}), []);
     assert.deepEqual(
       calculateSegments([
@@ -95,114 +96,55 @@ describe('calculateSegments', () => {
   });
 });
 
-describe('Split bar component', () => {
-  let element: any;
+describe('grantcodes-split-bar', () => {
+  let element: GrantCodesSplitBar;
 
-  afterEach(() => {
-    cleanup(element);
+  afterEach(() => cleanup(element));
+
+  function mount(segments?: string) {
+    element = document.createElement('grantcodes-split-bar') as GrantCodesSplitBar;
+    if (segments !== undefined) element.setAttribute('segments', segments);
+    document.body.append(element);
+    return element;
+  }
+
+  it('renders an empty neutral bar by default', () => {
+    mount();
+    assert.ok(element.querySelector('.bar[aria-hidden="true"]'));
+    assert.equal(element.querySelector('.legend'), null);
   });
 
-  it('wires the component through the root and React modules', async () => {
-    const [rootModule, reactModule] = await Promise.all([
-      readFile(new URL('../../main.ts', import.meta.url), 'utf8'),
-      readFile(new URL('../../react.ts', import.meta.url), 'utf8'),
-    ]);
-
-    assert.match(rootModule, /components\/split-bar\/index\.js/);
-    assert.match(reactModule, /components\/split-bar\/split-bar\.react\.js/);
-  });
-
-  it('registers with an empty neutral bar by default', async () => {
-    element = await fixture('grantcodes-split-bar');
-
-    assert.deepEqual(element.segments, []);
-    assert.ok(element.shadowRoot.querySelector('[part="bar"][aria-hidden="true"]'));
-    assert.equal(element.shadowRoot.querySelector('[part="legend"]'), null);
-    assert.equal(element.shadowRoot.querySelector('[role="progressbar"], [role="meter"]'), null);
-    assert.equal(element.shadowRoot.querySelector('[tabindex]'), null);
-  });
-
-  it('renders JSON attributes, labels, percentages, and matching swatches in order', async () => {
-    element = document.createElement('grantcodes-split-bar');
-    element.setAttribute(
-      'segments',
+  it('renders JSON segments as shares, percentages and swatches in order', () => {
+    mount(
       JSON.stringify([
         { id: 'first', label: 'First', value: 61 },
         { id: 'second', label: 'Second', value: 39, color: 'var(--g-color-utility-success)' },
       ]),
     );
-    document.body.appendChild(element);
-    await element.updateComplete;
-
-    const legend = element.shadowRoot.querySelector('[part="legend"]');
-    const entries = [...legend.querySelectorAll('.split-bar__legend-item')];
-    const barSegments = [...element.shadowRoot.querySelectorAll('[part="segment"]')];
-
-    assert.equal(legend.tagName, 'UL');
-    assert.equal(legend.getAttribute('role'), 'list');
+    const items = [...element.querySelectorAll<HTMLElement>('.legend .item')];
     assert.deepEqual(
-      entries.map((entry) => ({
-        label: entry.querySelector('.split-bar__label').textContent,
-        percentage: entry.querySelector('.split-bar__percentage').textContent,
-      })),
+      items.map((item) => [item.dataset.segmentId, item.querySelector('.percentage')?.textContent, item.querySelector('.label')?.textContent]),
       [
-        { label: 'First', percentage: '61%' },
-        { label: 'Second', percentage: '39%' },
+        ['first', '61%', 'First'],
+        ['second', '39%', 'Second'],
       ],
     );
-    assert.deepEqual(
-      entries.map((entry) => entry.dataset.segmentId),
-      ['first', 'second'],
-    );
-    assert.deepEqual(
-      [...entries[0].children].map((child) => child.className),
-      ['split-bar__swatch', 'split-bar__percentage', 'split-bar__label'],
-    );
-    assert.equal(barSegments[0].style.getPropertyValue('--split-bar-segment-share'), '61%');
-    assert.equal(barSegments[1].style.getPropertyValue('--split-bar-segment-share'), '39%');
-    assert.equal(
-      entries[1].querySelector('.split-bar__swatch').getAttribute('aria-hidden'),
-      'true',
-    );
+    const segments = [...element.querySelectorAll<HTMLElement>('.segment')];
+    assert.match(segments[0]?.getAttribute('style') ?? '', /--_share: 61%/);
+    assert.match(segments[1]?.getAttribute('style') ?? '', /--_color: var\(--g-color-utility-success\)/);
   });
 
-  it('treats malformed JSON as an empty state', async () => {
-    element = document.createElement('grantcodes-split-bar');
-    element.setAttribute('segments', '{not json');
-    document.body.appendChild(element);
-    await element.updateComplete;
-
-    assert.equal(element.segments, null);
-    assert.equal(element.shadowRoot.querySelector('[part="legend"]'), null);
+  it('treats malformed JSON as empty', () => {
+    mount('{not json');
+    assert.equal(element.querySelector('.legend'), null);
   });
 
   it('updates when segments is replaced and escapes labels as text', async () => {
-    element = await fixture('grantcodes-split-bar', {
-      segments: [{ id: 'first', label: '<strong>First</strong>', value: 1 }],
-    });
+    mount(JSON.stringify([{ id: 'first', label: '<strong>First</strong>', value: 1 }]));
+    assert.equal(element.querySelector('strong'), null);
     element.segments = [{ id: 'second', label: 'Second', value: 3 }];
-    await element.updateComplete;
-
-    assert.equal(element.shadowRoot.querySelector('.split-bar__label').textContent, 'Second');
-    assert.equal(element.shadowRoot.querySelector('strong'), null);
-    assert.equal(element.shadowRoot.querySelector('.split-bar__percentage').textContent, '100%');
-  });
-
-  it('renders retained zero-value entries with visible zero percentages', async () => {
-    element = await fixture('grantcodes-split-bar', {
-      segments: [
-        { id: 'zero', label: 'Zero', value: 0 },
-        { id: 'positive', label: 'Positive', value: 2 },
-      ],
-    });
-
-    const barSegments = [...element.shadowRoot.querySelectorAll('[part="segment"]')];
-    assert.deepEqual(
-      [...element.shadowRoot.querySelectorAll('.split-bar__percentage')].map(
-        (percentage) => percentage.textContent,
-      ),
-      ['0%', '100%'],
-    );
-    assert.equal(barSegments[0].style.getPropertyValue('--split-bar-segment-share'), '0%');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(element.querySelector('.label')?.textContent, 'Second');
+    assert.equal(element.querySelector('.percentage')?.textContent, '100%');
   });
 });

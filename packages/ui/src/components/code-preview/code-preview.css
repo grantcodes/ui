@@ -1,18 +1,22 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-code-preview) {
+  :scope {
+    display: block;
+  }
 
-.code-preview > pre {
-  display: block;
-  font-family: var(--g-typography-font-family-code);
-  line-height: 1.2;
-  width: 100%;
-  overflow: auto;
-  border-radius: var(--g-border-radius-md);
-  box-shadow: var(--g-box-shadow-sm);
-  font-size: var(--g-typography-body-sm-font-size);
-  font-weight: var(--g-typography-body-lg-font-weight);
-  padding: var(--g-spacing-md);
+  /* Also the plain text before hydration and before Shiki loads. */
+  :scope:not([hydrated]),
+  pre {
+    display: block;
+    margin: 0;
+    font-family: var(--g-typography-font-family-code);
+    line-height: 1.2;
+    inline-size: 100%;
+    overflow: auto;
+    border-radius: var(--g-border-radius-md);
+    box-shadow: var(--g-box-shadow-sm);
+    font-size: var(--g-typography-body-sm-font-size);
+    font-weight: var(--g-typography-body-lg-font-weight);
+    padding: var(--g-spacing-md);
+    white-space: pre;
+  }
 }

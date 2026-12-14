@@ -1,5 +1,11 @@
 ---
-import { GrantCodesHero } from '@grantcodes/ui/components/hero/index.js'
+import { renderTag } from '../elena-ssr.ts'
+
+interface HeroShape {
+  corner?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
+  seed?: number
+  animated?: boolean
+}
 
 interface Props {
   title: string
@@ -9,26 +15,28 @@ interface Props {
   button?: string
   href?: string
   size?: 'sm' | 'md' | 'lg'
-  center?: boolean
+  align?: 'start' | 'center'
   variant?: 'brand' | 'plain'
+  /** Topography rings behind the hero; without a seed they change on every load. */
+  shape?: HeroShape
 }
 
-const { title, subtitle, image, id, button, href, size, center, variant } = Astro.props
+const { title, subtitle, image, id, button, href, size, align, variant, shape } = Astro.props
 ---
 
-<GrantCodesHero
-  id={id}
-  title={title}
-  subtitle={subtitle}
-  button={button}
-  href={href}
-  size={size}
-  center={center ? true : undefined}
-  variant={variant}
->
+<grantcodes-hero id={id} size={size} align={align} variant={variant}>
+  <h1>{title}</h1>
+  {subtitle && <p>{subtitle}</p>}
+  {button && href && <grantcodes-button><a href={href}>{button}</a></grantcodes-button>}
   {image && <img slot="media" src={image} alt="" />}
+  {shape && <Fragment set:html={renderTag('grantcodes-shape', { slot: 'background', ...shape })} />}
   {/* Astro treats slot="…" children as named slots, so these must be forwarded or they are dropped. */}
   <slot name="media" slot="media" />
   <slot name="background" slot="background" />
   <slot />
-</GrantCodesHero>
+</grantcodes-hero>
+
+<script>
+  // Draws unseeded rings and runs the animation; seeded rings are already server-rendered.
+  import '@grantcodes/ui/components/shape/shape.js'
+</script>

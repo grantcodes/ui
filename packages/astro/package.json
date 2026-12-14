@@ -5,24 +5,21 @@
   "description": "Zero-config Astro integration for @grantcodes/ui Lit web components — Lit SSR and Vite config in one import",
   "exports": {
     ".": "./src/index.ts",
-    "./server": "./src/server.ts",
-    "./client": "./client/entry.ts",
     "./blocks": "./src/blocks.ts",
+    "./schemas": "./src/blocks/schemas/index.ts",
     "./post": "./src/post.ts",
-    "./hydration-support": "./shims/hydration-support.ts"
+    "./sveltia": "./src/sveltia/index.ts"
   },
   "scripts": {
     "build": "echo 'No build step required — source-based imports'",
     "fix": "echo 'No lint configured'",
-    "gen:props": "tsx scripts/generate-astro-typings-from-cem.ts",
-    "pretest": "tsx scripts/generate-astro-typings-from-cem.ts",
     "test:package": "tsx --test test/package.test.js",
-    "test": "tsx --import @lit-labs/ssr-dom-shim/register-css-hook.js --test test/package.test.js test/smoke.test.js test/ssr-constructor-diagnostics.test.js test/ssr-ui-components.test.js test/og-images.test.js test/astro-check-typings.test.js test/blocks.test.js test/post.test.js test/hydration.test.js"
+    "test": "tsx --test test/package.test.js test/smoke.test.js test/og-images.test.js test/blocks.test.js test/elena-ssr.test.js test/post.test.js test/sveltia.test.js"
   },
   "keywords": [
     "astro",
     "astro-integration",
-    "lit",
+    "elena",
     "web-components",
     "ssr",
     "grantcodes"
@@ -43,8 +40,6 @@
   "license": "MIT",
   "files": [
     "src/**/*",
-    "client/**/*",
-    "shims/**/*",
     "tsconfig.json",
     "README.md",
     "CHANGELOG.md",
@@ -53,23 +48,23 @@
     "CHECKLIST.md"
   ],
   "dependencies": {
+    "@elenajs/core": "1.0.1",
+    "@elenajs/ssr": "1.0.0-alpha.11",
     "@grantcodes/style-dictionary": "workspace:^",
     "@grantcodes/ui": "workspace:^",
-    "@lit-labs/ssr": "^4.1.0",
-    "@lit-labs/ssr-client": "^1.1.8",
-    "@lit-labs/ssr-dom-shim": "^1.6.0",
     "@resvg/resvg-js": "^2.6.2",
     "colorjs.io": "^0.7.1",
+    "htmlparser2": "12.0.0",
     "marked": "^18.4.1",
     "parse5": "^8.1.1",
     "satori": "^0.64.3"
   },
   "peerDependencies": {
-    "astro": "^7.0.0",
-    "lit": "^3.2.0"
+    "astro": "^7.0.0"
   },
   "devDependencies": {
     "astro": "^7.5.1",
+    "htm": "^3.1.1",
     "microformats-parser": "^2.0.6",
     "playwright": "^1.66.0",
     "tsx": "^4.23.16"

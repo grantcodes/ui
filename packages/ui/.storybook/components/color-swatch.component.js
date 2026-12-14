@@ -7,36 +7,36 @@ export class ColorSwatch extends LitElement {
 			flex-direction: column;
 			gap: 0.5rem;
 			padding: 1rem;
-			border: 1px solid var(--g-theme-color-border-default, #ccc);
+			border: 1px solid var(--g-color-border-default, #ccc);
 			border-radius: 0.5rem;
-			background: var(--g-theme-color-background-default, #fff);
+			background: var(--g-color-background-default, #fff);
 		}
 
 		.color-box {
 			width: 100%;
 			height: 80px;
-			border: 1px solid var(--g-theme-color-border-subtle, #e0e0e0);
+			border: 1px solid var(--g-color-border-subtle, #e0e0e0);
 			border-radius: 0.25rem;
 		}
 
 		.label {
 			font-size: 0.875rem;
 			font-weight: 600;
-			color: var(--g-theme-color-content-default, #333);
+			color: var(--g-color-content-default, #333);
 			margin-bottom: 0.25rem;
 		}
 
 		.value {
 			font-size: 0.75rem;
 			font-family: monospace;
-			color: var(--g-theme-color-content-subtle, #666);
+			color: var(--g-color-content-subtle, #666);
 			margin-bottom: 0.25rem;
 		}
 
 		.variable {
 			font-size: 0.75rem;
 			font-family: monospace;
-			color: var(--g-theme-color-content-subtle, #666);
+			color: var(--g-color-content-subtle, #666);
 		}
 	`
 

@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { expect } from 'storybook/test';
 import './footer.js';
 
 const meta = {
@@ -53,6 +54,14 @@ export const Footer = {
 			</div>
 		</grantcodes-footer>
 	`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const [first, second] = [...canvasElement.querySelectorAll('grantcodes-footer-column')].map((column) =>
+      column.getBoundingClientRect(),
+    );
+    const bottom = canvasElement.querySelector('[slot="bottom"]')!.getBoundingClientRect();
+    if (window.innerWidth >= 768) await expect(second.top).toBe(first.top);
+    await expect(bottom.top).toBeGreaterThan(first.bottom);
+  },
 };
 
 /**
@@ -65,11 +74,11 @@ export const FourColumns = {
 
 			<div slot="bottom">
 				<p>&copy; 2024 Company Name</p>
-			</div>
-			<div slot="bottom" style="display: flex; gap: 1rem;">
-				<a href="/twitter">Twitter</a>
-				<a href="/github">GitHub</a>
-				<a href="/linkedin">LinkedIn</a>
+				<div style="display: flex; gap: 1rem;">
+					<a href="/twitter">Twitter</a>
+					<a href="/github">GitHub</a>
+					<a href="/linkedin">LinkedIn</a>
+				</div>
 			</div>
 		</grantcodes-footer>
 	`,

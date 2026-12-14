@@ -3,28 +3,19 @@
 [![npm version](https://img.shields.io/npm/v/@grantcodes/astro)](https://www.npmjs.com/package/@grantcodes/astro)
 [![license](https://img.shields.io/npm/l/@grantcodes/astro)](https://github.com/grantcodes/ui/blob/main/packages/astro/LICENSE)
 
-Zero-config Astro integration for `@grantcodes/ui` Lit web components. Replaces four manual configuration blocks and an external dependency with a single `integrations: [ui()]` import.
+Astro integration for `@grantcodes/ui`: one `integrations: [ui()]` adds the component styles and theme, makes the components load on the server, and brings content blocks, a microformats post renderer, OG images and Sveltia CMS previews.
 
 Consumer agent guidance is bundled in the [`grantcodes-design-system` skill](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-system); install it with `npx skills add grantcodes/ui --skill grantcodes-design-system`. Design direction for block pages (section choice, rhythm, copy) is in [`grantcodes-design-taste`](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-taste): `npx skills add grantcodes/ui --skill grantcodes-design-taste`.
 
-## Features
-
-- **Lit SSR** with Declarative Shadow DOM (`<template shadowrootmode="open">`)
-- **Automatic Vite configuration** — CSS import attributes, `ssr.noExternal`, `optimizeDeps.exclude`
-- **Automatic hydration support** for `client:*` directives and for server-rendered elements registered by a page `<script>`
-- **Content blocks and schemas exported from `@grantcodes/astro/blocks`**
-- **Config conflict detection and warnings**
+Upgrading from 1.x (Lit SSR)? See [MIGRATION.md](./MIGRATION.md).
 
 ## Installation
 
 ```bash
-npm install @grantcodes/astro
+npm install @grantcodes/astro @grantcodes/ui
 ```
 
-Peer dependencies (must be installed separately):
-
-- `astro` `^7.0.0`
-- `lit` `^3.2.0`
+Peer dependency: `astro` `^7.0.0`.
 
 ## Quick Start
 
@@ -38,118 +29,55 @@ export default defineConfig({
 });
 ```
 
-Passing `theme` auto-loads the matching `@grantcodes/ui` theme stylesheet for the site and gives bundled OG image generation matching default colors plus bundled local font defaults or fallbacks, depending on the theme.
-
-## Usage
-
-### Importing Components
-
-Import a register file so the element is defined, then render the constructor identifier when you want renderer-managed SSR and hydration. All components render server-side by default with Declarative Shadow DOM:
-
 ```astro
 ---
-import { GrantCodesButton } from '@grantcodes/ui/components/button/button.js';
----
-
-<GrantCodesButton variant="primary">Click me</GrantCodesButton>
-```
-
-Components render on the server by default. Choose a `client:*` directive only when you want a different rendering or hydration tradeoff:
-
-```astro
-<!-- Hydrate as soon as the page loads -->
-<GrantCodesButton client:load>Click me</GrantCodesButton>
-
-<!-- Hydrate when scrolled into view -->
-<GrantCodesButton client:visible>Click me</GrantCodesButton>
-
-<!-- Skip SSR and render in the browser only -->
-<GrantCodesButton client:only="lit">Click me</GrantCodesButton>
-```
-
-> Most components work fine without any directive. `client:only="lit"` is a safe fallback when you want predictable browser-only rendering during or after migration.
-
-In most cases, start with no directive and only add a `client:*` directive when the component truly needs it.
-
-Lowercase tags such as `<grantcodes-button>` are never server-rendered by the integration, even when the element is registered on the server. They stay plain HTML and upgrade in the browser once a client `<script>` imports the register file.
-
-A constructor rendered without a directive can still be registered by a plain `<script>` on the page (for example `import '@grantcodes/ui/components/card/card.js'`). The integration loads hydration support in a `<head>` module on every page, so the element hydrates its server-rendered shadow root instead of rendering a second copy. A register import in your own `<head>` script can run before it: import `@grantcodes/astro/hydration-support` first in that script.
-
-#### Directive decision matrix
-
-| Directive | Preserves SSR? | When to use it | Tradeoff |
-|-----------|----------------|----------------|----------|
-| No directive | Yes | Default choice for components that SSR cleanly and do not need immediate client interactivity | Best SSR output, but depends on SSR compatibility |
-| `client:load` | Yes | Use when the component should SSR first, then hydrate as soon as the page loads | More eager client work |
-| `client:visible` | Yes | Use when the component can wait to hydrate until it scrolls into view | Better client performance, delayed interactivity |
-| `client:only="lit"` | No | Use when you want browser-only rendering because of intermittent SSR constructor trouble, browser-only component behavior, or migration uncertainty around SSR | Gives up SSR benefits in exchange for predictable browser rendering |
-
-`client:only="lit"` is not just an emergency workaround. It is an acceptable long-term choice when your team prefers predictable browser rendering over SSR benefits for a specific component.
-
-### Theme and Styles
-
-Use this decision tree for styles after adopting `@grantcodes/astro`:
-
-1. If you pass `theme` to `ui({ theme: 'grantcodes' })`, the integration loads the bundled theme stylesheet for you.
-2. If your app still depends on the shared global UI base styles, keep `@grantcodes/ui/styles/base.css` as a manual app import.
-3. Only remove the manual `base.css` import if your app already provides equivalent global UI base styles another way.
-4. Do not document or expect automatic `base.css` injection from the integration. It does not happen.
-
-Known-good split (this mirrors `apps/astro/src/layouts/Layout.astro`):
-
-```javascript
-// astro.config.mjs
-import { defineConfig } from 'astro/config';
-import ui from '@grantcodes/astro';
-
-export default defineConfig({
-  integrations: [
-    ui({
-      theme: 'grantcodes',
-      ogImages: {
-        titleTemplate: '%s | grant.codes',
-      },
-    }),
-  ],
-});
-```
-
-Supported themes: `grantcodes`, `grantina`, `todomap`, `wireframe`.
-
-```astro
----
+// your layout
 import '@grantcodes/ui/styles/base.css';
 ---
 ```
 
-If you prefer to manage theme styles manually, import the theme stylesheet yourself. Keep theme CSS and `base.css` as separate decisions:
+## Usage
+
+### Components
+
+`@grantcodes/ui` components are light-DOM custom elements: write the tags in your templates, with your own native HTML inside, and register the ones a page uses in a client script. Astro renders the tags as plain HTML, so the page is readable before any JavaScript runs.
 
 ```astro
----
-import '@grantcodes/ui/styles/themes/grantcodes.css';
----
+<grantcodes-dialog>
+  <dialog id="settings" closedby="any">
+    <header slot="header"><h2>Settings</h2></header>
+    <p>Content</p>
+  </dialog>
+</grantcodes-dialog>
+<grantcodes-button><button commandfor="settings" command="show-modal">Settings</button></grantcodes-button>
+
+<script>
+  import '@grantcodes/ui/components/dialog/dialog.js';
+</script>
 ```
+
+Do not render the component classes as Astro components or add `client:*` directives: there is no renderer. CSS-only tags (button, card, container, the section blocks, …) need no script at all.
+
+### Styles and themes
+
+- The integration injects `@grantcodes/ui/styles/components.css` on every page.
+- `theme` (`grantcodes`, `grantina`, `todomap` or `wireframe`) also injects that theme's stylesheet, and sets the OG image colours and fonts. Without `theme`, import a theme yourself (`@grantcodes/ui/styles/themes/<name>.css`).
+- Import `@grantcodes/ui/styles/base.css` yourself, usually in your layout. The integration does not inject it, so you can keep your own base styles instead.
+- `colorScheme` (`light` or `dark`, default `dark`) picks the OG image colours.
+
+### Server rendering
+
+Elena components need `HTMLElement` when their modules load. The integration bundles `@grantcodes/ui` on the server and imports a DOM shim into each component module, so importing a component class in frontmatter works. The blocks and `Post` server-render the avatars, people and seeded hero shapes inside them; other components that draw their own markup (map, chat, pagination, split-bar, code-preview, …) render in the browser, with reserved space until then.
 
 ### OG Images
 
 Bundled OG generation is enabled through the same `ui()` integration:
 
 ```javascript
-// astro.config.mjs
-import { defineConfig } from 'astro/config';
-import ui from '@grantcodes/astro';
-
-export default defineConfig({
-  integrations: [
-    ui({
-      theme: 'grantcodes',
-      ogImages: true,
-    }),
-  ],
-});
+ui({ theme: 'grantcodes', ogImages: true });
 ```
 
-Set `ogImages: false`, or omit `ogImages`, to disable generation completely; the integration registers no OG build hooks or reads no OG assets.
+Set `ogImages: false`, or omit it, to disable generation completely; the integration then registers no OG build hooks and reads no OG assets.
 
 Use a dedicated local logo when the favicon is not the desired mark:
 
@@ -171,62 +99,65 @@ Theme OG defaults match the selected theme colors. Grantina uses package-managed
 
 ## Blocks
 
-The integration re-exports the content blocks and schemas from its `./blocks` subpath:
+Content blocks for CMS-driven pages, from `@grantcodes/astro/blocks`:
 
 ```astro
 ---
 import { Hero, Cards, Cta } from '@grantcodes/astro/blocks';
 ---
 
-<Hero title="Welcome" />
-<Cards cards={[...]} />
+<Hero title="Welcome" align="center" shape={{ corner: 'bottom-left', animated: true }} />
+<Cards cards={[{ title: 'Garden', href: '/garden' }]} />
+<Cta heading="Ready?" actions={[{ label: 'Sign up', href: '/signup' }]} variant="brand" />
 ```
 
-Available blocks: `accordion`, `cards`, `countdown`, `cta`, `feature-list`, `gallery`, `hero`, `logo-cloud`, `map`, `media-text`, `newsletter`, `pricing`, `stats`, `testimonials`, `text`
+Available blocks: `accordion`, `cards`, `countdown`, `cta`, `feature-list`, `gallery`, `hero`, `logo-cloud`, `map`, `media-text`, `newsletter`, `pricing`, `stats`, `testimonials`, `text`, plus `BlockRenderer`, which renders one block from data.
 
-## Known Limitations
+The block schemas (`blockSchema` and one per block) are also exported from `@grantcodes/astro/schemas`, which loads no components; import them from there in `content.config.ts`:
 
-### Async Components Not SSRable
+```ts
+import { defineCollection, z } from 'astro:content';
+import { blockSchema } from '@grantcodes/astro/schemas';
 
-Components that perform asynchronous operations during render (for example, fetching data inside `render()`) cannot be server-side rendered by `@lit-labs/ssr`. Use `client:only="lit"` for these components.
+const pages = defineCollection({ schema: z.object({ blocks: z.array(blockSchema) }) });
+```
 
-Other migration signals that make `client:only="lit"` a good fit:
+### Sveltia CMS previews
 
-- intermittent SSR constructor trouble during Astro rendering
-- components that rely on browser-only behavior
-- migrated apps where browser rendering is the safer long-term tradeoff than SSR for a specific component
+`@grantcodes/astro/sveltia` previews block pages in Sveltia CMS as the `BlockRenderer` renders them, in your theme. Call it before `CMS.init()`:
 
-### DOM Shim Interference
+```js
+import CMS from '@sveltia/cms'
+import { registerBlockPreviews } from '@grantcodes/astro/sveltia'
 
-The integration applies a DOM shim on the server that patches `globalThis.HTMLElement` and `globalThis.customElements`. This may interfere with other Astro renderers that also modify global DOM APIs. If you use multiple UI frameworks in the same project, test thoroughly.
+await registerBlockPreviews(CMS, { collection: 'pages', theme: 'grantcodes' })
+CMS.init()
+```
 
-### Browser Support
+Pass `blocks: { type: preview }` to preview your own block types. The map, countdown, testimonial people and unseeded hero shapes show placeholders or nothing, as the preview runs no component scripts.
 
-This integration targets modern browsers with native Declarative Shadow DOM support:
+## Posts
 
-| Browser | Minimum Version |
-|---------|----------------|
-| Chrome | 90 |
-| Edge | 90 |
-| Safari | 16.4 |
-| Firefox | 123 |
+`@grantcodes/astro/post` renders a microformats2 entry as a server-rendered card with every mf2 class in place:
 
-### `@lit-labs/ssr` Experimental Status
+```astro
+---
+import { Post } from '@grantcodes/astro/post';
+---
 
-The SSR renderer depends on `@lit-labs/ssr`, which is experimental and does not guarantee API stability. The integration isolates all `@lit-labs/ssr` imports to a single adapter module (`src/ssr/lit-renderer.ts`) to minimize the impact of future API changes.
+<Post entry={entry} options={{ headingLevel: 1, sanitize }} />
+```
 
-## Migration
+Each section (`header`, `contexts`, `media`, `content`, `details`, `responses`, `footer`) can be replaced through the named slot of the same name, and `actions` goes in the card footer. `flat` drops the card frame. The `Entry*` section components are exported for composing your own layout.
 
-Migrating from `@semantic-ui/astro-lit`? See [MIGRATION.md](./MIGRATION.md).
+## Architecture
 
-## Architecture Overview
+When initialized, the integration:
 
-When initialized, the integration performs these actions:
-
-1. **Registers Lit SSR renderer** via `addRenderer()` — tells Astro to use `@grantcodes/astro/server` for SSR and `@grantcodes/astro/client` for hydration
-2. **Injects hydration support** via `injectScript('page', ...)` for page scripts and `injectScript('before-hydration', ...)` for islands — imports `@lit-labs/ssr-client/lit-element-hydrate-support.js`
-3. **Applies Vite config** via `updateConfig()` — registers `cssImportAttributes` plugin, sets `ssr.noExternal`, sets `optimizeDeps.exclude`
-4. **Warns about conflicting config** via `astro:config:done` hook — detects `resolve.noExternal` duplication and warns
+1. Injects `@grantcodes/ui/styles/components.css`, and the theme stylesheet when `theme` is set, into every page.
+2. Adds Vite config: `ssr.noExternal: ['@grantcodes/ui']` and a transform that imports the DOM shim (`@elenajs/ssr/shim`) into every `@grantcodes/ui` component module on the server.
+3. Warns when `astro.config.mjs` duplicates that config in `resolve.noExternal`.
+4. Registers the OG image build hooks when `ogImages` is enabled.
 
 ## License
 

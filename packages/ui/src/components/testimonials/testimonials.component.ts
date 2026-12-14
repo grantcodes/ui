@@ -1,110 +1,46 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import testimonialsStyles from './testimonials.css' with { type: 'css' };
-import '../card/card.js';
-import '../person/person.js';
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-interface TestimonialItem {
-  quote?: string;
-  name?: string;
-  role?: string;
-  company?: string;
-  avatar?: string;
-}
+/**
+ * Quotes from customers. Write a heading and a `<ul>` of `<figure>`s, each a `<blockquote>`
+ * and a `<figcaption>` (usually a grantcodes-person).
+ *
+ * ```html
+ * <grantcodes-testimonials>
+ *   <h2>Loved by teams</h2>
+ *   <ul>
+ *     <li>
+ *       <figure>
+ *         <blockquote><p>It just works.</p></blockquote>
+ *         <figcaption><grantcodes-person name="Ada" job="CTO" size="small"></grantcodes-person></figcaption>
+ *       </figure>
+ *     </li>
+ *   </ul>
+ * </grantcodes-testimonials>
+ * ```
+ *
+ * @displayName Testimonials
+ * @status beta
+ * @slot - An optional heading and a list of quotes.
+ */
+export class GrantCodesTestimonials extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-testimonials';
+  static props: (string | ElenaPropObject)[] = ['layout', 'align', 'variant'];
 
-export class GrantCodesTestimonials extends LitElement {
-  declare align: 'start' | 'center';
-  declare items: string;
-  declare layout: string;
-  declare variant: 'page' | 'raised' | 'brand';
+  /**
+   * `cards` in a grid, or a single-column `list`.
+   * @property
+   */
+  layout: 'cards' | 'list' = 'cards';
 
-  static styles = [sectionStyles, testimonialsStyles];
+  /**
+   * Alignment of the heading, text and content.
+   * @property
+   */
+  align: 'start' | 'center' = 'start';
 
-  static properties = {
-    /**
-     * Optional section heading.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Testimonial items as a JSON string array: `[{"quote":"...","name":"...","role":"...","company":"...","avatar":"..."}]`.
-     * @type {string}
-     */
-    items: { type: String },
-    /**
-     * Display layout of the testimonials.
-     * @type {'cards' | 'list'}
-     */
-    layout: { type: String, reflect: true },
-    /**
-     * Alignment of the section heading.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
-
-  constructor() {
-    super();
-    this.title = '';
-    this.items = '[]';
-    this.layout = 'cards';
-    this.align = 'start';
-    this.variant = 'page';
-  }
-
-  get _items(): TestimonialItem[] {
-    try {
-      return JSON.parse(this.items) as TestimonialItem[];
-    } catch {
-      return [];
-    }
-  }
-
-  render() {
-    const items = this._items;
-    return html`
-			<section class="section testimonials">
-				<grantcodes-container>
-					${
-            this.title
-              ? html`<div class="section__header"><h2 class="section__title">${this.title}</h2></div>`
-              : null
-          }
-					<ul
-						class="testimonials__grid testimonials__grid--${this.layout}"
-						role="list"
-					>
-						${items.map(
-              (item) => html`
-								<li class="testimonials__item">
-									<grantcodes-card>
-										<blockquote class="testimonials__quote">
-											<p class="testimonials__text">
-												&ldquo;${item.quote}&rdquo;
-											</p>
-										</blockquote>
-										<footer class="testimonials__attribution" slot="footer">
-											<grantcodes-person
-												name=${item.name ?? ''}
-												role=${item.role ?? ''}
-												company=${item.company ?? ''}
-												avatar=${item.avatar ?? ''}
-												size="small"
-											></grantcodes-person>
-										</footer>
-									</grantcodes-card>
-								</li>
-							`,
-            )}
-					</ul>
-				</grantcodes-container>
-			</section>
-		`;
-  }
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
 }

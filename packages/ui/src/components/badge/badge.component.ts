@@ -1,43 +1,25 @@
-import { LitElement } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import { html } from 'lit/static-html.js';
-import badgeStyles from './badge.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesBadge extends LitElement {
-  declare size: 'sm' | 'md';
-  declare variant: string;
+/**
+ * A short status label or count. A single character makes a square, so counts line up.
+ *
+ * @displayName Badge
+ * @status beta
+ * @slot - The label, optionally with a leading grantcodes-icon.
+ */
+export class GrantCodesBadge extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-badge';
+  static props: (string | ElenaPropObject)[] = ['variant', 'size'];
 
-  static styles = [badgeStyles];
+  /**
+   * Colour.
+   * @property
+   */
+  variant: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' = 'neutral';
 
-  static properties = {
-    size: { type: String, reflect: true },
-    variant: { type: String },
-  };
-
-  constructor() {
-    super();
-
-    /**
-     * Visual variant of the badge
-     * @type {'primary' | 'success' | 'warning' | 'error' | 'info' | 'neutral'}
-     */
-    this.variant = 'neutral';
-    /** @type {'sm' | 'md'} */
-    this.size = 'md';
-  }
-
-  render() {
-    const classes = classMap({
-      badge: true,
-      [`badge--${this.variant}`]: Boolean(this.variant),
-    });
-
-    return html`
-			<span class=${classes}>
-				<span class="badge__content">
-					<slot></slot>
-				</span>
-			</span>
-		`;
-  }
+  /**
+   * Size: `sm` is one step down the type scale.
+   * @property
+   */
+  size: 'sm' | 'md' = 'md';
 }

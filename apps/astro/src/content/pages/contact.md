@@ -6,7 +6,7 @@ blocks:
     title: Contact Us
     subtitle: We'd love to hear from you
     size: sm
-    center: true
+    align: center
   - type: text
     content: |
       Have a question, want to work together, or just want to say hi? Fill out the form below and we'll get back to you as soon as possible.

@@ -1,0 +1,199 @@
+/* Shared by the grantcodes-post primitive and the Astro Post renderer, which write the same markup. */
+@scope (grantcodes-post) {
+  :scope {
+    display: block;
+  }
+
+  .post-title {
+    margin: 0;
+    font: var(--g-typography-h3-font);
+    text-wrap: balance;
+  }
+
+  /* The author beside their avatar, with a meta line (date, link) under the name. */
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    font-size: var(--g-typography-font-size-2xs);
+  }
+
+  .post-header__text {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .post-header__name > * {
+    font-weight: 700;
+  }
+
+  .post-header__meta {
+    color: var(--g-color-content-subtle);
+  }
+
+  .post-header__text a {
+    color: inherit;
+  }
+
+  /* A band for what the entry responds to. It cancels the card's padding (0 outside a card) so it
+     runs edge to edge; footer siblings don't count as first or last. */
+  .post-context {
+    display: grid;
+    gap: var(--g-spacing-sm);
+    margin-inline: calc(-1 * var(--g-card-padding, 0px));
+    padding-block: var(--g-spacing-sm);
+    padding-inline: var(--g-card-padding, var(--g-spacing-sm));
+    background: var(--g-color-background-subtle);
+    font-size: var(--g-typography-font-size-2xs);
+  }
+
+  .post-context:nth-child(1 of :not([slot])) {
+    margin-block-start: calc(-1 * var(--g-card-padding, 0px));
+  }
+
+  .post-context:nth-last-child(1 of :not([slot])) {
+    margin-block-end: calc(-1 * var(--g-card-padding, 0px));
+  }
+
+  .post-context__line {
+    display: flex;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    min-inline-size: 0;
+  }
+
+  .post-context__icon {
+    flex-shrink: 0;
+    color: var(--g-color-content-subtle);
+  }
+
+  .post-context__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Clipped only once JS has measured it and can offer the toggle. */
+  .post-content__body > * {
+    margin-block: 0;
+  }
+
+  /* Headings in the content stay below the title, which is h3-sized whatever its level. */
+  .e-content :is(h1, h2) {
+    font: var(--g-typography-h4-font);
+    font-size: calc(1rem * pow(var(--g-typography-font-scale-default), 1));
+  }
+
+  .e-content :is(h3, h4, h5, h6) {
+    font: var(--g-typography-h5-font);
+    font-size: calc(1rem * pow(var(--g-typography-font-scale-default), 0.5));
+  }
+
+  .post-content__body[data-clipped] {
+    max-block-size: 10lh;
+    overflow: hidden;
+  }
+
+  .post-content__body[data-clipped][data-overflowing] {
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+
+  /* Animates between the clipped and natural height where intrinsic sizes interpolate; elsewhere it snaps. */
+  @supports (block-size: calc-size(auto, size)) {
+    .post-content[data-collapsible] .post-content__body {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      overflow-clip-margin: var(--g-focus-ring-width-default);
+      transition: block-size var(--g-animation-move-quick, 0.3s) ease-out;
+    }
+
+    .post-content__body[data-clipped] {
+      max-block-size: none;
+      block-size: calc-size(auto, min(size, 10lh));
+    }
+  }
+
+  .post-content__toggle {
+    display: flex;
+    justify-content: center;
+    margin-block-start: var(--g-spacing-sm);
+  }
+
+  .post-content__toggle[hidden] {
+    display: none;
+  }
+
+  /* One chevron, turned to point up once expanded. */
+  .post-content__toggle svg {
+    transition: rotate var(--g-animation-move-quick, 0.3s) ease-out;
+  }
+
+  .post-content__toggle [aria-expanded="true"] svg {
+    rotate: 180deg;
+  }
+
+  /* A full-width section under a divider, like the card footer (no bleed outside a card). */
+  .post-responses {
+    display: grid;
+    gap: var(--g-spacing-sm);
+    margin-inline: calc(-1 * var(--g-card-padding, 0px));
+    /* The card's gap gives the space above the divider; this gives the space below it. */
+    padding-block-start: var(--g-spacing-md);
+    padding-inline: var(--g-card-padding, 0px);
+    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
+
+  .post-responses__heading {
+    margin: 0;
+    font-size: var(--g-typography-font-size-xs);
+  }
+
+  .post-responses__items {
+    display: grid;
+    gap: var(--g-spacing-md);
+  }
+
+  .post-responses[data-variant="faces"] .post-responses__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--g-spacing-xs);
+  }
+
+  .post-responses[data-variant="faces"] .post-responses__items > a {
+    text-decoration: none;
+  }
+
+  .post-responses__items > * {
+    margin: 0;
+  }
+
+  /* Action and date, author, counts, categories and syndication, separated by dots. */
+  .post-footer {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: var(--g-spacing-xs);
+    min-inline-size: 0;
+    color: var(--g-color-content-subtle);
+    font-size: var(--g-typography-font-size-2xs);
+  }
+
+  .post-footer > * {
+    padding-inline-end: var(--g-spacing-xs);
+  }
+
+  .post-footer > :not(:first-child) {
+    padding-inline-start: var(--g-spacing-md);
+    background: radial-gradient(circle, currentColor 0.15em, transparent 0.17em) no-repeat left center /
+      var(--g-spacing-md) 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-content[data-collapsible] .post-content__body,
+    .post-content__toggle svg {
+      transition: none;
+    }
+  }
+}

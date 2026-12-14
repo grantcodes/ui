@@ -34,6 +34,13 @@ export default (plop) => {
         path: 'src/components/{{kebabCase name}}/{{kebabCase name}}.css',
         templateFile: 'plop-templates/web-component/component.css.hbs',
       },
+      // Light-DOM styles only reach pages through the components layer
+      {
+        type: 'append',
+        path: 'src/css/components.css',
+        separator: '',
+        template: '@import "../components/{{kebabCase name}}/{{kebabCase name}}.css" layer(components);\n',
+      },
       // Tests
       {
         type: 'add',

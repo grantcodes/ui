@@ -1,9 +1,7 @@
 ---
 // Likes, reposts and bookmarks as faces; comments and mentions as a list. Comments show plain
 // text only: third-party HTML is never rendered.
-import { GrantCodesAvatar } from '@grantcodes/ui/components/avatar/index.js'
-import { GrantCodesPostHeader } from '@grantcodes/ui/components/post/post-header.js'
-import { GrantCodesPostResponses } from '@grantcodes/ui/components/post/post-responses.js'
+import { renderTag } from '../elena-ssr.ts'
 import {
   authorOf,
   contentOf,
@@ -38,14 +36,16 @@ const formatDate = options.formatDate ?? formatRelativeDate
 {!options.compact && (
   <>
     {faces.map(({ key, title, verb, items }) => (
-      <GrantCodesPostResponses variant="faces" heading={`${title} (${items.length})`}>
+      <div class="post-responses" data-variant="faces">
+        <h3 class="post-responses__heading">{`${title} (${items.length})`}</h3>
+        <div class="post-responses__items">
         {items.map((item) => {
           const author = authorOf(item)
           const label = `${verb} ${author?.name ?? 'someone'}`
           const href = urlOf(first(item, 'url')) || author?.url
           return (
             <a class={`p-${key} h-cite`} href={href} title={label}>
-              <GrantCodesAvatar src={author?.photo} name={author?.name} alt={label} size="small" />
+              <Fragment set:html={renderTag('grantcodes-avatar', { src: author?.photo, name: author?.name, alt: label, size: 'small' })} />
               {/* The nested h-card blocks the implied u-url, so state it. */}
               {href && <data class="u-url" value={href} />}
               {author && (
@@ -57,10 +57,13 @@ const formatDate = options.formatDate ?? formatRelativeDate
             </a>
           )
         })}
-      </GrantCodesPostResponses>
+        </div>
+      </div>
     ))}
     {comments.length > 0 && (
-      <GrantCodesPostResponses heading={`Comments (${comments.length})`}>
+      <div class="post-responses">
+        <h3 class="post-responses__heading">{`Comments (${comments.length})`}</h3>
+        <div class="post-responses__items">
         {comments.map((item) => {
           const author = authorOf(item)
           const url = urlOf(first(item, 'url'))
@@ -68,29 +71,39 @@ const formatDate = options.formatDate ?? formatRelativeDate
           const AuthorTag = author?.url ? 'a' : 'span'
           return (
             <div class="p-comment h-cite">
-              <GrantCodesPostHeader>
-                <GrantCodesAvatar slot="avatar" src={author?.photo} name={author?.name} alt="" size="small" />
-                <AuthorTag class="p-author h-card" href={author?.url}><span class="p-name">{author?.name ?? 'Someone'}</span></AuthorTag>
-                {url && (
-                  <a slot="meta" class="u-url" href={url}>
-                    {published ? <time class="dt-published" datetime={published}>{formatDate(published)}</time> : 'View'}
-                  </a>
-                )}
-              </GrantCodesPostHeader>
+              <div class="post-header">
+                <Fragment set:html={renderTag('grantcodes-avatar', { src: author?.photo, name: author?.name, size: 'small' })} />
+                <div class="post-header__text">
+                  <div class="post-header__name">
+                    <AuthorTag class="p-author h-card" href={author?.url}><span class="p-name">{author?.name ?? 'Someone'}</span></AuthorTag>
+                  </div>
+                  {url && (
+                    <div class="post-header__meta">
+                      <a class="u-url" href={url}>
+                        {published ? <time class="dt-published" datetime={published}>{formatDate(published)}</time> : 'View'}
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
               <p class="p-content">{contentOf(item)?.text ?? text(first(item, 'name'))}</p>
             </div>
           )
         })}
-      </GrantCodesPostResponses>
+        </div>
+      </div>
     )}
     {mentions.length > 0 && (
-      <GrantCodesPostResponses heading={`Mentions (${mentions.length})`}>
+      <div class="post-responses">
+        <h3 class="post-responses__heading">{`Mentions (${mentions.length})`}</h3>
+        <div class="post-responses__items">
         {mentions.map((item) => {
           const url = urlOf(first(item, 'url'))
           const Tag = url ? 'a' : 'span'
           return <Tag class="p-mention h-cite" href={url || undefined}>{text(first(item, 'name')) || authorOf(item)?.name || displayUrl(url)}</Tag>
         })}
-      </GrantCodesPostResponses>
+        </div>
+      </div>
     )}
   </>
 )}

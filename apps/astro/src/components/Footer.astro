@@ -1,14 +1,13 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@i18n/utils'
-import { GrantCodesFooter } from '@grantcodes/ui/components/footer/index.js'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 const translatePath = useTranslatedPath(lang)
 ---
 
-<GrantCodesFooter>
+<grantcodes-footer>
   <div class="footer__info">
     <h4>
       <a href={getRelativeLocaleUrl('en', '')}>{t('footer.title')}</a>
@@ -26,20 +25,20 @@ const translatePath = useTranslatedPath(lang)
   </nav>
 
   <div slot="bottom" id="wcb" class="carbonbadge wcb-d"></div>
-</GrantCodesFooter>
+</grantcodes-footer>
 
 <script src="https://unpkg.com/website-carbon-badges@1.1.3/b.min.js" defer></script>
 
 <style is:global>
   footer #wcb.carbonbadge {
-    --b1: var(--g-theme-color-content-on-color);
-    --b2: var(--g-theme-color-content-brand);
+    --b1: var(--g-color-content-knockout);
+    --b2: var(--g-color-content-primary);
     text-align: inherit;
     width: fit-content;
   }
 
   footer #wcb #wcb_g {
     background-color: inherit;
-    color: var(--g-theme-color-content-default);
+    color: var(--g-color-content-default);
   }
 </style>

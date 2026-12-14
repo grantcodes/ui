@@ -2,9 +2,7 @@
 // The entry's title (when it has a real name), then its content: sanitised HTML when `sanitize` is
 // given, else plain text. Compact articles show their summary and a link to the full post instead. The default slot is
 // rendered after the content.
-import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js'
-import { GrantCodesPostContent } from '@grantcodes/ui/components/post/post-content.js'
-import { GrantCodesPostTitle } from '@grantcodes/ui/components/post/post-title.js'
+import { ChevronDown } from '@grantcodes/ui/icons'
 import { contentOf, first, hasTitle, isArticle, text, urlOf, type Mf2Item, type PostOptions } from '@grantcodes/ui/mf2'
 
 interface Props {
@@ -20,12 +18,16 @@ const url = urlOf(first(entry, 'url'))
 const preview = Boolean(options.compact && article)
 const html = !preview && content?.html !== undefined && options.sanitize ? options.sanitize(content.html) : undefined
 const plain = preview || !content ? undefined : content.text
+const collapsible = Boolean(options.collapsible && !preview)
+const bodyId = collapsible ? `post-content-${crypto.randomUUID().slice(0, 8)}` : undefined
+const Heading = `h${Math.min(Math.max(Math.round(options.headingLevel ?? 2), 1), 6)}`
 const hasBody = Boolean(html !== undefined || plain || ((preview || !content) && summary) || Astro.slots.has('default'))
 ---
 
-{hasTitle(entry) && <GrantCodesPostTitle level={options.headingLevel ?? 2}><span class="p-name">{text(first(entry, 'name'))}</span></GrantCodesPostTitle>}
+{hasTitle(entry) && <Heading class="post-title"><span class="p-name">{text(first(entry, 'name'))}</span></Heading>}
 {hasBody && (
-  <GrantCodesPostContent collapsible={Boolean(options.collapsible && !preview)}>
+  <div class="post-content" data-collapsible={collapsible || undefined}>
+    <div class="post-content__body" id={bodyId}>
     {html !== undefined ? (
       <div class="e-content" set:html={html} />
     ) : plain ? (
@@ -34,7 +36,14 @@ const hasBody = Boolean(html !== undefined || plain || ((preview || !content) &&
       <p class="p-summary">{summary}</p>
     ) : null}
     <slot />
-  </GrantCodesPostContent>
+    </div>
+    {collapsible && (
+      <div class="post-content__toggle" hidden>
+        <grantcodes-button variant="outline" color="neutral">
+          <button type="button" aria-controls={bodyId} aria-expanded="false"><span>Show more</span><Fragment set:html={ChevronDown} /></button>
+        </grantcodes-button>
+      </div>
+    )}
+  </div>
 )}
-{/* Spread works around grantcodes/ui#231 (global `variant` typing). */}
-{preview && content && url && <GrantCodesButton href={url} {...({ variant: 'outline' } as object)}>Read full post</GrantCodesButton>}
+{preview && content && url && <grantcodes-button variant="outline"><a href={url}>Read full post</a></grantcodes-button>}

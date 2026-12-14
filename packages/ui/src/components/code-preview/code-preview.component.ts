@@ -1,58 +1,66 @@
-import { LitElement } from 'lit';
-import { html } from 'lit/static-html.js';
-import codePreviewStyles from './code-preview.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
 
-export class GrantCodesCodePreview extends LitElement {
-  declare codePreview: HTMLElement | null;
-  declare language: string;
-  declare theme: string;
+/**
+ * A highlighted code sample. The code is the element's text; it shows as plain preformatted
+ * text until Shiki loads in the browser.
+ *
+ * ```html
+ * <grantcodes-code-preview language="js">const answer = 42;</grantcodes-code-preview>
+ * ```
+ *
+ * @displayName Code preview
+ * @status beta
+ */
+export class GrantCodesCodePreview extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-code-preview';
+  static props: (string | ElenaPropObject)[] = ['language', 'theme'];
 
-  static styles = [codePreviewStyles];
+  /**
+   * Shiki language id.
+   * @property
+   */
+  language = 'html';
 
-  static properties = {
-    language: { type: String },
-    theme: { type: String },
-  };
+  /**
+   * Shiki theme name (not a design-system theme).
+   * @property
+   */
+  theme = 'aurora-x';
 
-  constructor() {
-    super();
+  /** @internal Shiki's markup for `_key`. */
+  _highlighted = '';
 
-    this.language = 'html';
-    this.theme = 'aurora-x';
-    this.codePreview = null;
+  /** @internal The code, language and theme last highlighted. */
+  _key = '';
+
+  updated() {
+    super.updated();
+    const code = (this.text ?? '').trim();
+    const key = JSON.stringify([code, this.language, this.theme]);
+    if (key === this._key || !code) return;
+    this._key = key;
+    this._highlighted = '';
+    this.highlight(code, key);
   }
 
-  async doHighlight() {
-    const rawCode = this.textContent ?? '';
-    const { codeToHtml } = await import('shiki/bundle/web');
-    const highlightedCode = await codeToHtml(rawCode.trim(), {
-      lang: this.language,
-      theme: this.theme,
-    });
-
-    if (!this.codePreview) return;
-    const fragment = document.createRange().createContextualFragment(highlightedCode);
-    this.codePreview.replaceChildren(fragment);
-  }
-
-  async firstUpdated() {
-    this.codePreview = this.renderRoot.querySelector<HTMLElement>('.code-preview');
-    // Only highlight if we have content and we're in a browser environment,
-    // and not in a unit test environment
-    const isTestEnv = typeof process !== 'undefined' && process?.env?.NODE_ENV === 'test';
-    if (this.textContent && typeof window !== 'undefined' && !isTestEnv) {
-      try {
-        await this.doHighlight();
-      } catch (error) {
-        // Silently fail in test environments
-        console.warn('Code highlighting failed:', error);
-      }
+  /** @internal */
+  async highlight(code: string, key: string) {
+    // Shiki is large and only needed in a real browser.
+    if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') return;
+    try {
+      const { codeToHtml } = await import('shiki/bundle/web');
+      const highlighted = await codeToHtml(code, { lang: this.language, theme: this.theme });
+      if (key !== this._key) return;
+      this._highlighted = highlighted;
+      this.requestUpdate();
+    } catch (error) {
+      console.warn('Code highlighting failed:', error);
     }
   }
 
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    return html`<div class="code-preview">
-			<pre><slot></slot></pre>
-		</div> `;
+    if (this._highlighted) return html`${unsafeHTML(this._highlighted)}`;
+    return html`<pre><code>${(this.text ?? '').trim()}</code></pre>`;
   }
 }

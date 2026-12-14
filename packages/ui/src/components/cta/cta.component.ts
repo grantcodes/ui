@@ -1,114 +1,36 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import ctaStyles from './cta.css' with { type: 'css' };
-import '../button/button.js';
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesCta extends LitElement {
-  declare align: 'start' | 'center';
-  declare primaryAction: string;
-  declare secondaryAction: string;
-  declare text: string;
-  declare variant: 'page' | 'raised' | 'brand';
+/**
+ * A call-to-action section: a heading, body copy and buttons you write.
+ *
+ * ```html
+ * <grantcodes-cta variant="brand">
+ *   <h2>Ready to start?</h2>
+ *   <p>Try it free for 30 days.</p>
+ *   <grantcodes-button-group variant="spaced">
+ *     <grantcodes-button><a href="/signup">Sign up</a></grantcodes-button>
+ *     <grantcodes-button variant="ghost" color="inherit"><a href="/contact">Contact us</a></grantcodes-button>
+ *   </grantcodes-button-group>
+ * </grantcodes-cta>
+ * ```
+ *
+ * @displayName Call to action
+ * @status beta
+ * @slot - A heading, paragraphs and a button group or button.
+ */
+export class GrantCodesCta extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-cta';
+  static props: (string | ElenaPropObject)[] = ['align', 'variant'];
 
-  static styles = [sectionStyles, ctaStyles];
+  /**
+   * Alignment of the heading, text and content.
+   * @property
+   */
+  align: 'start' | 'center' = 'start';
 
-  static properties = {
-    /**
-     * Main heading text.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Supporting paragraph text.
-     * @type {string}
-     */
-    text: { type: String },
-    /**
-     * Primary CTA as a JSON string: `{"label":"...","href":"..."}`.
-     * @type {string}
-     */
-    primaryAction: { type: String, attribute: 'primary-action' },
-    /**
-     * Secondary CTA as a JSON string: `{"label":"...","href":"..."}`.
-     * @type {string}
-     */
-    secondaryAction: { type: String, attribute: 'secondary-action' },
-    /**
-     * Alignment of the heading, text and actions.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
-
-  constructor() {
-    super();
-    this.title = '';
-    this.text = '';
-    this.primaryAction = '';
-    this.secondaryAction = '';
-    this.align = 'start';
-    this.variant = 'page';
-  }
-
-  get _primaryAction() {
-    try {
-      return this.primaryAction ? JSON.parse(this.primaryAction) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  get _secondaryAction() {
-    try {
-      return this.secondaryAction ? JSON.parse(this.secondaryAction) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  render() {
-    const primary = this._primaryAction;
-    const secondary = this._secondaryAction;
-    return html`
-			<section class="section cta">
-				<grantcodes-container>
-					<div class="section__header cta__header">
-						<h2 class="section__title">${this.title}</h2>
-						${this.text ? html`<p class="section__lead">${this.text}</p>` : null}
-						${
-              primary || secondary
-                ? html`
-									<div class="cta__actions">
-										${
-                      primary
-                        ? html`<grantcodes-button href=${primary.href}
-													>${primary.label}</grantcodes-button
-												>`
-                        : null
-                    }
-										${
-                      secondary
-                        ? html`<grantcodes-button
-													variant="ghost"
-													color="inherit"
-													href=${secondary.href}
-													>${secondary.label}</grantcodes-button
-												>`
-                        : null
-                    }
-									</div>
-								`
-                : null
-            }
-					</div>
-				</grantcodes-container>
-			</section>
-		`;
-  }
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
 }

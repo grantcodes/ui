@@ -1,39 +1,26 @@
-import { html, LitElement } from 'lit';
-import { classMap } from 'lit/directives/class-map.js';
-import containerStyles from './container.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-export class GrantCodesContainer extends LitElement {
-  declare align: string;
-  declare nopad: boolean;
+/**
+ * Centres content at the page width with side padding.
+ *
+ * @displayName Container
+ * @status beta
+ * @slot - The content.
+ */
+export class GrantCodesContainer extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-container';
+  static props: (string | ElenaPropObject)[] = ['width', 'nopad'];
 
-  static styles = [containerStyles];
+  /**
+   * Maximum width: the page width by default, `wide`, `full` (the parent's width), `prose`
+   * (a readable line length) or `viewport` (breaks out to the viewport's width).
+   * @property
+   */
+  width: '' | 'wide' | 'full' | 'prose' | 'viewport' = '';
 
-  static properties = {
-    align: { type: String },
-    nopad: { type: Boolean },
-  };
-
-  constructor() {
-    super();
-
-    this.align = 'default';
-    this.nopad = false;
-  }
-
-  render() {
-    const classes = classMap({
-      container: true,
-      'container--wide': this.align === 'wide',
-      'container--full': this.align === 'full',
-      'container--prose': this.align === 'prose',
-      'container--viewport': this.align === 'viewport',
-      'container--nopad': this.nopad,
-    });
-
-    return html`
-      <div class=${classes}>
-        <slot></slot>
-      </div>
-    `;
-  }
+  /**
+   * Removes the side padding.
+   * @property
+   */
+  nopad = false;
 }

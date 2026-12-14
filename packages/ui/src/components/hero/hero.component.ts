@@ -1,103 +1,45 @@
-import { html, LitElement } from 'lit';
-import { SlotPresenceController } from '../../lib/slot-presence-controller.js';
-import heroStyles from './hero.css' with { type: 'css' };
-import '../button/button.js';
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
 /**
- * @slot - Extra content below the text, such as a second action.
- * @slot media - An image, screenshot or video shown beside the text on wide screens.
- * @slot background - Decorative shapes behind the content, such as grantcodes-shape.
+ * A page-opening section. The consumer writes the heading, text and actions as children; an
+ * optional `slot="media"` element sits beside them on wide screens, and a `slot="background"`
+ * element (such as grantcodes-shape) fills the area behind.
+ *
+ * ```html
+ * <grantcodes-hero size="lg">
+ *   <grantcodes-shape slot="background"></grantcodes-shape>
+ *   <h1>Build something great</h1>
+ *   <p>A personal component library.</p>
+ *   <grantcodes-button><a href="/docs">Get started</a></grantcodes-button>
+ *   <img slot="media" src="/screenshot.png" alt="" />
+ * </grantcodes-hero>
+ * ```
+ *
+ * @displayName Hero
+ * @status beta
+ * @slot - Heading, text and actions, stacked.
+ * @slot media - An image, video or grantcodes-blob shown beside the text on wide screens.
+ * @slot background - Decorative content behind everything else.
  */
-export class GrantCodesHero extends LitElement {
-  declare button: string;
-  declare center: boolean;
-  declare href: string;
-  declare size: string;
-  declare subtitle: string;
-  declare variant: 'brand' | 'plain';
-  declare _hasMedia: boolean;
+export class GrantCodesHero extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-hero';
+  static props: (string | ElenaPropObject)[] = ['size', 'align', 'variant'];
 
-  static styles = [heroStyles];
+  /**
+   * Minimum height and vertical padding.
+   * @property
+   */
+  size: 'sm' | 'md' | 'lg' = 'md';
 
-  static properties = {
-    /**
-     * Main heading text.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Supporting paragraph text shown below the title.
-     * @type {string}
-     */
-    subtitle: { type: String },
-    /**
-     * Label for the CTA button. Only rendered when `href` is also set.
-     * @type {string}
-     */
-    button: { type: String },
-    /**
-     * URL the CTA button links to.
-     * @type {string}
-     */
-    href: { type: String },
-    /**
-     * Controls the vertical height of the hero section.
-     * @type {'sm' | 'md' | 'lg'}
-     */
-    size: { type: String, reflect: true },
-    /**
-     * Whether to center-align text content.
-     * @type {boolean}
-     */
-    center: { type: Boolean, reflect: true },
-    /**
-     * Surface: a flat brand colour, or the plain page background.
-     * @type {'brand' | 'plain'}
-     */
-    variant: { type: String, reflect: true },
-    _hasMedia: { state: true },
-  };
+  /**
+   * Alignment of the text and actions.
+   * @property
+   */
+  align: 'start' | 'center' = 'start';
 
-  constructor() {
-    super();
-    this.title = '';
-    this.subtitle = '';
-    this.button = '';
-    this.href = '';
-    this.size = 'md';
-    this.center = false;
-    this.variant = 'brand';
-    this._hasMedia = false;
-    new SlotPresenceController(this, 'media', (present) => {
-      this._hasMedia = present;
-    });
-  }
-
-  render() {
-    return html`
-			<section class="hero${this._hasMedia ? ' hero--media' : ''}">
-				<slot name="background"></slot>
-				<grantcodes-container>
-					<div class="hero__grid">
-						<div class="hero__content">
-							<h1 class="hero__title">${this.title}</h1>
-							${this.subtitle ? html`<p class="hero__text">${this.subtitle}</p>` : null}
-							${
-                this.href && this.button
-                  ? html`<grantcodes-button href=${this.href}
-										>${this.button}</grantcodes-button
-									>`
-                  : null
-              }
-							<slot></slot>
-						</div>
-						<div class="hero__media" ?hidden=${!this._hasMedia}>
-							<slot name="media"></slot>
-						</div>
-					</div>
-				</grantcodes-container>
-			</section>
-		`;
-  }
+  /**
+   * Surface: a flat brand colour, or the plain page background.
+   * @property
+   */
+  variant: 'brand' | 'plain' = 'brand';
 }

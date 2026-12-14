@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "elena-authoring": {
+      "computedHash": "0323d74ce026824bfc261639eda363e6b045ce53e2a276b78cb8bfdf73318861",
+      "source": "elenajs.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://elenajs.com",
+      "wellKnownDigest": "sha256:f995e18add544e7a4fcfa125a7f6e554617a7c584e9b4d80cfad3209ac22de1b"
+    },
+    "elena-styles": {
+      "computedHash": "0066b2eb3bdc9c1620213376118452c14f1b8ae6bf0736c1679071c6d8dbb163",
+      "source": "elenajs.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://elenajs.com",
+      "wellKnownDigest": "sha256:5ea6d9b036809fff45287c4da2889eed8ad207ad17b4f4ad06a1706f6900a82a"
+    },
+    "elena-tooling": {
+      "computedHash": "bf9b28c48be04d0074e3727772bad0f7888b3a0dec6a23a3a2b8a625136971ca",
+      "source": "elenajs.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://elenajs.com",
+      "wellKnownDigest": "sha256:5b7fad366093539578844f264a93898b3f7f3079efbe77c18600299f377e80e0"
+    }
+  },
+  "version": 2
+}

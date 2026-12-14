@@ -1,63 +1,52 @@
-import { html, LitElement } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
-import splitBarStyles from './split-bar.css' with { type: 'css' };
-import { calculateSegments } from './split-bar.calculations.js';
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { calculateSegments, type SplitSegment } from './split-bar.calculations.js';
 
-export class GrantCodesSplitBar extends LitElement {
-  declare segments: unknown[];
+/**
+ * A single bar split into coloured shares, with a legend of percentages.
+ *
+ * ```html
+ * <grantcodes-split-bar segments='[{"id":"a","label":"Rent","value":3},{"id":"b","label":"Food","value":1}]'></grantcodes-split-bar>
+ * ```
+ *
+ * @displayName Split bar
+ * @status beta
+ */
+export class GrantCodesSplitBar extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-split-bar';
+  static props: (string | ElenaPropObject)[] = ['segments'];
 
-  static styles = [splitBarStyles];
+  /**
+   * Segments and their relative weights, as JSON in the attribute:
+   * `[{"id":"a","label":"Rent","value":3,"color":"…"}]`. Colours default to the theme's.
+   * @property
+   */
+  segments: SplitSegment[] = [];
 
-  static properties = {
-    /**
-     * Relative segment weights as an array or JSON attribute.
-     * @type {{ id: string, label: string, value: number, color?: string }[]}
-     */
-    segments: { type: Array },
-  };
-
-  constructor() {
-    super();
-    this.segments = [];
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const segments = calculateSegments(this.segments);
-
+    const segments = calculateSegments(this.segments ?? []);
     return html`
-      <div class="split-bar__bar" part="bar" aria-hidden="true">
+      <div class="bar" aria-hidden="true">
         ${segments.map(
-          ({ id, share, color }) => html`
-            <span
-              class="split-bar__segment"
-              part="segment"
-              style=${styleMap({
-                '--split-bar-segment-share': `${share * 100}%`,
-                '--split-bar-segment-color': color,
-              })}
-              data-segment-id=${id}
-            ></span>
-          `,
+          ({ id, share, color }) =>
+            html`<span class="segment" style="--_share: ${share * 100}%; --_color: ${color}" data-segment-id="${id}"></span>`,
         )}
       </div>
-      ${segments.length
-        ? html`
-            <ul class="split-bar__legend" part="legend" role="list">
+      ${
+        segments.length
+          ? html`<ul class="legend" role="list">
               ${segments.map(
                 ({ id, label, color, percentage }) => html`
-                  <li class="split-bar__legend-item" data-segment-id=${id}>
-                    <span
-                      class="split-bar__swatch"
-                      style=${styleMap({ '--split-bar-segment-color': color })}
-                      aria-hidden="true"
-                    ></span>
-                    <span class="split-bar__percentage">${percentage}%</span>
-                    <span class="split-bar__label">${label}</span>
+                  <li class="item" data-segment-id="${id}">
+                    <span class="swatch" style="--_color: ${color}" aria-hidden="true"></span>
+                    <span class="percentage">${percentage}%</span>
+                    <span class="label">${label}</span>
                   </li>
-                `)}
-            </ul>
-          `
-        : null}
+                `,
+              )}
+            </ul>`
+          : nothing
+      }
     `;
   }
 }

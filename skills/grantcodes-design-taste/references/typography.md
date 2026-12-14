@@ -20,7 +20,7 @@ Use `font: var(--g-typography-…-font)` shorthands so size, weight, line height
 
 - **Heading levels follow the outline, not the look.** One h1 (Hero renders it). Block section titles render h2 and item titles h3; custom sections follow the same levels. Never skip a level.
 - **Steps must be visible.** Adjacent roles differ clearly in size or weight. If a footer column heading is louder than a section heading, the hierarchy is wrong.
-- **Measure:** body text 45–75 characters per line (`grantcodes-container align="prose"` is 65ch). Leads and centred text are narrower, around 55ch.
+- **Measure:** body text 45–75 characters per line (`grantcodes-container width="prose"` is 65ch). Leads and centred text are narrower, around 55ch.
 - **Wrapping:** base styles already set `text-wrap: balance` on headings and `pretty` on paragraphs. Do not hand-break headings with `<br>`; if a heading wraps badly, edit the copy.
 - **Emphasis** comes from weight or size, not colour on a single word, italics on a whole quote, or gradient text.
 - **Case:** sentence case for headings, buttons, and labels. No all-caps labels; if a label must be small, use the meta role.

@@ -1,46 +1,49 @@
-import { LitElement, nothing } from 'lit';
-import { html } from 'lit/static-html.js';
-import paginationStyles from './pagination.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
 import '../button/button.js';
 
-export class GrantCodesPagination extends LitElement {
-  declare nextHref: string;
-  declare page: number;
-  declare pages: number;
-  declare previousHref: string;
+/**
+ * Previous and next links between pages of a list.
+ *
+ * ```html
+ * <grantcodes-pagination previous="/blog/page/1" next="/blog/page/3"></grantcodes-pagination>
+ * ```
+ *
+ * @displayName Pagination
+ * @status beta
+ */
+export class GrantCodesPagination extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-pagination';
+  static props: (string | ElenaPropObject)[] = ['previous', 'next'];
 
-  static styles = [paginationStyles];
+  /**
+   * URL of the previous page; no link without it.
+   * @property
+   */
+  previous = '';
 
-  static properties = {
-    previousHref: { attribute: 'previous-href' },
-    nextHref: { attribute: 'next-href' },
-    page: { type: Number },
-    pages: { type: Number },
-  };
+  /**
+   * URL of the next page; no link without it.
+   * @property
+   */
+  next = '';
 
-  constructor() {
-    super();
+  /** @internal */
+  _internals: ElementInternals | undefined = this.attachInternals?.();
 
-    this.previousHref = '';
-    this.nextHref = '';
-    this.page = 1;
-    this.pages = 1;
+  connectedCallback() {
+    super.connectedCallback();
+    if (this._internals) {
+      this._internals.role = 'navigation';
+      this._internals.ariaLabel = 'Pagination';
+    }
   }
 
+
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
     return html`
-      <nav class="pagination" aria-label="Pagination navigation">
-        ${
-          this.previousHref
-            ? html`<grantcodes-button class="pagination__previous" href=${this.previousHref}>Previous</grantcodes-button>`
-            : nothing
-        }
-        ${
-          this.nextHref
-            ? html`<grantcodes-button class="pagination__next" href=${this.nextHref}>Next</grantcodes-button>`
-            : nothing
-        }
-      </nav>
+      ${this.previous ? html`<grantcodes-button class="previous"><a href="${this.previous}" rel="prev">Previous</a></grantcodes-button>` : nothing}
+      ${this.next ? html`<grantcodes-button class="next"><a href="${this.next}" rel="next">Next</a></grantcodes-button>` : nothing}
     `;
   }
 }

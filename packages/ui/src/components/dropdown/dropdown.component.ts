@@ -1,251 +1,137 @@
-import { html, LitElement, type PropertyValues, type ReactiveElement } from 'lit';
-import dropdownStyles from './dropdown.css' with { type: 'css' };
+import { Elena, type ElenaPropObject } from '@elenajs/core';
+import { controlOf, isOpen, linkPopover, syncPopover } from '../../lib/anchored-popover.js';
 
-const CONTROL_SELECTOR = 'button, a, input, select, textarea';
+const ITEM = ':scope > :is(button, a[href])';
 
 // Alt+Arrow and friends belong to the browser (history, text selection).
-const hasModifier = (e: KeyboardEvent) => e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
+const hasModifier = (event: KeyboardEvent) =>
+  event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 
-export class GrantCodesDropdown extends LitElement {
-  declare _triggerElement: HTMLElement | null;
-  declare open: boolean;
-  declare placement: string;
+/**
+ * A menu of actions anchored to its trigger. You write the trigger and a menu element holding
+ * buttons or links; the component makes the menu a native popover the trigger toggles, gives it
+ * menu semantics and arrow-key focus, and closes it when an item is chosen.
+ *
+ * ```html
+ * <grantcodes-dropdown>
+ *   <grantcodes-button slot="trigger"><button type="button">Account</button></grantcodes-button>
+ *   <div slot="menu">
+ *     <a href="/settings">Settings</a>
+ *     <button type="button">Sign out</button>
+ *   </div>
+ * </grantcodes-dropdown>
+ * ```
+ *
+ * @displayName Dropdown
+ * @status beta
+ * @slot trigger - The button that toggles the menu.
+ * @slot menu - The menu: its direct button and link children are the items.
+ * @event toggle - When the menu opens or closes; `detail.open` is the new state.
+ * @event select - When an item is chosen; `detail.item` is the item.
+ */
+export class GrantCodesDropdown extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-dropdown';
+  static props: (string | ElenaPropObject)[] = ['open', 'placement'];
 
-  static styles = [dropdownStyles];
+  /**
+   * Whether the menu is showing; follows the menu however it opens or closes.
+   * @property
+   */
+  open = false;
 
-  static properties = {
-    open: { type: Boolean, reflect: true },
-    placement: { type: String },
-  };
+  /**
+   * Where the menu sits relative to the trigger; it flips when there is no room.
+   * @property
+   */
+  placement: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' = 'bottom-start';
 
-  constructor() {
-    super();
+  get trigger(): HTMLElement | null {
+    return this.querySelector(':scope > [slot="trigger"]');
+  }
 
-    /**
-     * Whether the dropdown is open
-     * @type {boolean}
-     */
-    this.open = false;
+  get menu(): HTMLElement | null {
+    return this.querySelector(':scope > [slot="menu"]');
+  }
 
-    /**
-     * Placement of the dropdown menu
-     * @type {string}
-     */
-    this.placement = 'bottom-start';
-    this._triggerElement = null;
+  /** The enabled items, in order. */
+  get items(): HTMLElement[] {
+    return [...(this.menu?.querySelectorAll<HTMLElement>(ITEM) ?? [])].filter(
+      (item) => !item.matches(':disabled, [aria-disabled="true"]'),
+    );
   }
 
   connectedCallback() {
+    // Linked before Elena's first update, which shows the menu when `open` starts true.
+    const { trigger, menu } = this;
+    if (trigger && menu) {
+      linkPopover(trigger, menu, 'dropdown');
+      menu.setAttribute('role', 'menu');
+      for (const item of menu.querySelectorAll<HTMLElement>(ITEM)) {
+        item.setAttribute('role', 'menuitem');
+        item.tabIndex = -1;
+      }
+      controlOf(trigger).setAttribute('aria-haspopup', 'menu');
+      menu.addEventListener('toggle', this._onToggle);
+      menu.addEventListener('click', this._onSelect);
+    }
+    this.addEventListener('keydown', this._onKeydown);
     super.connectedCallback();
-    this.addEventListener('keydown', this._handleMenuKeydown);
   }
 
   disconnectedCallback() {
-    this.removeEventListener('keydown', this._handleMenuKeydown);
     super.disconnectedCallback();
+    this.menu?.removeEventListener('toggle', this._onToggle);
+    this.menu?.removeEventListener('click', this._onSelect);
+    this.removeEventListener('keydown', this._onKeydown);
   }
 
-  _getMenuItems(): GrantCodesDropdownItem[] {
-    const menuSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="menu"]');
-    const items = menuSlot
-      ?.assignedElements({ flatten: true })
-      .flatMap((element) => [
-        ...(element instanceof GrantCodesDropdownItem ? [element] : []),
-        ...element.querySelectorAll<GrantCodesDropdownItem>('grantcodes-dropdown-item'),
-      ]);
-    return [...new Set(items ?? [])].filter((item) => !item.disabled);
+  updated() {
+    super.updated();
+    syncPopover(this.menu, this.trigger, this.open);
   }
 
-  async _syncTrigger() {
-    const triggerSlot = this.renderRoot.querySelector<HTMLSlotElement>('slot[name="trigger"]');
-    const firstSlotted = () =>
-      triggerSlot?.assignedElements({ flatten: true })[0] as HTMLElement | undefined;
-    const slotted = firstSlotted();
-    // A slotted Lit element renders its control after this update; probing earlier would tag the host as a second button.
-    await (slotted as Partial<ReactiveElement> | undefined)?.updateComplete;
-    if (slotted !== firstSlotted()) return;
-    const trigger = slotted?.shadowRoot?.querySelector<HTMLElement>(CONTROL_SELECTOR) ?? slotted;
-    if (!trigger) return;
-    this._triggerElement = trigger;
-    if (!trigger.matches(CONTROL_SELECTOR)) {
-      trigger.setAttribute('role', 'button');
-      trigger.tabIndex = 0;
-    }
-    trigger.setAttribute('aria-expanded', String(this.open));
-    trigger.setAttribute('aria-haspopup', 'menu');
-  }
+  /** @internal */
+  _onToggle = (event: Event) => {
+    const menu = this.menu;
+    if (!menu || event.target !== menu) return;
+    const open = isOpen(menu);
+    if (open && !menu.contains(document.activeElement)) this.items[0]?.focus();
+    if (open === this.open) return;
+    this.open = open;
+    this.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
+  };
 
-  updated(changedProperties: PropertyValues) {
-    void this._syncTrigger();
-    if (!changedProperties.has('open')) return;
-    const menu = this.renderRoot.querySelector<HTMLElement>('.dropdown__menu');
-    // The trigger as source keeps clicks on it from light-dismissing the menu.
-    if (this.open) {
-      menu?.showPopover?.({ source: this._triggerElement ?? undefined });
-      requestAnimationFrame(() => this._getMenuItems()[0]?.focus());
+  /** @internal */
+  _onSelect = (event: Event) => {
+    const item = this.items.find((candidate) => candidate.contains(event.target as Node));
+    if (!item) return;
+    this.dispatchEvent(new CustomEvent('select', { detail: { item }, bubbles: true, composed: true }));
+    this.menu?.hidePopover();
+  };
+
+  /** @internal */
+  _onKeydown = (event: KeyboardEvent) => {
+    if (hasModifier(event)) return;
+    const items = this.items;
+    const menu = this.menu;
+    const inMenu = Boolean(menu?.contains(event.target as Node));
+    const index = items.indexOf(event.target as HTMLElement);
+    let next: HTMLElement | undefined;
+
+    if (!inMenu && this.trigger?.contains(event.target as Node)) {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      menu?.showPopover();
+      next = event.key === 'ArrowDown' ? items[0] : items.at(-1);
+    } else if (inMenu) {
+      if (event.key === 'ArrowDown') next = items[(index + 1) % items.length];
+      else if (event.key === 'ArrowUp') next = items[(index - 1 + items.length) % items.length];
+      else if (event.key === 'Home') next = items[0];
+      else if (event.key === 'End') next = items.at(-1);
+      else return;
     } else {
-      menu?.hidePopover?.();
-    }
-  }
-
-  _handleTriggerClick() {
-    this.open = !this.open;
-    this.dispatchEvent(
-      new CustomEvent('toggle', {
-        detail: { open: this.open },
-        bubbles: true,
-        composed: true,
-      }),
-    );
-  }
-
-  _handleTriggerKeydown(e: KeyboardEvent) {
-    const trigger = this._triggerElement;
-    if (!trigger || !e.composedPath().includes(trigger)) return;
-    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !hasModifier(e)) {
-      e.preventDefault();
-      this.open = true;
-      requestAnimationFrame(() => {
-        const items = this._getMenuItems();
-        (e.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
-      });
-    } else if (!trigger.matches(CONTROL_SELECTOR) && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      this._handleTriggerClick();
-    }
-  }
-
-  _handleMenuKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape' && this.open) {
-      this.open = false;
-      this._triggerElement?.focus();
       return;
     }
-    if (hasModifier(e)) return;
-
-    const items = this._getMenuItems();
-    const currentItem = e.composedPath().find((node) => node instanceof GrantCodesDropdownItem);
-    if (!(currentItem instanceof GrantCodesDropdownItem)) return;
-    const currentIndex = items.indexOf(currentItem);
-
-    switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        items[(currentIndex + 1) % items.length]?.focus();
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        items[(currentIndex - 1 + items.length) % items.length]?.focus();
-        break;
-      case 'Home':
-        e.preventDefault();
-        items[0]?.focus();
-        break;
-      case 'End':
-        e.preventDefault();
-        items.at(-1)?.focus();
-        break;
-    }
-  }
-
-  render() {
-    return html`
-      <div class="dropdown">
-        <div
-          class="dropdown__trigger"
-          @click=${this._handleTriggerClick}
-          @keydown=${this._handleTriggerKeydown}
-        >
-          <slot name="trigger" @slotchange=${this._syncTrigger}></slot>
-        </div>
-        <div
-          class="dropdown__menu dropdown__menu--${this.placement}"
-          role="menu"
-          popover
-          @toggle=${(e: ToggleEvent) => {
-            // The native event is composed, so it would reach host listeners under this component's own `toggle` name.
-            e.stopPropagation();
-            this.open = e.newState === 'open';
-          }}
-        >
-          <slot name="menu"></slot>
-        </div>
-      </div>
-    `;
-  }
-}
-
-export class GrantCodesDropdownItem extends LitElement {
-  declare disabled: boolean;
-
-  static styles = [dropdownStyles];
-
-  static properties = {
-    disabled: { type: Boolean, reflect: true },
+    event.preventDefault();
+    next?.focus();
   };
-
-  constructor() {
-    super();
-
-    /**
-     * Whether the item is disabled
-     * @type {boolean}
-     */
-    this.disabled = false;
-  }
-
-  _activate(e?: Event) {
-    if (this.disabled) {
-      e?.preventDefault();
-      return;
-    }
-
-    this.dispatchEvent(
-      new CustomEvent('select', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
-
-    const dropdown = this.closest<GrantCodesDropdown>('grantcodes-dropdown');
-    if (!dropdown) return;
-    dropdown.open = false;
-    dropdown._triggerElement?.focus();
-  }
-
-  _handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      this._activate(e);
-    }
-  }
-
-  connectedCallback() {
-    super.connectedCallback();
-    this.setAttribute('role', 'menuitem');
-    this.tabIndex = -1;
-    this.addEventListener('keydown', this._handleKeydown);
-  }
-
-  disconnectedCallback() {
-    this.removeEventListener('keydown', this._handleKeydown);
-    super.disconnectedCallback();
-  }
-
-  updated(changedProperties: PropertyValues) {
-    if (changedProperties.has('disabled')) {
-      this.setAttribute('aria-disabled', String(this.disabled));
-    }
-  }
-
-  render() {
-    return html`
-      <div
-        class="dropdown-item ${this.disabled ? 'dropdown-item--disabled' : ''}"
-        @click=${this._activate}
-      >
-        <slot></slot>
-      </div>
-    `;
-  }
 }

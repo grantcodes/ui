@@ -1,13 +1,16 @@
 import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
+import '../components/menu-toggle/menu-toggle.js';
 import '../components/app-bar/nav-link.js';
 import '../components/blob/blob.js';
 import '../components/button/button.js';
+import '../components/button-group/button-group.js';
 import '../components/hero/hero.js';
 import '../components/shape/shape.js';
 import '../components/media-text/media-text.js';
 import '../components/feature-list/feature-list.js';
 import '../components/cta/cta.js';
+import '../components/person/person.js';
 import '../components/testimonials/testimonials.js';
 import '../components/footer/footer.js';
 
@@ -56,106 +59,77 @@ export const Default = {
 			<a slot="logo" href="/" style="font-weight: 700; font-size: 1.25rem; text-decoration: none; color: inherit;">
 				Studio North
 			</a>
-			<div slot="nav" style="display: flex; gap: 0.5rem;">
+			<grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
+			<div slot="nav">
 				<grantcodes-nav-link><a href="/work">Work</a></grantcodes-nav-link>
 				<grantcodes-nav-link><a href="/services">Services</a></grantcodes-nav-link>
 				<grantcodes-nav-link><a href="/about">About</a></grantcodes-nav-link>
 			</div>
 			<div slot="actions">
-				<grantcodes-button>Get in touch</grantcodes-button>
+				<grantcodes-button><button type="button">Get in touch</button></grantcodes-button>
 			</div>
 		</grantcodes-app-bar>
 
 		<grantcodes-hero
-			title="Product design and engineering for startups"
-			subtitle="Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software."
-			button="See our work"
-			href="/work"
 			variant="plain"
 		>
+			<h1>Product design and engineering for startups</h1>
+			<p>Studio North is a small, focused team of designers and engineers. We partner with founders and product teams to turn ideas into polished, scalable software.</p>
+			<grantcodes-button><a href="/work">See our work</a></grantcodes-button>
 			<grantcodes-shape slot="background"></grantcodes-shape>
 			<grantcodes-blob slot="media" style="max-inline-size: 22rem; margin-inline: auto;">
 				<img src="https://i.pravatar.cc/640?img=53" alt="Leo Hartmann, one of Studio North's founders" width="640" height="640" />
 			</grantcodes-blob>
 		</grantcodes-hero>
 
-		<grantcodes-feature-list
-			title="What we do"
-			columns="3"
-			items=${JSON.stringify([
-        {
-          title: 'Product design',
-          description:
-            'UX research, interaction design, and visual design from concept to delivery.',
-        },
-        {
-          title: 'Web development',
-          description:
-            'Fast, accessible front-ends built with modern tooling and a focus on longevity.',
-        },
-        {
-          title: 'Brand identity',
-          description:
-            'Naming, logo, and visual language for startups that want to stand out from day one.',
-        },
-      ])}
-		></grantcodes-feature-list>
+		<grantcodes-feature-list columns="3">
+			<h2>What we do</h2>
+			<ul>
+				<li><h3>Product design</h3><p>UX research, interaction design, and visual design from concept to delivery.</p></li>
+				<li><h3>Web development</h3><p>Fast, accessible front-ends built with modern tooling and a focus on longevity.</p></li>
+				<li><h3>Brand identity</h3><p>Naming, logo, and visual language for startups that want to stand out from day one.</p></li>
+			</ul>
+		</grantcodes-feature-list>
 
-		<grantcodes-media-text
-			title="We start by understanding the problem, not the brief"
-			text="Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-workshop/960/720', alt: 'A team working through a discovery workshop on a whiteboard', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'Our process', href: '/process' })}
-		></grantcodes-media-text>
+		<grantcodes-media-text>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-workshop/960/720" alt="A team working through a discovery workshop on a whiteboard" width="960" height="720" />
+			<h2>We start by understanding the problem, not the brief</h2>
+			<p>Before we open Figma, we spend time with your users, your data, and your team. Good design solves real problems — that only happens when we deeply understand the context. Our discovery phase isn't a box-ticking exercise; it's where the real work starts.</p>
+			<grantcodes-button><a href="/process">Our process</a></grantcodes-button>
+		</grantcodes-media-text>
 
-		<grantcodes-media-text
-			title="Design and engineering working side by side"
-			text="We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-team/960/720', alt: 'Designers and engineers collaborating on a project', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'How we work', href: '/about' })}
-			reverse
-		></grantcodes-media-text>
+		<grantcodes-media-text reverse>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-team/960/720" alt="Designers and engineers collaborating on a project" width="960" height="720" />
+			<h2>Design and engineering working side by side</h2>
+			<p>We don't throw designs over a wall. Our designers and engineers work in the same room (or the same Slack channel) from day one. That means fewer surprises, faster iteration, and a product that actually looks like the designs.</p>
+			<grantcodes-button><a href="/about">How we work</a></grantcodes-button>
+		</grantcodes-media-text>
 
-		<grantcodes-media-text
-			title="We ship, then we stick around"
-			text="Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team."
-			media=${JSON.stringify({ src: 'https://picsum.photos/seed/studio-north-support/960/720', alt: 'A chart showing continuous product iteration over time', kind: 'image' })}
-			cta=${JSON.stringify({ label: 'Engagement options', href: '/services' })}
-		></grantcodes-media-text>
+		<grantcodes-media-text>
+			<img slot="media" src="https://picsum.photos/seed/studio-north-support/960/720" alt="A chart showing continuous product iteration over time" width="960" height="720" />
+			<h2>We ship, then we stick around</h2>
+			<p>Launch is not the finish line. We offer ongoing retainers for teams who want a trusted design and engineering partner after go-live — whether that's iterating on feedback, scaling the product, or training your internal team.</p>
+			<grantcodes-button><a href="/services">Engagement options</a></grantcodes-button>
+		</grantcodes-media-text>
 
 		<hr />
 
-		<grantcodes-testimonials
-			title="From our clients"
-			layout="list"
-			variant="raised"
-			items=${JSON.stringify([
-        {
-          quote:
-            'Studio North turned a very messy brief into a product that exceeded what we imagined. They pushed back in the right places and delivered something genuinely special.',
-          name: 'Leo Hartmann',
-          role: 'Founder',
-          company: 'Archvault',
-          avatar: 'https://i.pravatar.cc/80?img=53',
-        },
-        {
-          quote:
-            'Their process is tight. We always knew what was happening, what was coming next, and why. That clarity is rare in agency relationships.',
-          name: 'Chloe Bergstrom',
-          role: 'VP Product',
-          company: 'Meridian Health',
-          avatar: 'https://i.pravatar.cc/80?img=25',
-        },
-      ])}
-		></grantcodes-testimonials>
+		<grantcodes-testimonials layout="list" variant="raised">
+			<h2>From our clients</h2>
+			<ul>
+				<li><figure><blockquote><p>Studio North turned a very messy brief into a product that exceeded what we imagined. They pushed back in the right places and delivered something genuinely special.</p></blockquote><figcaption><grantcodes-person name="Leo Hartmann" job="Founder" company="Archvault" avatar="https://i.pravatar.cc/80?img=53" size="small"></grantcodes-person></figcaption></figure></li>
+				<li><figure><blockquote><p>Their process is tight. We always knew what was happening, what was coming next, and why. That clarity is rare in agency relationships.</p></blockquote><figcaption><grantcodes-person name="Chloe Bergstrom" job="VP Product" company="Meridian Health" avatar="https://i.pravatar.cc/80?img=25" size="small"></grantcodes-person></figcaption></figure></li>
+			</ul>
+		</grantcodes-testimonials>
 
-		<grantcodes-cta
-			title="Have a project in mind?"
-			text="We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it."
-			primary-action=${JSON.stringify({ label: 'Start a conversation', href: '/contact' })}
-			secondary-action=${JSON.stringify({ label: 'See case studies', href: '/work' })}
-			variant="brand"
-		></grantcodes-cta>
+		<grantcodes-cta variant="brand">
+			<h2>Have a project in mind?</h2>
+			<p>We take on a small number of projects each quarter so we can give each one the attention it deserves. If you're building something meaningful, we'd love to hear about it.</p>
+			<grantcodes-button-group variant="spaced">
+				<grantcodes-button><a href="/contact">Start a conversation</a></grantcodes-button>
+				<grantcodes-button variant="ghost" color="inherit"><a href="/work">See case studies</a></grantcodes-button>
+			</grantcodes-button-group>
+		</grantcodes-cta>
 
 		<grantcodes-footer columns="3">
 			${footerContent}

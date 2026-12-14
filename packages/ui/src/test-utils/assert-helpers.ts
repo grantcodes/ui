@@ -88,21 +88,6 @@ export function assertTextIncludes(element: HTMLElement, substring: string) {
   );
 }
 
-/**
- * Asserts that a shadow root contains a specific element
- * @param {HTMLElement} element - The element with shadow root
- * @param {string} selector - The CSS selector to find in shadow root
- */
-export function assertShadowElement(
-  element: HTMLElement & { renderRoot?: ShadowRoot | null },
-  selector: string,
-) {
-  const shadowRoot = element.shadowRoot || element.renderRoot;
-  assert.ok(shadowRoot, 'Element should have a shadow root');
-
-  const found = shadowRoot.querySelector(selector);
-  assert.ok(found, `Shadow root should contain element matching "${selector}"`);
-}
 
 /**
  * Asserts that an element has a specific ARIA attribute

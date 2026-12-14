@@ -3,7 +3,8 @@ import { getCollection, render } from 'astro:content'
 import Layout from '@layouts/Page.astro'
 import { defaultLang, getEntryStaticPaths } from '@i18n/utils'
 import { Hero } from '@grantcodes/astro/blocks'
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
+import { Post } from '@grantcodes/astro/post'
+import { toEntry } from '../../lib/blog-entry'
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog')
@@ -23,19 +24,26 @@ const metadata = {
   title: entry.data.title,
   description: entry.data.description,
 }
+const post = toEntry(entry, Astro.url.pathname)
 ---
 
 <Layout metadata={metadata}>
-  <article style="background: none;">
-    <Hero title={entry.data.title} center />
-    <GrantCodesContainer align="prose">
-      <Content />
-    </GrantCodesContainer>
-  </article>
+  <Hero title={entry.data.title} align="center" />
+  <grantcodes-container width="prose">
+    <Post entry={post} flat>
+      <!-- The hero shows the title, so the post states it for parsers only. -->
+      <Fragment slot="content">
+        <div class="post-content">
+          <data class="p-name" value={entry.data.title}></data>
+          <div class="post-content__body"><div class="e-content"><Content /></div></div>
+        </div>
+      </Fragment>
+    </Post>
+  </grantcodes-container>
 </Layout>
 
 <style>
   grantcodes-container {
-    padding-block: calc(var(--size-space-unit) * 4);
+    padding-block: var(--g-spacing-2xl);
   }
 </style>

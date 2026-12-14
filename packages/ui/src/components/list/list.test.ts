@@ -1,50 +1,32 @@
 import { strict as assert } from 'node:assert';
 import { afterEach, describe, it } from 'node:test';
-import { cleanup, fixture } from '../../test-utils/index.js';
-import { GrantCodesListItem } from './list.js';
+import '../../test-utils/index.js';
+import './list.js';
 
-describe('List Item Component', () => {
-  let element: any;
+describe('grantcodes-list', () => {
+  let container: HTMLElement;
 
-  afterEach(() => {
-    cleanup(element);
-  });
+  afterEach(() => container?.remove());
 
-  it('renders the title without a link by default', async () => {
-    element = await fixture('grantcodes-list-item');
-    assert.strictEqual(element.shadowRoot.querySelector('a'), null);
-  });
+  it('leaves its rows and their regions in light DOM', () => {
+    container = document.createElement('div');
+    container.append(
+      document
+        .createRange()
+        .createContextualFragment(
+          '<grantcodes-list plain><grantcodes-list-item><span slot="start">A</span><a href="/a">Title</a></grantcodes-list-item></grantcodes-list>',
+        ),
+    );
+    document.body.append(container);
+    const list = container.querySelector('grantcodes-list') as HTMLElement;
+    const item = container.querySelector('grantcodes-list-item') as HTMLElement;
 
-  it('wraps the title in a row link when href is set', async () => {
-    element = await fixture('grantcodes-list-item', { href: '/feeds' });
-    const link = element.shadowRoot.querySelector('a');
-
-    assert.strictEqual(link.getAttribute('href'), '/feeds');
-    assert.ok(link.querySelector('slot:not([name])'), 'Title slot should be inside the link');
-    assert.strictEqual(link.hasAttribute('aria-current'), false);
-  });
-
-  it('marks the link as the current page', async () => {
-    element = await fixture('grantcodes-list-item', { href: '/feeds', current: true });
-    const link = element.shadowRoot.querySelector('a');
-
-    assert.strictEqual(link.getAttribute('aria-current'), 'page');
-  });
-
-  it('passes target and rel to the row link', async () => {
-    element = await fixture('grantcodes-list-item', {
-      href: 'https://example.com',
-      target: '_blank',
-      rel: 'noopener',
-    });
-    const link = element.shadowRoot.querySelector('a');
-
-    assert.strictEqual(link.getAttribute('target'), '_blank');
-    assert.strictEqual(link.getAttribute('rel'), 'noopener');
-  });
-
-  it('delegates focus to the row link', () => {
-    // happy-dom ignores delegatesFocus; the Navigation story play test covers it in Chromium.
-    assert.strictEqual(GrantCodesListItem.shadowRootOptions.delegatesFocus, true);
+    assert.equal(list.shadowRoot, null);
+    assert.equal(item.shadowRoot, null);
+    assert.ok(list.hasAttribute('plain'));
+    assert.deepEqual(
+      [...item.children].map((child) => child.localName),
+      ['span', 'a'],
+    );
   });
 });

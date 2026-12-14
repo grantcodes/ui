@@ -1,107 +1,97 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-popover) {
+  /* One anchor name per popover: anchor-scope keeps several on a page apart. */
+  :scope {
+    display: inline-block;
+    anchor-scope: --g-popover-anchor;
+  }
 
-:host,
-.popover,
-.popover__trigger {
-  display: inline-block;
-}
+  :scope > [slot="trigger"] {
+    anchor-name: --g-popover-anchor;
+  }
 
-:host {
-  anchor-scope: all;
-}
-
-.popover__trigger {
-  anchor-name: --popover-anchor;
-}
-
-.popover__panel {
-  min-inline-size: 0;
-  inline-size: var(--popover-inline-size, auto);
-  max-inline-size: var(
-    --popover-max-inline-size,
-    min(calc(100vw - var(--g-spacing-md) * 2), 30rem)
-  );
-  max-block-size: min(50vh, 100dvb - var(--g-spacing-md) * 2);
-  padding: var(--g-spacing-md);
-  overflow: auto;
-  overscroll-behavior: contain;
-  /* A panel opened from a coloured app bar keeps the surface colours. */
-  --_surface-content: initial;
-  --_surface-action: initial;
-  color: var(--g-color-content-default);
-  background-color: var(--g-color-background-default);
-  border: var(--g-border-width-sm) solid var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md);
-  box-shadow: var(--g-box-shadow-lg);
-  opacity: 0;
-  scale: 0.96;
-  transform-origin: top left;
-  /* Closed-state timing is the exit; the open state overrides it for entry. */
-  transition-property: opacity, scale, display, overlay;
-  transition-duration: var(--g-animation-fade-quick);
-  transition-timing-function: var(--g-animation-ease);
-  transition-behavior: allow-discrete;
-}
-
-.popover__panel:popover-open {
-  opacity: 1;
-  scale: 1;
-  transition-duration: var(--g-animation-move-quick);
-
-  @starting-style {
+  :scope > [slot="panel"] {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    inline-size: var(--g-popover-inline-size, auto);
+    max-inline-size: var(
+      --g-popover-max-inline-size,
+      min(calc(100vw - var(--g-spacing-md) * 2), 30rem)
+    );
+    max-block-size: min(50vh, 100dvb - var(--g-spacing-md) * 2);
+    padding: var(--g-spacing-md);
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* A panel opened from a coloured app bar keeps the surface colours. */
+    --_surface-content: initial;
+    --_surface-action: initial;
+    color: var(--g-color-content-default);
+    background-color: var(--g-color-background-default);
+    border: var(--g-border-width-sm) solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    box-shadow: var(--g-box-shadow-lg);
     opacity: 0;
     scale: 0.96;
-  }
-}
-
-.popover__panel--bottom-end {
-  transform-origin: top right;
-}
-
-.popover__panel--top-start {
-  transform-origin: bottom left;
-}
-
-.popover__panel--top-end {
-  transform-origin: bottom right;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .popover__panel {
-    transition: none;
-  }
-}
-
-/* Without anchor positioning the popover keeps the UA's centred top-layer placement. */
-@supports (position-area: block-end span-inline-end) {
-  .popover__panel {
-    position-anchor: --popover-anchor;
-    inset: auto;
-    margin-block: var(--popover-offset, var(--g-spacing-xs));
-    margin-inline: 0;
-    position-try-fallbacks:
-      flip-block,
-      flip-inline,
-      flip-block flip-inline;
+    transform-origin: top left;
+    /* Closed-state timing is the exit; the open state overrides it for entry. */
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
   }
 
-  .popover__panel--bottom-start {
-    position-area: block-end span-inline-end;
+  :scope > [slot="panel"]:popover-open {
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--g-animation-move-quick);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
   }
 
-  .popover__panel--bottom-end {
-    position-area: block-end span-inline-start;
+  :scope[placement="bottom-end"] > [slot="panel"] {
+    transform-origin: top right;
   }
 
-  .popover__panel--top-start {
-    position-area: block-start span-inline-end;
+  :scope[placement="top-start"] > [slot="panel"] {
+    transform-origin: bottom left;
   }
 
-  .popover__panel--top-end {
-    position-area: block-start span-inline-start;
+  :scope[placement="top-end"] > [slot="panel"] {
+    transform-origin: bottom right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope > [slot="panel"] {
+      transition: none;
+    }
+  }
+
+  /* Without anchor positioning the popover keeps the UA's centred top-layer placement. */
+  @supports (position-area: block-end span-inline-end) {
+    :scope > [slot="panel"] {
+      position-anchor: --g-popover-anchor;
+      position-area: block-end span-inline-end;
+      inset: auto;
+      margin-block: var(--g-spacing-xs);
+      margin-inline: 0;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+
+    :scope[placement="bottom-end"] > [slot="panel"] {
+      position-area: block-end span-inline-start;
+    }
+
+    :scope[placement="top-start"] > [slot="panel"] {
+      position-area: block-start span-inline-end;
+    }
+
+    :scope[placement="top-end"] > [slot="panel"] {
+      position-area: block-start span-inline-start;
+    }
   }
 }

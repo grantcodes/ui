@@ -3,15 +3,71 @@
     "color": {
       "purple": {
         "autoPalette": true,
-        "base": { "value": "oklch(65% 0.22 279.42)" }
+        "base": {
+          "value": "oklch(65% 0.22 279.42)"
+        }
       },
       "teal": {
         "autoPalette": true,
-        "base": { "value": "oklch(62% 0.12 195)" }
+        "base": {
+          "value": "oklch(62% 0.12 195)"
+        }
       },
       "amber": {
         "autoPalette": true,
-        "base": { "value": "oklch(72% 0.14 75)" }
+        "base": {
+          "value": "oklch(72% 0.14 75)"
+        }
+      },
+      "neutral": {
+        "white": {
+          "value": "oklch(100% 0 0)"
+        },
+        "black": {
+          "value": "oklch(0% 0 0)"
+        },
+        "50": {
+          "value": "oklch(98.5% 0.008 279.42)"
+        },
+        "100": {
+          "value": "oklch(95% 0.016 279.42)"
+        },
+        "200": {
+          "value": "oklch(90% 0.02 279.42)"
+        },
+        "250": {
+          "value": "oklch(85% 0.022 279.42)"
+        },
+        "300": {
+          "value": "oklch(80% 0.024 279.42)"
+        },
+        "400": {
+          "value": "oklch(70% 0.026 279.42)"
+        },
+        "500": {
+          "value": "oklch(60% 0.026 279.42)"
+        },
+        "600": {
+          "value": "oklch(50% 0.026 279.42)"
+        },
+        "700": {
+          "value": "oklch(40% 0.026 279.42)"
+        },
+        "800": {
+          "value": "oklch(30% 0.028 279.42)"
+        },
+        "850": {
+          "value": "oklch(25% 0.028 279.42)"
+        },
+        "900": {
+          "value": "oklch(20% 0.028 279.42)"
+        },
+        "950": {
+          "value": "oklch(14% 0.026 279.42)"
+        },
+        "975": {
+          "value": "oklch(9% 0.022 279.42)"
+        }
       }
     }
   }

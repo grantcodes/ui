@@ -1,7 +1,5 @@
 ---
-import { GrantCodesGallery } from '@grantcodes/ui/components/gallery/index.js'
-import { GrantCodesGalleryImage } from '@grantcodes/ui/components/gallery/index.js'
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
+import './blocks.css'
 
 interface GalleryImage {
   src: string
@@ -12,37 +10,37 @@ interface GalleryImage {
 interface Props {
   images: GalleryImage[]
   filmstrip?: boolean
-  marquee?: boolean
 }
 
-const { images, filmstrip = false, marquee = false } = Astro.props
+const { images, filmstrip = false } = Astro.props
 ---
 
-<div class:list={['gallery', { 'gallery--filmstrip': filmstrip }]}>
+<div class:list={['block-gallery', { 'block-gallery--filmstrip': filmstrip }]}>
   {filmstrip ? (
-    <GrantCodesGallery variant="filmstrip" marquee={marquee}>
+    <grantcodes-gallery variant="filmstrip">
       {images.map((image) => (
-        <GrantCodesGalleryImage src={image.src} alt={image.alt || ''} caption={image.caption} />
+        <figure>
+          <img src={image.src} alt={image.alt || ''} loading="lazy" />
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
       ))}
-    </GrantCodesGallery>
+    </grantcodes-gallery>
   ) : (
-    <GrantCodesContainer align="wide">
-      <GrantCodesGallery>
+    <grantcodes-container width="wide">
+      <grantcodes-gallery>
         {images.map((image) => (
-          <GrantCodesGalleryImage src={image.src} alt={image.alt || ''} caption={image.caption} />
+          <figure>
+            <img src={image.src} alt={image.alt || ''} loading="lazy" />
+            {image.caption && <figcaption>{image.caption}</figcaption>}
+          </figure>
         ))}
-      </GrantCodesGallery>
-    </GrantCodesContainer>
+      </grantcodes-gallery>
+    </grantcodes-container>
   )}
 </div>
 
-<style>
-  .gallery {
-    padding-block: var(--g-spacing-2xl);
-  }
+<script>
+  // Makes the filmstrip a focusable, named scroll region.
+  import '@grantcodes/ui/components/gallery/gallery.js'
+</script>
 
-  .gallery--filmstrip {
-    padding-block: var(--g-spacing-xl);
-    overflow: hidden;
-  }
-</style>

@@ -1,144 +1,138 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-.gallery {
-  display: block;
-}
-
-.gallery__slot {
-  display: grid;
-  grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
-  width: 100%;
-  gap: var(--gallery-gap, 0);
-}
-
-/* Plain slotted media (light DOM, so it can carry mf2 classes such as u-photo). */
-.gallery__slot::slotted(:is(img, video, audio)) {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 100%;
-  block-size: auto;
-  margin: 0;
-}
-
-/* Images sharing a row are cropped square, like grantcodes-gallery-image; a lone image keeps its ratio. */
-.gallery__slot::slotted(img:not(:only-child)) {
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-.gallery__slot::slotted(video) {
-  background: var(--g-color-background-strong);
-}
-
-.gallery__image {
-  position: relative;
-  display: block;
-  margin: 0;
-}
-
-.gallery__image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-}
-
-.gallery__image__caption {
-  position: absolute;
-  inset: 0;
-  inset-block-start: auto;
-  background-color: rgba(0, 0, 0, 0.4);
-  padding-inline: 0.5em;
-  padding-block: 0.3em;
-  line-height: 1.2;
-  color: white;
-}
-
-/* =============================================
-   GALLERY-IMAGE DEFAULT STYLES
-   (applied inside grantcodes-gallery-image shadow DOM via :host)
-   ============================================= */
-
-/* Default square crop. :host selector comes after .gallery__image img so
-   wins on equal specificity. Uses custom properties so filmstrip mode can
-   override them via inheritance from the parent gallery element. */
-:host .gallery__image img {
-  aspect-ratio: var(--_gallery-img-aspect-ratio, 1);
-  block-size: var(--_gallery-img-block-size, auto);
-  width: var(--_gallery-img-width, 100%);
-  height: var(--_gallery-img-height, auto);
-  max-inline-size: var(--_gallery-img-max-inline-size, unset);
-}
-
-:host .gallery__image {
-  block-size: var(--_gallery-image-block-size, auto);
-  width: var(--_gallery-image-width, 100%);
-}
-
-/* =============================================
-   FILMSTRIP VARIANT
-   ============================================= */
-
-/* Set inherited CSS custom properties on the gallery host when in filmstrip
-   mode. These cascade down to slotted grantcodes-gallery-image children
-   without requiring JS attribute propagation, making the filmstrip work
-   correctly with SSR-rendered content. */
-:host([variant="filmstrip"]) {
-  --_gallery-image-block-size: 100%;
-  --_gallery-image-width: fit-content;
-  --_gallery-img-aspect-ratio: auto;
-  --_gallery-img-block-size: 100%;
-  --_gallery-img-width: auto;
-  --_gallery-img-height: 100%;
-  --_gallery-img-max-inline-size: none;
-}
-
-:host([variant="filmstrip"]) .gallery {
-  overflow: hidden;
-}
-
-:host([variant="filmstrip"]) .gallery__slot {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  block-size: var(--filmstrip-height, 240px);
-  gap: var(--gallery-gap, 4px);
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :host([variant="filmstrip"]) .gallery__slot {
-    scroll-behavior: auto;
+@scope (grantcodes-gallery) to ([slot="lightbox"]) {
+  :scope {
+    display: grid;
+    grid-template-columns: repeat(var(--g-gallery-columns, 3), 1fr);
+    gap: var(--g-gallery-gap, 0);
+    /* Cancels a surrounding card's padding so the gallery runs edge to edge; a no-op outside a card. */
+    margin-inline: calc(-1 * var(--g-card-padding, 0px));
   }
-}
 
-:host([variant="filmstrip"]) .gallery__slot::slotted(*) {
-  flex: 0 0 auto;
-  block-size: 100%;
-  scroll-snap-align: start;
-}
+  :scope:nth-child(1 of :not([slot])) {
+    margin-block-start: calc(-1 * var(--g-card-padding, 0px));
+  }
 
-/* Scroll-driven reveal animation */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    :host([variant="filmstrip"]) .gallery__slot::slotted(*) {
-      animation: filmstrip-reveal linear both;
-      animation-timeline: view(inline);
-      animation-range: entry 0% entry 60%;
+  :scope:nth-last-child(1 of :not([slot])) {
+    margin-block-end: calc(-1 * var(--g-card-padding, 0px));
+  }
+
+  :scope > :is(figure, img, video, audio) {
+    display: block;
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  :scope > figure {
+    position: relative;
+  }
+
+  :scope > figure a {
+    display: block;
+  }
+
+  :scope > figure img,
+  :scope > :is(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Images sharing a row are cropped square; a lone image keeps its ratio. */
+  :scope:not([variant="filmstrip"]) > figure:not(:only-of-type) img,
+  :scope:not([variant="filmstrip"]) > img:not(:only-of-type) {
+    aspect-ratio: 1;
+  }
+
+  :scope > video {
+    background: var(--g-color-background-strong);
+  }
+
+  :scope > figure figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding-inline: 0.5em;
+    padding-block: 0.3em;
+    line-height: 1.2;
+    background-color: rgb(0 0 0 / 0.4);
+    color: white;
+    pointer-events: none;
+  }
+
+  :scope[variant="filmstrip"] {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    block-size: var(--g-gallery-height, 240px);
+    gap: var(--g-gallery-gap, 4px);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  :scope[variant="filmstrip"] > :not([slot]) {
+    flex: 0 0 auto;
+    inline-size: auto;
+    block-size: 100%;
+    scroll-snap-align: start;
+  }
+
+  :scope[variant="filmstrip"] > figure :is(a, img),
+  :scope[variant="filmstrip"] > :is(img, video) {
+    inline-size: auto;
+    block-size: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope[variant="filmstrip"] {
+      scroll-behavior: auto;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :scope[variant="filmstrip"] > :not([slot]) {
+        animation: gallery-filmstrip-reveal linear both;
+        animation-timeline: view(inline);
+        animation-range: entry 0% entry 60%;
+      }
     }
   }
 }
 
-@keyframes filmstrip-reveal {
+/* The lightbox is the consumer's dialog; this only sizes the image to the viewport. */
+@scope (grantcodes-gallery > dialog[slot="lightbox"]) {
+  :scope {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-inline-size: 95vw;
+    max-block-size: 95vh;
+  }
+
+  :scope::backdrop {
+    background: rgb(0 0 0 / 0.8);
+  }
+
+  img {
+    display: block;
+    max-inline-size: 95vw;
+    max-block-size: 85vh;
+    inline-size: auto;
+    block-size: auto;
+    margin-inline: auto;
+  }
+
+  figcaption {
+    padding-block: var(--g-spacing-sm);
+    color: white;
+    text-align: center;
+  }
+}
+
+@keyframes gallery-filmstrip-reveal {
   from {
     opacity: 0.3;
     scale: 0.92;

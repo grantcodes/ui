@@ -1,0 +1,30 @@
+/* The preview pane runs no component scripts, so primitives that render in the browser stay empty.
+   These label the space they hold instead. */
+.sveltia-unknown-block,
+grantcodes-map:not([hydrated])::before,
+grantcodes-countdown:not([hydrated])::before {
+  display: grid;
+  place-items: center;
+  padding: var(--g-spacing-md);
+  color: var(--g-color-content-subtle);
+  font: var(--g-typography-body-sm-font);
+  text-align: center;
+}
+
+grantcodes-map:not([hydrated]) {
+  display: grid;
+}
+
+grantcodes-map:not([hydrated])::before {
+  content: "Map: " attr(label) " (" attr(lat) ", " attr(lng) ")";
+}
+
+grantcodes-countdown:not([hydrated])::before {
+  content: "Counts down to " attr(target);
+}
+
+grantcodes-person:not([hydrated])::before {
+  content: attr(name) " · " attr(job) " " attr(company);
+  font: var(--g-typography-body-sm-font);
+  color: var(--g-color-content-subtle);
+}

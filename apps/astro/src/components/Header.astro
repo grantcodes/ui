@@ -1,28 +1,43 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@i18n/utils'
-import { GrantCodesAppBar } from '@grantcodes/ui/components/app-bar/index.js'
-import { GrantCodesNavLink } from '@grantcodes/ui/components/app-bar/nav-link.js'
+import { getCollection } from 'astro:content'
+import { defaultLang } from '@i18n/ui'
+import { getLangFromUrl, useTranslatedPath } from '@i18n/utils'
 
 const lang = getLangFromUrl(Astro.url)
-const t = useTranslations(lang)
 const translatePath = useTranslatedPath(lang)
+
+// Edited in the CMS (Settings → Navigation). A locale without its own items links to the
+// default locale's pages as they are.
+const navigation = await getCollection('navigation')
+const forLocale = (locale: string) => navigation.filter((item) => item.data.locale === locale)
+const localized = forLocale(lang).length > 0
+const items = (localized ? forLocale(lang) : forLocale(defaultLang))
+  .map((item) => ({ ...item.data, href: localized ? translatePath(item.data.href) : item.data.href }))
+  .sort((a, b) => a.order - b.order)
+
+const current = (path: string) => {
+  return Astro.url.pathname === path || (path !== '/' && Astro.url.pathname.startsWith(`${path.replace(/\/$/, '')}/`))
+}
 ---
 
-<GrantCodesAppBar sticky client:idle>
+<grantcodes-app-bar sticky>
   <a href={translatePath('/')} slot="logo">
     <img src="/favicon.svg" alt="grant.codes" width="60" height="60" />
   </a>
 
+  <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
   <ul slot="nav">
-    <li>
-      <GrantCodesNavLink>
-        <a href={translatePath('/docs')}>{t('header.docs')}</a>
-      </GrantCodesNavLink>
-    </li>
-    <li>
-      <GrantCodesNavLink>
-        <a href={translatePath('/blog')}>{t('header.blog')}</a>
-      </GrantCodesNavLink>
-    </li>
+    {items.map((item) => (
+      <li>
+        <grantcodes-nav-link>
+          <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a>
+        </grantcodes-nav-link>
+      </li>
+    ))}
   </ul>
-</GrantCodesAppBar>
+</grantcodes-app-bar>
+
+<script>
+  import '@grantcodes/ui/components/app-bar/app-bar.js'
+  import '@grantcodes/ui/components/menu-toggle/menu-toggle.js'
+</script>

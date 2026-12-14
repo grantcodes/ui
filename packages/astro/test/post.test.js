@@ -27,6 +27,7 @@ const pages = {
   responses: 'fixtures.withResponses',
   jf2: 'jf2ToMf2(fixtures.jf2Reply)',
   overrides: 'fixtures.photo',
+  scoped: 'fixtures.note',
   hiddenAuthor: 'fixtures.note',
   hiddenFallback: 'fixtures.repost',
   hiddenCitation: 'fixtures.reply',
@@ -47,7 +48,8 @@ function buildFixture() {
   fs.cpSync(path.join(packageRoot, 'src'), path.join(directory, 'src'), { recursive: true });
   fs.mkdirSync(path.join(directory, 'src', 'pages'), { recursive: true });
   fs.mkdirSync(path.join(directory, 'node_modules', '@grantcodes'), { recursive: true });
-  for (const name of ['astro', 'lit', 'marked']) {
+  for (const scope of ['@elenajs']) fs.mkdirSync(path.join(directory, 'node_modules', scope), { recursive: true });
+  for (const name of ['astro', 'marked', 'htmlparser2', '@elenajs/ssr']) {
     fs.symlinkSync(path.join(packageRoot, 'node_modules', name), path.join(directory, 'node_modules', name), 'dir');
   }
   fs.symlinkSync(packageRoot, path.join(directory, 'node_modules', '@grantcodes', 'astro'), 'dir');
@@ -59,7 +61,7 @@ function buildFixture() {
   );
   fs.writeFileSync(
     path.join(directory, 'astro.config.mjs'),
-    `import { defineConfig } from 'astro/config';\nimport ui from '${pathToFileURL(path.join(packageRoot, 'src', 'index.ts')).href}';\nexport default defineConfig({ integrations: [ui()] });\n`,
+    `import { defineConfig } from 'astro/config';\nimport ui from '${pathToFileURL(path.join(packageRoot, 'src', 'index.ts')).href}';\nexport default defineConfig({ scopedStyleStrategy: 'where', integrations: [ui()] });\n`,
   );
 
   const post = pathToFileURL(path.join(directory, 'src', 'post', 'post.astro')).href;
@@ -79,6 +81,7 @@ import { jf2ToMf2 } from '@grantcodes/ui/mf2';
 const sanitize = (html) => html.replace(/<script[\\s\\S]*?<\\/script>/gi, '');
 ---
 <Post entry={${entry}} options={${options[name] ?? '{ sanitize }'}}>${slots}</Post>
+${name === 'scoped' ? '<style>p { color: red; }</style>' : ''}
 `,
     );
   }
@@ -120,10 +123,12 @@ describe('@grantcodes/astro Post mf2 output', () => {
     assert.equal(content[0].html, '<p>A short note about the <b>harbour</b>.</p>');
     assert.deepEqual(category, ['walks', 'harbour']);
     assert.deepEqual(syndication, ['https://social.example/@ada/1']);
-    // The section components are server-rendered with declarative shadow DOM.
-    assert.match(html('note'), /<grantcodes-post-footer[^>]*slot="footer"[^>]*><template shadowroot/);
-    // Without hydration the card cannot detect its footer slot, so the attribute must be in the SSR HTML.
-    assert.match(html('note'), /<grantcodes-card[^>]*hasfooter/);
+    // Plain markup inside grantcodes-post, which only adds collapse in the browser.
+    assert.match(html('note'), /<grantcodes-post>\s*<article class="h-entry">/);
+    assert.match(html('note'), /<footer slot="footer">\s*<div class="post-footer">/);
+    assert.doesNotMatch(html('note'), /shadowroot/);
+    // The card's footer region is plain markup, so it is there without hydration.
+    assert.match(html('note'), /<grantcodes-card[^>]*>[\s\S]*<footer slot="footer">/);
   });
 
   it('renders content as plain text without sanitize', () => {
@@ -141,7 +146,7 @@ describe('@grantcodes/astro Post mf2 output', () => {
 
   it('renders photos, contexts, RSVPs and events', () => {
     assert.deepEqual(parse('photo').properties.photo[0], { value: 'https://picsum.photos/seed/harbour-1/1200/800', alt: 'Boats at dusk' });
-    assert.match(html('photo'), /<grantcodes-gallery[^>]*style="--gallery-columns: 3"/);
+    assert.match(html('photo'), /<grantcodes-gallery[^>]*style="--g-gallery-columns: 3"/);
     const [cite] = parse('reply').properties['in-reply-to'];
     assert.deepEqual(cite.type, ['h-cite']);
     assert.equal(cite.properties.author[0].properties.name[0], 'Grace Hopper');
@@ -178,20 +183,24 @@ describe('@grantcodes/astro Post mf2 output', () => {
     ]) {
       assert.equal(html(name).match(/p-author h-card/g)?.length, 1);
       assert.match(html(name), /<span class="p-author h-card" hidden(="")?>/);
-      assert.doesNotMatch(html(name), /<grantcodes-post-header|<grantcodes-avatar|>by </);
+      assert.doesNotMatch(html(name), /class="post-header"|<grantcodes-avatar|>by </);
       assert.deepEqual(parse(name).properties.author[0].properties, expected);
     }
     const reply = parse('hiddenCitation').properties;
     assert.equal(reply['in-reply-to'][0].properties.author[0].properties.name[0], 'Grace Hopper');
-    assert.match(html('hiddenCitation'), /<grantcodes-post-header[\s\S]*Grace Hopper/);
+    assert.match(html('hiddenCitation'), /class="post-header"[\s\S]*Grace Hopper/);
+  });
+
+  it('keeps h-entry when a page with scoped styles passes its class', () => {
+    assert.deepEqual(parse('scoped').type, ['h-entry']);
   });
 
   it('replaces sections through named slots and puts actions in the card footer', () => {
     assert.doesNotMatch(html('overrides'), /<img class="u-photo"/);
     assert.match(html('overrides'), /class="custom-media"/);
     // EntryHeader's children become the header's meta line; the author h-card stays.
-    assert.match(html('overrides'), /<span slot="meta">\s*<a href="\/source\/1">View in feed<\/a>/);
+    assert.match(html('overrides'), /<div class="post-header__meta">\s*<a href="\/source\/1">View in feed<\/a>/);
     assert.equal(parse('overrides').properties.author[0].properties.name[0], 'Ada Lovelace');
-    assert.match(html('overrides'), /<div slot="footer">\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
+    assert.match(html('overrides'), /<footer slot="footer">[\s\S]*?<div>\s*<button[^>]*type="button"[^>]*>Like<\/button>/);
   });
 });

@@ -1,175 +1,183 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@scope (grantcodes-toast-container) {
+  :scope {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-sm);
+    padding: var(--g-spacing-md);
+    max-inline-size: 100vw;
+    max-block-size: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+
+  :scope[position="top-left"] {
+    inset-inline: 0 auto;
+  }
+
+  :scope[position="top-center"] {
+    inset-inline: 50% auto;
+    translate: -50% 0;
+  }
+
+  :scope[position^="bottom"] {
+    inset-block: auto 0;
+  }
+
+  :scope[position="bottom-left"] {
+    inset-inline: 0 auto;
+  }
+
+  :scope[position="bottom-center"] {
+    inset-inline: 50% auto;
+    translate: -50% 0;
+  }
+
+  @media (width <= 640px) {
+    :scope {
+      inset-inline: 0;
+      translate: none;
+    }
+  }
 }
 
-:host {
-  display: block;
-  pointer-events: none;
-}
+@scope (grantcodes-toast) {
+  :scope {
+    --_toast-offset: -1rem;
+    --_toast-color: var(--g-color-content-utility-info);
+    --_toast-background: var(--g-color-background-utility-info);
 
-.toast-announcer {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+    display: block;
+    pointer-events: none;
+  }
 
-/* Toast Container */
-.toast-container {
-  position: fixed;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-sm);
-  padding: var(--g-spacing-md);
-  pointer-events: none;
-  max-inline-size: 100vw;
-  max-block-size: 100vh;
-  overflow: hidden;
-}
+  :scope[position^="bottom"] {
+    --_toast-offset: 1rem;
+  }
 
-/* Container positions */
-.toast-container--top-left {
-  inset-block-start: 0;
-  inset-inline-start: 0;
-}
+  :scope[variant="success"] {
+    --_toast-color: var(--g-color-content-utility-success);
+    --_toast-background: var(--g-color-background-utility-success);
+  }
 
-.toast-container--top-center {
-  inset-block-start: 0;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-}
+  :scope[variant="warning"] {
+    --_toast-color: var(--g-color-content-utility-warning);
+    --_toast-background: var(--g-color-background-utility-warning);
+  }
 
-.toast-container--top-right {
-  inset-block-start: 0;
-  inset-inline-end: 0;
-}
+  :scope[variant="danger"] {
+    --_toast-color: var(--g-color-content-utility-error);
+    --_toast-background: var(--g-color-background-utility-error);
+  }
 
-.toast-container--bottom-left {
-  inset-block-end: 0;
-  inset-inline-start: 0;
-}
+  /* The row collapses on dismiss so the remaining toasts slide into place. */
+  .frame {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--g-animation-move-quick) var(--g-animation-ease);
+  }
 
-.toast-container--bottom-center {
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-}
+  .frame.closing {
+    grid-template-rows: 0fr;
+  }
 
-.toast-container--bottom-right {
-  inset-block-end: 0;
-  inset-inline-end: 0;
-}
+  .inner {
+    min-block-size: 0;
+  }
 
-/* The row collapses on dismiss so the remaining toasts slide into place. */
-.toast-frame {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows var(--g-animation-move-quick) var(--g-animation-ease);
-}
+  /* Only while closing, so the focus ring is not clipped otherwise. */
+  .closing .inner {
+    overflow: hidden;
+  }
 
-.toast-frame--closing {
-  grid-template-rows: 0fr;
-}
+  .toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--g-spacing-md);
+    min-inline-size: 300px;
+    max-inline-size: 500px;
+    padding: var(--g-spacing-md);
+    border-radius: var(--g-border-radius-sm);
+    color: var(--_toast-color);
+    background-color: var(--_toast-background);
+    box-shadow: var(--g-box-shadow-lg);
+    pointer-events: auto;
+    transition-property: opacity, translate;
+    transition-duration: var(--g-animation-move-quick);
+    transition-timing-function: var(--g-animation-ease);
 
-.toast-frame__inner {
-  min-block-size: 0;
-}
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--_toast-offset);
+    }
+  }
 
-/* Only while closing, so the focus ring is not clipped otherwise. */
-.toast-frame--closing .toast-frame__inner {
-  overflow: hidden;
-}
-
-/* Toast: variant colours and layout come from Notice's .notice classes. */
-.toast {
-  min-inline-size: 300px;
-  max-inline-size: 500px;
-  box-shadow: var(--g-box-shadow-lg);
-  pointer-events: auto;
-  --toast-offset: -1rem;
-  transition-property: opacity, translate;
-  transition-duration: var(--g-animation-move-quick);
-  transition-timing-function: var(--g-animation-ease);
-
-  @starting-style {
+  .closing .toast {
     opacity: 0;
-    translate: 0 var(--toast-offset);
-  }
-}
-
-.toast-frame--closing .toast {
-  opacity: 0;
-  translate: 0 var(--toast-offset);
-  transition-duration: var(--g-animation-fade-quick);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toast-frame,
-  .toast {
-    transition: none;
-  }
-}
-
-/* Toast icon */
-.toast__icon {
-  flex-shrink: 0;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-}
-
-/* A host `white-space: pre-wrap` must not render template or SVG markup whitespace. */
-.toast__icon,
-.toast__close {
-  white-space: normal;
-}
-
-/* Toast content: flex skips the template's whitespace-only text. */
-.toast__content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.toast__title {
-  font: var(--g-typography-h6-font);
-  margin-block-end: 0.25rem;
-}
-
-.toast__message {
-  font: var(--g-typography-body-sm-font);
-  line-height: 1.5;
-}
-
-/* Close button */
-.toast__close {
-  flex-shrink: 0;
-  /* Pulls the button into the padding so it lines up with the title. */
-  margin-block-start: calc(-1 * var(--g-spacing-xs));
-  margin-inline-end: calc(-1 * var(--g-spacing-sm));
-}
-
-/* Bottom position toasts slide up instead of down */
-.toast--bottom-left,
-.toast--bottom-center,
-.toast--bottom-right {
-  --toast-offset: 1rem;
-}
-
-/* Responsive */
-@media (max-width: 640px) {
-  .toast-container {
-    inset-inline: 0;
-    transform: none;
+    translate: 0 var(--_toast-offset);
+    transition-duration: var(--g-animation-fade-quick);
   }
 
-  .toast {
-    min-inline-size: auto;
+  .icon {
+    flex-shrink: 0;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .icon svg {
+    display: block;
     inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .heading {
+    margin-block-end: 0.25rem;
+    font: var(--g-typography-h6-font);
+  }
+
+  .message {
+    font: var(--g-typography-body-sm-font);
+    line-height: 1.5;
+  }
+
+  /* Pulls the button into the padding so it lines up with the heading. */
+  .close {
+    flex-shrink: 0;
+    margin-block-start: calc(-1 * var(--g-spacing-xs));
+    margin-inline-end: calc(-1 * var(--g-spacing-sm));
+  }
+
+  .announce {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (width <= 640px) {
+    .toast {
+      min-inline-size: auto;
+      inline-size: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame,
+    .toast {
+      transition: none;
+    }
   }
 }

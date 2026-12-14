@@ -1,40 +1,61 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-testimonials) {
+  :scope > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--g-spacing-lg);
+  }
 
-.testimonials__grid--cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: var(--g-spacing-lg);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+  :scope[layout="list"] > ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--g-spacing-xl);
+    max-inline-size: 65ch;
+  }
 
-.testimonials__grid--list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--g-spacing-xl);
-  inline-size: 100%;
-  max-inline-size: 65ch;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  :scope[layout="list"][align="center"] > ul {
+    align-self: center;
+    inline-size: 100%;
+  }
 
-:host([align="center"]) .testimonials__grid--list {
-  margin-inline: auto;
-}
+  /* Each quote is a card. */
+  figure {
+    --_surface-content: initial;
+    --_surface-action: initial;
 
-.testimonials__quote {
-  margin: 0;
-  block-size: 100%;
-}
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--g-spacing-md);
+    block-size: 100%;
+    margin: 0;
+    padding: var(--g-spacing-md);
+    border: var(--g-border-width-sm) solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    background: var(--g-color-background-default);
+    color: var(--g-color-content-default);
+  }
 
-.testimonials__text {
-  margin: 0;
-  font: var(--g-typography-body-lg-font);
-  text-wrap: pretty;
+  blockquote {
+    flex: 1;
+    margin: 0;
+    font: var(--g-typography-body-lg-font);
+    text-wrap: pretty;
+  }
+
+  blockquote > p {
+    margin: 0;
+  }
+
+  blockquote > p:first-child::before {
+    content: open-quote;
+  }
+
+  blockquote > p:last-child::after {
+    content: close-quote;
+  }
+
+  figcaption {
+    margin-inline: calc(-1 * var(--g-spacing-md));
+    padding: var(--g-spacing-sm) var(--g-spacing-md) 0;
+    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
 }

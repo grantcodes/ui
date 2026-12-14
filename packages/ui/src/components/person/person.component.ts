@@ -1,57 +1,76 @@
-import { html, LitElement } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
-import personStyles from './person.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { restoreNested } from '../../lib/restore-nested.js';
 import '../avatar/avatar.js';
 
-export class GrantCodesPerson extends LitElement {
-  declare alt: string;
-  declare avatar: string;
-  declare company: string;
-  declare name: string;
-  declare size: string;
+/**
+ * A person's avatar, name, job and company, with an optional line of description.
+ *
+ * ```html
+ * <grantcodes-person name="Ada Lovelace" job="Analyst" company="Analytical Engines" avatar="/ada.jpg"></grantcodes-person>
+ * ```
+ *
+ * @displayName Person
+ * @status beta
+ */
+export class GrantCodesPerson extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-person';
+  static props: (string | ElenaPropObject)[] = ['name', 'job', 'company', 'description', 'avatar', 'alt', 'size'];
 
-  static properties = {
-    name: { type: String },
-    role: { type: String },
-    company: { type: String },
-    avatar: { type: String },
-    alt: { type: String },
-    size: { type: String },
-  };
+  /**
+   * @property
+   */
+  name = '';
 
-  static styles = [personStyles];
+  /**
+   * Job title.
+   * @property
+   */
+  job = '';
 
-  constructor() {
-    super();
-    this.name = '';
-    this.role = '';
-    this.company = '';
-    this.avatar = '';
-    this.alt = '';
-    this.size = 'medium';
+  /**
+   * @property
+   */
+  company = '';
+
+  /**
+   * A short line under the name, such as a quote attribution.
+   * @property
+   */
+  description = '';
+
+  /**
+   * Avatar image URL.
+   * @property
+   */
+  avatar = '';
+
+  /**
+   * Accessible name of the avatar, when it should differ from `name`.
+   * @property
+   */
+  alt = '';
+
+  /**
+   * Avatar size.
+   * @property
+   */
+  size: 'small' | 'medium' | 'large' = 'medium';
+
+  updated() {
+    super.updated();
+    restoreNested(this);
   }
 
-  get meta() {
-    return [this.role, this.company].filter(Boolean).join(', ');
-  }
-
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    const meta = this.meta;
-
+    const details = [this.job, this.company].filter(Boolean).join(', ');
     return html`
-			<div class="person">
-				<grantcodes-avatar
-					src=${ifDefined(this.avatar || undefined)}
-					name=${ifDefined(this.name || undefined)}
-					alt=${ifDefined(this.alt || undefined)}
-					size=${this.size}
-				></grantcodes-avatar>
-				<div class="person__meta">
-					<cite class="person__name">${this.name}</cite>
-					${meta ? html`<span class="person__details">${meta}</span>` : null}
-					<slot name="description" class="person__description"></slot>
-				</div>
-			</div>
-		`;
+      <grantcodes-avatar src="${this.avatar}" name="${this.name}" alt="${this.alt}" size="${this.size}"></grantcodes-avatar>
+      <div class="meta">
+        <cite class="name">${this.name}</cite>
+        ${details ? html`<span class="details">${details}</span>` : nothing}
+        ${this.description ? html`<span class="description">${this.description}</span>` : nothing}
+      </div>
+    `;
   }
 }

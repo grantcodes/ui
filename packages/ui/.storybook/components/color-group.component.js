@@ -12,7 +12,7 @@ export class ColorGroup extends LitElement {
 			font-size: 1.25rem;
 			font-weight: 600;
 			margin: 0 0 1rem 0;
-			color: var(--g-theme-color-content-default, #333);
+			color: var(--g-color-content-default, #333);
 		}
 
 		.grid {

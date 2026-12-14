@@ -1,6 +1,5 @@
 ---
 // Action and permalink date, fallback author, response counts (compact), categories, syndication.
-import { GrantCodesPostFooter } from '@grantcodes/ui/components/post/post-footer.js'
 import {
   actionLabel,
   all,
@@ -43,7 +42,7 @@ const counts = options.compact
 const date = published ? (options.formatDate ?? formatRelativeDate)(published) : ''
 ---
 
-<GrantCodesPostFooter>
+<div class="post-footer">
   <span>
     {actionLabel(entry)}{' '}
     {url ? (
@@ -77,4 +76,4 @@ const date = published ? (options.formatDate ?? formatRelativeDate)(published) :
       ))}
     </span>
   )}
-</GrantCodesPostFooter>
+</div>

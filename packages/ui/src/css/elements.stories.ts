@@ -60,15 +60,21 @@ export const Label = {
   render: ({ text }: any) => html`<label>${text}</label>`,
 };
 
-/** Single selects show only the library chevron; a multi-select keeps its native list box. */
+/**
+ * A single select takes the theme where customizable select is supported (a themed picker with a
+ * checkmark), and the native picker with the library chevron elsewhere. A multi-select keeps its
+ * native list box.
+ */
 export const Select = {
   args: {},
   render: () => html`<select aria-label="Single">
       <option value="1">Option 1</option>
-      <option value="2">Option 2</option>
+      <option value="2" selected>Option 2</option>
       <option value="3">Option 3</option>
-      <option value="4">Option 4</option>
-      <option value="5">Option 5</option>
+      <optgroup label="More">
+        <option value="4">Option 4</option>
+        <option value="5" disabled>Option 5</option>
+      </optgroup>
     </select>
     <select aria-label="Multiple" multiple>
       <option value="1">Option 1</option>
@@ -76,8 +82,16 @@ export const Select = {
     </select>`,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const [single, multiple] = canvasElement.querySelectorAll('select');
-    await expect(getComputedStyle(single).appearance).toBe('none');
-    await expect(getComputedStyle(multiple).appearance).not.toBe('none');
+    await expect(getComputedStyle(multiple!).appearance).not.toMatch(/none|base-select/);
+    if (!CSS.supports('appearance', 'base-select')) {
+      await expect(getComputedStyle(single!).appearance).toBe('none');
+      return;
+    }
+    // Synthetic clicks can't open a picker, so check the themed styles directly.
+    await expect(getComputedStyle(single!).appearance).toBe('base-select');
+    await expect(getComputedStyle(single!).backgroundImage).toBe('none');
+    const selected = single!.querySelector('option:checked')!;
+    await expect(getComputedStyle(selected).backgroundColor).toBe('rgba(0, 0, 0, 0)');
   },
 };
 

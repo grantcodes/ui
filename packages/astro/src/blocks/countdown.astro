@@ -1,6 +1,4 @@
 ---
-import { GrantCodesCountdown } from '@grantcodes/ui/components/countdown/index.js'
-
 interface Props {
   target: string
   daysLabel?: string
@@ -20,15 +18,17 @@ const {
   pastMessage,
   showSeconds,
 } = Astro.props
+const labels = { days: daysLabel, hours: hoursLabel, minutes: minutesLabel, seconds: secondsLabel }
 ---
 
-<GrantCodesCountdown
+<grantcodes-countdown
   target={target}
-  days-label={daysLabel}
-  hours-label={hoursLabel}
-  minutes-label={minutesLabel}
-  seconds-label={secondsLabel}
-  past-message={pastMessage}
-  show-seconds={showSeconds ? true : undefined}
-  client:only
-></GrantCodesCountdown>
+  labels={JSON.stringify(labels)}
+  ended={pastMessage}
+  seconds={showSeconds || undefined}
+></grantcodes-countdown>
+
+<script>
+  // The time left depends on the reader's clock, so it renders in the browser.
+  import '@grantcodes/ui/components/countdown/countdown.js'
+</script>

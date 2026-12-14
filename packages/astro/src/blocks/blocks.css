@@ -1,0 +1,48 @@
+/* Layout for the blocks that are not UI components themselves. Loaded by the Astro blocks and
+   registered in the Sveltia CMS preview, so both look the same. */
+.block-text,
+.block-accordion {
+  padding-block: var(--g-spacing-2xl);
+  font: var(--g-typography-body-font);
+}
+
+.block-gallery,
+.block-cards {
+  padding-block: var(--g-spacing-2xl);
+}
+
+.block-gallery--filmstrip {
+  padding-block: var(--g-spacing-xl);
+  overflow: hidden;
+}
+
+.block-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--g-spacing-xl);
+}
+
+.block-cards__link {
+  display: flex;
+  flex-grow: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.block-cards__link:hover {
+    translate: 0 -2px;
+  }
+}
+
+.block-cards__image {
+  inline-size: 100%;
+  block-size: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.block-cards__title {
+  margin: 0;
+  font: var(--g-typography-h4-font);
+}

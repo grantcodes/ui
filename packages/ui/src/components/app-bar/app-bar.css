@@ -1,204 +1,202 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-app-bar) {
+  :scope {
+    --_app-bar-surface: var(--g-color-background-default);
+    --_app-bar-border: var(--g-color-border-subtle);
 
-:host {
-  display: block;
-  container-type: inline-size;
-  container-name: app-bar;
-  z-index: 1000;
-  --_app-bar-surface: var(--g-color-background-default);
-  --_app-bar-border: var(--g-color-border-subtle);
-}
-
-/* --_surface-content recolours nav links, neutral buttons and focus rings inside the bar;
-   dropdown and popover panels reset it so their content keeps the surface colours. */
-:host([color="primary"]) {
-  --_app-bar-surface: var(--g-color-primary-500);
-  --_app-bar-border: var(--_app-bar-surface);
-  --_surface-content: var(--g-color-content-primary-knockout);
-  color: var(--_surface-content);
-}
-
-.app-bar {
-  background-color: var(--_app-bar-surface);
-  border-block-end: 1px solid var(--_app-bar-border);
-  position: relative;
-}
-
-:host([sticky]) {
-  position: sticky;
-  inset-block-start: 0;
-}
-
-:host([transparent]) .app-bar {
-  background-color: transparent;
-  border-block-end-color: transparent;
-}
-
-/* Top bar row — always visible */
-.app-bar__bar {
-  position: relative;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: var(--g-spacing-lg);
-  padding-block: var(--g-spacing-md);
-}
-
-/* Logo */
-.app-bar__logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-/* Navigation — hidden on mobile until opened, inline on desktop */
-.app-bar__nav,
-.app-bar__nav[hidden],
-.app-bar__overlay {
-  display: none;
-}
-
-/* Actions */
-.app-bar__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--g-spacing-sm);
-  margin-inline-start: auto;
-}
-
-@container app-bar (width < 768px) {
-  .app-bar__bar {
-    gap: var(--g-spacing-sm);
-  }
-
-  /* Mobile menu — full-width panel below the app bar. */
-  .app-bar__nav--open {
+    position: relative;
+    z-index: 1000;
     display: flex;
-    flex-direction: column;
-    gap: var(--g-spacing-xs, 0.25rem);
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
-    z-index: 99;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--g-spacing-lg);
+    row-gap: var(--g-spacing-sm);
+    padding-block: var(--g-spacing-md);
+    padding-inline: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
+    container-type: inline-size;
     background-color: var(--_app-bar-surface);
     border-block-end: 1px solid var(--_app-bar-border);
-    padding-block: var(--g-spacing-md);
-    padding-inline: var(--g-spacing-md);
-    box-shadow: var(--g-box-shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.12));
   }
 
-  /* Slotted nav content stacks vertically in mobile menu */
-  .app-bar__nav--open ::slotted(ul),
-  .app-bar__nav--open ::slotted(div[slot="nav"]) {
-    flex-direction: column;
+  /* --_surface-content recolours nav links, neutral buttons and focus rings inside the bar;
+     dropdown and popover panels reset it so their content keeps the surface colours. */
+  :scope[color="primary"] {
+    --_app-bar-surface: var(--g-color-primary-500);
+    --_app-bar-border: var(--_app-bar-surface);
+    --_surface-content: var(--g-color-content-primary-knockout);
+
+    color: var(--_surface-content);
   }
 
-  /* Backdrop overlay — covers viewport below app bar when menu is open */
-  .app-bar__overlay--visible {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 98;
-    background-color: rgba(0, 0, 0, 0.2);
+  :scope[sticky] {
+    position: sticky;
+    inset-block-start: 0;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .app-bar__nav--open {
-      animation: menu-open 0.25s ease-out;
-    }
-
-    .app-bar__overlay--visible {
-      animation: overlay-fade 0.2s ease-out;
-    }
-  }
-}
-
-/* Phones: logo and menu button share the first row, actions take a full-width second row,
-   so two actions never push the bar wider than the screen. */
-@container app-bar (width < 480px) {
-  .app-bar__bar {
-    flex-wrap: wrap;
+  :scope[transparent] {
+    background-color: transparent;
+    border-block-end-color: transparent;
   }
 
-  .app-bar__menu-button {
-    order: 2;
-    margin-inline-start: auto;
-  }
-
-  .app-bar__actions {
-    order: 3;
-    flex-basis: 100%;
-    margin-inline-start: 0;
-  }
-}
-
-@keyframes menu-open {
-  from {
-    opacity: 0;
-    translate: 0 -0.5rem;
-  }
-}
-
-@keyframes overlay-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Desktop: show nav inline, hide hamburger */
-@container app-bar (width >= 768px) {
-  .app-bar__nav {
+  :scope > [slot="logo"] {
     display: flex;
     align-items: center;
-    gap: var(--g-spacing-xs, 0.25rem);
-    flex: 1;
-    min-inline-size: 0;
-    overflow-x: auto;
-    mask-image: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
-    scrollbar-width: thin;
-    scrollbar-color: var(--g-color-border-default) transparent;
+    flex-shrink: 0;
   }
 
-  .app-bar__actions {
+  :scope > a[slot="logo"] {
+    color: var(--_surface-content, var(--g-color-content-default));
+    text-decoration: none;
+    font: var(--g-typography-body-sm-font);
+  }
+
+  /* The nav's link list, whether the nav slot is the list or a <nav> holding it. */
+  :scope > [slot="nav"]:not(:has(> ul)),
+  :scope > [slot="nav"] > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--g-spacing-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :scope > [slot="actions"] {
+    display: flex;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    margin-inline-start: auto;
     order: 3;
-    flex-shrink: 0;
   }
 
-  .app-bar__menu-button {
-    display: none;
+  :scope > [slot="toggle"] {
+    order: 4;
   }
 
-  ::slotted(ul),
-  ::slotted(div[slot="nav"]) {
-    flex-shrink: 0;
+  /* Wide: the nav sits inline and scrolls if it is long; no toggle. */
+  @container (width >= 768px) {
+    :scope > [slot="nav"] {
+      flex: 1;
+      min-inline-size: 0;
+      overflow-x: auto;
+      mask-image: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
+      scrollbar-width: thin;
+      scrollbar-color: var(--g-color-border-default) transparent;
+    }
+
+    :scope > [slot="nav"]:not(:has(> ul)),
+    :scope > [slot="nav"] > ul {
+      flex-wrap: nowrap;
+    }
+
+    /* A scroller clips at its padding box, so leave room for the links' focus rings. Listed with
+       the list reset's selector so it outranks that rule's padding: 0. */
+    :scope > [slot="nav"],
+    :scope > [slot="nav"]:not(:has(> ul)) {
+      --_ring-room: calc(var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default));
+      padding: var(--_ring-room);
+      margin: calc(-1 * var(--_ring-room));
+    }
+
+    :scope > [slot="toggle"] {
+      display: none;
+    }
   }
-}
 
-/* Slotted content styling */
-::slotted(a[slot="logo"]) {
-  color: var(--_surface-content, var(--g-color-content-default)) !important;
-  text-decoration: none !important;
-  font: var(--g-typography-body-sm-font);
-}
+  /* Narrow, once the toggle works: the nav becomes a panel under the bar. */
+  @container (width < 768px) {
+    :scope[hydrated]:not(:state(menu-open)):has(> [slot="toggle"]) > [slot="nav"] {
+      display: none;
+    }
 
-:host([color="primary"]) .app-bar__menu-button::part(button) {
-  color: inherit;
-}
+    :scope:state(menu-open) > [slot="nav"] {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 100%;
+      z-index: 99;
+      display: flex;
+      padding: var(--g-spacing-md);
+      background-color: var(--_app-bar-surface);
+      border-block-end: 1px solid var(--_app-bar-border);
+      box-shadow: var(--g-box-shadow-lg);
+    }
 
-:host([color="primary"]) .app-bar__menu-button::part(button):hover {
-  background-color: color-mix(in srgb, currentColor 15%, transparent);
-}
+    :scope:state(menu-open) > [slot="nav"]:not(:has(> ul)),
+    :scope:state(menu-open) > [slot="nav"] > ul {
+      flex-direction: column;
+    }
 
-::slotted(ul),
-::slotted(div[slot="nav"]) {
-  display: flex;
-  flex-direction: row;
-  gap: var(--g-spacing-xs, 0.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    /* Backdrop over the page; a click on it closes the menu. The bar's surface is a layer above
+       it, so the backdrop dims the page but not the bar. */
+    :scope:state(menu-open)::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: rgb(0 0 0 / 0.2);
+    }
+
+    :scope:state(menu-open)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--_app-bar-surface);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :scope:state(menu-open) > [slot="nav"] {
+        animation: grantcodes-app-bar-open 0.25s ease-out;
+      }
+    }
+  }
+
+  /* Phones: one row of logo and toggle. Once the toggle works the actions join the menu, which
+     opens inside the bar: the nav, then the actions, each a full row. */
+  @container (width < 480px) {
+    :scope > [slot="toggle"] {
+      order: 2;
+      margin-inline-start: auto;
+    }
+
+    :scope > [slot="nav"] {
+      order: 3;
+    }
+
+    :scope > [slot="actions"] {
+      order: 4;
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+
+    :scope[hydrated]:not(:state(menu-open)):has(> [slot="toggle"]) > [slot="actions"] {
+      display: none;
+    }
+
+    :scope:state(menu-open) > [slot="nav"] {
+      position: static;
+      flex-basis: 100%;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    :scope:state(menu-open) > [slot="actions"] {
+      padding-block-start: var(--g-spacing-sm);
+      border-block-start: 1px solid var(--_app-bar-border);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :scope:state(menu-open) > [slot="actions"] {
+        animation: grantcodes-app-bar-open 0.25s ease-out;
+      }
+    }
+  }
+
+  @keyframes grantcodes-app-bar-open {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
 }

@@ -2,18 +2,13 @@ import grantcodes from '@grantcodes/style-dictionary/grantcodes/json';
 import todomap from '@grantcodes/style-dictionary/todomap/json';
 import wireframe from '@grantcodes/style-dictionary/wireframe/json';
 import { css, html, LitElement } from 'lit';
+import { expect, waitFor } from 'storybook/test';
 import '../../.storybook/components/color-group.component.js';
 
-const COLOR_PREFIXES = ['g-color-', 'g-theme-color-'];
+const COLOR_PREFIX = 'g-color-';
 
-// Filter function to only include keys that start with one of the color prefixes
-const filterByColorPrefixes = (tokens: any) => {
-  return Object.fromEntries(
-    Object.entries(tokens).filter(([key]: any) =>
-      COLOR_PREFIXES.some((prefix: any) => key.startsWith(prefix)),
-    ),
-  );
-};
+const filterByColorPrefixes = (tokens: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(tokens).filter(([key]) => key.startsWith(COLOR_PREFIX)));
 
 const themeColors = {
   grantcodes: filterByColorPrefixes(grantcodes),
@@ -64,72 +59,16 @@ class ColorPalette extends LitElement {
     this.theme = 'grantcodes';
   }
 
+  /** Groups by the token's first segment: scales (primary, secondary, …), utility, and the
+   * semantic background, border and content colours. */
   getColorGroups() {
-    const currentThemeColors = themeColors[this.theme] || themeColors.grantcodes;
-    const colorGroups = {
-      neutral: {},
-      'utility-green': {},
-      'utility-blue': {},
-      'utility-yellow': {},
-      'utility-red': {},
-      'brand-purple': {},
-      transparent: {},
-      'theme-background': {},
-      'theme-border': {},
-      'theme-content': {},
-    };
-
-    // Group colors from the filtered theme colors
-    Object.entries(currentThemeColors).forEach(([tokenName, value]: any) => {
-      let key = tokenName;
-      if (tokenName.startsWith('g-color-')) {
-        key = tokenName.replace('g-color-', '');
-      } else if (tokenName.startsWith('g-theme-color-')) {
-        key = tokenName.replace('g-theme-color-', '');
-        const parts = key.split('-');
-        if (parts.length >= 2) {
-          const category = parts[0];
-          const name = parts.slice(1).join('-');
-          if (category === 'background') {
-            colorGroups['theme-background'][name] = { value, tokenName };
-          } else if (category === 'border') {
-            colorGroups['theme-border'][name] = { value, tokenName };
-          } else if (category === 'content') {
-            colorGroups['theme-content'][name] = { value, tokenName };
-          }
-          return;
-        }
-      }
-
-      const parts = key.split('-');
-
-      if (parts[0] === 'neutral') {
-        const name = parts.slice(1).join('-');
-        colorGroups.neutral[name] = { value, tokenName };
-      } else if (parts[0] === 'utility') {
-        const color = parts[1];
-        const name = parts.slice(2).join('-');
-        if (color === 'green') {
-          colorGroups['utility-green'][name] = { value, tokenName };
-        } else if (color === 'blue') {
-          colorGroups['utility-blue'][name] = { value, tokenName };
-        } else if (color === 'yellow') {
-          colorGroups['utility-yellow'][name] = { value, tokenName };
-        } else if (color === 'red') {
-          colorGroups['utility-red'][name] = { value, tokenName };
-        }
-      } else if (parts[0] === 'brand') {
-        const color = parts[1];
-        const name = parts.slice(2).join('-');
-        if (color === 'purple') {
-          colorGroups['brand-purple'][name] = { value, tokenName };
-        }
-      } else if (parts[0] === 'transparent') {
-        const name = parts[1];
-        colorGroups.transparent[name] = { value, tokenName };
-      }
-    });
-
+    const currentThemeColors = themeColors[this.theme as keyof typeof themeColors] ?? themeColors.grantcodes;
+    const colorGroups: Record<string, Record<string, { value: unknown; tokenName: string }>> = {};
+    for (const [tokenName, value] of Object.entries(currentThemeColors)) {
+      const [group = 'other', ...rest] = tokenName.replace(COLOR_PREFIX, '').split('-');
+      colorGroups[group] ??= {};
+      colorGroups[group][rest.join('-') || group] = { value, tokenName };
+    }
     return colorGroups;
   }
 
@@ -187,5 +126,9 @@ export const AllColors = {
   render: (_args: any, context: any) => {
     const theme = context.globals?.theme || 'grantcodes';
     return html`<color-palette .theme=${theme}></color-palette>`;
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const palette = canvasElement.querySelector('color-palette')!;
+    await waitFor(() => expect(palette.shadowRoot?.querySelectorAll('color-group').length).toBeGreaterThan(3));
   },
 };

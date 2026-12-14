@@ -1,142 +1,141 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-dropdown) {
+  /* One anchor name per dropdown: anchor-scope keeps several on a page apart. */
+  :scope {
+    display: inline-block;
+    anchor-scope: --g-dropdown-anchor;
+  }
 
-:host,
-.dropdown {
-  display: inline-block;
-}
+  :scope > [slot="trigger"] {
+    anchor-name: --g-dropdown-anchor;
+  }
 
-:host {
-  anchor-scope: all;
-}
-
-.dropdown__trigger {
-  display: inline-block;
-  cursor: pointer;
-  anchor-name: --dropdown-anchor;
-}
-
-.dropdown__menu {
-  min-inline-size: 12rem;
-  padding-inline: 0;
-  padding-block: var(--g-spacing-sm);
-  /* Not inherited, so a panel opened from a coloured app bar keeps the surface colours. */
-  --_surface-content: initial;
-  --_surface-action: initial;
-  color: var(--g-color-content-default);
-  background-color: var(--g-color-background-default);
-  border: 1px solid var(--g-color-border-default);
-  border-radius: var(--g-border-radius-md);
-  opacity: 0;
-  scale: 0.96;
-  transform-origin: top left;
-  /* Closed-state timing is the exit; the open state overrides it for entry. */
-  transition-property: opacity, scale, display, overlay;
-  transition-duration: var(--g-animation-fade-quick);
-  transition-timing-function: var(--g-animation-ease);
-  transition-behavior: allow-discrete;
-}
-
-.dropdown__menu:popover-open {
-  opacity: 1;
-  scale: 1;
-  transition-duration: var(--g-animation-move-quick);
-
-  @starting-style {
+  :scope > [slot="menu"] {
+    box-sizing: border-box;
+    flex-direction: column;
+    min-inline-size: 12rem;
+    margin: 0;
+    padding-inline: 0;
+    padding-block: var(--g-spacing-sm);
+    /* Not inherited, so a menu opened from a coloured app bar keeps the surface colours. */
+    --_surface-content: initial;
+    --_surface-action: initial;
+    color: var(--g-color-content-default);
+    background-color: var(--g-color-background-default);
+    border: 1px solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
     opacity: 0;
     scale: 0.96;
-  }
-}
-
-.dropdown__menu--bottom-end {
-  transform-origin: top right;
-}
-
-.dropdown__menu--top-start {
-  transform-origin: bottom left;
-}
-
-.dropdown__menu--top-end {
-  transform-origin: bottom right;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dropdown__menu {
-    transition: none;
-  }
-}
-
-/* Placement maps to position-area; the fallbacks flip the panel when the
-   preferred area does not fit. Bottom start is the default above. */
-@supports (position-anchor: --dropdown-anchor) {
-  .dropdown__menu {
-    inset: auto;
-    margin-block: var(--g-spacing-xs);
-    margin-inline: 0;
-    position-anchor: --dropdown-anchor;
-    position-area: bottom span-right;
-    /* The combined tactic is the one that actually fits a panel wider than the gap. */
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    transform-origin: top left;
+    /* Closed-state timing is the exit; the open state overrides it for entry. */
+    transition-property: opacity, scale, display, overlay;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
   }
 
-  .dropdown__menu--bottom-end {
-    position-area: bottom span-left;
+  :scope > [slot="menu"]:popover-open {
+    display: flex;
+    opacity: 1;
+    scale: 1;
+    transition-duration: var(--g-animation-move-quick);
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
   }
 
-  .dropdown__menu--top-start {
-    position-area: top span-right;
+  :scope[placement="bottom-end"] > [slot="menu"] {
+    transform-origin: top right;
   }
 
-  .dropdown__menu--top-end {
-    position-area: top span-left;
+  :scope[placement="top-start"] > [slot="menu"] {
+    transform-origin: bottom left;
   }
-}
 
-.dropdown__menu ::slotted(*) {
-  display: flex;
-  flex-direction: column;
-}
+  :scope[placement="top-end"] > [slot="menu"] {
+    transform-origin: bottom right;
+  }
 
-/* Dropdown item */
-.dropdown-item {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: var(--g-spacing-sm);
-  padding-block: var(--g-spacing-sm);
-  padding-inline: var(--g-spacing-md);
-  font-size: var(--g-typography-body-font-size);
-  color: var(--g-color-content-default);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-  user-select: none;
-}
+  @media (prefers-reduced-motion: reduce) {
+    :scope > [slot="menu"] {
+      transition: none;
+    }
+  }
 
-.dropdown-item:hover {
-  background-color: var(--g-color-background-subtle-hover);
-}
+  /* Placement maps to position-area; the fallbacks flip the menu when the preferred area does
+     not fit. Without anchor positioning the menu keeps the UA's centred top-layer placement. */
+  @supports (position-area: block-end span-inline-end) {
+    :scope > [slot="menu"] {
+      inset: auto;
+      margin-block: var(--g-spacing-xs);
+      position-anchor: --g-dropdown-anchor;
+      position-area: block-end span-inline-end;
+      /* The combined tactic is the one that actually fits a menu wider than the gap. */
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
 
-:host(:focus-visible) .dropdown-item {
-  outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
-  outline-offset: var(--g-focus-ring-offset-default);
-  background-color: var(--g-color-background-subtle-hover);
-}
+    :scope[placement="bottom-end"] > [slot="menu"] {
+      position-area: block-end span-inline-start;
+    }
 
-.dropdown-item:active {
-  background-color: var(--g-color-background-subtle);
-}
+    :scope[placement="top-start"] > [slot="menu"] {
+      position-area: block-start span-inline-end;
+    }
 
-.dropdown-item--disabled {
-  color: var(--g-color-content-disabled);
-  cursor: not-allowed;
-  opacity: 0.6;
-}
+    :scope[placement="top-end"] > [slot="menu"] {
+      position-area: block-start span-inline-start;
+    }
+  }
 
-.dropdown-item--disabled:hover,
-.dropdown-item--disabled:focus,
-.dropdown-item--disabled:active {
-  background-color: transparent;
+  /* Menu items: the menu's direct buttons and links. */
+  [role="menuitem"] {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: start;
+    display: flex;
+    inline-size: 100%;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    padding-block: var(--g-spacing-sm);
+    padding-inline: var(--g-spacing-md);
+    font: var(--g-typography-body-font);
+    color: var(--g-color-content-default);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+  }
+
+  [role="menuitem"]:is(:hover, :focus-visible) {
+    background-color: var(--g-color-background-subtle-hover);
+  }
+
+  [role="menuitem"]:focus-visible {
+    outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
+    outline-offset: calc(-1 * var(--g-focus-ring-width-default));
+  }
+
+  [role="menuitem"]:active {
+    background-color: var(--g-color-background-subtle);
+  }
+
+  [role="menuitem"]:is(:disabled, [aria-disabled="true"]) {
+    color: var(--g-color-content-disabled);
+    background-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [role="menuitem"] {
+      transition: none;
+    }
+  }
 }

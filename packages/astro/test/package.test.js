@@ -29,7 +29,7 @@ function getPackedFiles() {
 describe('@grantcodes/astro package contents', () => {
   it('ships every runtime source file and no development files', () => {
     const packedFiles = getPackedFiles();
-    const runtimeFiles = ['src', 'client', 'shims'].flatMap((directory) =>
+    const runtimeFiles = ['src'].flatMap((directory) =>
       listFiles(path.join(packageRoot, directory)).map((filePath) => `${directory}/${filePath}`),
     );
     const exportTargets = Object.values(packageJson.exports).map((filePath) => filePath.slice(2));

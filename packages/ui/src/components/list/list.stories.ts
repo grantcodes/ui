@@ -1,9 +1,8 @@
 import { html } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect } from 'storybook/test';
 import { X } from '../../icons.js';
 import './list.js';
-import '../icon/icon.js';
 import '../avatar/avatar.js';
 import '../badge/badge.js';
 import '../button/button.js';
@@ -23,7 +22,7 @@ export const Default = {
         <input slot="start" type="checkbox" aria-label="Complete: Book Madrid trains" />
         Book Madrid trains
         <span slot="description">Personal</span>
-        <grantcodes-badge slot="description" variant="error">Overdue · 2026-11-20</grantcodes-badge>
+        <grantcodes-badge slot="description" variant="danger">Overdue · 2026-11-20</grantcodes-badge>
       </grantcodes-list-item>
       <grantcodes-list-item>
         <input slot="start" type="checkbox" aria-label="Complete: Launch new version of Together" />
@@ -34,24 +33,22 @@ export const Default = {
       <grantcodes-list-item>
         Check stylelint plugin updates
         <span slot="description">Personal</span>
-        <grantcodes-button slot="end" size="sm" variant="outline">+ Today</grantcodes-button>
+        <grantcodes-button slot="end" size="sm" variant="outline"><button type="button">+ Today</button></grantcodes-button>
       </grantcodes-list-item>
     </grantcodes-list>
   `,
 };
 
-/** `href` makes the whole row a link; the trailing button stays separately operable. */
+/** A link as the title makes the whole row clickable; the trailing button stays separately operable. */
 export const Links = {
   render: () => html`
     <grantcodes-list>
       ${['dougbeal.com', 'tantek.com', 'aaronparecki.com'].map(
         (site) => html`
-          <grantcodes-list-item href="https://${site}">
-            ${site}
+          <grantcodes-list-item>
+            <a href="https://${site}">${site}</a>
             <span slot="description">Feed · Updated 4 hours ago</span>
-            <grantcodes-button slot="end" size="sm" variant="ghost">
-              <grantcodes-icon role="img" aria-label="Unfollow ${site}">${unsafeHTML(X)}</grantcodes-icon>
-            </grantcodes-button>
+            <grantcodes-button slot="end" size="sm" variant="ghost"><button type="button" aria-label="Unfollow ${site}">${unsafeSVG(X)}</button></grantcodes-button>
           </grantcodes-list-item>
         `,
       )}
@@ -59,39 +56,38 @@ export const Links = {
   `,
 };
 
-/** A plain list inside `<nav>`; `current` marks the active page. */
+/** A plain list inside `<nav>`; `aria-current` on the link marks the active page. */
 export const Navigation = {
   render: () => html`
     <nav aria-label="Channels" style="max-inline-size: 20rem">
       <grantcodes-list plain>
-        <grantcodes-list-item href="#home">Home</grantcodes-list-item>
-        <grantcodes-list-item href="#bcn" current>
+        <grantcodes-list-item><a href="#home">Home</a></grantcodes-list-item>
+        <grantcodes-list-item>
           <span slot="start" aria-hidden="true">🏠</span>
-          BCN
+          <a href="#bcn" aria-current="page">BCN</a>
           <grantcodes-badge slot="end" variant="primary">1</grantcodes-badge>
         </grantcodes-list-item>
-        <grantcodes-list-item href="#tech">
+        <grantcodes-list-item>
           <span slot="start" aria-hidden="true">👨‍💻</span>
-          Tech
+          <a href="#tech">Tech</a>
           <grantcodes-badge slot="end" variant="primary">35</grantcodes-badge>
         </grantcodes-list-item>
-        <grantcodes-list-item href="#web">
+        <grantcodes-list-item>
           <span slot="start" aria-hidden="true">🖱️</span>
-          Web
+          <a href="#web">Web</a>
         </grantcodes-list-item>
       </grantcodes-list>
     </nav>
   `,
-  play: async ({ canvasElement }: any) => {
-    const current = canvasElement.querySelector('grantcodes-list-item[current]');
-    const link = current.shadowRoot.querySelector('a');
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const link = canvasElement.querySelector<HTMLAnchorElement>('a[aria-current="page"]')!;
+    const row = link.closest('grantcodes-list-item')!;
+    const other = canvasElement.querySelector('grantcodes-list-item')!;
+    await expect(getComputedStyle(row).backgroundColor).not.toBe(getComputedStyle(other).backgroundColor);
 
-    await expect(link).toHaveAttribute('aria-current', 'page');
-    await expect(link).toHaveAttribute('href', '#bcn');
-
-    current.focus();
-    await expect(current.shadowRoot.activeElement).toBe(link);
-    link.blur();
+    // The stretched link covers the row, so a click anywhere on it follows the link.
+    const box = row.getBoundingClientRect();
+    await expect(document.elementFromPoint(box.left + box.width / 2, box.bottom - 2)).toBe(link);
   },
 };
 
@@ -99,14 +95,14 @@ export const Navigation = {
 export const WithAvatars = {
   render: () => html`
     <grantcodes-list style="max-inline-size: 28rem">
-      <grantcodes-list-item href="#post-1">
+      <grantcodes-list-item>
         <grantcodes-avatar slot="start" initials="MP" size="small"></grantcodes-avatar>
-        Així ha votat el Clot-Camp de l'Arpa el 29N: consulta el mapa interactiu
+        <a href="#post-1">Així ha votat el Clot-Camp de l'Arpa el 29N: consulta el mapa interactiu</a>
         <time slot="description" datetime="2026-11-30T08:00">8 hours ago</time>
       </grantcodes-list-item>
-      <grantcodes-list-item href="#post-2">
+      <grantcodes-list-item>
         <grantcodes-avatar slot="start" initials="HC" size="small"></grantcodes-avatar>
-        Xerrada: violència obstètrica des d'una perspectiva interseccional
+        <a href="#post-2">Xerrada: violència obstètrica des d'una perspectiva interseccional</a>
         <time slot="description" datetime="2026-11-29">yesterday</time>
       </grantcodes-list-item>
     </grantcodes-list>

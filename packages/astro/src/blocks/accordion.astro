@@ -1,9 +1,5 @@
 ---
-import {
-  GrantCodesAccordion,
-  GrantCodesAccordionItem,
-} from '@grantcodes/ui/components/accordion/index.js'
-import { GrantCodesContainer } from '@grantcodes/ui/components/container/index.js'
+import './blocks.css'
 
 interface AccordionItem {
   title: string
@@ -18,23 +14,18 @@ interface Props {
 const { items } = Astro.props
 ---
 
-<div class="accordion">
-  <GrantCodesContainer align="prose">
-    <GrantCodesAccordion client:visible>
+<div class="block-accordion">
+  <grantcodes-container width="prose">
+    <grantcodes-accordion>
       {items.map((item) => (
-        <GrantCodesAccordionItem title={item.title}>
+        <details>
+          <summary>{item.title}</summary>
           {item.htmlContent != null
             ? <div set:html={item.htmlContent} />
-            : item.content ?? ''}
-        </GrantCodesAccordionItem>
+            : <p>{item.content ?? ''}</p>}
+        </details>
       ))}
-    </GrantCodesAccordion>
-  </GrantCodesContainer>
+    </grantcodes-accordion>
+  </grantcodes-container>
 </div>
 
-<style>
-  .accordion {
-    padding-block: var(--g-spacing-2xl);
-    font: var(--g-typography-body-font);
-  }
-</style>

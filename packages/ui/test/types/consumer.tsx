@@ -1,25 +1,20 @@
-import { useRef } from 'react';
-import type { Plugin } from 'vite';
-import type { GrantCodesDialog, GrantCodesPopover, GrantCodesSidebar } from '@grantcodes/ui';
+import type { CustomElements } from '@grantcodes/ui/custom-elements';
+import type { GrantCodesDialog, GrantCodesPopover } from '@grantcodes/ui';
 import { ArrowRight as arrowRightSvg } from '@grantcodes/ui/icons';
 import { Reply, type LucideProps } from '@grantcodes/ui/icons/react';
 // @ts-expect-error unknown icon exports must be rejected
 import { NotAnIcon } from '@grantcodes/ui/icons/react';
-import {
-  Button,
-  ButtonGroup,
-  Dialog,
-  Dropdown,
-  Icon,
-  Popover,
-  Sidebar,
-  SidebarToggle,
-} from '@grantcodes/ui/react';
 import { GrantCodesDialog as DeepGrantCodesDialog } from '@grantcodes/ui/components/dialog/index.js';
 import { GrantCodesPopover as DeepGrantCodesPopover } from '@grantcodes/ui/components/popover/index.js';
-import { cssImportAttributes } from '@grantcodes/ui/vite-plugin';
+import { useRef } from 'react';
 
-const plugin: Plugin = cssImportAttributes();
+// How a React 19 app types the tags: the generated CustomElements map becomes JSX intrinsics.
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements extends CustomElements {}
+  }
+}
+
 const iconProps: LucideProps = { size: '1em', strokeWidth: 1.5 };
 const staticIcon: string = arrowRightSvg;
 
@@ -29,75 +24,46 @@ void NotAnIcon;
 export function Consumer() {
   const dialogRef = useRef<GrantCodesDialog>(null);
   const popoverRef = useRef<GrantCodesPopover>(null);
-  const sidebarRef = useRef<GrantCodesSidebar>(null);
 
   return (
     <>
-      <Button size="sm" color="danger" variant="ghost">
-        Delete
-      </Button>
-      <Button block type="submit">
-        Save
-      </Button>
+      <grantcodes-button size="sm" color="danger" variant="ghost">
+        <button type="button">Delete</button>
+      </grantcodes-button>
+      <grantcodes-button block>
+        <button type="submit" form="settings">
+          Save
+        </button>
+      </grantcodes-button>
       {/* @ts-expect-error size is a closed union */}
-      <Button size="xl" />
+      <grantcodes-button size="xl" />
       {/* @ts-expect-error variant is a closed union */}
-      <Button variant="solid-ish" />
-      <ButtonGroup variant="spaced" orientation="vertical" aria-label="Post actions">
+      <grantcodes-button variant="solid-ish" />
+      <grantcodes-button-group variant="spaced" orientation="vertical" aria-label="Post actions">
         <button type="button">Like</button>
-      </ButtonGroup>
-      {/* @ts-expect-error variant is a closed union */}
-      <ButtonGroup variant="toolbar" />
+      </grantcodes-button-group>
       {/* @ts-expect-error orientation is a closed union */}
-      <ButtonGroup orientation="diagonal" />
-      <Dialog ref={dialogRef} dismissible>
-        Dialog content
-      </Dialog>
-      <Dropdown onToggle={(event) => event.preventDefault()}>Toggle content</Dropdown>
-      <Popover
-        ref={popoverRef}
-        open={false}
-        placement="top-end"
-        onToggle={(event) => event.detail.open}
-      >
+      <grantcodes-button-group orientation="diagonal" />
+      <grantcodes-dialog ref={dialogRef} fullscreen>
+        <dialog>Dialog content</dialog>
+      </grantcodes-dialog>
+      <grantcodes-popover ref={popoverRef} placement="top-end">
         <button slot="trigger" type="button">
           Open
         </button>
-        <button type="button">Save</button>
-      </Popover>
-      <Sidebar
-        ref={sidebarRef}
-        controlled
-        open={false}
-        onDrawerToggle={(event) => event.detail.open}
-      >
-        <h2 slot="header">Together</h2>
-        <nav slot="content">Navigation</nav>
-      </Sidebar>
-      <SidebarToggle for="navigation">
-        <button type="button" aria-label="Open navigation" />
-      </SidebarToggle>
-      <Icon>
+        <div>Content</div>
+      </grantcodes-popover>
+      {/* @ts-expect-error placement is a closed union */}
+      <grantcodes-popover placement="left" />
+      <grantcodes-icon>
         <Reply {...iconProps} aria-hidden="true" />
-      </Icon>
+      </grantcodes-icon>
       <Reply size="1em" role="img" aria-label="Reply" />
       {/* @ts-expect-error icon props retain Lucide types */}
       <Reply strokeWidth={{ invalid: true }} />
-      {/* @ts-expect-error Icon remains a slot wrapper, not a name lookup */}
-      <Icon name="reply" />
-      {/* Invalid dialog props must be rejected. */}
-      {/* @ts-expect-error invalid is not a dialog property */}
-      <Dialog invalid />
-      {/* @ts-expect-error invalid is not a popover property */}
-      <Popover invalid />
-      {/* @ts-expect-error placement is a closed union */}
-      <Popover placement="left" />
-      {/* @ts-expect-error collapsed was removed from Sidebar */}
-      <Sidebar collapsed />
     </>
   );
 }
 
-void plugin;
 void DeepGrantCodesDialog;
 void DeepGrantCodesPopover;

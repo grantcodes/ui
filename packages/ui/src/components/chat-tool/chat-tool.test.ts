@@ -11,7 +11,7 @@ describe('ChatTool Component', () => {
 
   it('renders nothing without a tool', async () => {
     element = await fixture('grantcodes-chat-tool');
-    assert.equal(element.shadowRoot?.querySelector('.tool'), null);
+    assert.equal(element.hidden, true);
   });
 
   it('shows the label and state, with no disclosure when there is nothing to expand', async () => {
@@ -24,7 +24,7 @@ describe('ChatTool Component', () => {
         state: 'running',
       },
     });
-    const root = element.shadowRoot;
+    const root = element;
     assert.equal(root?.querySelector('.label')?.textContent, 'Searching');
     assert.equal(root?.querySelector('.dot')?.getAttribute('aria-label'), 'Running');
     assert.equal(root?.querySelector('details'), null);
@@ -42,7 +42,7 @@ describe('ChatTool Component', () => {
         errorText: 'Timed out',
       },
     });
-    const root = element.shadowRoot;
+    const root = element;
     assert.equal(root?.querySelector('.label')?.textContent, 'fetch');
     assert.equal(root?.querySelector('.dot')?.getAttribute('aria-label'), 'Failed');
     const blocks = [...(root?.querySelectorAll('details pre') ?? [])].map((pre) => pre.textContent);

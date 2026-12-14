@@ -4,7 +4,7 @@ Monorepo for UI packages using pnpm workspaces and Turbo.
 
 ## Packages & Apps
 
-- `@grantcodes/ui` - Web components library built with Lit - [See AGENTS.md](packages/ui/AGENTS.md)
+- `@grantcodes/ui` - Light-DOM web components built with Elena - [See AGENTS.md](packages/ui/AGENTS.md)
 - `@grantcodes/style-dictionary` - Design tokens and theming - [See AGENTS.md](packages/style-dictionary/AGENTS.md)
 - `@grantcodes/astro` - Astro integration (includes reusable Astro content blocks) - [See AGENTS.md](packages/astro/AGENTS.md)
 - `@grantcodes/astro-og-images` - Standalone OpenGraph image integration - [See AGENTS.md](packages/astro-og-images/AGENTS.md)

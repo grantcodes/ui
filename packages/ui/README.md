@@ -2,7 +2,9 @@
 
 A personal component system. Consumer agent guidance lives in the [`grantcodes-design-system` skill](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-system); install it with `npx skills add grantcodes/ui --skill grantcodes-design-system`. Design direction for pages built with it (section choice, rhythm, copy) is in [`grantcodes-design-taste`](https://github.com/grantcodes/ui/tree/main/skills/grantcodes-design-taste): `npx skills add grantcodes/ui --skill grantcodes-design-taste`.
 
-Components are built with Lit web components using CSS modules for styles with theming provided by my custom style dictionary.
+The components are light-DOM custom elements built with [Elena](https://elenajs.com). You write native HTML inside them, and they style it and add behaviour, so most of it works before or without JavaScript. Theming comes from `@grantcodes/style-dictionary`.
+
+Upgrading from 4.x (Lit and the React wrappers)? See [MIGRATION.md](MIGRATION.md).
 
 ## Installing
 
@@ -12,135 +14,88 @@ npm install @grantcodes/ui
 
 ## Usage
 
-Everything should mostly just work out of the box, without much setup 🤞.
+Load the styles and a theme, and register the tags once on the client:
 
-Components can be used directly in HTML or imported as ES modules.
+```js
+import '@grantcodes/ui'; // registers every tag
+import '@grantcodes/ui/styles/all.css';
+import '@grantcodes/ui/styles/themes/grantcodes.css';
+```
+
+Or register only what a page uses: `import '@grantcodes/ui/components/dialog/dialog.js'`.
 
 ```html
-<grantcodes-button>Click me</grantcodes-button>
+<grantcodes-button variant="outline"><button type="submit" form="settings">Save</button></grantcodes-button>
+<grantcodes-button><a href="/docs">Read the docs</a></grantcodes-button>
+
+<grantcodes-form-field>
+  <label>Email</label>
+  <input type="email" name="email" required />
+  <p slot="help">We only use this for receipts.</p>
+</grantcodes-form-field>
 ```
 
-```javascript
-import { GrantCodesButton } from '@grantcodes/ui/components/button/button.js';
-```
+Elements marked `slot="…"` place your markup in a component's regions (`header`, `footer`, `media`, …); there is no shadow DOM, so your own CSS applies as normal.
 
-For Astro projects, pair this package with `@grantcodes/astro` for the lowest-friction setup.
+For Astro, use `@grantcodes/astro`, which adds the styles, server-renders the components that need it and ships content blocks.
 
-### Vite CSS import attributes
+### React
 
-Add the typed Vite plugin when components import CSS with `{ type: 'css' }`:
-
-```javascript
-import { cssImportAttributes } from '@grantcodes/ui/vite-plugin';
-
-export default { plugins: [cssImportAttributes()] };
-```
-
-For TypeScript, opt in to the matching CSS declaration with:
+React 19 renders the tags directly. Type them with the generated declarations:
 
 ```ts
-import '@grantcodes/ui/css-import-attributes';
-```
+import type { CustomElements } from '@grantcodes/ui/custom-elements';
 
-### Button content
-
-Use the default slot for the label and `slot="start"` / `slot="end"` for icons or
-other non-interactive content. Named slots get CSS spacing and edge padding without
-client-side content detection; empty slots add no gaps.
-
-```html
-<grantcodes-button>
-  <span slot="start" aria-hidden="true">★</span>
-  Save
-  <span slot="end">3</span>
-</grantcodes-button>
-```
-
-A direct `grantcodes-icon` in the default slot signals icon-only layout without an
-attribute. Icons beside a label must use `start` or `end` instead. Give a standalone
-icon an accessible name using `role="img"` and `aria-label`.
-
-Keep slot composition static: Chromium can retain stale padding and icon-only
-styling after children or their `slot` attributes change. The shadow-CSS `@scope`
-workaround has no JavaScript fallback.
-
-### Button groups
-
-`grantcodes-button-group` defaults to joined, horizontal buttons. Use `variant="spaced"`
-for separate actions and `orientation="vertical"` to stack either variant. The default
-slot accepts existing buttons and links; joined corner styling applies to `grantcodes-button`.
-
-```html
-<grantcodes-button-group variant="spaced" aria-label="Reader navigation">
-  <grantcodes-button disabled>Previous</grantcodes-button>
-  <grantcodes-button>Next</grantcodes-button>
-  <grantcodes-button><span role="img" aria-label="Close reader">×</span></grantcodes-button>
-</grantcodes-button-group>
-```
-
-The host defaults to `role="group"`; name it with `aria-label` or `aria-labelledby`.
-Each action needs its own accessible name (including icon-only content, as above).
-The group adds no tab stop or arrow-key handling: native Tab navigation and disabled
-button behaviour remain unchanged. It is not an ARIA toolbar.
-
-Spacing uses `--g-button-group-gap`, falling back to `--g-spacing-sm`. The `base` part
-exposes the flex layout for wrapping and overflow overrides. Groups wrap by default
-and leave overflow visible so focus indicators are not clipped. For a scrolling row:
-
-```css
-grantcodes-button-group.scrolling::part(base) {
-  flex-wrap: nowrap;
-  overflow: auto;
-  padding: calc(var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default));
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements extends CustomElements {}
+  }
 }
 ```
 
-The existing React `ButtonGroup` export accepts the same `variant`, `orientation`,
-and standard ARIA attributes.
+Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not JSON strings.
+
+### Buttons and groups
+
+`grantcodes-button` styles the one `<button>` or `<a>` you put in it, so every native attribute works as written. Props: `variant` (`solid`, `outline`, `ghost`), `color` (`primary`, `secondary`, `neutral`, `danger`, `inherit`), `size` (`sm`, `md`, `lg`), `block` and `round`. Put an icon in as an inline `<svg>`; an icon-only button needs an `aria-label`. A disabled link is `<a aria-disabled="true">` with no `href`.
+
+`grantcodes-button-group` joins buttons by default; `variant="spaced"` separates them and `orientation="vertical"` stacks them. It has `role="group"`, so name it with `aria-label`.
+
+```html
+<grantcodes-button-group variant="spaced" aria-label="Reader navigation">
+  <grantcodes-button><a aria-disabled="true">Previous</a></grantcodes-button>
+  <grantcodes-button><a href="/2">Next</a></grantcodes-button>
+</grantcodes-button-group>
+```
 
 ### Icons
 
-`grantcodes-icon` and its React `Icon` wrapper accept slotted SVG content; they do
-not look up icon names. Use any SVG, including your own.
+`@grantcodes/ui/icons` exports Lucide icons as SVG strings, and `@grantcodes/ui/icons/react` re-exports `lucide-react`. `grantcodes-icon` sizes an SVG you put in it to `1em` and colours it with `currentColor`. Hide decorative icons with `aria-hidden="true"`; give meaningful ones `role="img"` and `aria-label`.
 
-For Lit, `@grantcodes/ui/icons` re-exports Lucide SVG strings:
-
-```ts
-import { html } from 'lit';
-import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+```astro
+---
 import { Reply } from '@grantcodes/ui/icons';
-import '@grantcodes/ui/components/icon/icon.js';
-
-html`<grantcodes-icon aria-hidden="true">${unsafeHTML(Reply)}</grantcodes-icon>`;
+---
+<grantcodes-icon aria-hidden="true" set:html={Reply} />
 ```
 
-For React, `@grantcodes/ui/icons/react` re-exports `lucide-react` components and types:
+### Microformats posts
 
-```tsx
-import { Icon } from '@grantcodes/ui/react';
-import { Reply } from '@grantcodes/ui/icons/react';
+`@grantcodes/ui/mf2` holds the helpers behind `grantcodes-post`, which renders a microformats2 entry as a card:
 
-<Icon><Reply aria-hidden="true" /></Icon>;
-
-// The SVG components also work without the wrapper.
-<Reply size="1em" role="img" aria-label="Reply" />;
+```js
+post.options = { sanitize: (html) => DOMPurify.sanitize(html), collapsible: true };
+post.entry = { type: ['h-entry'], properties: { content: ['Hello'] } };
 ```
-
-The wrapper sizes slotted SVGs to `1em`. Standalone Lucide components default to
-24px; pass `size="1em"` to follow surrounding text. Colour inherits `currentColor`.
-Hide decorative SVGs with `aria-hidden="true"`; give meaningful SVGs `role="img"`
-and `aria-label`. Icon-only buttons still need an accessible name on the button.
-
-Named imports from `@grantcodes/ui/icons/react` allow ESM bundlers to remove unused
-icons. This entry is separate from `@grantcodes/ui/react` to avoid name collisions
-such as `Icon`, `Menu`, and `Map`. The static SVG entry remains unchanged.
 
 ### Chat
 
-`@grantcodes/ui/chat` is a DOM-free chat core (events, reducer, controller, SSE and
-OpenAI stream helpers) that also runs on a server; the `grantcodes-chat-*` components
-render it. See [the chat kit guide](src/chat/README.md).
+`@grantcodes/ui/chat` is a DOM-free chat core (events, reducer, controller, SSE and OpenAI stream helpers) that also runs on a server; the `grantcodes-chat-*` components render it. See [the chat kit guide](src/chat/README.md).
+
+## Browser support
+
+Baseline newly available. The library uses modern CSS and platform features (`@scope`, `:has()`, popovers, invoker commands, anchor positioning) without polyfills, and guards the newest with feature detection.
 
 ## Creating a new component
 
-To create a new component run `npm run generate`. Uses plop.js for scaffolding.
+Run `pnpm generate` (plop). See [AGENTS.md](AGENTS.md) for the component kinds and authoring rules.

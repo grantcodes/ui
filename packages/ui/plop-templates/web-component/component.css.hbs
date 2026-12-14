@@ -1,13 +1,6 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:host {
-  display: block;
-}
-
-.{{kebabCase name}} {
-  color: var(--g-color-content-default);
+@scope (grantcodes-{{kebabCase name}}) {
+  :scope {
+    display: block;
+    color: var(--g-color-content-default);
+  }
 }

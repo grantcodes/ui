@@ -1,7 +1,4 @@
 ---
-import { GrantCodesFormField } from '@grantcodes/ui/components/form-field/index.js'
-import { GrantCodesButton } from '@grantcodes/ui/components/button/index.js'
-
 interface Props {
   title?: string
   submitText?: string
@@ -16,7 +13,7 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
 ---
 
 <div class="form-block">
-  <div class="form-block__container">
+  <grantcodes-container width="prose">
     {title && <h2>{title}</h2>}
     
     <form 
@@ -25,27 +22,32 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
       data-success-message={successMessage || 'Thank you for your message!'}
     >
       <div class="form__fields">
-        <GrantCodesFormField label="Name">
+        <grantcodes-form-field>
+          <label>Name</label>
           <input type="text" name="name" required />
-        </GrantCodesFormField>
-        <GrantCodesFormField label="Email">
-          <input type="email" name="email" required />
-        </GrantCodesFormField>
-        <GrantCodesFormField label="Message">
+        </grantcodes-form-field>
+        <grantcodes-form-field>
+          <label>Email</label>
+          <input type="email" name="email" autocomplete="email" required />
+        </grantcodes-form-field>
+        <grantcodes-form-field>
+          <label>Message</label>
           <textarea name="message" required></textarea>
-        </GrantCodesFormField>
+        </grantcodes-form-field>
       </div>
       
       <div class="form__actions">
-        <GrantCodesButton type="submit">{buttonText || 'Send Message'}</GrantCodesButton>
+        <grantcodes-button><button type="submit">{buttonText || 'Send Message'}</button></grantcodes-button>
       </div>
       
       <div class="form__status" hidden></div>
     </form>
-  </div>
+  </grantcodes-container>
 </div>
 
 <script>
+  import '@grantcodes/ui/components/form-field/form-field.js'
+
   const forms = document.querySelectorAll('.form-block form');
   
   forms.forEach(form => {
@@ -92,12 +94,6 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
     padding: 3rem 0;
   }
 
-  .form-block__container {
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 0 1rem;
-  }
-  
   .form-block h2 {
     text-align: center;
     margin-bottom: 2rem;
@@ -117,21 +113,21 @@ const formId = `form-${Math.random().toString(36).slice(2, 9)}`
   .form__status {
     margin-top: 1rem;
     padding: 0.75rem;
-    border-radius: var(--g-theme-border-radius-md, 0.5rem);
+    border-radius: var(--g-border-radius-md, 0.5rem);
     text-align: center;
   }
   
   .form__status--loading {
-    background: var(--g-theme-color-background-default, #f3f4f6);
+    background: var(--g-color-background-default, #f3f4f6);
   }
   
   .form__status--success {
-    background: var(--g-color-utility-green-100, #dcfce7);
-    color: var(--g-color-utility-green-700, #15803d);
+    background: var(--g-color-background-utility-success);
+    color: var(--g-color-content-utility-success);
   }
   
   .form__status--error {
-    background: var(--g-color-utility-red-100, #fee2e2);
-    color: var(--g-color-utility-red-700, #b91c1c);
+    background: var(--g-color-background-utility-error);
+    color: var(--g-color-content-utility-error);
   }
 </style>

@@ -1,9 +1,12 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit/static-html.js';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-code-preview');
-
+import { html } from 'lit';
+import { expect, waitFor } from 'storybook/test';
+import type { GrantCodesCodePreview } from './code-preview.component.js';
 import './code-preview.js';
+
+const { events, args, argTypes } = getStorybookHelpers('grantcodes-code-preview');
+
+type StoryArgs = Partial<GrantCodesCodePreview>;
 
 const jsCode = `
 import { thing } from "module";
@@ -20,7 +23,7 @@ const htmlCode = `
 <div>
   <h1>Hello, World</h1>
   <grantcodes-code-preview language="html"></grantcodes-code-preview>
-</div> 
+</div>
 `;
 
 const cssCode = `
@@ -37,31 +40,42 @@ const meta = {
     ...args,
     language: 'javascript',
     theme: 'aurora-x',
-    code: jsCode,
+    text: jsCode,
   },
-  argTypes,
-  render: (args: any) => template(args, html`${args.code}`),
-  parameters: {
-    actions: {
-      handles: events,
-    },
-  },
+  argTypes: { ...argTypes, text: { control: 'text', description: 'The code (the `text` property)' } },
+  render: (props: StoryArgs) => html`
+    <grantcodes-code-preview language=${props.language ?? 'html'} theme=${props.theme ?? 'aurora-x'} .text=${props.text ?? ''}></grantcodes-code-preview>
+  `,
+  parameters: { actions: { handles: events } },
 };
 
 export default meta;
 
-export const CodePreview = {};
+/** Plain preformatted text first, then Shiki's highlighting once it loads. */
+export const CodePreview = {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const preview = canvasElement.querySelector('grantcodes-code-preview')!;
+    await waitFor(() => expect(preview.querySelector('pre.shiki')).not.toBeNull(), { timeout: 10000 });
+    await expect(preview.querySelector('pre')).toHaveTextContent('console.log(a + b);');
+  },
+};
 
+/** Markup is shown as code, not parsed. */
 export const HTMLCodePreview = {
   args: {
     language: 'html',
-    code: htmlCode,
+    text: htmlCode,
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const preview = canvasElement.querySelector('grantcodes-code-preview')!;
+    await expect(preview.querySelector('h1')).toBeNull();
+    await expect(preview.querySelector('pre')).toHaveTextContent('<h1>Hello, World</h1>');
   },
 };
 
 export const CSSCodePreview = {
   args: {
     language: 'css',
-    code: cssCode,
+    text: cssCode,
   },
 };

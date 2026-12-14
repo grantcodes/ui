@@ -1,8 +1,7 @@
 ---
 // The entry's author (`p-author h-card`) beside their avatar; nothing when the entry has no author,
 // and only a hidden h-card with `hideAuthor`. The default slot renders as the meta line under the name.
-import { GrantCodesAvatar } from '@grantcodes/ui/components/avatar/index.js'
-import { GrantCodesPostHeader } from '@grantcodes/ui/components/post/post-header.js'
+import { renderTag } from '../elena-ssr.ts'
 import { authorOf, type Mf2Item, type PostOptions } from '@grantcodes/ui/mf2'
 import HiddenAuthor from './hidden-author.astro'
 
@@ -18,14 +17,18 @@ const Name = author?.url ? 'a' : 'span'
 
 {author && options.hideAuthor && <HiddenAuthor author={author} />}
 {author && !options.hideAuthor && (
-  <GrantCodesPostHeader>
-    <GrantCodesAvatar slot="avatar" src={author.photo} name={author.name} alt="" size="small" />
-    <Name class="p-author h-card" href={author.url}>
-      <span class="p-name">{author.name}</span>
-      {/* The explicit u-photo blocks the implied u-url, so state it. */}
-      {author.url && <data class="u-url" value={author.url} />}
-      {author.photo && <data class="u-photo" value={author.photo} />}
-    </Name>
-    {Astro.slots.has('default') && <span slot="meta"><slot /></span>}
-  </GrantCodesPostHeader>
+  <div class="post-header">
+    <Fragment set:html={renderTag('grantcodes-avatar', { src: author.photo, name: author.name, size: 'small' })} />
+    <div class="post-header__text">
+      <div class="post-header__name">
+        <Name class="p-author h-card" href={author.url}>
+          <span class="p-name">{author.name}</span>
+          {/* The explicit u-photo blocks the implied u-url, so state it. */}
+          {author.url && <data class="u-url" value={author.url} />}
+          {author.photo && <data class="u-photo" value={author.photo} />}
+        </Name>
+      </div>
+      {Astro.slots.has('default') && <div class="post-header__meta"><slot /></div>}
+    </div>
+  </div>
 )}

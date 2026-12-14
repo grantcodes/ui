@@ -1,32 +1,22 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@scope (grantcodes-icon) {
+  :scope {
+    display: block;
+    inline-size: 1em;
+    block-size: 1em;
+    color: inherit;
+  }
 
-:host {
-  display: block;
-}
+  :scope > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
 
-.icon {
-  display: block;
-  color: inherit;
-  width: 1em;
-  height: 1em;
-}
+  :scope > svg:not([fill]) {
+    fill: currentColor;
+  }
 
-.icon ::slotted(svg) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.icon ::slotted(svg:not([fill])) {
-  fill: currentColor;
-}
-
-.icon ::slotted(svg:not([stoke])) {
-  stroke: currentColor;
+  :scope > svg:not([stroke]) {
+    stroke: currentColor;
+  }
 }

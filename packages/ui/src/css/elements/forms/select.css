@@ -1,0 +1,98 @@
+/* Customizable select: where the browser supports it, the button, picker, arrow and options take
+   the theme. Elsewhere select keeps the native picker with the chevron from input.css. Multi-selects
+   keep their native list box either way. */
+@supports (appearance: base-select) {
+  :where(select:not([multiple])),
+  :where(select:not([multiple]))::picker(select) {
+    appearance: base-select;
+  }
+
+  :where(select:not([multiple])) {
+    display: flex;
+    align-items: center;
+    gap: var(--g-spacing-sm);
+    padding-inline-end: 1em;
+  }
+
+  /* The ::picker-icon replaces the fallback chevron, in every state input.css sets it for. */
+  :where(select:not([multiple])),
+  :where(select:not([multiple])):hover,
+  :where(select:not([multiple])):focus,
+  :where(select:not([multiple])):focus-visible {
+    background-image: none;
+  }
+
+  /* The library chevron, as in the fallback, flipped over on its x axis while open. */
+  :where(select:not([multiple]))::picker-icon {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    inline-size: 1em;
+    block-size: 1em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate var(--g-animation-move-quick) var(--g-animation-ease);
+  }
+
+  :where(select:not([multiple])):open::picker-icon {
+    rotate: x 180deg;
+  }
+
+  :where(select:not([multiple]))::picker(select) {
+    margin-block: var(--g-spacing-2xs);
+    padding: var(--g-spacing-2xs);
+    border: var(--g-border-width-sm) solid var(--g-color-border-default);
+    border-radius: var(--g-border-radius-md);
+    background: var(--g-color-background-default);
+    color: var(--g-color-content-default);
+    box-shadow: var(--g-box-shadow-lg);
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+    transition-duration: var(--g-animation-fade-quick);
+    transition-timing-function: var(--g-animation-ease);
+    transition-behavior: allow-discrete;
+  }
+
+  :where(select:not([multiple])):open::picker(select) {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* Options: no stripes or fill; the checkmark marks the selected one. */
+  :where(select:not([multiple])) :where(option) {
+    gap: var(--g-spacing-xs);
+    padding: var(--g-spacing-xs) var(--g-spacing-sm);
+    border-radius: calc(var(--g-border-radius-md) / 2);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :where(select:not([multiple])) :where(option):checked {
+    font-weight: var(--g-button-font-weight);
+  }
+
+  :where(select:not([multiple])) :where(option):is(:hover, :focus-visible) {
+    background: var(--g-color-background-subtle);
+    outline: none;
+  }
+
+  :where(select:not([multiple])) :where(option)::checkmark {
+    color: var(--g-color-content-primary);
+  }
+
+  :where(select:not([multiple])) :where(option):disabled {
+    color: var(--g-color-content-subtle);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(select:not([multiple]))::picker-icon,
+    :where(select:not([multiple]))::picker(select) {
+      transition: none;
+    }
+  }
+}

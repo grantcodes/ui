@@ -1,5 +1,5 @@
 ---
-import { GrantCodesFeatureList } from '@grantcodes/ui/components/feature-list/index.js'
+import { iconSvg } from './helpers.ts'
 
 interface FeatureItem {
   title: string
@@ -9,7 +9,7 @@ interface FeatureItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   subtitle?: string
   items: FeatureItem[]
   columns?: number
@@ -17,14 +17,20 @@ interface Props {
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, subtitle, items, columns = 3, align, variant } = Astro.props
+const { heading, subtitle, items, columns, align, variant } = Astro.props
+
 ---
 
-<GrantCodesFeatureList
-  title={title}
-  subtitle={subtitle}
-  items={JSON.stringify(items)}
-  columns={columns}
-  align={align}
-  variant={variant}
-></GrantCodesFeatureList>
+<grantcodes-feature-list columns={columns} align={align} variant={variant}>
+  {heading && <h2>{heading}</h2>}
+  {subtitle && <p>{subtitle}</p>}
+  <ul>
+    {items.map((item) => (
+      <li>
+        {iconSvg(item.icon) && <grantcodes-icon aria-hidden="true" set:html={iconSvg(item.icon)} />}
+        <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+        {item.description && <p>{item.description}</p>}
+      </li>
+    ))}
+  </ul>
+</grantcodes-feature-list>

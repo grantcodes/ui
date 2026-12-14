@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import '../components/app-bar/app-bar.js';
+import '../components/menu-toggle/menu-toggle.js';
 import '../components/app-bar/nav-link.js';
 import '../components/button/button.js';
 import '../components/breadcrumb/breadcrumb.js';
@@ -93,25 +94,28 @@ export const Default = {
       >
         Flowbase
       </a>
-      <div slot="nav" style="display: flex; gap: 0.5rem;">
+      <grantcodes-menu-toggle slot="toggle"></grantcodes-menu-toggle>
+      <div slot="nav">
         <grantcodes-nav-link><a href="/">Home</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/features">Features</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/blog">Blog</a></grantcodes-nav-link>
         <grantcodes-nav-link><a href="/pricing">Pricing</a></grantcodes-nav-link>
       </div>
-      <div slot="actions" style="display: flex; gap: 0.5rem;">
-        <grantcodes-button variant="ghost">Sign in</grantcodes-button>
-        <grantcodes-button>Get started</grantcodes-button>
+      <div slot="actions">
+        <grantcodes-button variant="ghost"><button type="button">Sign in</button></grantcodes-button>
+        <grantcodes-button><button type="button">Get started</button></grantcodes-button>
       </div>
     </grantcodes-app-bar>
 
     <!-- Article header -->
-    <grantcodes-container align="prose">
+    <grantcodes-container width="prose">
       <div>
         <grantcodes-breadcrumb style="margin-block: var(--g-spacing-lg);">
-          <grantcodes-breadcrumb-item href="/">Home</grantcodes-breadcrumb-item>
-          <grantcodes-breadcrumb-item href="/blog">Blog</grantcodes-breadcrumb-item>
-          <grantcodes-breadcrumb-item current>Shipping faster with async-first teams</grantcodes-breadcrumb-item>
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li aria-current="page">Shipping faster with async-first teams</li>
+          </ol>
         </grantcodes-breadcrumb>
 
         <div
@@ -161,7 +165,7 @@ export const Default = {
 
     <!-- Article body -->
     <grantcodes-container
-      align="prose"
+      width="prose"
       style="padding-block-end: var(--g-spacing-2xl);"
     >
       <article>
@@ -252,12 +256,8 @@ export const Default = {
             name="Sam Torres"
             avatar="https://i.pravatar.cc/80?img=12"
             size="medium"
-          >
-            <span slot="description"
-              >CTO at Flowbase. Writes about engineering culture, distributed
-              teams, and systems thinking.</span
-            >
-          </grantcodes-person>
+            description="CTO at Flowbase. Writes about engineering culture, distributed teams, and systems thinking."
+          ></grantcodes-person>
         </div>
       </article>
     </grantcodes-container>

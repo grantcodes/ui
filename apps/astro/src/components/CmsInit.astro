@@ -1,13 +1,39 @@
 ---
-// CmsInit.astro — CMS initialization.
-// Imports Sveltia CMS directly from npm and calls CMS.init()
-// to auto-discover config.yml at /admin/config.yml.
+// Loads Sveltia CMS, which finds its config at /admin/config.yml, with previews of the page blocks
+// in the site's theme.
+import { envDefaults } from '../../integrations/env-defaults.ts'
 ---
+
+<div id="cms-options" data-theme={envDefaults.UI_THEME} hidden></div>
 
 <script>
 import CMS from '@sveltia/cms'
+import type { BlockPreview } from '@grantcodes/astro/sveltia'
+import { registerBlockPreviews } from '@grantcodes/astro/sveltia'
 
-// ── Init Sveltia CMS ──────────────────────────────────────────────
-// CMS.init() auto-discovers config.yml at /admin/config.yml.
+// The site's own form block, as src/components/blocks/FormBlock.astro writes it.
+const form: BlockPreview = (block, { html, path }) => html`
+  <div className="form-block" data-key-path=${path}>
+    <grantcodes-container width="prose">
+      ${block.title && html`<h2>${block.title}</h2>`}
+      <form>
+        <div className="form__fields">
+          <grantcodes-form-field><label>Name</label><input type="text" name="name" required /></grantcodes-form-field>
+          <grantcodes-form-field><label>Email</label><input type="email" name="email" required /></grantcodes-form-field>
+          <grantcodes-form-field><label>Message</label><textarea name="message" required></textarea></grantcodes-form-field>
+        </div>
+        <div className="form__actions">
+          <grantcodes-button><button type="submit">${block.buttonText || 'Send Message'}</button></grantcodes-button>
+        </div>
+      </form>
+    </grantcodes-container>
+  </div>
+`
+
+const theme = document.getElementById('cms-options')?.dataset.theme
+await registerBlockPreviews(CMS, {
+  theme: theme === 'grantina' || theme === 'todomap' || theme === 'wireframe' ? theme : 'grantcodes',
+  blocks: { form },
+})
 CMS.init()
 </script>

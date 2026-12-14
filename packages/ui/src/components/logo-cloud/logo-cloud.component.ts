@@ -1,102 +1,35 @@
-import { html, LitElement } from 'lit';
-import sectionStyles from '../../lib/styles/section.css' with { type: 'css' };
-import logoCloudStyles from './logo-cloud.css' with { type: 'css' };
-import '../container/container.js';
+import { Elena, type ElenaPropObject } from '@elenajs/core';
 
-interface LogoItem {
-  name?: string;
-  src?: string;
-  alt?: string;
-  href?: string;
-}
+/**
+ * A row of customer or partner logos, greyscale until hovered when linked. Write an optional
+ * label paragraph and a `<ul>` of images (or links around images).
+ *
+ * ```html
+ * <grantcodes-logo-cloud>
+ *   <p>Trusted by</p>
+ *   <ul>
+ *     <li><a href="https://acme.example"><img src="/acme.svg" alt="Acme" /></a></li>
+ *   </ul>
+ * </grantcodes-logo-cloud>
+ * ```
+ *
+ * @displayName Logo cloud
+ * @status beta
+ * @slot - An optional paragraph and a list of logos.
+ */
+export class GrantCodesLogoCloud extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-logo-cloud';
+  static props: (string | ElenaPropObject)[] = ['align', 'variant'];
 
-export class GrantCodesLogoCloud extends LitElement {
-  declare align: 'start' | 'center';
-  declare logos: string;
-  declare variant: 'page' | 'raised' | 'brand';
+  /**
+   * Alignment of the heading, text and content.
+   * @property
+   */
+  align: 'start' | 'center' = 'start';
 
-  static styles = [sectionStyles, logoCloudStyles];
-
-  static properties = {
-    /**
-     * Optional label shown above the logos.
-     * @type {string}
-     */
-    title: { type: String },
-    /**
-     * Logo items as a JSON string array: `[{"name":"...","src":"...","alt":"...","href":"..."}]`.
-     * @type {string}
-     */
-    logos: { type: String },
-    /**
-     * Alignment of the label and logo row.
-     * @type {'start' | 'center'}
-     */
-    align: { type: String, reflect: true },
-    /**
-     * Background surface of the section.
-     * @type {'page' | 'raised' | 'brand'}
-     */
-    variant: { type: String, reflect: true },
-  };
-
-  constructor() {
-    super();
-    this.title = '';
-    this.logos = '[]';
-    this.align = 'start';
-    this.variant = 'page';
-  }
-
-  get _logos(): LogoItem[] {
-    try {
-      return JSON.parse(this.logos) as LogoItem[];
-    } catch {
-      return [];
-    }
-  }
-
-  render() {
-    const logos = this._logos;
-    return html`
-			<section class="section logo-cloud">
-				<grantcodes-container>
-					${this.title ? html`<p class="logo-cloud__title">${this.title}</p>` : null}
-					<ul class="logo-cloud__grid" role="list">
-						${logos.map(
-              (logo) => html`
-								<li class="logo-cloud__item">
-									${
-                    logo.href
-                      ? html`
-												<a
-													href=${logo.href}
-													class="logo-cloud__link"
-													aria-label=${logo.name}
-												>
-													<img
-														src=${logo.src}
-														alt=${logo.alt ?? logo.name}
-														class="logo-cloud__logo"
-														loading="lazy"
-													/>
-												</a>
-											`
-                      : html`
-												<img
-													src=${logo.src}
-													alt=${logo.alt ?? logo.name}
-													class="logo-cloud__logo"
-													loading="lazy"
-												/>
-											`
-                  }
-								</li>
-							`,
-            )}
-					</ul>
-				</grantcodes-container>
-			</section>
-		`;
-  }
+  /**
+   * Background surface of the section.
+   * @property
+   */
+  variant: 'page' | 'raised' | 'brand' = 'page';
 }

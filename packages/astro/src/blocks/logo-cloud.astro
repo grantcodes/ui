@@ -1,6 +1,4 @@
 ---
-import { GrantCodesLogoCloud } from  '@grantcodes/ui/components/logo-cloud/index.js'
-
 interface LogoItem {
   name: string
   src: string
@@ -9,18 +7,26 @@ interface LogoItem {
 }
 
 interface Props {
-  title?: string
+  heading?: string
   logos: LogoItem[]
   align?: 'start' | 'center'
   variant?: 'page' | 'raised' | 'brand'
 }
 
-const { title, logos, align, variant } = Astro.props
+const { heading, logos, align, variant } = Astro.props
 ---
 
-<GrantCodesLogoCloud
-  title={title}
-  logos={JSON.stringify(logos)}
-  align={align}
-  variant={variant}
-></GrantCodesLogoCloud>
+<grantcodes-logo-cloud align={align} variant={variant}>
+  {heading && <p>{heading}</p>}
+  <ul>
+    {logos.map((logo) => (
+      <li>
+        {logo.href ? (
+          <a href={logo.href}><img src={logo.src} alt={logo.alt ?? logo.name} loading="lazy" /></a>
+        ) : (
+          <img src={logo.src} alt={logo.alt ?? logo.name} loading="lazy" />
+        )}
+      </li>
+    ))}
+  </ul>
+</grantcodes-logo-cloud>

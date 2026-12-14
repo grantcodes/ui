@@ -15,6 +15,31 @@
   vertical-align: inherit;
 }
 
+/* Focus ring on anything focusable. In the reset layer so element and component styles can
+   still set their own outline and transitions; `.focus-ring` (utilities) opts an element back in.
+   Coloured surfaces (a primary app bar, a brand section) set --_surface-content to recolour it. */
+:where(*) {
+  outline: 0px solid transparent;
+  outline-offset: var(--g-focus-ring-offset-default);
+  transition-duration: var(--g-animation-move-quick);
+  transition-property: outline-color, outline-width;
+}
+
+:where(*):focus-visible {
+  outline: var(--g-focus-ring-width-default) solid
+    var(--_surface-content, var(--g-focus-ring-color-default));
+}
+
+@media (prefers-contrast: more) {
+  :where(*):focus-visible {
+    outline: var(--g-focus-ring-width-default) solid
+      var(--_surface-content, var(--g-focus-ring-color-contrast));
+    box-shadow: 0 0 0
+      calc((var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default)) * 1.5)
+      var(--g-focus-ring-color-contrast-shadow);
+  }
+}
+
 /* Root defaults */
 :where(:root) {
   font: var(--g-typography-body-font);
@@ -264,8 +289,8 @@ pre {
   background-color: var(--g-color-background-primary);
 }
 
-/* Default backdrop styles */
-::backdrop {
-  background-color: rgba(0, 0, 0, 0.4);
+/* Dim and blur the page behind a modal dialog, which the browser centres. Popovers get no backdrop. */
+dialog:modal::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
   backdrop-filter: blur(6px);
 }

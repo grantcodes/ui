@@ -1,64 +1,87 @@
-import { html, LitElement } from 'lit';
-import focusRingStyles from '../../lib/styles/focus-ring.css' with { type: 'css' };
+import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import { generateId } from '../../lib/generate-id.js';
 import '../button/button.js';
-import chatComposerStyles from './chat-composer.css' with { type: 'css' };
 
 /**
  * The message field with Send and, while a reply is busy, Stop. Enter sends; Shift+Enter adds a
  * newline; IME composition is left alone.
- * @fires chat-submit - When a non-empty message is sent; `detail.content` is the text.
- * @fires chat-stop - When Stop is pressed.
+ *
+ * @displayName Chat composer
+ * @status beta
+ * @event chat-submit - When a non-empty message is sent; `detail.content` is the text.
+ * @event chat-stop - When Stop is pressed.
  */
-export class GrantCodesChatComposer extends LitElement {
-  // Page-level input styles can't reach into shadow DOM, so the field uses the same public
-  // focus ring as grantcodes-button and the --g-form-* tokens.
-  static styles = [focusRingStyles, chatComposerStyles];
+export class GrantCodesChatComposer extends Elena(HTMLElement) {
+  static tagName = 'grantcodes-chat-composer';
+  static props: (string | ElenaPropObject)[] = ['busy', 'placeholder'];
 
-  static properties = { busy: { type: Boolean }, placeholder: { type: String } };
+  /**
+   * Whether a reply is in progress: Send is disabled and Stop is shown.
+   * @property
+   */
+  busy = false;
 
-  /** Whether a reply is in progress: Send is disabled and Stop is shown. */
-  declare busy: boolean;
+  /**
+   * Placeholder and accessible name of the field.
+   * @property
+   */
+  placeholder = 'Message…';
 
-  /** Placeholder and accessible name of the field. */
-  declare placeholder: string;
+  /** @internal */
+  _id = generateId('chat-draft');
 
-  constructor() {
-    super();
-    this.busy = false;
-    this.placeholder = 'Message…';
+  connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener('submit', this._onSubmit);
+    this.addEventListener('keydown', this._onKeydown);
+    this.addEventListener('click', this._onClick);
   }
 
-  private handleSubmit(event: SubmitEvent): void {
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.removeEventListener('submit', this._onSubmit);
+    this.removeEventListener('keydown', this._onKeydown);
+    this.removeEventListener('click', this._onClick);
+  }
+
+  updated() {
+    super.updated();
+    const send = this.querySelector<HTMLButtonElement>('.send > button');
+    const stop = this.querySelector<HTMLElement>('.stop');
+    if (send) send.disabled = this.busy;
+    if (stop) stop.hidden = !this.busy;
+  }
+
+  /** @internal */
+  _onSubmit = (event: Event) => {
     event.preventDefault();
-    const textarea = this.renderRoot.querySelector('textarea');
+    const textarea = this.querySelector('textarea');
     const content = textarea?.value ?? '';
     if (!content.trim() || this.busy) return;
-    this.dispatchEvent(
-      new CustomEvent('chat-submit', { detail: { content }, bubbles: true, composed: true }),
-    );
+    this.dispatchEvent(new CustomEvent('chat-submit', { detail: { content }, bubbles: true, composed: true }));
     if (textarea) textarea.value = '';
-  }
+  };
 
-  private handleKeydown(event: KeyboardEvent): void {
+  /** @internal */
+  _onKeydown = (event: KeyboardEvent) => {
+    if (!(event.target instanceof Element) || event.target.localName !== 'textarea') return;
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
-      this.renderRoot.querySelector('form')?.requestSubmit();
+      this.querySelector('form')?.requestSubmit();
     }
-  }
+  };
 
-  private stop(): void {
-    this.dispatchEvent(new CustomEvent('chat-stop', { bubbles: true, composed: true }));
-  }
+  /** @internal */
+  _onClick = (event: Event) => {
+    if (event.target instanceof Element && event.target.closest('.stop')) {
+      this.dispatchEvent(new CustomEvent('chat-stop', { bubbles: true, composed: true }));
+    }
+  };
 
+  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
+  // Flat, so updates never touch the draft in the textarea.
   render() {
-    return html`<form @submit=${this.handleSubmit}>
-      <label for="chat-draft" class="sr-only">${this.placeholder}</label>
-      <textarea id="chat-draft" class="focus-ring" placeholder=${this.placeholder} @keydown=${this.handleKeydown}></textarea>
-      <div class="actions">
-        <grantcodes-button type="submit" ?disabled=${this.busy}>Send</grantcodes-button>
-        ${this.busy ? html`<grantcodes-button type="button" variant="outline" color="neutral" @click=${this.stop}>Stop</grantcodes-button>` : ''}
-      </div>
-    </form>`;
+    return html`<form><label class="sr-only" for="${this._id}">${this.placeholder}</label><textarea id="${this._id}" placeholder="${this.placeholder}"></textarea><div class="actions"><grantcodes-button class="send"><button type="submit">Send</button></grantcodes-button><grantcodes-button class="stop" variant="outline" color="neutral"><button type="button">Stop</button></grantcodes-button></div></form>`;
   }
 }
 

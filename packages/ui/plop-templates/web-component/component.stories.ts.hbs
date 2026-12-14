@@ -1,22 +1,17 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
-import { html } from 'lit/static-html.js';
-
-const { events, args, argTypes, template } = getStorybookHelpers('grantcodes-{{kebabCase name}}');
-
+import { html } from 'lit';
 import './{{kebabCase name}}.js';
 
+const { events, args, argTypes } = getStorybookHelpers('grantcodes-{{kebabCase name}}');
+
 const meta = {
-  title: 'Components/{{pascalCase name}}',
+  title: 'Components/{{titleCase name}}',
   component: 'grantcodes-{{kebabCase name}}',
-  args: {
-    ...args,
-    slot: html`Text`,
-  },
+  args,
   argTypes,
-  render: (args) => template(args, args.slot),
-  parameters: {
-    actions: { handles: events },
-  },
+  // A primitive's content is a property (`.text=${…}`), never a Lit child: Elena replaces its children.
+  render: () => html`<grantcodes-{{kebabCase name}}><p>Content</p></grantcodes-{{kebabCase name}}>`,
+  parameters: { actions: { handles: events } },
 };
 
 export default meta;
