@@ -9,6 +9,6 @@ import { Newsletter } from '@grantcodes/astro/blocks';
 <Newsletter heading="Stay informed" action="/subscribe" method="post" button="Subscribe" />
 ```
 
-Required heading/action; optional text, method get/post (post), placeholder (“Your email address”), button (“Subscribe”), disclaimer, align start/center (start), variant page/raised/brand (brand). Maps camelCase buttonLabel to UI button-label. Uses a labelled required native email control named email; native form submission works in SSR, no client hydration needed.
+Required heading/action; optional text, method get/post (post), placeholder (“Your email address”), button (“Subscribe”), disclaimer, align start/center (start), variant page/raised/brand (brand). Uses a labelled required native email control named email; native form submission works in SSR, no client hydration needed.
 
 No slots/custom events, backend, validation service, spam protection or consent model. Provide a real endpoint and server validation; placeholder is not a substitute for its label. [UI content hooks](ui-content.md). Schema: newsletterBlock.

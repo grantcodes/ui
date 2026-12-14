@@ -43,7 +43,7 @@ A **theme** is a token set; **colour scheme** is light/dark within it. Base CSS 
 
 ## Overrides
 
-Prefer semantic roles for the surface, component tokens for narrower changes, then declared parts for structural styling:
+Prefer semantic roles for the surface, then component tokens for narrower changes:
 
 ```css
 .checkout {
@@ -53,9 +53,11 @@ Prefer semantic roles for the surface, component tokens for narrower changes, th
 grantcodes-button-group {
   --g-button-group-gap: var(--g-spacing-lg);
 }
-grantcodes-popover::part(panel) { max-inline-size: 24rem; }
+grantcodes-popover {
+  --g-popover-max-inline-size: 24rem;
+}
 ```
 
 Choose paired foreground/background roles and check contrast in both schemes. Scoped semantic overrides inherit into descendants. Generated theme rules may set component tokens on hosts, so put targeted component overrides on that host after theme CSS. Token-authoring layer restrictions are maintainer rules; consumer overrides may supply their own brand values.
 
-Use the actual hooks listed in each family guide; CSS class names inside shadow roots are not public parts. Omitted parts mean none are declared. Never infer a token from a component name. `--g-ref-*` is the primitive/reference layer, not a consumer component styling API; `--g-theme-*` is obsolete.
+Use the actual hooks listed in each family guide. Components are light DOM, so your CSS reaches the markup you write inside them as usual; a primitive's rendered internal classes are not an API, and there are no `::part()`s. Never infer a token from a component name. `--g-ref-*` is the primitive/reference layer, not a consumer component styling API; `--g-theme-*` is obsolete.

@@ -1,6 +1,6 @@
 # React setup
 
-React 19 renders custom elements directly, so there are no wrappers: `@grantcodes/ui/react` is gone. Use the [HTML setup](setup-html-lit.md) for the theme and `all.css`, import each component's register file, and write its tag.
+React 19 renders custom elements directly, so there are no wrappers: `@grantcodes/ui/react` is gone. Use the [HTML setup](setup-html.md) for the theme and `all.css`, import each component's register file, and write its tag.
 
 ```tsx
 import '@grantcodes/ui/components/button/button.js';
@@ -32,7 +32,7 @@ The example prevents submission only to demonstrate wiring; connect the consumer
 
 - **Props:** React 19 sets a prop as a property when the element has one, so pass booleans, arrays and objects as real values (`markers={[…]}`, `entry={item}`, `disabled={false}`). Primitives take changing text through `text`, not children: children are read once.
 - **Events:** custom events are `on<event-name>` props in React 19 (`onmenu-toggle`, `ondrawer-toggle`, `onchat-submit`), or `addEventListener` in an effect. Read `event.detail` after narrowing to `CustomEvent`.
-- **Light DOM:** components keep their regions as real children (`slot="header"` and so on are markers in light DOM, not shadow slots), so React owns them; composites only add attributes. Do not render children into a primitive (button, avatar, cta, …): set its props.
+- **Light DOM:** components keep their regions as real children (`slot="header"` and so on are markers in light DOM, not shadow slots), so React owns them; composites only add attributes. CSS-only tags such as button and cta take your children as normal. Do not render children into a primitive (avatar, person, map, post, chat, …): set its props.
 - **Types:** extend JSX with the generated map:
 
 ```ts

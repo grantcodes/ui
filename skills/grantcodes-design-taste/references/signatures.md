@@ -23,7 +23,9 @@ Signatures are the small, recognisable shapes that make a page feel like it was 
 The divider is a plain `<hr>`, the crop is `grantcodes-blob` and the background is `grantcodes-shape`, so page markup is the same in every theme. API details are in the `grantcodes-design-system` skill (`ui-signatures.md`).
 
 ```html
-<grantcodes-hero variant="plain" title="Hi! I'm Grant" subtitle="I'm a frontend engineer from Scotland, living in Barcelona.">
+<grantcodes-hero variant="plain">
+  <h1>Hi! I'm Grant</h1>
+  <p>I'm a frontend engineer from Scotland, living in Barcelona.</p>
   <grantcodes-shape slot="background"></grantcodes-shape>
   <grantcodes-blob slot="media"><img src="/me.jpg" alt="Portrait of Grant" width="640" height="640" /></grantcodes-blob>
 </grantcodes-hero>

@@ -22,7 +22,7 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 | Need | Recommendation | Alternative / boundary | Reference |
 | --- | --- | --- | --- |
 | Branded surface, no components | style-dictionary only | No UI or Astro dependency needed | [Tokens and theming](references/theming.md) |
-| HTML components and global styles | Specific register files, one theme; base styles separately | Native HTML for unsupported behaviour | [HTML setup](references/setup-html-lit.md) |
+| HTML components and global styles | Specific register files, one theme; base styles separately | Native HTML for unsupported behaviour | [HTML setup](references/setup-html.md) |
 | React components | Tags directly in React 19, typed via `@grantcodes/ui/custom-elements`; Lucide icons from `icons/react` | Not an SSR/Next.js compatibility promise | [React setup](references/setup-react.md) |
 | Astro site | `ui()` plus chosen blocks, or UI tags with a register script | Theme injection requires an explicit theme; base CSS stays manual | [Astro setup](references/setup-astro.md) |
 | Individual / grouped actions | Button / ButtonGroup | Anchors navigate; ButtonGroup is not a toolbar or segmented selector | [Actions](references/ui-actions.md) |
@@ -45,6 +45,6 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 - Import exact exported paths: `@grantcodes/ui/components/button/button.js`, not an extensionless component directory. `.component.js` exports a class without registration. The root UI barrel is not the full catalogue.
 - A boolean HTML attribute means true even when its text is `"false"`; set the property to `false` instead. Arrays and objects take JSON in the attribute or a real value as a property.
 - FormField styles and labels a native control; the control owns `name`, value, validation, and submission. Keep it as a direct child.
-- Use semantic/component `--g-*` tokens and declared parts. Do not use obsolete `--g-theme-*`, reference-tier `--g-ref-*` in consumer component styles, or guessed shadow classes as styling APIs.
+- Style through semantic/component `--g-*` tokens and the tags' documented attributes. Do not use obsolete `--g-theme-*`, reference-tier `--g-ref-*` in consumer component styles, `::part()` (there are no parts), or a primitive's internal classes as styling APIs.
 - Treat HTML/SVG injection and content URLs as trust boundaries. Schemas check shape, not sanitization or safe URLs. Detailed guides identify HTML-rendering paths.
 - Do not assume Astro props mirror HTML attributes, or that a component takes children: primitives render from props. Use the relevant setup guide and family contract.
