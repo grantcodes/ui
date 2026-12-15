@@ -27,7 +27,7 @@ Patterns that make a page read as generated or templated. Each one is fine when 
 | Cards inside cards; every element in a rounded box | Group by spacing first; one level of container |
 | Coloured bar down one side of a box | A full border, a tint, or a leading icon or label |
 | Shadow and border on the same element | One elevation: border or shadow |
-| Hard offset shadows (`4px 4px 0`) | Theme shadows (`--g-box-shadow-sm`/`md`) or none |
+| Hard offset shadows (`4px 4px 0`) | Theme shadows (`--g-box-shadow-sm`/`md`/`lg`) or none |
 | Emoji or Unicode glyphs as icons | Lucide icons through the library's icon support |
 | Monospace for decoration | Mono only for code, data, and measurements |
 | Raw hex colours or `--g-ref-*` in page CSS | Semantic `--g-color-*` tokens |

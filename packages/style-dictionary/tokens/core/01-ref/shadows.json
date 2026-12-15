@@ -35,6 +35,23 @@
           "value": "#0000001a"
         }
       },
+      "lg": {
+        "x": {
+          "value": "0px"
+        },
+        "y": {
+          "value": "12px"
+        },
+        "blur": {
+          "value": "24px"
+        },
+        "spread": {
+          "value": "-8px"
+        },
+        "color": {
+          "value": "#00000026"
+        }
+      },
       "dark": {
         "sm": {
           "color": {
@@ -44,6 +61,11 @@
         "md": {
           "color": {
             "value": "#00000040"
+          }
+        },
+        "lg": {
+          "color": {
+            "value": "#00000066"
           }
         }
       }
