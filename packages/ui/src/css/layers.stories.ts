@@ -29,7 +29,7 @@ export const LayerOverrideDemo = {
 		<style>
 			/* This override is unlayered, so it beats all layers */
 			.layer-demo-override {
-				color: var(--g-color-content-brand, rebeccapurple);
+				color: var(--g-color-content-primary);
 				font-weight: bold;
 			}
 		</style>
