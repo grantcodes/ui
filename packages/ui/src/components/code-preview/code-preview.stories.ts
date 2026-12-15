@@ -57,6 +57,8 @@ export const CodePreview = {
     const preview = canvasElement.querySelector('grantcodes-code-preview')!;
     await waitFor(() => expect(preview.querySelector('pre.shiki')).not.toBeNull(), { timeout: 10000 });
     await expect(preview.querySelector('pre')).toHaveTextContent('console.log(a + b);');
+    // The code font, not the body font the page inherits.
+    await expect(getComputedStyle(preview.querySelector('pre')!).fontFamily).not.toBe(getComputedStyle(document.body).fontFamily);
   },
 };
 
