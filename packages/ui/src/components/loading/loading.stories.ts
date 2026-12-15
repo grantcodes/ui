@@ -23,6 +23,17 @@ export const Loading = {
   },
 };
 
+/** The `hidden` attribute hides it, although the component sets its own display. */
+export const HiddenLoading = {
+  render: () => html`<grantcodes-loading hidden>Loading activity</grantcodes-loading>`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const status = canvasElement.querySelector<GrantCodesLoading>('grantcodes-loading')!;
+    await expect(getComputedStyle(status).display).toBe('none');
+    status.hidden = false;
+    await expect(getComputedStyle(status).display).toBe('block');
+  },
+};
+
 /** Text inside is visually hidden and announced as the status. */
 export const WithText = {
   render: () => html`<grantcodes-loading>Saving your changes</grantcodes-loading>`,
