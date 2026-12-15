@@ -113,6 +113,31 @@ export const PhoneMenu = {
   },
 };
 
+/** Without a toggle there is no menu, so on phones the actions stay on the logo's row, at the end. */
+export const PhoneWithoutToggle = {
+  render: () => html`
+    <div style="inline-size: 360px">
+      <grantcodes-app-bar>
+        <a slot="logo" href="/">MyApp</a>
+        <div slot="actions">
+          <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Account">${unsafeSVG(User)}</grantcodes-icon></button></grantcodes-button>
+        </div>
+      </grantcodes-app-bar>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const logo = appBar.querySelector('[slot="logo"]')!.getBoundingClientRect();
+    const actions = appBar.querySelector('[slot="actions"]')!.getBoundingClientRect();
+    const bar = appBar.getBoundingClientRect();
+    const padding = Number.parseFloat(getComputedStyle(appBar).paddingInlineEnd);
+
+    await expect(actions.top).toBeLessThan(logo.bottom);
+    await expect(actions.bottom).toBeGreaterThan(logo.top);
+    await expect(actions.right).toBeCloseTo(bar.right - padding, 0);
+  },
+};
+
 /** Sticks to the top of the viewport while the page scrolls. */
 export const Sticky = {
   render: () => html`

@@ -151,18 +151,19 @@
   }
 
   /* Phones: one row of logo and toggle. Once the toggle works the actions join the menu, which
-     opens inside the bar: the nav, then the actions, each a full row. */
+     opens inside the bar: the nav, then the actions, each a full row. Without a toggle there is
+     no menu, so the bar keeps its wide layout and wraps only when it runs out of room. */
   @container (width < 480px) {
     :scope > [slot="toggle"] {
       order: 2;
       margin-inline-start: auto;
     }
 
-    :scope > [slot="nav"] {
+    :scope:has(> [slot="toggle"]) > [slot="nav"] {
       order: 3;
     }
 
-    :scope > [slot="actions"] {
+    :scope:has(> [slot="toggle"]) > [slot="actions"] {
       order: 4;
       flex-basis: 100%;
       margin-inline-start: 0;
