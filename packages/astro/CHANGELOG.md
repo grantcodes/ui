@@ -1,5 +1,59 @@
 # Changelog
 
+## [2.0.0](https://github.com/grantcodes/ui/compare/astro-v1.13.0...astro-v2.0.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **astro:** Hero and the section blocks, and their schemas, take
+* **astro:** importing UI component classes as Astro components, and client:* directives on them, are no longer supported; write the tags and register them with a page script. The @grantcodes/astro/server, /client, /hydration-support and /elena-shim entries, the injected component prop typings and the lit peer dependency are removed.
+* **astro:** Post markup no longer contains grantcodes-post-* elements or declarative shadow DOM; style it through the grantcodes-post classes.
+* **astro:** these blocks and their schemas take heading instead of title and a center boolean instead of align; Newsletter's buttonLabel is now button.
+* **ui:** dialog wraps your own <dialog> and drops dismissible (write a command="close" button); dropdown-item is gone (menu items are buttons and links in slot="menu"); popover content goes in a slot="panel" element; tooltip's label and description props become a slot="tooltip" element and kind="label|description". The DropdownItem React wrapper is removed.
+* **astro:** the accordion block renders native details/summary (text content becomes a paragraph) and is no longer hydrated.
+* **astro:** the cta block takes heading, text, actions and center instead of title, primaryAction, secondaryAction and align.
+* **ui, astro:** `tone` is now `variant` on section blocks and Hero.
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+* **astro:** the Cta block and `ctaBlock` schema no longer have `eyebrow`, and Cta defaults to start alignment instead of centre.
+
+### Features
+
+* **astro:** add a background shape option to the hero block ([c65674d](https://github.com/grantcodes/ui/commit/c65674d45634c523abb969bf2873503068973da7))
+* **astro:** block align and tone props, hero image in the media slot ([eaecfe7](https://github.com/grantcodes/ui/commit/eaecfe7010cc8924b05cdf8c9d38b762f6685d68))
+* **astro:** drop the Lit renderer, hydration support and generated typings ([5a02032](https://github.com/grantcodes/ui/commit/5a020326558c0a77b5367c35981507563c705f9f))
+* **astro:** export the block schemas on their own as @grantcodes/astro/schemas ([b5e1620](https://github.com/grantcodes/ui/commit/b5e162062586c9de40e056128a6745c0536e7048))
+* **astro:** load component scripts automatically with the ui() autoloader ([c5729ee](https://github.com/grantcodes/ui/commit/c5729eea2fe18fbd587721202f2593495e0befad))
+* **astro:** load light-DOM component styles on every page ([b0fba2a](https://github.com/grantcodes/ui/commit/b0fba2aa049fdf505408fef2002e2dab69a2a5fb))
+* **astro:** preview block pages in Sveltia CMS ([0fe420a](https://github.com/grantcodes/ui/commit/0fe420aaaaacf76d4ce2e266796b10e0210740f5))
+* **astro:** server-render Elena blocks with @elenajs/ssr ([a15e43d](https://github.com/grantcodes/ui/commit/a15e43d67b8fc5083f00a85e29053815b915d76d))
+* **astro:** server-render the section blocks through Elena SSR ([981a40c](https://github.com/grantcodes/ui/commit/981a40cd0c8fc333750ebc9d3fba172dad42c443))
+* **astro:** write the light-DOM container, accordion and nav links as plain tags ([fff273a](https://github.com/grantcodes/ui/commit/fff273ab71c3232b6547b1f96e29c1cacb7bcf28))
+* **astro:** write the media-text block as composite markup ([e4ed9a6](https://github.com/grantcodes/ui/commit/e4ed9a61d56901733f2f0a857cdb24cd589fcab2))
+* **astro:** write the post renderer as plain markup in grantcodes-post ([5e00339](https://github.com/grantcodes/ui/commit/5e00339a0f3ca593b1a80812e5eda57f4adc0159))
+* **astro:** write the section blocks as markup and take align ([3d90c71](https://github.com/grantcodes/ui/commit/3d90c71ce3682d7f866d860f5978ee73580b35fe))
+* autoload component scripts in Astro ([649c20b](https://github.com/grantcodes/ui/commit/649c20bbc347f921afd9684d17349d86688df3cc))
+* **style-dictionary:** todomap Allo at roundness 65, body 500 and headings 800 ([d57c699](https://github.com/grantcodes/ui/commit/d57c6995e08e0cad51ee14e90e57e997d67eb982))
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **ui, astro:** rename the section and hero `tone` option to `variant` ([9c21d11](https://github.com/grantcodes/ui/commit/9c21d11fa638f40749677407ae57094023397c68))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+* **ui:** divider, crop and shape signature components ([cd4fef3](https://github.com/grantcodes/ui/commit/cd4fef389090697b105fbf9d1197943be3e62930))
+* **ui:** rebuild dialog, dropdown, popover and tooltip on native platform features ([83a9db2](https://github.com/grantcodes/ui/commit/83a9db278ad94088ca09ab43e00ae42e0452552a))
+
+
+### Bug Fixes
+
+* **astro:** accept numeric font-weight tokens in theme definitions ([732c681](https://github.com/grantcodes/ui/commit/732c681c96e89beee8569b87dee695f7938850f9))
+* **astro:** accept numeric font-weight tokens in theme definitions ([f709671](https://github.com/grantcodes/ui/commit/f7096714978ac2926c5506abceb23f1e249dddb1))
+* **astro:** hero block passes media and background children through ([831b9b0](https://github.com/grantcodes/ui/commit/831b9b01bd6998242fc39007ce1d8188f4626940))
+* **astro:** keep h-entry on Post when a page with scoped styles renders it ([22838fd](https://github.com/grantcodes/ui/commit/22838fd9ea1ec7f2863c41a066f4d94a7836c437))
+* **astro:** render cards and footers as plain tags with a Lit-safe server shim ([625ff94](https://github.com/grantcodes/ui/commit/625ff943b0a60a804f072b2ca3daaab0a5bc3486))
+* **astro:** render the countdown block as a plain tag and server-render shape, split-bar and code-preview ([eca4266](https://github.com/grantcodes/ui/commit/eca42669daecc99f72104c5f8d1a14e265988ebc))
+* **astro:** render the map block as a plain tag that holds its height ([5648d44](https://github.com/grantcodes/ui/commit/5648d44ca69c46ca487ab57652c734910f0bce33))
+* **astro:** server-render avatar and post buttons through Elena SSR ([521634c](https://github.com/grantcodes/ui/commit/521634cbc4a8a2655f6897c02e48cb7ede22fbff))
+* **astro:** write buttons as native controls inside grantcodes-button ([247af98](https://github.com/grantcodes/ui/commit/247af980d467d1d1147749e715fb1cf633f11ee5))
+* **astro:** write gallery and post media as light-DOM galleries ([8e4dd1b](https://github.com/grantcodes/ui/commit/8e4dd1bf0d2c3516e51210c3c1cefc59439dc5b2))
+* **ui:** page chrome shares content edges and nothing scrolls sideways on phones ([cc7dedd](https://github.com/grantcodes/ui/commit/cc7dedd240b7c061dcfb535000d4075ef26b79e9))
+
 ## [1.13.0](https://github.com/grantcodes/ui/compare/astro-v1.12.0...astro-v1.13.0) (2026-12-11)
 
 

@@ -1,5 +1,133 @@
 # Changelog
 
+## [5.0.0](https://github.com/grantcodes/ui/compare/ui-v4.14.0...ui-v5.0.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** the blocks' heading, subtitle, items, logos, tiers, actions, text and newsletter form props (action, method, placeholder, button, disclaimer) are gone; write the markup instead (see each component's docs). Pricing marks tiers with data-highlighted and missing features with data-excluded. The center boolean on hero and the blocks is now align="center".
+* **ui:** grantcodes-button keeps only variant, color, size, block and round. Write the native control inside it instead of using href, target, rel, download, type, name, value, form, disabled, commandfor, command, popovertarget, popovertargetaction, label, controls, expanded, haspopup, pressed, current, describedby, icon or the text child; an icon is an inline <svg>, and a disabled link is <a aria-disabled="true"> with no href.
+* **ui:** @grantcodes/ui/react, @grantcodes/ui/vite-plugin and @grantcodes/ui/css-import-attributes are removed. Use the custom element tags in React (typed through @grantcodes/ui/custom-elements); no bundler plugin is needed. The map needs a bundler that resolves the CSS @import of maplibre-gl.
+* **ui:** grantcodes-post-header, -context, -content, -footer, -responses and -title are removed, and so is the React Post renderer with its Entry* sections. Use grantcodes-post (set options, then entry) or the Astro Post.
+* **ui:** title is now heading and align="center" is now the boolean center on all six; newsletter's button-label is now button and its body copy is the text child. The items, logos and tiers props are arrays (JSON in attributes) rather than JSON strings.
+* **ui:** assistant-name is now assistant on chat-thread and chat-message, chat-thread's empty slot is an empty text prop, and renderPart returns a DOM node instead of a Lit template (set it before messages; return the same node to keep its state). The parts and shadow DOM are gone.
+* **ui:** grantcodes-map-marker and rich marker content are removed; pass markers instead. directions-url is now directions, cooperative-gestures is now cooperative, and the map's parts and inner .map wrapper are gone (height sets --g-map-height).
+* **ui:** countdown's days-label, hours-label, minutes-label and seconds-label become one labels object, past-message becomes ended and show-seconds becomes seconds. Shape's unset seed is -1. Code-preview's doHighlight() is gone. Split-bar and code-preview drop their parts and inner wrapper classes.
+* **ui:** person's role prop is now job (role is the ARIA attribute) and its description slot is a description prop. Pagination's previous-href and next-href are now previous and next, and the unused page and pages props are gone. Avatar's inner .avatar wrapper is gone; style the host.
+* **ui:** grantcodes-tab, grantcodes-tabs-button and activeTab are removed; write buttons and panels and use the selected index. grantcodes-gallery-image is removed; write figure/img/figcaption. Gallery custom properties are --g-gallery-columns, --g-gallery-gap and --g-gallery-height.
+* **ui:** app-bar no longer renders its own menu button (add a slot="toggle" grantcodes-menu-toggle) and drops the nav part; menu-toggle's controlsElement is now the controls id; sidebar's regions go inside a <dialog> child, its CSS properties are --g-sidebar-width and --g-sidebar-breakpoint, its parts are gone, and sidebar-toggle no longer accepts a custom trigger child.
+* **ui:** notice drops title and dismissable (write a heading and a slot="dismiss" button) and its error variant is danger; media-text drops title, text, media and cta for child markup; dropzone's fullscreenOnDrag is fullscreen and the input placeholder is no longer echoed; toast's title is heading, its error variant is danger, and its message is the text property or child.
+* **ui:** list-item drops href, target, rel and current: write the <a> (with aria-current="page") as the title. card drops hasHeader and hasFooter, and the is-clickable class is replaced by a card inside a link.
+* **ui:** dialog wraps your own <dialog> and drops dismissible (write a command="close" button); dropdown-item is gone (menu items are buttons and links in slot="menu"); popover content goes in a slot="panel" element; tooltip's label and description props become a slot="tooltip" element and kind="label|description". The DropdownItem React wrapper is removed.
+* **ui:** accordion-item and breadcrumb-item are gone: write native <details>/<summary> inside grantcodes-accordion and an <ol> of <li> links inside grantcodes-breadcrumb. container's align is now width, badge's error variant is now danger, breadcrumb's separator is the --g-breadcrumb-separator custom property, and the BreadcrumbItem React wrapper is removed.
+* **ui:** styles/all.css no longer aggregates the shadow-DOM component stylesheets. Load it (or styles/components.css) wherever the light-DOM components are used.
+* **ui:** hero drops title, subtitle, button and href in favour of child markup. cta renames title to heading, align to center, and replaces primary-action and secondary-action with one actions array.
+* **ui:** the label, help, error and direction properties are gone. Write a <label>, the control, and slot="help" / slot="error" elements; an error shows whenever its element is present.
+* **ui:** grantcodes-button has no slots or shadow root. Pass icons through the icon property, ARIA state through controls, expanded, haspopup, pressed and current, and load the component CSS.
+* **ui, astro:** `tone` is now `variant` on section blocks and Hero.
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+* **ui:** section headings are start-aligned by default (set `align="center"` for the previous look), and the Cta `eyebrow` property is removed.
+
+### Features
+
+* autoload component scripts in Astro ([649c20b](https://github.com/grantcodes/ui/commit/649c20bbc347f921afd9684d17349d86688df3cc))
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **ui, astro:** rename the section and hero `tone` option to `variant` ([9c21d11](https://github.com/grantcodes/ui/commit/9c21d11fa638f40749677407ae57094023397c68))
+* **ui, style-dictionary:** bold button labels in todomap ([d62924a](https://github.com/grantcodes/ui/commit/d62924a0a7d9102b5f809a9bdb41907a9eb237b8))
+* **ui, style-dictionary:** grant.codes topography background and shared signature shapes ([4cbab4a](https://github.com/grantcodes/ui/commit/4cbab4a1ebeb92bf820d7ff17f5f3945dce496a3))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+* **ui:** add @grantcodes/ui/autoload to load each tag's script when it appears ([1171d26](https://github.com/grantcodes/ui/commit/1171d26d790e5ae43bab7ad93e19097c6ce937f0))
+* **ui:** add flush to button, menu toggle and sidebar toggle ([5d289a1](https://github.com/grantcodes/ui/commit/5d289a127e5b0a6159d03d82ec41a1a4fb57fe49))
+* **ui:** add flush to button, menu toggle and sidebar toggle ([5dab258](https://github.com/grantcodes/ui/commit/5dab258088ef4cc10bea737b52ab1a3a87f6e40f))
+* **ui:** add wrap prop to code preview ([482ec3e](https://github.com/grantcodes/ui/commit/482ec3e0555fee352bc5702268ff6cc1a22c9a31))
+* **ui:** add wrap prop to code preview ([2fd4dc3](https://github.com/grantcodes/ui/commit/2fd4dc3da30cf562ae6cb963767c295e0da2812f))
+* **ui:** divider, crop and shape signature components ([cd4fef3](https://github.com/grantcodes/ui/commit/cd4fef389090697b105fbf9d1197943be3e62930))
+* **ui:** hero tone and media slot ([a0a837c](https://github.com/grantcodes/ui/commit/a0a837c2c7174ef6e4c1254fa359ffff9cf9a2ea))
+* **ui:** make grantcodes-button a CSS-only wrapper around a native control ([02fe54f](https://github.com/grantcodes/ui/commit/02fe54fc13525514c70c50439e5f7e02e10ab784))
+* **ui:** make grantcodes-form-field a light-DOM composite ([fe44b2c](https://github.com/grantcodes/ui/commit/fe44b2cf105d15ce08341e5662df3536bc1ff8cd))
+* **ui:** make the section blocks HTML-first and use align="center" ([36accd0](https://github.com/grantcodes/ui/commit/36accd03e948fd3059e68a36776b6d4686e09901))
+* **ui:** move app-bar, menu-toggle and sidebar to Elena ([e08efae](https://github.com/grantcodes/ui/commit/e08efaeb24c9c12e55d19fafe991ccf94c08f860))
+* **ui:** move avatar, person and pagination to Elena ([56a90db](https://github.com/grantcodes/ui/commit/56a90db61feb39e81fffc0bc577e921081ab4cb4))
+* **ui:** move card, list and footer to light DOM ([3f43723](https://github.com/grantcodes/ui/commit/3f437235ea57dc49e0c5934ed5db525460a6e293))
+* **ui:** move countdown, split-bar, shape and code-preview to Elena ([07fb202](https://github.com/grantcodes/ui/commit/07fb202536ec38e37894d738ac3ecb095b2c93c3))
+* **ui:** move icon, container, badge, loading and other static tags to light DOM ([1026b69](https://github.com/grantcodes/ui/commit/1026b6983701a3943892a62646e0169d70126f38))
+* **ui:** move map to Elena as a primitive with a markers prop ([50ef500](https://github.com/grantcodes/ui/commit/50ef500d07a576203a8a8c8c44c36c2c9b5da8ba))
+* **ui:** move notice, blob, dropzone, media-text and toast to Elena ([a62768a](https://github.com/grantcodes/ui/commit/a62768ab71a7476dcf674adc47a7acb710ce6b16))
+* **ui:** move tabs and gallery to Elena ([3665ac3](https://github.com/grantcodes/ui/commit/3665ac3b107958684f6060086fce4cf616d99eaf))
+* **ui:** move the chat components to Elena ([79ea742](https://github.com/grantcodes/ui/commit/79ea74255746a688a9759e71cc69bd414e12ab3b))
+* **ui:** move the section blocks to Elena ([cfc5dbc](https://github.com/grantcodes/ui/commit/cfc5dbc236d6b8b92410b630cae4c91b3a3b4a5d))
+* **ui:** rebuild dialog, dropdown, popover and tooltip on native platform features ([83a9db2](https://github.com/grantcodes/ui/commit/83a9db278ad94088ca09ab43e00ae42e0452552a))
+* **ui:** rebuild grantcodes-button as a light-DOM Elena primitive ([f0cb3a8](https://github.com/grantcodes/ui/commit/f0cb3a8ac6749f62bdfa93adbeefb6ffa9c0fae0))
+* **ui:** rebuild grantcodes-hero and grantcodes-cta on Elena ([58bed5c](https://github.com/grantcodes/ui/commit/58bed5ccf97569883cd96c3086511f6149d93c6d))
+* **ui:** remove the React wrappers, Lit and the CSS import-attribute plugin ([436cf4e](https://github.com/grantcodes/ui/commit/436cf4ebfb8375f8c7192364d56e00f63585e7e6))
+* **ui:** replace the post section tags with grantcodes-post ([ce3b214](https://github.com/grantcodes/ui/commit/ce3b2145809c251b844b4629bdf3fdfe45bc632e))
+* **ui:** scroll long breadcrumbs on one line instead of wrapping ([6c9a7f0](https://github.com/grantcodes/ui/commit/6c9a7f023f36857c41c96b3a8d20eb43b1117df2))
+* **ui:** scroll long breadcrumbs on one line instead of wrapping ([7e2e97c](https://github.com/grantcodes/ui/commit/7e2e97cdb5b5122adae71412d29d13c555f7c9a9))
+* **ui:** shared section layout with align and tone for content blocks ([f241b0f](https://github.com/grantcodes/ui/commit/f241b0f9ad4c3fc4631160ef8c6055b841b9d5cb))
+* **ui:** ship light-DOM component styles in styles/all.css ([a0ee5a1](https://github.com/grantcodes/ui/commit/a0ee5a1aaf61545db00d47a3eac9345da35e8a38))
+* **ui:** theme native selects with customizable select ([0682e48](https://github.com/grantcodes/ui/commit/0682e4896cb49237813c85675c6e94300607b05f))
+
+
+### Bug Fixes
+
+* define every design token the ui CSS reads ([34503c6](https://github.com/grantcodes/ui/commit/34503c6c8db39f64b50b380240493b2d23af4897))
+* **ui:** animate only the focus ring, not every element's width ([ac16429](https://github.com/grantcodes/ui/commit/ac16429770f2228a9c4966b3f67b9d99c820ff27))
+* **ui:** blur behind centred modal dialogs only ([ac4afe8](https://github.com/grantcodes/ui/commit/ac4afe8ce530d9f706003410f4d8443711d77727))
+* **ui:** cards rest on a border alone and keep small header headings ([16f0ebd](https://github.com/grantcodes/ui/commit/16f0ebdc990be3f85269af8a5f490c6a64001d1d))
+* **ui:** check every token the CSS reads exists ([5e7c641](https://github.com/grantcodes/ui/commit/5e7c641fe76c0e1c7ec332a8b6a77d5341f67f63))
+* **ui:** divider brings its own vertical spacing ([01e7035](https://github.com/grantcodes/ui/commit/01e70358a40e977f6a460c50e93f6d6903e223b1))
+* **ui:** fill the container with a themed select and flip its chevron on the x axis ([6d4d774](https://github.com/grantcodes/ui/commit/6d4d774d255a1f98a78f49da8ff3331b65595062))
+* **ui:** give every focusable element the focus ring, not only enabled form controls ([1264487](https://github.com/grantcodes/ui/commit/126448766af65bebdaabaa3ab5888218fe67b26c))
+* **ui:** give the popover panel and dropdown menu the same md shadow ([d963a31](https://github.com/grantcodes/ui/commit/d963a311e7a16b8fb74075055de4cbbc20d590af))
+* **ui:** give the popover panel and dropdown menu the same md shadow ([38af7d5](https://github.com/grantcodes/ui/commit/38af7d52a795247a974d4c6b90ac13f858b61a22))
+* **ui:** hide components that carry the hidden attribute ([e252a32](https://github.com/grantcodes/ui/commit/e252a3246983d5809d937c8dcd6453d441c09651))
+* **ui:** hide components that carry the hidden attribute ([da808e5](https://github.com/grantcodes/ui/commit/da808e58c9f4c14018ad04381c7b0e27d74b056a))
+* **ui:** hide dropdown menus and popover panels until they are popovers ([3632775](https://github.com/grantcodes/ui/commit/3632775682f60e98caeb796d92e633d3c489b1a0))
+* **ui:** keep a customizable select's label on one line ([11e3695](https://github.com/grantcodes/ui/commit/11e369551581ee922016ea681c73f78b5daa82fe))
+* **ui:** keep a customizable select's label on one line ([6260535](https://github.com/grantcodes/ui/commit/6260535ea2a64c622e5d35d1b37c06cfeed7c78c))
+* **ui:** keep a gap between dialogs and the screen edges ([604839d](https://github.com/grantcodes/ui/commit/604839dd31f27ac6951cf35cbd788224917311d7))
+* **ui:** keep a gap between dialogs and the screen edges ([67ff400](https://github.com/grantcodes/ui/commit/67ff400c382d5a10d636424663f0ad009063ec2a))
+* **ui:** keep app bar actions on the logo row when there is no toggle ([f773c3f](https://github.com/grantcodes/ui/commit/f773c3f4e34e7f04bb1e302654786ff71effd553))
+* **ui:** keep app bar actions on the logo row when there is no toggle ([4aefaee](https://github.com/grantcodes/ui/commit/4aefaee86a44963c750e618117cbb97b5b1d3136))
+* **ui:** keep avatars round beside long text and tighten person text ([c171d44](https://github.com/grantcodes/ui/commit/c171d4471f5b4b8e6ab1af90e70ce0a1aad61045))
+* **ui:** keep breadcrumb links readable in the dark scheme ([7f22ee3](https://github.com/grantcodes/ui/commit/7f22ee3e16582dfbfa0f0f4bfc1c6f31f93ca2e9))
+* **ui:** keep breadcrumb links readable in the dark scheme ([117e93a](https://github.com/grantcodes/ui/commit/117e93a87a86ae46bfd03e42a5728a77cd3cab26))
+* **ui:** keep keyboard focus in reach of the app bar's narrow menu ([45991fe](https://github.com/grantcodes/ui/commit/45991fef85cbecd684c0d9787d3261ac6d396ff0))
+* **ui:** keep page focus when the wide sidebar shows its dialog ([aef38ea](https://github.com/grantcodes/ui/commit/aef38ea3011989f9ecc44bc0da0d483f5b0b1f17))
+* **ui:** keep page focus when the wide sidebar shows its dialog ([2a8610a](https://github.com/grantcodes/ui/commit/2a8610ad61b71324b3d9d7613438d1e2b0981e7b))
+* **ui:** keep properties set before a tag is defined ([58a875d](https://github.com/grantcodes/ui/commit/58a875d0b85a07f8c70395ef85a4a61241f1f7eb))
+* **ui:** keep properties set before a tag is defined ([2744ce6](https://github.com/grantcodes/ui/commit/2744ce699c4bfba6b54afc75af4cca383480493d))
+* **ui:** keep the accordion summary's background image on hover ([fccfa08](https://github.com/grantcodes/ui/commit/fccfa08fc3ebb0afe601a8c193555037d76a9d2c))
+* **ui:** keep the backdrop blur to grantcodes-dialog ([cfb3e09](https://github.com/grantcodes/ui/commit/cfb3e097fb0f9891c4073070be703ba030326e18))
+* **ui:** let a button group be a card's footer ([0cb06a5](https://github.com/grantcodes/ui/commit/0cb06a5dde9263bf8dd1e2b6468989ef241973e6))
+* **ui:** let Tab leave the tab list from any focused tab ([bd4e5a7](https://github.com/grantcodes/ui/commit/bd4e5a7c6fa1fac5e1d14739a5962cbecc35eb77))
+* **ui:** mute the split bar's percentages with a token every theme defines ([0a73519](https://github.com/grantcodes/ui/commit/0a735197b48ebf45b752536e1f6ddd1f6b70879f))
+* **ui:** name icon-only buttons through their icon ([07e0408](https://github.com/grantcodes/ui/commit/07e040886ded050f0cf40605542aad72c53ed0a4))
+* **ui:** name icon-only buttons through their icon ([ec861b1](https://github.com/grantcodes/ui/commit/ec861b1ded30df096409cf249025e06fd0be4ab5))
+* **ui:** only square buttons that are icon-only ([5041640](https://github.com/grantcodes/ui/commit/5041640f9afabf65c80ee6e01750ee43ac74a1fa))
+* **ui:** page chrome shares content edges and nothing scrolls sideways on phones ([cc7dedd](https://github.com/grantcodes/ui/commit/cc7dedd240b7c061dcfb535000d4075ef26b79e9))
+* **ui:** primary buttons invert on brand-tone heroes and sections ([33951e1](https://github.com/grantcodes/ui/commit/33951e153dc31a814762888729ee97c11355e5fb))
+* **ui:** recolour every focus ring on coloured surfaces ([4e46557](https://github.com/grantcodes/ui/commit/4e46557bff6e1d742730938fd0c915bf7c7e875c))
+* **ui:** register every tag from the @grantcodes/ui barrel ([0752f05](https://github.com/grantcodes/ui/commit/0752f054c17ddca39f6a6f20ece8bf5b93ca9357))
+* **ui:** run card content images edge to edge ([b459ea6](https://github.com/grantcodes/ui/commit/b459ea687e5b62f555609c3ffb446a7d0dae6a6e))
+* **ui:** sentence-case countdown labels and quieter footer column headings ([aeec261](https://github.com/grantcodes/ui/commit/aeec26120009119d3a9949418f536ab8d5797074))
+* **ui:** set code blocks in the monospace token ([10b8afb](https://github.com/grantcodes/ui/commit/10b8afb5b3bd9876c78262e6f9a2bf7a32f5ab3d))
+* **ui:** set code blocks in the monospace token ([9606a98](https://github.com/grantcodes/ui/commit/9606a982f35bc6a6ce41cb90f9b1882a47460828))
+* **ui:** share the card's header and footer look with the dialog ([887309b](https://github.com/grantcodes/ui/commit/887309bfe5337e7eb3faf12a6a9f4f82ea69c829))
+* **ui:** show form errors with :user-invalid instead of only while focused ([f7b6940](https://github.com/grantcodes/ui/commit/f7b69400f63fa980b342ff02e88d0259b348e904))
+* **ui:** size cards by their content instead of filling their container ([839c184](https://github.com/grantcodes/ui/commit/839c18449484b3ab883b32492e3094e85a43e963))
+* **ui:** size cards by their content instead of filling their container ([a7f1fe9](https://github.com/grantcodes/ui/commit/a7f1fe9f3b7ad272aad98a6e63248cc472bd9764))
+* **ui:** size headings in post content below the post title ([65e0f58](https://github.com/grantcodes/ui/commit/65e0f58f5de0cb875f68d0928a6936f9716da6ed))
+* **ui:** stop select options flashing a ring when the pointer leaves ([9aa14d0](https://github.com/grantcodes/ui/commit/9aa14d05976a070e76656bffed410691d05e1449))
+* **ui:** stop select options flashing a ring when the pointer leaves ([55537f8](https://github.com/grantcodes/ui/commit/55537f8dcf3c368826d264c4ec44ecf3417736c9))
+* **ui:** stop the app bar's scrolling nav clipping its links' focus rings ([8e69a57](https://github.com/grantcodes/ui/commit/8e69a575d9cfd7a3b98a3e76bdabb6e8030c6c9a))
+* **ui:** style light-DOM icons, containers and buttons inside shadow-DOM components ([950ffe7](https://github.com/grantcodes/ui/commit/950ffe7431e46d769e496ca5ad0d0068c23145d3))
+* **ui:** testimonials list layout collapsing to zero width ([b0f1c58](https://github.com/grantcodes/ui/commit/b0f1c5832302b1d675ee5d8d84f39425880046a5))
+* **ui:** tidy the app bar on small screens ([338335e](https://github.com/grantcodes/ui/commit/338335ee229002db6354f648c57b8fa7d0d16122))
+* **ui:** tighten the person name and job and step the description down a size ([11eb703](https://github.com/grantcodes/ui/commit/11eb703db5177d253ebe77e84ce02a54309687ae))
+* **ui:** use existing body typography tokens in notice and tabs ([31d89bc](https://github.com/grantcodes/ui/commit/31d89bccf4f01186253a57a7c8e427f261389105))
+* **ui:** use existing body typography tokens in notice and tabs ([97223bb](https://github.com/grantcodes/ui/commit/97223bb131ada7a9a7680c3e0c181f222e656ae5))
+
 ## [4.14.0](https://github.com/grantcodes/ui/compare/ui-v4.13.0...ui-v4.14.0) (2026-12-11)
 
 
