@@ -111,6 +111,8 @@ export const WidePanel = {
     const link = sidebar.querySelector('a')!;
     await expect(sidebar.dialog!.open).toBe(true);
     await expect(sidebar.dialog!.matches(':modal')).toBe(false);
+    // Showing the panel in flow leaves focus where the page had it.
+    await expect(sidebar.dialog!.contains(document.activeElement)).toBe(false);
     await expect(sidebar.getBoundingClientRect().width).toBeCloseTo(
       Number.parseFloat(getComputedStyle(sidebar).flexBasis),
       1,

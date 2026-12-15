@@ -125,7 +125,14 @@ export class GrantCodesSidebar extends Elena(HTMLElement) {
     if (!dialog) return;
     if (!this.compact) {
       if (dialog.matches(':modal')) dialog.close();
-      if (!dialog.open) dialog.show();
+      if (!dialog.open) {
+        // show() focuses the first control inside; the in-flow panel leaves focus where it was.
+        const active = document.activeElement;
+        dialog.show();
+        if (active instanceof HTMLElement && active !== document.body) active.focus({ preventScroll: true });
+        else if (document.activeElement instanceof HTMLElement && dialog.contains(document.activeElement))
+          document.activeElement.blur();
+      }
       return;
     }
     if (this.open && !dialog.matches(':modal')) {
