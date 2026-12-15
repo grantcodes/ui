@@ -191,16 +191,18 @@
     block-size: 1em;
   }
 
-  /* A leading icon pulls the start padding in, so icon and text look centred. */
-  :scope > :is(button, a):has(> svg:first-child):not(:has(> svg:only-child)) {
+  /* A leading icon pulls the start padding in, so icon and text look centred. The icon-only rule
+     below overrides it. */
+  :scope > :is(button, a):has(> svg:first-child) {
     padding-inline-start: calc(
       var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
       2
     );
   }
 
-  /* An icon with no text: a square (or, with round, a circle). */
-  :scope > :is(button, a):has(> svg:only-child) {
+  /* An icon with no text: a square (or, with round, a circle). Selectors can't see text nodes, so
+     svg:only-child also matches "<svg> Save"; the aria-label an icon-only button needs tells them apart. */
+  :scope > :is(button, a):is([aria-label], [aria-labelledby]):has(> svg:only-child) {
     padding-inline: var(--_button-padding-block);
     aspect-ratio: 1;
   }

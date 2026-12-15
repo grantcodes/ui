@@ -52,21 +52,41 @@ export const Button = {
   },
 };
 
-/** An inline SVG before the text; with no text, the button is square and needs `aria-label`. */
+/**
+ * An inline SVG with text keeps the text button's height. An icon-only button is one `<svg>` and
+ * an `aria-label` (or `aria-labelledby`): square, or a circle with `round`.
+ */
 export const Icon = {
   render: () => html`
-    <div style="display: flex; gap: var(--g-spacing-sm); align-items: center">
-      <grantcodes-button><button type="button">${heart} Like</button></grantcodes-button>
-      <grantcodes-button><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
-      <grantcodes-button round variant="outline"><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
-    </div>
+    ${(['sm', 'md', 'lg'] as const).map(
+      (size) => html`
+        <div style="display: flex; gap: var(--g-spacing-sm); align-items: center; margin-block-end: var(--g-spacing-sm)">
+          <grantcodes-button size=${size}><button type="button">Like</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button">${heart} Like</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button">Like ${heart}</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
+          <grantcodes-button size=${size} round variant="outline"><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
+        </div>
+      `,
+    )}
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    await expect(control(canvasElement)).toHaveAccessibleName('Like');
-    for (const index of [1, 2]) {
-      const square = control(canvasElement, index);
-      await expect(square).toHaveAccessibleName('Like');
-      await expect(square.offsetWidth).toBe(square.offsetHeight);
+    for (const row of [0, 1, 2]) {
+      const [text, leading, trailing, iconOnly, round] = [0, 1, 2, 3, 4].map((index) =>
+        control(canvasElement, row * 5 + index),
+      );
+      for (const withIcon of [leading, trailing]) {
+        await expect(withIcon).toHaveAccessibleName('Like');
+        await expect(withIcon.offsetWidth).toBeGreaterThan(withIcon.offsetHeight);
+        await expect(withIcon.offsetHeight).toBe(text.offsetHeight);
+      }
+      const padding = getComputedStyle(leading);
+      await expect(parseFloat(padding.paddingInlineStart)).toBeLessThan(parseFloat(padding.paddingInlineEnd));
+      for (const square of [iconOnly, round]) {
+        await expect(square).toHaveAccessibleName('Like');
+        await expect(square.offsetWidth).toBe(square.offsetHeight);
+      }
+      await expect(parseFloat(getComputedStyle(round).borderTopLeftRadius)).toBeGreaterThanOrEqual(round.offsetWidth / 2);
     }
   },
 };

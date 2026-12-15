@@ -18,7 +18,7 @@ Button is a CSS-only wrapper: write one native `<button>` or `<a>` inside it, wi
 
 Wrapper props: `color="primary|secondary|neutral|danger|inherit"` (`inherit` follows the surrounding text colour), `variant="solid|outline|ghost"`, `size="sm|md|lg"`, `block`, `round` (an icon-only button becomes a circle). Do not put native or `aria-*` attributes on the wrapper: it has no role.
 
-An icon is an inline `<svg>` inside the control, before the text; an SVG with no text makes a square button, which needs `aria-label`. A disabled link is `<a aria-disabled="true">` with no `href`. In a framework the control is ordinary markup you own: change its text, attributes and children freely.
+An icon is an inline `<svg>` inside the control, before the text. A button is icon-only, and square (a circle with `round`), when its only child element is one `<svg>` and it has `aria-label` or `aria-labelledby`; an icon with text keeps the text button's size and takes its name from the text, with no `aria-label`. A disabled link is `<a aria-disabled="true">` with no `href`. In a framework the control is ordinary markup you own: change its text, attributes and children freely.
 
 ```html
 <grantcodes-button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg> Save</button></grantcodes-button>
