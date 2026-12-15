@@ -42,7 +42,7 @@ Region markers are `slot="…"` attributes on the consumer's children, styled wi
 
 ## Tests
 
-- Unit tests run as TypeScript under happy-dom: `pnpm test:unit`, or one file with `NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --test <file>`. Import `test-utils` before a component so `HTMLElement` exists. happy-dom has no global `getComputedStyle`/`matchMedia`; use `window.getComputedStyle`.
+- Unit tests run as TypeScript under happy-dom: `pnpm test:unit`, or one file with `NODE_ENV=test node --import ./src/test-utils/register-js-to-ts.mjs --test <file>`. Import `test-utils` before a component so `HTMLElement` exists. happy-dom has no global `getComputedStyle`/`matchMedia`/`Node`; use `window.getComputedStyle` and `node.TEXT_NODE`. Lit leaves comment markers among children, so check for text by `nodeType`, not each child's `textContent`.
 - happy-dom ignores `:focus-visible` and DOMPurify does not sanitise correctly under it; test focus, keyboard and sanitising in story play functions (Chromium via `pnpm test:storybook`, which runs every story file).
 - Stories pass a primitive's content as a property (`.text=${…}`), never as a Lit child: Elena replaces the children. Story export names must be unique across all story files. `lit` is a dev dependency for stories only.
 - `pnpm test:storybook` needs built tokens (`pnpm build:style-dictionary`) and Playwright's Chromium (`pnpm exec playwright install chromium`).
