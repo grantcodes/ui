@@ -16,7 +16,7 @@ The theme supplies tokens and fonts. `all.css` adds the reset, native-control st
 
 ## Registration and binding
 
-Register only what you use, including companions listed in a family guide. `.component.js` files do not register. Most family `index.js` files re-export register files. Avoid the root barrel as a catch-all.
+Register only what you use, including companions listed in a family guide. `.component.js` files do not register. Most family `index.js` files re-export register files. Avoid the root barrel as a catch-all; `import '@grantcodes/ui/autoload'` instead loads each tag's register file, in its own chunk, when the tag first appears.
 
 Components are Elena elements of three kinds:
 
