@@ -42,8 +42,9 @@ interface ThemeDefinition {
   bodyFontName: string
   titleFontFile: string
   bodyFontFile: string
-  titleFontWeight: string
-  bodyFontWeight: string
+  // Style Dictionary emits weight tokens as numbers; literal theme values are strings.
+  titleFontWeight: string | number
+  bodyFontWeight: string | number
   foregroundColor: string
   backgroundColor: string
 }
@@ -159,8 +160,8 @@ export function resolveColorSchemeToken(value: string, colorScheme: UiColorSchem
   return resolveColorSchemeToken(colorScheme === 'dark' ? pair[1] : pair[0], colorScheme)
 }
 
-function toFontWeight(value: string, fallback: number): number {
-  const parsed = Number.parseInt(value, 10)
+function toFontWeight(value: string | number, fallback: number): number {
+  const parsed = Number.parseInt(String(value), 10)
   return Number.isFinite(parsed) ? parsed : fallback
 }
 
