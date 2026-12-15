@@ -32,6 +32,41 @@ export const Breadcrumb = {
   },
 };
 
+/** Reads a computed colour as sRGB through a canvas, so `oklch()` values work too. */
+const luminance = (color: string) => {
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (a: string, b: string) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+export const DarkScheme = {
+  render: () => html`
+    <div class="dark" style="background: var(--g-color-background-default); padding: var(--g-spacing-md)">
+      <grantcodes-breadcrumb>
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/settings" aria-current="page">Settings</a></li>
+        </ol>
+      </grantcodes-breadcrumb>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const background = getComputedStyle(canvasElement.querySelector('.dark')!).backgroundColor;
+    const link = getComputedStyle(canvasElement.querySelector('a')!).color;
+    await expect(contrast(link, background)).toBeGreaterThanOrEqual(4.5);
+  },
+};
+
 /** The separator is a CSS string in `--g-breadcrumb-separator`. */
 export const CustomSeparator = {
   render: () => html`
