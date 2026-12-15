@@ -6,7 +6,8 @@
   :scope > dialog {
     box-sizing: border-box;
     inline-size: 100%;
-    max-inline-size: var(--g-dialog-inline-size, 1200px);
+    /* Keeps the same gap to the screen edges as max-block-size does to the top and bottom. */
+    max-inline-size: min(var(--g-dialog-inline-size, 1200px), 100% - 2 * var(--g-spacing-md));
     max-block-size: calc(100dvh - 2 * var(--g-spacing-md));
     padding: 0;
     background: var(--g-color-background-default);
