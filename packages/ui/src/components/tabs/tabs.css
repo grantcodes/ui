@@ -26,7 +26,7 @@
     padding: 0.6em 1.2em;
     font: inherit;
     line-height: 1;
-    font-size: var(--g-typography-body-default-font-size);
+    font-size: var(--g-typography-body-font-size);
     border: none;
     border-block: var(--_tabs-border-width) solid transparent;
     border-block-end-color: var(--g-color-border-default, var(--g-color-primary-100));

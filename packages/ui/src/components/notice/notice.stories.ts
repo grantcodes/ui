@@ -25,6 +25,7 @@ export const InfoNotice = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const host = canvasElement.querySelector('grantcodes-notice')!;
     await expect(getComputedStyle(host, '::before').maskImage).toContain('data:image/svg+xml');
+    await expect(Number.parseFloat(getComputedStyle(host, '::before').width)).toBeGreaterThan(0);
     const heading = canvasElement.querySelector('h2')!.getBoundingClientRect();
     await expect(heading.left).toBeGreaterThan(host.getBoundingClientRect().left + 20);
   },
