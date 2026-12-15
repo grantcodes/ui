@@ -8,7 +8,7 @@
   pre {
     display: block;
     margin: 0;
-    font-family: var(--g-typography-font-family-code);
+    font-family: var(--g-typography-font-family-mono);
     line-height: 1.2;
     inline-size: 100%;
     overflow: auto;
