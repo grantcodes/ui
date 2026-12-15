@@ -11,7 +11,7 @@ export default defineConfig({
 });
 ```
 
-The integration injects the component styles (`styles/components.css`) on every page and sets `ssr.noExternal` plus a small Vite transform that gives Elena components a server `HTMLElement`. There is no renderer, hydration script or generated typing. Do not add duplicate manual config.
+The integration injects the component styles (`styles/components.css`) and the component autoloader (`@grantcodes/ui/autoload`) on every page, and sets `ssr.noExternal` plus a small Vite transform that gives Elena components a server `HTMLElement`. There is no renderer, hydration script or generated typing. Do not add duplicate manual config.
 
 Only an explicit `theme` option injects the matching UI theme stylesheet. Bare `ui()` does not inject theme CSS. Import base.css yourself if you want global/native styles:
 
@@ -34,22 +34,20 @@ Without an explicit integration theme, import `@grantcodes/ui/styles/themes/gran
 
 ## Tags and scripts
 
-Write components as plain tags, and register the ones that need behaviour with a page `<script>`:
+Write components as plain tags. The autoloader loads each tag's script, in its own chunk, on the pages that use it, so no page `<script>` is needed:
 
 ```astro
 <grantcodes-button><a href="/about">About</a></grantcodes-button>
 <grantcodes-dialog>
   <dialog id="settings" closedby="any">…</dialog>
 </grantcodes-dialog>
-
-<script>
-  import '@grantcodes/ui/components/dialog/dialog.js';
-</script>
 ```
+
+With `ui({ autoload: false })`, register the tags yourself in a page `<script>` (`import '@grantcodes/ui/components/dialog/dialog.js'`).
 
 The server does not render component markup for page tags: composites and CSS-only tags (button included) are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.
 
-Prefer static markup for content. Native links, forms and `<details>` work without JS; JS-dependent behaviour needs the register import. Blocks already make their own choices: MapEmbed and Countdown render in the browser, the others are server-rendered. Do not put `client:*` on the .astro block itself.
+Prefer static markup for content. Native links, forms and `<details>` work without JS; JS-dependent behaviour needs the tag's script, which the autoloader supplies. Blocks already make their own choices: MapEmbed and Countdown render in the browser, the others are server-rendered. Do not put `client:*` on the .astro block itself.
 
 `.component.js` classes alone are not registration.
 

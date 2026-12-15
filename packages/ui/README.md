@@ -22,7 +22,7 @@ import '@grantcodes/ui/styles/all.css';
 import '@grantcodes/ui/styles/themes/grantcodes.css';
 ```
 
-Or register only what a page uses: `import '@grantcodes/ui/components/dialog/dialog.js'`.
+Or register only what a page uses: `import '@grantcodes/ui/components/dialog/dialog.js'`. Or import `@grantcodes/ui/autoload` once instead of the barrel: it loads each tag's script, in its own chunk, the first time the tag appears in the page.
 
 ```html
 <grantcodes-button variant="outline"><button type="submit" form="settings">Save</button></grantcodes-button>

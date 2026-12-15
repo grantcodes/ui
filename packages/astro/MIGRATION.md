@@ -23,7 +23,7 @@ The integration now injects `@grantcodes/ui/styles/components.css` on every page
 | 1.x | 2.0 |
 | --- | --- |
 | `import { GrantCodesButton } from '@grantcodes/ui/components/button/button.js'` then `<GrantCodesButton variant="primary">Go</GrantCodesButton>` | `<grantcodes-button><a href="/go">Go</a></grantcodes-button>`; a lowercase tag with your own native element inside |
-| Constructors server-rendered with Declarative Shadow DOM | Tags render as plain HTML; register the interactive ones in a page `<script>` (`import '@grantcodes/ui/components/dialog/dialog.js'`) |
+| Constructors server-rendered with Declarative Shadow DOM | Tags render as plain HTML; `ui()` loads each tag's script on the pages that use it (`autoload: false` to register them yourself in a page `<script>`) |
 | Generated constructor typings | Not needed; tags are plain HTML |
 
 CSS-only tags (button, card, container, badge, the section blocks) need no script.

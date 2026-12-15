@@ -31,6 +31,7 @@ Region markers are `slot="…"` attributes on the consumer's children, styled wi
 - `tsc` compiles with `useDefineForClassFields: true`: Elena reads prop defaults from real class fields.
 - `pnpm build:lib` runs `cem` + `tsc` + `copy:assets` + `test:cem`. The CEM analyzer (with Elena's define/prop/tag plugins and `custom-element-jsx-integration`) writes `dist/custom-elements.json` and `dist/custom-elements.d.ts` (exported as `@grantcodes/ui/custom-elements` for React 19 typing); the Elena MCP and Storybook read them, so build before using either. `test:cem` checks published paths, declaration files, the JSX map and prop names.
 - `@elenajs/bundler` is not used: it flattens nested sources to `dist/<basename>`.
+- `pnpm cem` also writes `src/lib/component-loaders.ts` (a literal `import()` of each tag's register file, for `@grantcodes/ui/autoload`). Commit it; a register file must call `<Class>.define()` for the generator to find it.
 - `src/chat/` (`@grantcodes/ui/chat`) must stay DOM-free so it runs on a server; `exports.test.ts` checks it loads without a DOM and bundles nothing else.
 
 ## Styles
@@ -78,6 +79,7 @@ Region markers are `slot="…"` attributes on the consumer's children, styled wi
 
 ```js
 import '@grantcodes/ui'; // registers every tag
+// or: import '@grantcodes/ui/autoload'; // loads each tag's chunk when it appears
 import '@grantcodes/ui/styles/all.css';
 import '@grantcodes/ui/styles/themes/grantcodes.css';
 ```

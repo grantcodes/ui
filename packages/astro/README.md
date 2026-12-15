@@ -40,7 +40,7 @@ import '@grantcodes/ui/styles/base.css';
 
 ### Components
 
-`@grantcodes/ui` components are light-DOM custom elements: write the tags in your templates, with your own native HTML inside, and register the ones a page uses in a client script. Astro renders the tags as plain HTML, so the page is readable before any JavaScript runs.
+`@grantcodes/ui` components are light-DOM custom elements: write the tags in your templates, with your own native HTML inside. Astro renders the tags as plain HTML, so the page is readable before any JavaScript runs, and the integration's autoloader (`@grantcodes/ui/autoload`) loads each tag's script, in its own chunk, on the pages that use it.
 
 ```astro
 <grantcodes-dialog>
@@ -50,13 +50,9 @@ import '@grantcodes/ui/styles/base.css';
   </dialog>
 </grantcodes-dialog>
 <grantcodes-button><button commandfor="settings" command="show-modal">Settings</button></grantcodes-button>
-
-<script>
-  import '@grantcodes/ui/components/dialog/dialog.js';
-</script>
 ```
 
-Do not render the component classes as Astro components or add `client:*` directives: there is no renderer. CSS-only tags (button, card, container, the section blocks, …) need no script at all.
+Do not render the component classes as Astro components or add `client:*` directives: there is no renderer. To register tags yourself instead, set `autoload: false` and import the register files in a page script (`import '@grantcodes/ui/components/dialog/dialog.js'`).
 
 ### Styles and themes
 
@@ -154,7 +150,7 @@ Each section (`header`, `contexts`, `media`, `content`, `details`, `responses`, 
 
 When initialized, the integration:
 
-1. Injects `@grantcodes/ui/styles/components.css`, and the theme stylesheet when `theme` is set, into every page.
+1. Injects `@grantcodes/ui/styles/components.css`, and the theme stylesheet when `theme` is set, into every page, plus the `@grantcodes/ui/autoload` script unless `autoload` is `false`.
 2. Adds Vite config: `ssr.noExternal: ['@grantcodes/ui']` and a transform that imports the DOM shim (`@elenajs/ssr/shim`) into every `@grantcodes/ui` component module on the server.
 3. Warns when `astro.config.mjs` duplicates that config in `resolve.noExternal`.
 4. Registers the OG image build hooks when `ogImages` is enabled.

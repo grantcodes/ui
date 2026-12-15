@@ -33,6 +33,11 @@
     transition-behavior: allow-discrete;
   }
 
+  /* Hidden until the script makes it a popover, not an invisible box of focusable items. */
+  :scope > [slot="menu"]:not([popover]) {
+    display: none;
+  }
+
   :scope > [slot="menu"]:popover-open {
     display: flex;
     opacity: 1;

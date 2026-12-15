@@ -93,6 +93,13 @@ function buildConsumer(astroVersion) {
     // The block writes plain markup: a heading and a link styled by grantcodes-button.
     assert.match(html, /<grantcodes-cta[^>]*>\s*<h2>Smoke test<\/h2>/);
     assert.match(html, /<grantcodes-button>\s*<a href="\/go">Go<\/a>\s*<\/grantcodes-button>/);
+    // No block imports button-group: ui()'s autoloader loads it, in a chunk of its own.
+    const assets = path.join(tempDirectory, 'dist', '_astro');
+    const chunks = fs.readdirSync(assets).map((file) => fs.readFileSync(path.join(assets, file), 'utf8'));
+    assert.ok(
+      chunks.some((chunk) => chunk.includes('grantcodes-button-group') && !chunk.includes('grantcodes-map')),
+      'no button-group chunk',
+    );
   } finally {
     fs.rmSync(tempDirectory, { recursive: true, force: true });
   }

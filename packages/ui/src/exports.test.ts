@@ -172,6 +172,43 @@ describe('package.json exports', () => {
     });
   });
 
+  describe('autoload', () => {
+    it('has a loader for every tag in the manifest', async () => {
+      const { loaders } = await import('./lib/component-loaders.js');
+      const manifest = JSON.parse(
+        fs.readFileSync(path.resolve(pkgRoot, 'dist', 'custom-elements.json'), 'utf-8'),
+      );
+      const tags = manifest.modules
+        .flatMap((module: { declarations?: { tagName?: string }[] }) => module.declarations ?? [])
+        .map((declaration: { tagName?: string }) => declaration.tagName)
+        .filter(Boolean)
+        .sort();
+      assert.deepEqual(Object.keys(loaders).sort(), tags);
+    });
+
+    it('keeps every component out of the entry, in lazy chunks', async () => {
+      const result = await build({
+        stdin: { contents: "import '@grantcodes/ui/autoload';", resolveDir: pkgRoot },
+        bundle: true,
+        splitting: true,
+        outdir: 'out',
+        write: false,
+        metafile: true,
+        format: 'esm',
+        platform: 'browser',
+        external: ['*.css'],
+      });
+      const outputs = result.metafile.outputs;
+      // Lazy chunks have an entryPoint too.
+      const entry = Object.keys(outputs).find((name) => outputs[name]?.entryPoint === '<stdin>');
+      assert.ok(entry);
+      const inputs = Object.keys(outputs[entry]?.inputs ?? {});
+      assert.ok(!inputs.some((input) => input.includes('/components/')), 'a component is in the entry');
+      const lazy = outputs[entry]?.imports.filter((imported) => imported.kind === 'dynamic-import');
+      assert.ok((lazy?.length ?? 0) > 40, 'components are not split into lazy chunks');
+    });
+  });
+
   describe('chat export', () => {
     it('loads on a server without a DOM', async () => {
       assert.equal(typeof globalThis.document, 'undefined');
