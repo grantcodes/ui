@@ -32,6 +32,34 @@ export const Breadcrumb = {
   },
 };
 
+/** A trail too long for its container stays one line and scrolls, starting with the current item in view. */
+export const LongTrail = {
+  render: () => html`
+    <div style="inline-size: 320px">
+      <grantcodes-breadcrumb>
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/projects/platform">Platform</a></li>
+          <li><a href="/projects/platform/planning" aria-current="page">Quarterly planning notes</a></li>
+        </ol>
+      </grantcodes-breadcrumb>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const list = canvasElement.querySelector('ol')!;
+    const items = [...list.querySelectorAll('li')].map((item) => item.getBoundingClientRect());
+    const current = items.at(-1)!;
+    const box = list.getBoundingClientRect();
+
+    for (const item of items) await expect(item.height).toBe(items[0].height);
+    for (const item of items) await expect(item.top).toBe(items[0].top);
+    await expect(list.scrollWidth).toBeGreaterThan(list.clientWidth);
+    await expect(current.left).toBeGreaterThanOrEqual(box.left);
+    await expect(current.right).toBeLessThanOrEqual(box.right);
+  },
+};
+
 /** Reads a computed colour as sRGB through a canvas, so `oklch()` values work too. */
 const luminance = (color: string) => {
   const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
