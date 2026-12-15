@@ -8,6 +8,8 @@ export interface UiOptions {
 	theme?: UiThemeName;
 	colorScheme?: UiColorScheme;
 	ogImages?: boolean | AstroOgImagesOptions;
+	/** Load each component's script on pages that use its tag. Defaults to true. */
+	autoload?: boolean;
 }
 
 export default function integration(options?: UiOptions): AstroIntegration {
@@ -25,6 +27,9 @@ export default function integration(options?: UiOptions): AstroIntegration {
 			"astro:config:setup": ({ updateConfig, injectScript }) => {
 				// Components carry no styles of their own, so every page loads them.
 				injectScript("page-ssr", "import '@grantcodes/ui/styles/components.css';");
+				if (options?.autoload !== false) {
+					injectScript("page", "import '@grantcodes/ui/autoload';");
+				}
 				if (options?.theme) {
 					injectScript("page-ssr", `import '${theme.stylesheetImport}';`);
 				}
