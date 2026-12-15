@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import type { ChatMessage, ChatState } from '../../chat/types.js';
 import { ArrowDown } from '../../icons.js';
 import { syncChildren } from '../../lib/sync-children.js';

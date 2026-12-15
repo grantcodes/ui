@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * Stacks native `<details>` disclosures as an accordion. Give the details a shared `name` to

@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { StreamingMarkdown } from './markdown.js';
 
 /**

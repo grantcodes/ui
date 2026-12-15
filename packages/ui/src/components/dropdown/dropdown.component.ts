@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { controlOf, isOpen, linkPopover, syncPopover } from '../../lib/anchored-popover.js';
 
 const ITEM = ':scope > :is(button, a[href])';

@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A short status label or count. A single character makes a square, so counts line up.

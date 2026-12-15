@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A section pairing media with a heading, text and actions. You write the content; the image

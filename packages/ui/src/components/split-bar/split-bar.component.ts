@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { calculateSegments, type SplitSegment } from './split-bar.calculations.js';
 
 /**

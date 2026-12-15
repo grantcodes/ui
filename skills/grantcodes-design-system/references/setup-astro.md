@@ -43,6 +43,8 @@ Write components as plain tags. The autoloader loads each tag's script, in its o
 </grantcodes-dialog>
 ```
 
+A page script may set a tag's properties (`list.threads = …`) before the autoloader has defined the tag; the component keeps them once it loads.
+
 With `ui({ autoload: false })`, register the tags yourself in a page `<script>` (`import '@grantcodes/ui/components/dialog/dialog.js'`).
 
 The server does not render component markup for page tags: composites and CSS-only tags (button included) are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.

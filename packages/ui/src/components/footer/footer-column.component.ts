@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * One column of footer links: a heading and a list.

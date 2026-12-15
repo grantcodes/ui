@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import { type ElenaPropObject, html } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { generateId } from '../../lib/generate-id.js';
 import '../button/button.js';
 

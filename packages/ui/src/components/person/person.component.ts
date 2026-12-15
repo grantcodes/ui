@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { restoreNested } from '../../lib/restore-nested.js';
 import '../avatar/avatar.js';
 

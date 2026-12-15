@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * Styles a navigation link like a ghost button for an app bar. Mark the current page with

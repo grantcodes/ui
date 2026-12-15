@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { type ElenaPropObject, html, nothing } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * An animated hamburger button for opening a menu. It is controlled: listen for `click` and set

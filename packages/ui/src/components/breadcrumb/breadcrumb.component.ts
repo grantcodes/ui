@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A breadcrumb trail: a navigation landmark named "Breadcrumb" around an `<ol>` of links.

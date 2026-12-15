@@ -24,6 +24,7 @@ Region markers are `slot="…"` attributes on the consumer's children, styled wi
   - Validate URLs before interpolating them (`html` escaping does not stop `javascript:`).
   - Elena only patches a re-render in place when the template strings match and every value is plain text or a whole attribute value; any nested template morphs the subtree, resetting `<details open>`, focus and nested components. Keep stateful parts out of the template (`lib/sync-children.ts`) or in one flat template, as chat, map and the composer do.
 - **Known Elena bug:** 1.0.1 empties nested primitives when the parent re-renders (elena#7). A primitive whose `render()` contains another primitive calls `restoreNested(this)` (`src/lib/restore-nested.ts`) in `updated()`. Delete the helper once the fix (elena PR #8) ships.
+- **Known Elena bug:** 1.0.1 lets class field defaults overwrite properties set before the tag was defined (lost with `@grantcodes/ui/autoload`). Components import `Elena` from `src/lib/elena.ts`, which keeps them; import it from `@elenajs/core` again once Elena does.
 
 ## Build
 

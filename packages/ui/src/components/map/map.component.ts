@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import { type ElenaPropObject, html } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import type { FitBoundsOptions, LngLatBoundsLike, Map as MapLibreMap, Marker, StyleSpecification } from 'maplibre-gl';
 
 type MapLibreBundle = typeof import('./maplibre.js');

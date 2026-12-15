@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { generateId } from '../../lib/generate-id.js';
 import { startViewTransition } from '../../lib/view-transition.js';
 

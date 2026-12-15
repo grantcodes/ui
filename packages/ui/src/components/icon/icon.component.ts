@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * Sizes an SVG to the surrounding text (1em square) and colours it with `currentColor`.
