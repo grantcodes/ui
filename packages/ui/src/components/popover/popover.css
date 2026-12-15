@@ -39,6 +39,11 @@
     transition-behavior: allow-discrete;
   }
 
+  /* Hidden until the script makes it a popover, not an invisible box of focusable content. */
+  :scope > [slot="panel"]:not([popover]) {
+    display: none;
+  }
+
   :scope > [slot="panel"]:popover-open {
     opacity: 1;
     scale: 1;
