@@ -75,9 +75,11 @@
     font-weight: var(--g-button-font-weight);
   }
 
+  /* Only hide the ring's colour: `outline: none` resets width and style too, so leaving an option
+     snapped the reset's solid style back while the width transitioned down, flashing a ring. */
   :where(select:not([multiple])) :where(option):is(:hover, :focus-visible) {
     background: var(--g-color-background-subtle);
-    outline: none;
+    outline-color: transparent;
   }
 
   :where(select:not([multiple])) :where(option)::checkmark {
