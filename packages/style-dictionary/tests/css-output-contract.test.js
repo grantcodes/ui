@@ -13,6 +13,9 @@ const REQUIRED_KEYS = [
 	"--g-spacing-md:",
 	"--g-size-touch-target:",
 	"--g-spacing-2xs:",
+	"--g-box-shadow-sm:",
+	"--g-box-shadow-md:",
+	"--g-box-shadow-lg:",
 ];
 
 const __filename = fileURLToPath(import.meta.url);
@@ -70,21 +73,23 @@ describe("CSS output contract", () => {
 		}
 	});
 
-	it("required contract keys exist in each theme tokens.css", () => {
+	it("required contract keys exist in each theme tokens.css and theme CSS", () => {
 		for (const theme of THEMES) {
-			const tokensPath = path.join(packageRoot, "dist", "css", theme, "tokens.css");
-			assert.ok(
-				fs.existsSync(tokensPath),
-				`Expected tokens.css to exist before key checks for theme ${theme}`,
-			);
-
-			const tokensContent = fs.readFileSync(tokensPath, "utf8");
-			for (const requiredKey of REQUIRED_KEYS) {
-				assert.match(
-					tokensContent,
-					new RegExp(requiredKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-					`Missing required key ${requiredKey} in ${theme}/tokens.css`,
+			for (const file of ["tokens.css", `${theme}.css`]) {
+				const tokensPath = path.join(packageRoot, "dist", "css", theme, file);
+				assert.ok(
+					fs.existsSync(tokensPath),
+					`Expected ${file} to exist before key checks for theme ${theme}`,
 				);
+
+				const tokensContent = fs.readFileSync(tokensPath, "utf8");
+				for (const requiredKey of REQUIRED_KEYS) {
+					assert.match(
+						tokensContent,
+						new RegExp(requiredKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+						`Missing required key ${requiredKey} in ${theme}/${file}`,
+					);
+				}
 			}
 		}
 	});

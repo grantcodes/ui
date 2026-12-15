@@ -19,6 +19,9 @@
       "knockout": {
         "value": "light-dark({ref.color.neutral.white}, {ref.color.neutral.900})"
       },
+      "disabled": {
+        "value": "light-dark({ref.color.neutral.600}, {ref.color.neutral.500})"
+      },
       "secondary": {
         "value": "light-dark({color.secondary.600}, {color.secondary.400})"
       },

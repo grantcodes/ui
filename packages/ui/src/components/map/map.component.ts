@@ -59,6 +59,7 @@ function boundsOf(points: LngLat[]): [LngLat, LngLat] | undefined {
  * @displayName Map
  * @status beta
  * @cssprop [--g-map-filter] - Filter on the map tiles, dimmed by default in dark mode.
+ * @cssprop [--g-map-height=21rem] - Height of the map; the `height` property sets it.
  */
 export class GrantCodesMap extends Elena(HTMLElement) {
   static tagName = 'grantcodes-map';

@@ -1,6 +1,9 @@
 {
   "box-shadow": {
     "sm": {
+      "@": {
+        "value": "{box-shadow.sm.x} {box-shadow.sm.y} {box-shadow.sm.blur} {box-shadow.sm.spread} {box-shadow.sm.color}"
+      },
       "x": {
         "value": "{ref.shadow.sm.x}"
       },
@@ -18,6 +21,9 @@
       }
     },
     "md": {
+      "@": {
+        "value": "{box-shadow.md.x} {box-shadow.md.y} {box-shadow.md.blur} {box-shadow.md.spread} {box-shadow.md.color}"
+      },
       "x": {
         "value": "{ref.shadow.md.x}"
       },
@@ -32,6 +38,26 @@
       },
       "color": {
         "value": "light-dark({ref.shadow.md.color}, {ref.shadow.dark.md.color})"
+      }
+    },
+    "lg": {
+      "@": {
+        "value": "{box-shadow.lg.x} {box-shadow.lg.y} {box-shadow.lg.blur} {box-shadow.lg.spread} {box-shadow.lg.color}"
+      },
+      "x": {
+        "value": "{ref.shadow.lg.x}"
+      },
+      "y": {
+        "value": "{ref.shadow.lg.y}"
+      },
+      "blur": {
+        "value": "{ref.shadow.lg.blur}"
+      },
+      "spread": {
+        "value": "{ref.shadow.lg.spread}"
+      },
+      "color": {
+        "value": "light-dark({ref.shadow.lg.color}, {ref.shadow.dark.lg.color})"
       }
     }
   }
