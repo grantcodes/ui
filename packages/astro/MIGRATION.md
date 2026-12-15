@@ -28,8 +28,6 @@ The integration now injects `@grantcodes/ui/styles/components.css` on every page
 
 CSS-only tags (button, card, container, badge, the section blocks) need no script.
 
-The autoloader loads a tag's script after your page scripts may have run. A script that sets a property on a tag (`map.markers = […]`) imports that tag's register file first (`import '@grantcodes/ui/components/map/map.js'`), so the element is defined before the property is set.
-
 Inside content you pass to an Astro component's named slot (directly or forwarded), Astro 7.5 drops a literal `slot="…"` from nested native elements (`div`, `button`, …), in dev and build. Custom elements (`grantcodes-button`) keep it:
 
 ```astro
