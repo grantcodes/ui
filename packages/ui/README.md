@@ -57,7 +57,7 @@ Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not
 
 ### Buttons and groups
 
-`grantcodes-button` styles the one `<button>` or `<a>` you put in it, so every native attribute works as written. Props: `variant` (`solid`, `outline`, `ghost`), `color` (`primary`, `secondary`, `neutral`, `danger`, `inherit`), `size` (`sm`, `md`, `lg`), `block` and `round`. An icon is a `grantcodes-icon` or `<svg>` child; it trims the padding on its end, and both ends beside bare text, so wrap the text in a `<span>` for exact padding. A labelled icon as the only child (`<grantcodes-icon role="img" aria-label="Close">`) names the button and makes it square. A disabled link is `<a aria-disabled="true">` with no `href`.
+`grantcodes-button` styles the one `<button>` or `<a>` you put in it, so every native attribute works as written. Props: `variant` (`solid`, `outline`, `ghost`), `color` (`primary`, `secondary`, `neutral`, `danger`, `inherit`), `size` (`sm`, `md`, `lg`), `block` and `round`. Put an icon in as a `grantcodes-icon` or `<svg>`; an icon-only button holds only a labelled icon (`<grantcodes-icon role="img" aria-label="Close">`). A disabled link is `<a aria-disabled="true">` with no `href`.
 
 `grantcodes-button-group` joins buttons by default; `variant="spaced"` separates them and `orientation="vertical"` stacks them. It has `role="group"`, so name it with `aria-label`.
 

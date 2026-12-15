@@ -3,10 +3,8 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
 /**
  * Styles the native `<button>` or `<a>` you write inside it, so every native attribute works
  * as written: `type`, `form`, `commandfor`, `popovertarget`, `aria-*`, `href`,
- * `download` and the rest. An icon is a `grantcodes-icon` or `<svg>` child, sized to 1em, and
- * trims the padding on its end; beside bare text it trims both, so wrap the text in a `<span>`.
- * A labelled icon (`aria-label` or `aria-labelledby`) as the only child,
- * `<grantcodes-icon role="img" aria-label="Close">`, names the button and makes it square.
+ * `download` and the rest. Put an icon in as a `grantcodes-icon` or `<svg>`. A button holding only a
+ * labelled icon (`<grantcodes-icon role="img" aria-label="Close">`) is square.
  *
  * ```html
  * <grantcodes-button variant="outline"><button type="submit" form="settings">Save</button></grantcodes-button>
@@ -17,7 +15,7 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
  *
  * @displayName Button
  * @status beta
- * @slot - One `<button>` or `<a>`, holding text and optionally a `grantcodes-icon` or `<svg>` icon.
+ * @slot - One `<button>` or `<a>`, holding text and optionally an `<svg>` icon.
  */
 export class GrantCodesButton extends Elena(HTMLElement) {
   static tagName = 'grantcodes-button';

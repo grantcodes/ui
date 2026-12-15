@@ -6,9 +6,7 @@ import { controlOf } from '../../lib/anchored-popover.js';
  * A short hint shown on hover and focus. You write the trigger and a `slot="tooltip"` element
  * with the text; CSS shows it, and the component links it to the trigger as its description
  * (or, with `kind="label"`, its name, for icon-only buttons). Escape hides it until the pointer
- * or focus leaves. A `kind="label"` trigger whose button holds only an icon has the name put on
- * the icon (made `role="img"`), so the button stays square; the trigger is read when the
- * tooltip updates, not watched.
+ * or focus leaves.
  *
  * ```html
  * <grantcodes-tooltip>
@@ -22,16 +20,6 @@ import { controlOf } from '../../lib/anchored-popover.js';
  * @slot - The trigger: one focusable element.
  * @slot tooltip - The tooltip text.
  */
-/** The control's icon when it is the only content: grantcodes-button squares that. */
-function onlyIcon(control: HTMLElement): Element | null {
-  const icon = control.firstElementChild;
-  if (control.childElementCount !== 1 || !icon?.matches('grantcodes-icon, svg')) return null;
-  const text = [...control.childNodes].some(
-    (node) => node.nodeType === node.TEXT_NODE && node.textContent?.trim(),
-  );
-  return text ? null : icon;
-}
-
 export class GrantCodesTooltip extends Elena(HTMLElement) {
   static tagName = 'grantcodes-tooltip';
   static props: (string | ElenaPropObject)[] = ['kind'];
@@ -74,15 +62,14 @@ export class GrantCodesTooltip extends Elena(HTMLElement) {
     tip.setAttribute('role', 'tooltip');
     tip.id ||= generateId('tooltip');
     const control = controlOf(trigger);
-    if (this.kind !== 'label') {
-      control.setAttribute('aria-describedby', tip.id);
-      return;
-    }
-    const icon = onlyIcon(control);
-    if (icon) {
-      icon.removeAttribute('aria-hidden');
-      if (!icon.hasAttribute('role')) icon.setAttribute('role', 'img');
-    }
+    if (this.kind !== 'label') return control.setAttribute('aria-describedby', tip.id);
+
+    // A lone icon takes the name, so grantcodes-button keeps the button square.
+    const icon = control.textContent?.trim()
+      ? null
+      : control.querySelector(':scope > :is(grantcodes-icon, svg):only-child');
+    icon?.setAttribute('role', 'img');
+    icon?.removeAttribute('aria-hidden');
     (icon ?? control).setAttribute('aria-labelledby', tip.id);
   }
 

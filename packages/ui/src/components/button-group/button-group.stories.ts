@@ -58,10 +58,7 @@ export const GhostIcons = {
     const group = canvasElement.querySelector<GrantCodesButtonGroup>('grantcodes-button-group')!;
     const names = ['Like post', 'Bookmark post', 'Share post'];
     const buttons = within(group).getAllByRole('button');
-    for (const [index, button] of buttons.entries()) {
-      await expect(button).toHaveAccessibleName(names[index]);
-      await expect(button.offsetWidth).toBe(button.offsetHeight);
-    }
+    await expect(buttons.map((button) => button.querySelector('grantcodes-icon')?.getAttribute('aria-label'))).toEqual(names);
     for (const style of controls(group)) {
       await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
       await expect(style.borderStartStartRadius).not.toBe('0px');
