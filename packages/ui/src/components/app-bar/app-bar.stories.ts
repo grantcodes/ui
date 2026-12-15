@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { User } from '../../icons.js';
+import { Sparkles, User } from '../../icons.js';
 import type { GrantCodesAppBar } from './app-bar.component.js';
 import type { GrantCodesDropdown } from '../dropdown/dropdown.component.js';
 import './app-bar.js';
@@ -9,6 +9,7 @@ import './nav-link.js';
 import '../button/button.js';
 import '../dropdown/dropdown.js';
 import '../menu-toggle/menu-toggle.js';
+import '../sidebar/sidebar.js';
 
 /** Resolves a colour or colour token to its computed sRGB value, so colour spaces compare equal. */
 const resolveColor = (root: HTMLElement, color: string) => {
@@ -135,6 +136,55 @@ export const PhoneWithoutToggle = {
     await expect(actions.top).toBeLessThan(logo.bottom);
     await expect(actions.bottom).toBeGreaterThan(logo.top);
     await expect(actions.right).toBeCloseTo(bar.right - padding, 0);
+  },
+};
+
+/**
+ * `flush` on a toggle or ghost button that starts or ends the bar lines its icon up with the page
+ * content below; the hover fill and focus ring reach into the bar's padding.
+ */
+export const PhoneFlush = {
+  render: () => html`
+    <div style="inline-size: 375px">
+      <grantcodes-app-bar>
+        <div slot="logo" style="gap: var(--g-spacing-sm)">
+          <grantcodes-sidebar-toggle for="flush-sidebar" flush="start"></grantcodes-sidebar-toggle>
+          <strong>MyApp</strong>
+        </div>
+        <div slot="actions">
+          <grantcodes-button variant="ghost" color="neutral" flush="end"><button type="button"><grantcodes-icon role="img" aria-label="Ask">${unsafeSVG(Sparkles)}</grantcodes-icon></button></grantcodes-button>
+        </div>
+      </grantcodes-app-bar>
+      <p data-content style="margin: 0; padding: var(--g-spacing-md)">Projects / Website / Settings</p>
+      <grantcodes-sidebar id="flush-sidebar" aria-label="Navigation" style="--g-sidebar-breakpoint: 100000px">
+        <dialog><nav slot="content"><a href="/">Dashboard</a></nav></dialog>
+      </grantcodes-sidebar>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const toggle = appBar.querySelector('grantcodes-sidebar-toggle')!;
+    await waitFor(() => expect(toggle).toBeVisible());
+    const style = getComputedStyle(appBar);
+    const bar = appBar.getBoundingClientRect();
+    const left = bar.left + Number.parseFloat(style.paddingLeft);
+    const right = bar.right - Number.parseFloat(style.paddingRight);
+    const hamburger = toggle.querySelector('.icon')!.getBoundingClientRect();
+    const action = appBar.querySelector('[slot="actions"] grantcodes-icon')!.getBoundingClientRect();
+
+    await expect(Math.abs(hamburger.left - left)).toBeLessThanOrEqual(1);
+    await expect(Math.abs(action.right - right)).toBeLessThanOrEqual(1);
+
+    // The focus ring still fits inside the bar.
+    for (const button of [toggle.querySelector('button')!, appBar.querySelector<HTMLElement>('[slot="actions"] button')!]) {
+      button.focus({ focusVisible: true } as FocusOptions);
+      const ring = getComputedStyle(button);
+      const reach = Number.parseFloat(ring.outlineWidth) + Number.parseFloat(ring.outlineOffset);
+      const box = button.getBoundingClientRect();
+      await expect(reach).toBeGreaterThan(0);
+      await expect(box.left - reach).toBeGreaterThanOrEqual(bar.left);
+      await expect(box.right + reach).toBeLessThanOrEqual(bar.right);
+    }
   },
 };
 

@@ -2,7 +2,7 @@ import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent } from 'storybook/test';
-import { Heart } from '../../icons.js';
+import { ArrowLeft, Heart, Menu, X } from '../../icons.js';
 import type { GrantCodesButton } from './button.component.js';
 import './button.js';
 
@@ -25,6 +25,7 @@ const render = ({ text, ...props }: StoryArgs) => html`
     size=${props.size ?? nothing}
     ?block=${props.block}
     ?round=${props.round}
+    flush=${props.flush || nothing}
   >
     <button type="button">${text}</button>
   </grantcodes-button>
@@ -75,6 +76,76 @@ export const Icon = {
       await expect(square).toHaveAccessibleName('Like');
       await expect(square.offsetWidth).toBe(square.offsetHeight);
     }
+  },
+};
+
+/** The left and right edges of an element's content box. */
+const contentEdges = (element: Element) => {
+  const box = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  const px = (value: string) => Number.parseFloat(value);
+  return {
+    left: box.left + px(style.borderLeftWidth) + px(style.paddingLeft),
+    right: box.right - px(style.borderRightWidth) - px(style.paddingRight),
+  };
+};
+
+const rowStyle =
+  'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: var(--g-spacing-md); border: 1px dashed var(--g-color-border-default)';
+
+/**
+ * `flush="start|end|both"` pulls that end out by its padding and border, so a ghost or icon
+ * button at the start or end of a row lines its icon or text up with the content beside it. The
+ * hover fill and focus ring reach past the edge.
+ */
+export const Flush = {
+  render: () => html`
+    <div style="display: grid; gap: var(--g-spacing-md); max-inline-size: 24rem">
+      ${(['sm', 'md', 'lg'] as const).map(
+        (size) => html`
+          <div data-row=${size} style=${rowStyle}>
+            <grantcodes-button variant="ghost" color="neutral" size=${size} flush="start"><button type="button"><grantcodes-icon role="img" aria-label="Menu">${unsafeSVG(Menu)}</grantcodes-icon></button></grantcodes-button>
+            <grantcodes-button variant="ghost" color="neutral" size=${size} flush="end"><button type="button"><grantcodes-icon role="img" aria-label="Close">${unsafeSVG(X)}</grantcodes-icon></button></grantcodes-button>
+            <p style="flex-basis: 100%; margin: 0">The icons line up with this text (${size}).</p>
+          </div>
+        `,
+      )}
+      <div data-row="text" style=${rowStyle}>
+        <grantcodes-button variant="ghost" flush="start"><button type="button">Back</button></grantcodes-button>
+        <grantcodes-button variant="ghost" flush="end"><button type="button"><grantcodes-icon aria-hidden="true">${unsafeSVG(ArrowLeft)}</grantcodes-icon><span>Undo</span></button></grantcodes-button>
+        <p style="flex-basis: 100%; margin: 0">Text buttons line up too.</p>
+      </div>
+      <div data-row="none" style=${rowStyle}>
+        <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Menu">${unsafeSVG(Menu)}</grantcodes-icon></button></grantcodes-button>
+        <p style="flex-basis: 100%; margin: 0">Without flush the icon sits inside its padding.</p>
+      </div>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const row = (name: string) => canvasElement.querySelector(`[data-row="${name}"]`)!;
+    for (const size of ['sm', 'md', 'lg']) {
+      const edges = contentEdges(row(size));
+      const [start, end] = row(size).querySelectorAll('grantcodes-icon');
+      await expect(Math.abs(start.getBoundingClientRect().left - edges.left)).toBeLessThanOrEqual(1);
+      await expect(Math.abs(end.getBoundingClientRect().right - edges.right)).toBeLessThanOrEqual(1);
+    }
+
+    const textRow = row('text');
+    const edges = contentEdges(textRow);
+    const range = document.createRange();
+    range.selectNodeContents(textRow.querySelector('button')!);
+    await expect(Math.abs(range.getBoundingClientRect().left - edges.left)).toBeLessThanOrEqual(1);
+    range.selectNodeContents(textRow.querySelector('span')!);
+    await expect(Math.abs(range.getBoundingClientRect().right - edges.right)).toBeLessThanOrEqual(1);
+
+    // Flush only moves the control; an icon-only one stays square.
+    const flush = control(canvasElement, 2);
+    await expect(flush.offsetWidth).toBe(flush.offsetHeight);
+
+    const plain = row('none');
+    const plainEdges = contentEdges(plain);
+    await expect(Math.abs(plain.querySelector('button')!.getBoundingClientRect().left - plainEdges.left)).toBeLessThanOrEqual(1);
+    await expect(plain.querySelector('grantcodes-icon')!.getBoundingClientRect().left - plainEdges.left).toBeGreaterThan(4);
   },
 };
 

@@ -13,13 +13,20 @@ import '../menu-toggle/menu-toggle.js';
  */
 export class GrantCodesSidebarToggle extends Elena(HTMLElement) {
   static tagName = 'grantcodes-sidebar-toggle';
-  static props: (string | ElenaPropObject)[] = ['for'];
+  static props: (string | ElenaPropObject)[] = ['for', 'flush'];
 
   /**
    * `id` of the grantcodes-sidebar it opens.
    * @property
    */
   for = '';
+
+  /**
+   * Passed to the menu toggle: pulls that end out to the icon, so the toggle at the start or end
+   * of a row lines its icon up with the content beside it.
+   * @property
+   */
+  flush: '' | 'start' | 'end' | 'both' = '';
 
   /** @internal */
   _sidebar: GrantCodesSidebar | null = null;
@@ -75,6 +82,6 @@ export class GrantCodesSidebarToggle extends Elena(HTMLElement) {
 
   // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
   render() {
-    return html`<grantcodes-menu-toggle controls="${this.for}"></grantcodes-menu-toggle>`;
+    return html`<grantcodes-menu-toggle controls="${this.for}" flush="${this.flush}"></grantcodes-menu-toggle>`;
   }
 }

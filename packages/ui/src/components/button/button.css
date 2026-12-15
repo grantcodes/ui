@@ -113,13 +113,16 @@
   }
 
   :scope > :is(button, a) {
+    --_button-padding-start: var(--_button-padding-inline);
+    --_button-padding-end: var(--_button-padding-inline);
+
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--_button-icon-gap);
     padding-block: var(--_button-padding-block);
-    padding-inline: var(--_button-padding-inline);
+    padding-inline: var(--_button-padding-start) var(--_button-padding-end);
     /* The line holds to the cap height, so min-block-size sets the height: an icon's height plus
        padding, whatever the font's leading. */
     min-block-size: calc(1em + 2 * var(--_button-padding-block) + 2 * var(--g-border-width-md));
@@ -198,19 +201,31 @@
   /* An icon at an end pulls that padding in. Selectors ignore text nodes, so beside bare text
      one icon trims both ends. */
   :scope > :is(button, a):has(> :is(grantcodes-icon, svg):first-child) {
-    padding-inline-start: var(--_button-padding-icon);
+    --_button-padding-start: var(--_button-padding-icon);
   }
 
   :scope > :is(button, a):has(> :is(grantcodes-icon, svg):last-child) {
-    padding-inline-end: var(--_button-padding-icon);
+    --_button-padding-end: var(--_button-padding-icon);
   }
 
   /* A lone labelled icon: square (a circle with round). The label tells it from icon + bare text. */
   :scope > :is(button, a):has(
       > :is(grantcodes-icon, svg):is([aria-label], [aria-labelledby]):only-child
     ) {
-    padding-inline: var(--_button-padding-block);
+    --_button-padding-start: var(--_button-padding-block);
+    --_button-padding-end: var(--_button-padding-block);
+
     aspect-ratio: 1;
+  }
+
+  /* Flush: pulls the control out by that end's padding and border, so its icon or text lines up
+     with the content beside it while the hover fill and focus ring reach past the edge. */
+  :scope:is([flush="start"], [flush="both"]) > :is(button, a) {
+    margin-inline-start: calc(-1 * (var(--_button-padding-start) + var(--g-border-width-md)));
+  }
+
+  :scope:is([flush="end"], [flush="both"]) > :is(button, a) {
+    margin-inline-end: calc(-1 * (var(--_button-padding-end) + var(--g-border-width-md)));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,7 @@
 @scope (grantcodes-menu-toggle) {
   :scope {
+    --_menu-toggle-icon-size: 1.25rem;
+
     display: inline-flex;
   }
 
@@ -26,6 +28,15 @@
     transition: background-color 0.2s ease;
   }
 
+  /* Flush: pulls that end out to the icon, which sits centred in the touch target. */
+  :scope:is([flush="start"], [flush="both"]) {
+    margin-inline-start: calc((var(--_menu-toggle-icon-size) - var(--g-size-touch-target)) / 2);
+  }
+
+  :scope:is([flush="end"], [flush="both"]) {
+    margin-inline-end: calc((var(--_menu-toggle-icon-size) - var(--g-size-touch-target)) / 2);
+  }
+
   .menu-toggle:hover {
     background-color: color-mix(in srgb, currentColor 10%, transparent);
   }
@@ -33,7 +44,7 @@
   .icon {
     position: relative;
     display: block;
-    inline-size: 1.25rem;
+    inline-size: var(--_menu-toggle-icon-size);
     block-size: 1rem;
   }
 

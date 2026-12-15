@@ -32,6 +32,7 @@ Patterns that make a page read as generated or templated. Each one is fine when 
 | Monospace for decoration | Mono only for code, data, and measurements |
 | Raw hex colours or `--g-ref-*` in page CSS | Semantic `--g-color-*` tokens |
 | Grey secondary text on a coloured band | The band's own content token |
+| A ghost or icon button that starts or ends a row sits indented from the text beside it | `flush="start"`/`"end"` on the Button, MenuToggle or SidebarToggle, not a negative margin |
 
 ## Motion
 
