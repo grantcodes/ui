@@ -18,8 +18,8 @@
     content: "";
     grid-column: 1;
     grid-row: 1 / span 10;
-    inline-size: calc(var(--g-typography-body-default-line-height) * 1em);
-    block-size: calc(var(--g-typography-body-default-line-height) * 1em);
+    inline-size: calc(var(--g-typography-body-line-height) * 1em);
+    block-size: calc(var(--g-typography-body-line-height) * 1em);
     background-color: currentColor;
     mask: var(--_notice-icon) center / contain no-repeat;
   }
@@ -30,7 +30,7 @@
   }
 
   :scope > :is(h1, h2, h3, h4, h5, h6) {
-    font-size: var(--g-typography-body-default-font-size);
+    font-size: var(--g-typography-body-font-size);
     color: inherit;
   }
 
