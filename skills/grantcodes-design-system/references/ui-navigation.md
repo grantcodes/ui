@@ -42,4 +42,4 @@ import '@grantcodes/ui/components/footer/footer.js';
 
 In React write `grantcodes-nav-link` and `grantcodes-breadcrumb` tags directly. In React write these tags directly. React exports Pagination; 
 
-No declared parts. Tokens: AppBar uses background-default, border-subtle, content-default and spacing (primary: primary-500 and content-primary-knockout); NavLink uses content-default and focus-ring tokens; Breadcrumb uses content-subtle/default and primary-700; Footer uses background-subtle, border-subtle/default, content-subtle; Pagination has no direct token hook (its Button descendants do). Maintain heading order and distinguish multiple navigation landmarks.
+No declared parts. Tokens: AppBar uses background-default, border-subtle, content-default and spacing (primary: primary-500 and content-primary-knockout); NavLink uses content-default and focus-ring tokens; Breadcrumb uses content-subtle/default and link-color-content-default/hover; Footer uses background-subtle, border-subtle/default, content-subtle; Pagination has no direct token hook (its Button descendants do). Maintain heading order and distinguish multiple navigation landmarks.
