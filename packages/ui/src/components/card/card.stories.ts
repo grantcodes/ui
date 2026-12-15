@@ -99,6 +99,27 @@ export const Flat = {
   `,
 };
 
+/** A card sized by its content, beside other content in the same container. */
+export const CardWithSibling = {
+  render: () => html`
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="with-sibling">
+        <grantcodes-card><p>A short card.</p></grantcodes-card>
+        <p>Content after the card.</p>
+      </div>
+      <div style="block-size: 20rem;">A taller grid item.</div>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const wrapper = canvasElement.querySelector('.with-sibling')!.getBoundingClientRect();
+    const card = canvasElement.querySelector('grantcodes-card')!.getBoundingClientRect();
+    const after = canvasElement.querySelector('.with-sibling > p')!.getBoundingClientRect();
+    // The card does not stretch to its stretched grid item's height, so the sibling follows it.
+    await expect(card.height).toBeLessThan(wrapper.height / 2);
+    await expect(after.top).toBeGreaterThanOrEqual(card.bottom);
+  },
+};
+
 /** A card inside a link lifts on hover. */
 export const CardInLink = {
   render: () => html`

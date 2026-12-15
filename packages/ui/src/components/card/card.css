@@ -11,7 +11,6 @@
     flex-direction: column;
     flex-grow: 1;
     gap: var(--g-spacing-md);
-    min-block-size: 100%;
     padding: var(--g-card-padding);
     overflow: hidden;
     color: var(--g-color-content-default);
