@@ -30,18 +30,18 @@ CSS-only tags (button, card, container, badge, the section blocks) need no scrip
 
 The autoloader loads a tag's script after your page scripts may have run. A script that sets a property on a tag (`map.markers = […]`) imports that tag's register file first (`import '@grantcodes/ui/components/map/map.js'`), so the element is defined before the property is set.
 
-Inside content you pass to an Astro component's named slot, Astro (7.5) drops a literal `slot="…"` from the nested elements, so region markers vanish:
+Inside content you pass to an Astro component's named slot (directly or forwarded), Astro 7.5 drops a literal `slot="…"` from nested native elements (`div`, `button`, …), in dev and build. Custom elements (`grantcodes-button`) keep it:
 
 ```astro
 <MyShell>
   <grantcodes-popover slot="actions">
-    <button {...{ slot: 'trigger' }}>Filters</button>
-    <div {...{ slot: 'panel' }}><MyForm /></div> <!-- slot="panel" here would be dropped -->
+    <grantcodes-button slot="trigger"><button>Filters</button></grantcodes-button>
+    <div {...{ slot: 'panel' }}><MyForm /></div> <!-- a literal slot="panel" here is dropped -->
   </grantcodes-popover>
 </MyShell>
 ```
 
-Spread the attribute, as above, or move the markup into its own component.
+Spread the attribute on native elements, as above, or move the markup into its own component.
 
 ## Blocks
 

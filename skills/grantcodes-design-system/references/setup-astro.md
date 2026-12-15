@@ -47,7 +47,7 @@ With `ui({ autoload: false })`, register the tags yourself in a page `<script>` 
 
 A page script that sets a property on a tag (`map.markers = […]`) imports that tag's register file first: the autoloader may not have defined the tag yet.
 
-Inside content passed to an Astro component's named slot (`<MyShell><grantcodes-popover slot="actions">…`), Astro drops literal `slot="…"` attributes from the nested elements. Spread them (`<div {...{ slot: 'panel' }}>`) or move that markup into its own component.
+Inside content passed to an Astro component's named slot (`<MyShell><grantcodes-popover slot="actions">…`), Astro 7.5 drops literal `slot="…"` attributes from nested native elements (`div`, `button`; custom elements keep theirs). Spread them (`<div {...{ slot: 'panel' }}>`) or move that markup into its own component.
 
 The server does not render component markup for page tags: composites and CSS-only tags (button included) are your markup already, and a primitive shows its text child until its script runs. Blocks and the post renderer server-render their primitives through Elena SSR, so they arrive as real HTML. Importing a component class (`GrantCodesButton`) as an Astro component, and `client:*` directives on these tags, are no longer supported: the Lit renderer is gone.
 
