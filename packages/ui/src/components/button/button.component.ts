@@ -20,7 +20,7 @@ import { Elena } from '../../lib/elena.js';
  */
 export class GrantCodesButton extends Elena(HTMLElement) {
   static tagName = 'grantcodes-button';
-  static props: (string | ElenaPropObject)[] = ['variant', 'color', 'size', 'block', 'round'];
+  static props: (string | ElenaPropObject)[] = ['variant', 'color', 'size', 'block', 'round', 'flush'];
 
   /**
    * Fill style.
@@ -51,4 +51,12 @@ export class GrantCodesButton extends Elena(HTMLElement) {
    * @property
    */
   round = false;
+
+  /**
+   * Pulls that end out by its padding and border, so a ghost or icon button at the start or end
+   * of a row lines its icon or text up with the content beside it. Layout only; the hover fill
+   * and focus ring reach past the edge.
+   * @property
+   */
+  flush: '' | 'start' | 'end' | 'both' = '';
 }

@@ -12,7 +12,7 @@ import { Elena } from '../../lib/elena.js';
 export class GrantCodesMenuToggle extends Elena(HTMLElement) {
   static tagName = 'grantcodes-menu-toggle';
   static events = ['click', 'focus', 'blur'];
-  static props: (string | ElenaPropObject)[] = ['expanded', 'controls'];
+  static props: (string | ElenaPropObject)[] = ['expanded', 'controls', 'flush'];
 
   /**
    * Whether the menu it controls is open; turns the icon into a cross.
@@ -25,6 +25,13 @@ export class GrantCodesMenuToggle extends Elena(HTMLElement) {
    * @property
    */
   controls = '';
+
+  /**
+   * Pulls that end out to the icon, so the toggle at the start or end of a row lines its icon up
+   * with the content beside it. Layout only; the hover fill and focus ring reach past the edge.
+   * @property
+   */
+  flush: '' | 'start' | 'end' | 'both' = '';
 
   // Own methods so Elena skips installing its forwarders: it assigns them onto the prototype, and
   // where something up the chain defines `focus` as an accessor (test instrumentation does), the

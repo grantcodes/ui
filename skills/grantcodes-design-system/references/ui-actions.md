@@ -16,9 +16,11 @@ import '@grantcodes/ui/components/button-group/button-group.js';
 
 Button is a CSS-only wrapper: write one native `<button>` or `<a>` inside it, with any attribute it accepts (`type`, `disabled`, `form`, `name`/`value`, `commandfor`/`command`, `popovertarget`, `href`, `target`, `rel`, `download`, `aria-*`, event handlers). The tag needs no JS and renders nothing; its styles come from `styles/all.css` (or `styles/components.css`).
 
-Wrapper props: `color="primary|secondary|neutral|danger|inherit"` (`inherit` follows the surrounding text colour), `variant="solid|outline|ghost"`, `size="sm|md|lg"`, `block`, `round` (an icon-only button becomes a circle). Do not put native or `aria-*` attributes on the wrapper: it has no role.
+Wrapper props: `color="primary|secondary|neutral|danger|inherit"` (`inherit` follows the surrounding text colour), `variant="solid|outline|ghost"`, `size="sm|md|lg"`, `block`, `round` (an icon-only button becomes a circle), `flush="start|end|both"`. Do not put native or `aria-*` attributes on the wrapper: it has no role.
 
 An icon is an inline `<svg>` inside the control, before the text; a button holding only a labelled icon (`<grantcodes-icon role="img" aria-label="Close">`) is square and takes its name from the icon. Beside bare text an icon trims both ends' padding; wrap the text in a `<span>` to trim only the icon's end. A disabled link is `<a aria-disabled="true">` with no `href`. In a framework the control is ordinary markup you own: change its text, attributes and children freely.
+
+A ghost or icon-only button that starts or ends a row (an app bar, a toolbar, a list row) looks indented, because its padding and border are invisible until hover. `flush="start"`, `"end"` or `"both"` pulls that end out by exactly its padding and border at every size, so the icon or text lines up with the content beside it; the button keeps its size and its hover fill and focus ring reach past the edge, so the container needs about 4px of padding (or no clipping) beyond the button's padding. Opt in per button; no container applies it. A dialog or card header already trims its own end padding for the close button, so leave flush off there.
 
 ```html
 <grantcodes-button><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg> Save</button></grantcodes-button>
