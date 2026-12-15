@@ -2,8 +2,8 @@ import { Elena } from '../../lib/elena.js';
 
 /**
  * A breadcrumb trail: a navigation landmark named "Breadcrumb" around an `<ol>` of links.
- * Mark the current page's link (or item) with `aria-current="page"`. On narrow screens only
- * the last two items show.
+ * Mark the current page's link (or item) with `aria-current="page"`. A trail too long for its
+ * container stays on one line and scrolls, starting with the current item in view.
  *
  * ```html
  * <grantcodes-breadcrumb>
@@ -29,8 +29,27 @@ export class GrantCodesBreadcrumb extends Elena(HTMLElement) {
 
   connectedCallback() {
     super.connectedCallback();
+    this._showCurrent();
     if (!this._internals) return;
     this._internals.role = 'navigation';
     this._internals.ariaLabel = 'Breadcrumb';
+  }
+
+  /**
+   * Scrolls the list just far enough to show the current item, its start first if it is wider
+   * than the list. Not scrollIntoView(), which would scroll the page too.
+   * @internal
+   */
+  _showCurrent() {
+    const list = this.querySelector(':scope > ol');
+    const current = list?.querySelector('[aria-current]')?.closest('li') ?? list?.lastElementChild;
+    if (!list || !current || list.scrollWidth <= list.clientWidth) return;
+    const style = getComputedStyle(list);
+    const box = list.getBoundingClientRect();
+    const item = current.getBoundingClientRect();
+    const toStart = item.left - box.left - Number.parseFloat(style.paddingLeft);
+    const toEnd = item.right - box.right + Number.parseFloat(style.paddingRight);
+    list.scrollLeft +=
+      style.direction === 'rtl' ? Math.min(0, Math.max(toStart, toEnd)) : Math.max(0, Math.min(toStart, toEnd));
   }
 }
