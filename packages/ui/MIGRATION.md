@@ -69,7 +69,8 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 | `cta`, `feature-list`, `logo-cloud`, `newsletter`, `pricing`, `stats`, `testimonials` | `title`, `text`, `items`, `tiers`, `logos`, `primary-action` … props | CSS-only: write the section's HTML (a heading, a lead `<p>`, then a list, `<dl>`, form or button group) and the tag styles it. All take `align="start\|center"` and `variant`. Pricing marks tiers with `data-highlighted` and missing features with `data-excluded`. See each component's docs for the markup. |
 | `app-bar` | Generated nav and toggle | `slot="logo"`, `slot="toggle"` (a `grantcodes-menu-toggle`, written before the nav), `slot="nav"` (a `<ul>` or `<nav>`), `slot="actions"`. |
 | `menu-toggle` | — | New `controls` and `expanded` props (the app bar sets them). |
-| `sidebar` | Generated regions | `slot="header"`, `slot="content"`, `slot="footer"`; new `drawer-toggle` event. |
+| `sidebar` | `slot="header"`, `slot="content"`, `slot="footer"` children | Wraps your `<dialog>`; the three regions go inside it (`<grantcodes-sidebar><dialog><nav slot="content">…</nav></dialog></grantcodes-sidebar>`). New `drawer-toggle` event. |
+| `sidebar-toggle` | Your own button inside it | Takes no content and renders a menu toggle. For your own trigger, skip the tag and call `sidebar.requestOpen(true, button)` from the button's click. |
 | `list-item` | `href`, `target`, `rel`, `current` | Write the `<a>` (with `aria-current`); `slot="start"`, `slot="end"`, `slot="description"`. |
 | `footer` | Children only | Default region plus `slot="bottom"`. |
 | `gallery` | `gallery-image` children | `<figure>`s; an optional `<dialog slot="lightbox"><img></dialog>` for a lightbox. |
@@ -91,6 +92,29 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 - Styles are in cascade layers `reset, base, utilities, components`; component CSS is `@scope`d to its tag. Unlayered page CSS wins over all of it.
 - Tokens keep their `--g-*` names. The focus ring now applies to every focusable element from the reset layer.
 - `styles/focus-ring.css` keeps the `.focus-ring` class, to restore the ring where your CSS removes it.
+
+### Your CSS reaches the component's markup
+
+Unlayered page CSS beats the layered component CSS, and the regions are your elements, so page rules now apply to them:
+
+- **Don't set `display` on a popover's `slot="panel"` or a dropdown's `slot="menu"`.** It overrides the closed popover's `display: none`, leaving the closed panel in the layout (invisible but focusable and announced). Put the layout on an inner wrapper.
+- **Keep element resets off region markers.** `h2 { margin: 0 }` or `header { display: grid }` undoes card and dialog regions (`slot="header"` uses negative margins and flex). Scope them: `h2:not([slot])`, `main > header`.
+- **Don't override a component's own `display` or `gap`** (`grantcodes-card { display: block }`, `grantcodes-accordion { gap: 0 }`): its spacing comes from them.
+
+### Custom properties
+
+Component hooks moved to the `--g-` prefix; the rest are private (`--_*`).
+
+| 4.x | 5.0 |
+| --- | --- |
+| `--sidebar-width`, `--sidebar-breakpoint` | `--g-sidebar-width`, `--g-sidebar-breakpoint` |
+| `--popover-inline-size` | `--g-popover-inline-size` (plus `--g-popover-max-inline-size`) |
+| `--popover-offset` | Removed; set `margin-block` on the `slot="panel"` element. |
+| `--component-breadcrumb-separator` | `--g-breadcrumb-separator` |
+| `--gallery-columns`, `--gallery-gap`, `--filmstrip-height` | `--g-gallery-columns`, `--g-gallery-gap`, `--g-gallery-height` |
+| `--map-height` | `--g-map-height` |
+| `--columns` (feature-list, stats), `--footer-columns` | The tag's `columns` attribute. |
+| `--height`, `--inner-width` (loading), `--border-width` (tabs), `--toast-offset` | Private; style the element itself (`grantcodes-loading { block-size: 1rem }`). |
 
 ## Server rendering
 
