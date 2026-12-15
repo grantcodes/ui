@@ -19,4 +19,10 @@
     padding: var(--g-spacing-md);
     white-space: pre;
   }
+
+  :scope[wrap]:not([hydrated]),
+  :scope[wrap] pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }

@@ -13,7 +13,7 @@ import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
  */
 export class GrantCodesCodePreview extends Elena(HTMLElement) {
   static tagName = 'grantcodes-code-preview';
-  static props: (string | ElenaPropObject)[] = ['language', 'theme'];
+  static props: (string | ElenaPropObject)[] = ['language', 'theme', 'wrap'];
 
   /**
    * Shiki language id.
@@ -26,6 +26,12 @@ export class GrantCodesCodePreview extends Elena(HTMLElement) {
    * @property
    */
   theme = 'aurora-x';
+
+  /**
+   * Wraps long lines inside the preview instead of scrolling sideways.
+   * @property
+   */
+  wrap = false;
 
   /** @internal Shiki's markup for `_key`. */
   _highlighted = '';
