@@ -12,7 +12,7 @@ import { generateId } from '../../lib/generate-id.js';
  *   <dialog id="settings" closedby="any">
  *     <header slot="header">
  *       <h2>Settings</h2>
- *       <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor="settings" command="close" aria-label="Close"><svg …></svg></button></grantcodes-button>
+ *       <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor="settings" command="close"><grantcodes-icon role="img" aria-label="Close"><svg …></svg></grantcodes-icon></button></grantcodes-button>
  *     </header>
  *     <p>Content</p>
  *     <footer slot="footer">…</footer>

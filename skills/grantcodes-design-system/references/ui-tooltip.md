@@ -16,6 +16,6 @@ import '@grantcodes/ui/components/tooltip/tooltip.js';
 </grantcodes-tooltip>
 ```
 
-A light-DOM component: you write the trigger (one focusable element, a native control, or a grantcodes-button wrapping one) and the text in a `slot="tooltip"` element. CSS shows it on hover and focus, so it works before JS. The component gives the text `role="tooltip"` and links it to the trigger as its description (`aria-describedby`), or with `kind="label"` as its name (for icon-only buttons; a grantcodes-button gets its `label`). Escape hides it until the pointer or focus leaves.
+A light-DOM component: you write the trigger (one focusable element, a native control, or a grantcodes-button wrapping one) and the text in a `slot="tooltip"` element. CSS shows it on hover and focus, so it works before JS. The component gives the text `role="tooltip"` and links it to the trigger as its description (`aria-describedby`), or with `kind="label"` as its name (for icon-only buttons; a lone icon in the button gets the name, so a grantcodes-button stays square). Escape hides it until the pointer or focus leaves.
 
 Fades and scales in (`--g-animation-move-quick`, `--g-animation-fade-quick`, `--g-animation-ease`; reduced motion disables it). No open property or events. In React write the tags directly. No declared parts; inherited tokens include `--g-spacing-sm`, `--g-border-radius-md`, `--g-typography-font-size-xs`, `--g-color-primary-900`, `--g-color-primary-100`.

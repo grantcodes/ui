@@ -49,16 +49,16 @@ export const ButtonGroup = {
 export const GhostIcons = {
   render: () => html`
     <grantcodes-button-group aria-label="Post actions" variant="spaced">
-      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Like post">${unsafeSVG(Heart)}</button></grantcodes-button>
-      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Bookmark post">${unsafeSVG(Bookmark)}</button></grantcodes-button>
-      <grantcodes-button variant="ghost" color="neutral"><button type="button" aria-label="Share post">${unsafeSVG(Share2)}</button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Like post">${unsafeSVG(Heart)}</grantcodes-icon></button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Bookmark post">${unsafeSVG(Bookmark)}</grantcodes-icon></button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Share post">${unsafeSVG(Share2)}</grantcodes-icon></button></grantcodes-button>
     </grantcodes-button-group>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const group = canvasElement.querySelector<GrantCodesButtonGroup>('grantcodes-button-group')!;
     const names = ['Like post', 'Bookmark post', 'Share post'];
     const buttons = within(group).getAllByRole('button');
-    await expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual(names);
+    await expect(buttons.map((button) => button.querySelector('grantcodes-icon')?.getAttribute('aria-label'))).toEqual(names);
     for (const style of controls(group)) {
       await expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
       await expect(style.borderStartStartRadius).not.toBe('0px');

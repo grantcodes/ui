@@ -10,7 +10,7 @@ import { controlOf } from '../../lib/anchored-popover.js';
  *
  * ```html
  * <grantcodes-tooltip>
- *   <grantcodes-button><button type="button" aria-label="Share"><svg …></svg></button></grantcodes-button>
+ *   <grantcodes-button><button type="button"><grantcodes-icon role="img" aria-label="Share"><svg …></svg></grantcodes-icon></button></grantcodes-button>
  *   <span slot="tooltip">Copies a link to this post</span>
  * </grantcodes-tooltip>
  * ```
@@ -61,9 +61,16 @@ export class GrantCodesTooltip extends Elena(HTMLElement) {
     if (!trigger || !tip) return;
     tip.setAttribute('role', 'tooltip');
     tip.id ||= generateId('tooltip');
-    const label = this.kind === 'label';
+    const control = controlOf(trigger);
+    if (this.kind !== 'label') return control.setAttribute('aria-describedby', tip.id);
 
-    controlOf(trigger).setAttribute(label ? 'aria-labelledby' : 'aria-describedby', tip.id);
+    // A lone icon takes the name, so grantcodes-button keeps the button square.
+    const icon = control.textContent?.trim()
+      ? null
+      : control.querySelector(':scope > :is(grantcodes-icon, svg):only-child');
+    icon?.setAttribute('role', 'img');
+    icon?.removeAttribute('aria-hidden');
+    (icon ?? control).setAttribute('aria-labelledby', tip.id);
   }
 
   /** @internal */

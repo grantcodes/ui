@@ -89,6 +89,10 @@
     --_button-padding-inline: var(--g-spacing-md);
     --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-2xs));
     --_button-font-size: var(--g-typography-font-size-sm);
+    --_button-padding-icon: calc(
+      var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
+      2
+    );
   }
 
   :scope[size="sm"] {
@@ -185,22 +189,26 @@
     transform: none;
   }
 
-  :scope > :is(button, a) > svg {
+  :scope > :is(button, a) > :is(grantcodes-icon, svg) {
     flex-shrink: 0;
     inline-size: 1em;
     block-size: 1em;
   }
 
-  /* A leading icon pulls the start padding in, so icon and text look centred. */
-  :scope > :is(button, a):has(> svg:first-child):not(:has(> svg:only-child)) {
-    padding-inline-start: calc(
-      var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
-      2
-    );
+  /* An icon at an end pulls that padding in. Selectors ignore text nodes, so beside bare text
+     one icon trims both ends. */
+  :scope > :is(button, a):has(> :is(grantcodes-icon, svg):first-child) {
+    padding-inline-start: var(--_button-padding-icon);
   }
 
-  /* An icon with no text: a square (or, with round, a circle). */
-  :scope > :is(button, a):has(> svg:only-child) {
+  :scope > :is(button, a):has(> :is(grantcodes-icon, svg):last-child) {
+    padding-inline-end: var(--_button-padding-icon);
+  }
+
+  /* A lone labelled icon: square (a circle with round). The label tells it from icon + bare text. */
+  :scope > :is(button, a):has(
+      > :is(grantcodes-icon, svg):is([aria-label], [aria-labelledby]):only-child
+    ) {
     padding-inline: var(--_button-padding-block);
     aspect-ratio: 1;
   }

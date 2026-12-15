@@ -3,8 +3,8 @@ import { Elena, type ElenaPropObject } from '@elenajs/core';
 /**
  * Styles the native `<button>` or `<a>` you write inside it, so every native attribute works
  * as written: `type`, `form`, `commandfor`, `popovertarget`, `aria-*`, `href`,
- * `download` and the rest. Put an icon in as an inline `<svg>`; an icon with no text makes a
- * square button, which needs an `aria-label`.
+ * `download` and the rest. Put an icon in as a `grantcodes-icon` or `<svg>`. A button holding only a
+ * labelled icon (`<grantcodes-icon role="img" aria-label="Close">`) is square.
  *
  * ```html
  * <grantcodes-button variant="outline"><button type="submit" form="settings">Save</button></grantcodes-button>

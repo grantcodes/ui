@@ -49,8 +49,9 @@ export const Label = {
     </grantcodes-tooltip>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const button = canvasElement.querySelector('grantcodes-button > button')!;
+    const button = canvasElement.querySelector<HTMLElement>('grantcodes-button > button')!;
     await waitFor(() => expect(button).toHaveAccessibleName('Share'));
+    await expect(button.offsetWidth).toBe(button.offsetHeight);
   },
 };
 

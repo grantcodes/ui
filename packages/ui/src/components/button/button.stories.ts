@@ -52,19 +52,26 @@ export const Button = {
   },
 };
 
-/** An inline SVG before the text; with no text, the button is square and needs `aria-label`. */
+/**
+ * An icon beside text keeps the button's height and trims the padding on its end (both ends
+ * beside bare text; wrap the text in a `<span>` to trim one). A button whose only child is a
+ * labelled icon is square, or a circle with `round`.
+ */
 export const Icon = {
   render: () => html`
     <div style="display: flex; gap: var(--g-spacing-sm); align-items: center">
-      <grantcodes-button><button type="button">${heart} Like</button></grantcodes-button>
-      <grantcodes-button><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
-      <grantcodes-button round variant="outline"><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
+      <grantcodes-button><button type="button">Like</button></grantcodes-button>
+      <grantcodes-button><button type="button"><grantcodes-icon aria-hidden="true">${heart}</grantcodes-icon><span>Like</span></button></grantcodes-button>
+      <grantcodes-button><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
+      <grantcodes-button round variant="outline"><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
     </div>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    await expect(control(canvasElement)).toHaveAccessibleName('Like');
-    for (const index of [1, 2]) {
-      const square = control(canvasElement, index);
+    const [text, withIcon, iconOnly, round] = [0, 1, 2, 3].map((index) => control(canvasElement, index));
+    await expect(withIcon.offsetWidth).toBeGreaterThan(withIcon.offsetHeight);
+    await expect(withIcon.offsetHeight).toBe(text.offsetHeight);
+    await expect(getComputedStyle(withIcon).paddingInlineEnd).toBe(getComputedStyle(text).paddingInlineEnd);
+    for (const square of [iconOnly, round]) {
       await expect(square).toHaveAccessibleName('Like');
       await expect(square.offsetWidth).toBe(square.offsetHeight);
     }

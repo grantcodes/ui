@@ -144,7 +144,7 @@ export const Primary = {
       labels: ['Home', 'About'],
       actions: html`
         <grantcodes-dropdown placement="bottom-end">
-          <grantcodes-button slot="trigger" variant="ghost" color="neutral"><button type="button" aria-label="Account menu">${unsafeSVG(User)}</button></grantcodes-button>
+          <grantcodes-button slot="trigger" variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Account menu">${unsafeSVG(User)}</grantcodes-icon></button></grantcodes-button>
           <div slot="menu">
             <button type="button">Account</button>
             <button type="button">Sign out</button>
