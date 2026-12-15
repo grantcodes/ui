@@ -23,6 +23,7 @@
     background-color: var(--g-color-background-default);
     border: 1px solid var(--g-color-border-default);
     border-radius: var(--g-border-radius-md);
+    box-shadow: var(--g-box-shadow-md);
     opacity: 0;
     scale: 0.96;
     transform-origin: top left;
