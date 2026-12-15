@@ -92,6 +92,24 @@ export const Select = {
     await expect(getComputedStyle(single!).backgroundImage).toBe('none');
     const selected = single!.querySelector('option:checked')!;
     await expect(getComputedStyle(selected).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+
+    // Nor force :hover or :focus-visible, so check the option state rule. It must keep the reset's
+    // outline style: resetting it (as `outline: none` does) flashes a ring when the pointer leaves.
+    const styleRules = (rules: CSSRuleList): CSSStyleRule[] =>
+      [...rules].flatMap((rule) => {
+        if (rule instanceof CSSStyleRule) return [rule];
+        if (rule instanceof CSSImportRule) return rule.styleSheet ? styleRules(rule.styleSheet.cssRules) : [];
+        return rule instanceof CSSGroupingRule ? styleRules(rule.cssRules) : [];
+      });
+    const stateRules = [...document.styleSheets]
+      .flatMap((sheet) => styleRules(sheet.cssRules))
+      .filter(({ selectorText }) => /option\b.*:hover.*:focus-visible/.test(selectorText));
+    await expect(stateRules).not.toHaveLength(0);
+    for (const { style } of stateRules) {
+      await expect(style.background).not.toBe('');
+      await expect(style.outlineStyle).toBe('');
+      await expect(style.outlineWidth).toBe('');
+    }
   },
 };
 
