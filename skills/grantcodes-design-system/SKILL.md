@@ -42,7 +42,7 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 
 ## Essential constraints
 
-- Import exact exported paths: `@grantcodes/ui/components/button/button.js`, not an extensionless component directory. `.component.js` exports a class without registration. The root UI barrel is not the full catalogue.
+- Import exact exported paths: `@grantcodes/ui/components/button/button.js`, not an extensionless component directory. `.component.js` exports a class without registration. The root UI barrel registers every tag at once; `@grantcodes/ui/autoload` loads each only where it is used.
 - A boolean HTML attribute means true even when its text is `"false"`; set the property to `false` instead. Arrays and objects take JSON in the attribute or a real value as a property.
 - FormField styles and labels a native control; the control owns `name`, value, validation, and submission. Keep it as a direct child.
 - Style through semantic/component `--g-*` tokens and the tags' documented attributes. Do not use obsolete `--g-theme-*`, reference-tier `--g-ref-*` in consumer component styles, `::part()` (there are no parts), or a primitive's internal classes as styling APIs.

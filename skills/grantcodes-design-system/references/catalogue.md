@@ -32,7 +32,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-dropzone` | `components/dropzone/dropzone.js` | [Forms](ui-forms.md) | Light DOM; wraps a file input |
 | `grantcodes-feature-list` | `components/feature-list/feature-list.js` | [Content](ui-content.md) | CSS only; your list of features |
 | `grantcodes-footer` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registers column too |
-| `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | `footer/index.js` does not register it |
+| `grantcodes-footer-column` | `components/footer/footer.js` | [Navigation](ui-navigation.md) | Registered with the footer |
 | `grantcodes-form-field` | `components/form-field/form-field.js` | [Forms](ui-forms.md) | Light DOM; you write label, control, help, error |
 | `grantcodes-gallery` | `components/gallery/gallery.js` | [Media](ui-media.md) | Light DOM; figures or plain media; optional lightbox dialog |
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
@@ -65,7 +65,7 @@ Every public component and content block in this snapshot. Import the exact regi
 ### Internal
 
 - Classes exported from `.component.js` files are registration-free implementation classes. Importing one does not define the element.
-- The root `@grantcodes/ui` barrel and `src/main.ts` are not the full catalogue: several families (for example app-bar, dropdown, footer, toast) are absent. Prefer family register files.
+- The root `@grantcodes/ui` barrel registers every tag but loads all of them (about 60 KB gzip, mostly chat Markdown). Prefer family register files, or `@grantcodes/ui/autoload` to load each tag when it appears.
 
 There are no React wrappers: React 19 uses the tags directly; see [React setup](setup-react.md).
 
