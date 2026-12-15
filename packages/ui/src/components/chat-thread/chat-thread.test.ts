@@ -59,7 +59,7 @@ describe('ChatThread Component', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     const latest = element.querySelector<HTMLElement>('.latest');
     assert.equal(latest?.hidden, false);
-    assert.equal(latest?.querySelector('button')?.getAttribute('aria-label'), 'Jump to latest');
+    assert.equal(latest?.querySelector('button > grantcodes-icon[role="img"]')?.getAttribute('aria-label'), 'Jump to latest');
 
     element.messages = [...element.messages, { ...user, id: 'u2' }];
     await new Promise((resolve) => setTimeout(resolve, 0));

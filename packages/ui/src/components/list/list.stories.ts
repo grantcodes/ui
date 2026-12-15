@@ -48,7 +48,7 @@ export const Links = {
           <grantcodes-list-item>
             <a href="https://${site}">${site}</a>
             <span slot="description">Feed · Updated 4 hours ago</span>
-            <grantcodes-button slot="end" size="sm" variant="ghost"><button type="button" aria-label="Unfollow ${site}">${unsafeSVG(X)}</button></grantcodes-button>
+            <grantcodes-button slot="end" size="sm" variant="ghost"><button type="button"><grantcodes-icon role="img" aria-label="Unfollow ${site}">${unsafeSVG(X)}</grantcodes-icon></button></grantcodes-button>
           </grantcodes-list-item>
         `,
       )}

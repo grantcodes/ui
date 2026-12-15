@@ -12,7 +12,7 @@ import '@grantcodes/ui/components/button/button.js';
   <dialog id="review" closedby="any">
     <header slot="header">
       <h2>Review changes</h2>
-      <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor="review" command="close" aria-label="Close"><svg aria-hidden="true">…</svg></button></grantcodes-button>
+      <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor="review" command="close"><grantcodes-icon role="img" aria-label="Close"><svg …></svg></grantcodes-icon></button></grantcodes-button>
     </header>
     <p>Check the details before continuing.</p>
     <footer slot="footer">

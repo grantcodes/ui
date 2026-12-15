@@ -22,7 +22,7 @@ const dialog = (id: string, content: unknown, attrs = { open: true }) => html`
     <dialog id=${id} closedby="any">
       <header slot="header">
         <h2>Dialog header</h2>
-        <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor=${id} command="close" aria-label="Close">${unsafeSVG(X)}</button></grantcodes-button>
+        <grantcodes-button variant="ghost" color="neutral"><button type="button" commandfor=${id} command="close"><grantcodes-icon role="img" aria-label="Close">${unsafeSVG(X)}</grantcodes-icon></button></grantcodes-button>
       </header>
       ${content}
       <footer slot="footer">

@@ -6,11 +6,13 @@ import { controlOf } from '../../lib/anchored-popover.js';
  * A short hint shown on hover and focus. You write the trigger and a `slot="tooltip"` element
  * with the text; CSS shows it, and the component links it to the trigger as its description
  * (or, with `kind="label"`, its name, for icon-only buttons). Escape hides it until the pointer
- * or focus leaves.
+ * or focus leaves. A `kind="label"` trigger whose button holds only an icon has the name put on
+ * the icon (made `role="img"`), so the button stays square; the trigger is read when the
+ * tooltip updates, not watched.
  *
  * ```html
  * <grantcodes-tooltip>
- *   <grantcodes-button><button type="button" aria-label="Share"><svg …></svg></button></grantcodes-button>
+ *   <grantcodes-button><button type="button"><grantcodes-icon role="img" aria-label="Share"><svg …></svg></grantcodes-icon></button></grantcodes-button>
  *   <span slot="tooltip">Copies a link to this post</span>
  * </grantcodes-tooltip>
  * ```
@@ -20,6 +22,16 @@ import { controlOf } from '../../lib/anchored-popover.js';
  * @slot - The trigger: one focusable element.
  * @slot tooltip - The tooltip text.
  */
+/** The control's icon when it is the only content: grantcodes-button squares that. */
+function onlyIcon(control: HTMLElement): Element | null {
+  const icon = control.firstElementChild;
+  if (control.childElementCount !== 1 || !icon?.matches('grantcodes-icon, svg')) return null;
+  const text = [...control.childNodes].some(
+    (node) => node.nodeType === node.TEXT_NODE && node.textContent?.trim(),
+  );
+  return text ? null : icon;
+}
+
 export class GrantCodesTooltip extends Elena(HTMLElement) {
   static tagName = 'grantcodes-tooltip';
   static props: (string | ElenaPropObject)[] = ['kind'];
@@ -61,9 +73,17 @@ export class GrantCodesTooltip extends Elena(HTMLElement) {
     if (!trigger || !tip) return;
     tip.setAttribute('role', 'tooltip');
     tip.id ||= generateId('tooltip');
-    const label = this.kind === 'label';
-
-    controlOf(trigger).setAttribute(label ? 'aria-labelledby' : 'aria-describedby', tip.id);
+    const control = controlOf(trigger);
+    if (this.kind !== 'label') {
+      control.setAttribute('aria-describedby', tip.id);
+      return;
+    }
+    const icon = onlyIcon(control);
+    if (icon) {
+      icon.removeAttribute('aria-hidden');
+      if (!icon.hasAttribute('role')) icon.setAttribute('role', 'img');
+    }
+    (icon ?? control).setAttribute('aria-labelledby', tip.id);
   }
 
   /** @internal */

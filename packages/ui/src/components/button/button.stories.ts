@@ -5,6 +5,7 @@ import { expect, userEvent } from 'storybook/test';
 import { Heart } from '../../icons.js';
 import type { GrantCodesButton } from './button.component.js';
 import './button.js';
+import '../icon/icon.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-button');
 
@@ -17,6 +18,12 @@ const control = (root: HTMLElement, index = 0): HTMLElement => {
 };
 
 const heart = unsafeSVG(Heart);
+const svg = (attributes: string) => unsafeSVG(Heart.replace('<svg', `<svg ${attributes}`));
+const sizes = ['sm', 'md', 'lg'] as const;
+const padding = (element: HTMLElement) => {
+  const style = getComputedStyle(element);
+  return { start: parseFloat(style.paddingInlineStart), end: parseFloat(style.paddingInlineEnd) };
+};
 
 const render = ({ text, ...props }: StoryArgs) => html`
   <grantcodes-button
@@ -53,40 +60,72 @@ export const Button = {
 };
 
 /**
- * An inline SVG with text keeps the text button's height. An icon-only button is one `<svg>` and
- * an `aria-label` (or `aria-labelledby`): square, or a circle with `round`.
+ * An icon (`grantcodes-icon` or `<svg>`) beside text keeps the text button's height. An icon at
+ * an end trims that end's padding; beside bare text one icon trims both, so wrap the text in a
+ * `<span>` for exact padding.
  */
 export const Icon = {
   render: () => html`
-    ${(['sm', 'md', 'lg'] as const).map(
+    ${sizes.map(
       (size) => html`
         <div style="display: flex; gap: var(--g-spacing-sm); align-items: center; margin-block-end: var(--g-spacing-sm)">
           <grantcodes-button size=${size}><button type="button">Like</button></grantcodes-button>
-          <grantcodes-button size=${size}><button type="button">${heart} Like</button></grantcodes-button>
-          <grantcodes-button size=${size}><button type="button">Like ${heart}</button></grantcodes-button>
-          <grantcodes-button size=${size}><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
-          <grantcodes-button size=${size} round variant="outline"><button type="button" aria-label="Like">${heart}</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button"><grantcodes-icon aria-hidden="true">${heart}</grantcodes-icon> Like</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button">Like ${svg('aria-hidden="true"')}</button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button">${svg('aria-hidden="true"')}<span>Like</span></button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button"><span>Like</span><grantcodes-icon aria-hidden="true">${heart}</grantcodes-icon></button></grantcodes-button>
         </div>
       `,
     )}
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    for (const row of [0, 1, 2]) {
-      const [text, leading, trailing, iconOnly, round] = [0, 1, 2, 3, 4].map((index) =>
+    for (const row of sizes.keys()) {
+      const [text, leading, trailing, spanLeading, spanTrailing] = [0, 1, 2, 3, 4].map((index) =>
         control(canvasElement, row * 5 + index),
       );
-      for (const withIcon of [leading, trailing]) {
+      for (const withIcon of [leading, trailing, spanLeading, spanTrailing]) {
         await expect(withIcon).toHaveAccessibleName('Like');
         await expect(withIcon.offsetWidth).toBeGreaterThan(withIcon.offsetHeight);
         await expect(withIcon.offsetHeight).toBe(text.offsetHeight);
       }
-      const padding = getComputedStyle(leading);
-      await expect(parseFloat(padding.paddingInlineStart)).toBeLessThan(parseFloat(padding.paddingInlineEnd));
-      for (const square of [iconOnly, round]) {
-        await expect(square).toHaveAccessibleName('Like');
-        await expect(square.offsetWidth).toBe(square.offsetHeight);
+      const full = padding(text).start;
+      await expect(padding(spanLeading).start).toBeLessThan(full);
+      await expect(padding(spanLeading).end).toBe(full);
+      await expect(padding(spanTrailing).start).toBe(full);
+      await expect(padding(spanTrailing).end).toBeLessThan(full);
+    }
+  },
+};
+
+/**
+ * An icon-only button holds one labelled icon, `<grantcodes-icon role="img" aria-label="…">` or
+ * `<svg role="img" aria-label="…">`, which names the button. It is square, or a circle with `round`.
+ */
+export const IconOnly = {
+  render: () => html`
+    ${sizes.map(
+      (size) => html`
+        <div style="display: flex; gap: var(--g-spacing-sm); align-items: center; margin-block-end: var(--g-spacing-sm)">
+          <grantcodes-button size=${size}><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
+          <grantcodes-button size=${size}><button type="button">${svg('role="img" aria-label="Like"')}</button></grantcodes-button>
+          <grantcodes-button size=${size} round variant="outline"><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
+          <grantcodes-button size=${size} round variant="outline"><button type="button">${svg('role="img" aria-label="Like"')}</button></grantcodes-button>
+        </div>
+      `,
+    )}
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    for (const index of [...sizes.keys()].flatMap((row) => [0, 1, 2, 3].map((column) => row * 4 + column))) {
+      const button = control(canvasElement, index);
+      await expect(button).not.toHaveAttribute('aria-label');
+      await expect(button).toHaveAccessibleName('Like');
+      await expect(button.offsetWidth).toBe(button.offsetHeight);
+      const icon = button.querySelector(':is(grantcodes-icon, svg)')?.getBoundingClientRect();
+      await expect(icon?.width).toBeCloseTo(parseFloat(getComputedStyle(button).fontSize), 1);
+      await expect(icon?.height).toBe(icon?.width);
+      if (index % 4 > 1) {
+        await expect(parseFloat(getComputedStyle(button).borderTopLeftRadius)).toBeGreaterThanOrEqual(button.offsetWidth / 2);
       }
-      await expect(parseFloat(getComputedStyle(round).borderTopLeftRadius)).toBeGreaterThanOrEqual(round.offsetWidth / 2);
     }
   },
 };

@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
-import { expect, waitFor } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { Share2 } from '../../icons.js';
 import type { GrantCodesTooltip } from './tooltip.component.js';
 import '../button/button.js';
@@ -40,7 +40,7 @@ export const Tooltip = {
   },
 };
 
-/** `kind="label"` names an icon-only grantcodes-button. */
+/** `kind="label"` names an icon-only grantcodes-button through its icon, so it stays square. */
 export const Label = {
   render: () => html`
     <grantcodes-tooltip kind="label">
@@ -49,8 +49,8 @@ export const Label = {
     </grantcodes-tooltip>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const button = canvasElement.querySelector('grantcodes-button > button')!;
-    await waitFor(() => expect(button).toHaveAccessibleName('Share'));
+    const button = await within(canvasElement).findByRole('button', { name: 'Share' });
+    await expect(button.offsetWidth).toBe(button.offsetHeight);
   },
 };
 

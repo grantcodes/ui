@@ -89,6 +89,10 @@
     --_button-padding-inline: var(--g-spacing-md);
     --_button-icon-gap: calc(var(--g-spacing-sm) + var(--g-spacing-2xs));
     --_button-font-size: var(--g-typography-font-size-sm);
+    --_button-padding-icon: calc(
+      var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
+      2
+    );
   }
 
   :scope[size="sm"] {
@@ -185,24 +189,27 @@
     transform: none;
   }
 
-  :scope > :is(button, a) > svg {
+  :scope > :is(button, a) > :is(grantcodes-icon, svg) {
     flex-shrink: 0;
     inline-size: 1em;
     block-size: 1em;
   }
 
-  /* A leading icon pulls the start padding in, so icon and text look centred. The icon-only rule
-     below overrides it. */
-  :scope > :is(button, a):has(> svg:first-child) {
-    padding-inline-start: calc(
-      var(--_button-padding-block) + (var(--_button-padding-inline) - var(--_button-padding-block)) /
-      2
-    );
+  /* An icon at an end pulls that padding in, so icon and text look centred. Selectors ignore text
+     nodes, so one icon beside bare text trims both ends; text in a <span> trims only the icon's. */
+  :scope > :is(button, a):has(> :is(grantcodes-icon, svg):first-child) {
+    padding-inline-start: var(--_button-padding-icon);
   }
 
-  /* An icon with no text: a square (or, with round, a circle). Selectors can't see text nodes, so
-     svg:only-child also matches "<svg> Save"; the aria-label an icon-only button needs tells them apart. */
-  :scope > :is(button, a):is([aria-label], [aria-labelledby]):has(> svg:only-child) {
+  :scope > :is(button, a):has(> :is(grantcodes-icon, svg):last-child) {
+    padding-inline-end: var(--_button-padding-icon);
+  }
+
+  /* A labelled icon with no other element: a square (or, with round, a circle). The label is what
+     tells it from an icon beside bare text, which selectors can't see. */
+  :scope > :is(button, a):has(
+      > :is(grantcodes-icon, svg):is([aria-label], [aria-labelledby]):only-child
+    ) {
     padding-inline: var(--_button-padding-block);
     aspect-ratio: 1;
   }

@@ -45,7 +45,7 @@ import { Reply } from '@grantcodes/ui/icons';
 <grantcodes-icon aria-hidden="true" set:html={Reply} />
 ```
 
-Icon is CSS-only and needs no JS: its child is an SVG, not an icon name. `@grantcodes/ui/icons` exports Lucide SVG strings; insert them as raw HTML (Astro `set:html`, a template's unsafe-HTML helper) only because they are trusted bundled strings; never user SVG without sanitization. Icons inherit currentColor and size slotted SVG to 1em; no declared parts/tokens. Give meaningful SVGs role=img and a name; hide decorative ones. React SVG exports are separate at `@grantcodes/ui/icons/react`.
+Icon is CSS-only and needs no JS: its child is an SVG, not an icon name. `@grantcodes/ui/icons` exports Lucide SVG strings; insert them as raw HTML (Astro `set:html`, a template's unsafe-HTML helper) only because they are trusted bundled strings; never user SVG without sanitization. Icons inherit currentColor and size slotted SVG to 1em; no declared parts/tokens. Give meaningful SVGs role=img and a name; hide decorative ones. In a grantcodes-button, an icon is sized to 1em, and a button whose only child is a labelled icon (`<grantcodes-icon role="img" aria-label="Close">`) is icon-only and square (see ui-actions.md). React SVG exports are separate at `@grantcodes/ui/icons/react`.
 
 ## CodePreview
 
