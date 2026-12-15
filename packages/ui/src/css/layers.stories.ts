@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { expect } from 'storybook/test';
 
 const meta = {
   title: 'Styles/CSS Layers',
@@ -51,14 +52,20 @@ export const LayerOverrideDemo = {
 				<h3>Component with override</h3>
 				<grantcodes-button><button type="button">Default button</button></grantcodes-button>
 				<style>
-					.custom-btn::part(button) {
-						border-radius: 999px;
+					/* Light DOM: select the button you wrote. */
+					.custom-btn > button {
+						border-radius: 0;
 					}
 				</style>
-				<grantcodes-button class="custom-btn"><button type="button">Custom border radius (unlayered override)</button></grantcodes-button>
+				<grantcodes-button class="custom-btn"><button type="button">Square corners (unlayered override)</button></grantcodes-button>
 			</div>
 		</div>
 	`,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const [plain, custom] = canvasElement.querySelectorAll('grantcodes-button > button');
+    await expect(getComputedStyle(plain).borderStartStartRadius).not.toBe('0px');
+    await expect(getComputedStyle(custom).borderStartStartRadius).toBe('0px');
+  },
 };
 
 export const AllLayers = {

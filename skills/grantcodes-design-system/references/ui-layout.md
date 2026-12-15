@@ -20,4 +20,6 @@ Card is a light-DOM component and needs no JS. Region markers: `slot="header"` (
 
 Container: light DOM, no JS needed. `width` wide/full/prose/viewport (page width when unset; `align` was renamed); nopad boolean false. Not a landmark. No custom methods/events.
 
+Page CSS reaches the regions: keep element resets off them (`h2:not([slot])`, `main > header`, not `h2 { margin: 0 }` or `header { display: grid }`, which undo the header's negative margins and flex), and don't override the card's `display` or `gap`, which give it its spacing.
+
 In React write both tags directly. Neither declares parts. `--g-card-padding` (default `--g-spacing-md`) sets the card's padding. Card consumes `--g-color-background-default`, `--g-color-border-default`, `--g-border-radius-md`, `--g-box-shadow-md`, `--g-spacing-md`. Container uses `--g-spacing-md`; do not invent max-width tokens.
