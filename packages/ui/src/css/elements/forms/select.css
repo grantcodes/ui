@@ -14,6 +14,49 @@
     padding-inline-end: 1em;
   }
 
+  /* The selected option stays on one line, ending in an ellipsis when it is too long, so a narrow
+     select keeps its height. The browser's own label can't be styled, so the select clamps it to
+     one line: the line box takes over the block padding and the chevron sits over the end. */
+  :where(select:not([multiple]):not(:has(> button))) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    padding-block: 0;
+    padding-inline-end: calc(2em + var(--g-spacing-sm));
+    word-break: break-all;
+  }
+
+  /* input.css's 1.1 plus the 0.5em block padding above and below; :not(textarea) matches the
+     specificity of input.css's line height. */
+  :where(select:not([multiple]):not(:has(> button))):not(textarea) {
+    line-height: 2.1;
+  }
+
+  :where(select:not([multiple]):not(:has(> button)))::picker-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 1em;
+    margin-block: auto;
+  }
+
+  :where(select:not([multiple]))::picker(select) {
+    line-height: 1.1;
+    word-break: normal;
+  }
+
+  /* A custom button truncates its selectedcontent the usual way. */
+  :where(select:not([multiple])) > :where(button) {
+    min-inline-size: 0;
+  }
+
+  :where(select:not([multiple])) :where(selectedcontent) {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   /* The ::picker-icon replaces the fallback chevron, in every state input.css sets it for. */
   :where(select:not([multiple])),
   :where(select:not([multiple])):hover,
