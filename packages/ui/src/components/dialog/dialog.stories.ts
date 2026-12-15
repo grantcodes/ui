@@ -124,8 +124,35 @@ export const TallForm = {
   },
 };
 
+/** Measures a fixed-position probe: the viewport as dialogs see it, and a length token in pixels. */
+const measure = (root: HTMLElement, gap: string) => {
+  const probe = document.createElement('div');
+  probe.style.cssText = `position: fixed; inset-inline: 0; padding-inline-start: ${gap}`;
+  root.append(probe);
+  const viewport = probe.getBoundingClientRect();
+  const pixels = Number.parseFloat(getComputedStyle(probe).paddingInlineStart);
+  probe.remove();
+  return { viewport, gap: pixels };
+};
+
+/** On a phone the dialog keeps a gap to both edges of the screen. */
+export const Phone = {
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => dialog('phone-dialog', html`<p>This is the content of the dialog.</p>`),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const native = canvasElement.querySelector<GrantCodesDialog>('grantcodes-dialog')!.dialog!;
+    await waitFor(() => expect(native.open).toBe(true));
+    const { viewport, gap } = measure(canvasElement, 'var(--g-spacing-md)');
+    const box = native.getBoundingClientRect();
+    await expect(gap).toBeGreaterThan(0);
+    await expect(box.left).toBeGreaterThanOrEqual(viewport.left + gap - 0.5);
+    await expect(box.right).toBeLessThanOrEqual(viewport.right - gap + 0.5);
+  },
+};
+
 /** `fullscreen` fills the viewport edge to edge, for media viewers. */
 export const Fullscreen = {
+  globals: { viewport: { value: 'mobile1' } },
   render: () => html`
     <grantcodes-dialog open fullscreen>
       <dialog aria-label="Photo" closedby="any">
@@ -137,5 +164,6 @@ export const Fullscreen = {
     const native = canvasElement.querySelector<GrantCodesDialog>('grantcodes-dialog')!.dialog!;
     await waitFor(() => expect(native.open).toBe(true));
     await expect(native.getBoundingClientRect().height).toBe(window.innerHeight);
+    await expect(native.getBoundingClientRect().width).toBe(measure(canvasElement, '0px').viewport.width);
   },
 };
