@@ -63,7 +63,7 @@ export const Label = {
 /**
  * A single select takes the theme where customizable select is supported (a themed picker with a
  * checkmark), and the native picker with the library chevron elsewhere. A multi-select keeps its
- * native list box.
+ * native list box. A selected option too long for the select stays on one line and is truncated.
  */
 export const Select = {
   args: {},
@@ -79,10 +79,18 @@ export const Select = {
     <select aria-label="Multiple" multiple>
       <option value="1">Option 1</option>
       <option value="2">Option 2</option>
+    </select>
+    <select aria-label="Short" style="inline-size: 150px">
+      <option>All</option>
+    </select>
+    <select aria-label="Long" style="inline-size: 150px">
+      <option>All projects and archived projects</option>
     </select>`,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const [single, multiple] = canvasElement.querySelectorAll('select');
+    const [single, multiple, short, long] = canvasElement.querySelectorAll('select');
     await expect(getComputedStyle(multiple!).appearance).not.toMatch(/none|base-select/);
+    await expect(short!.getBoundingClientRect().height).toBe(single!.getBoundingClientRect().height);
+    await expect(long!.getBoundingClientRect().height).toBe(short!.getBoundingClientRect().height);
     if (!CSS.supports('appearance', 'base-select')) {
       await expect(getComputedStyle(single!).appearance).toBe('none');
       return;
