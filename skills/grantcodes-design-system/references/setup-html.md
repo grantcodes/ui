@@ -24,6 +24,6 @@ Components are Elena elements of three kinds:
 - **Composites** (dialog, dropdown, popover, tabs, sidebar, app-bar, card, …) wrap markup you write, marked with `slot="…"` attributes, and only add attributes and behaviour.
 - **CSS-only tags** (button, accordion, badge, container, icon, …) only style their children.
 
-Each prop is one lowercase word and its attribute has the same name. Strings and numbers work as attributes; arrays and objects take JSON in the attribute or a real value as a property. A boolean attribute means true even when its text is `"false"`; set the property to `false` instead. Listen with `addEventListener`. After setting props, rendering happens in the same task; there is no `updateComplete` to await for first render.
+Each prop is one lowercase word and its attribute has the same name. Strings and numbers work as attributes; arrays and objects take JSON in the attribute or a real value as a property. A boolean attribute means true even when its text is `"false"`; set the property to `false` instead. Listen with `addEventListener`. Properties may be set before the tag is defined (as with the autoloader); the component keeps them when it loads. After setting props, rendering happens in the same task; there is no `updateComplete` to await for first render.
 
 The library targets modern, Baseline newly available features. Do not promise older-browser parity or add polyfills by default; verify the required behaviour against the consumer's browser policy.

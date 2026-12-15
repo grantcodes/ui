@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A call-to-action section: a heading, body copy and buttons you write.

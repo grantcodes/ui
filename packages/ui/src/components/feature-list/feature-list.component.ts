@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject } from '@elenajs/core';
+import type { ElenaPropObject } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A grid of features. Write a heading, an optional lead paragraph and a `<ul>` whose items hold an

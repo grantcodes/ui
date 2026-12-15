@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html } from '@elenajs/core';
+import { type ElenaPropObject, html } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import type { GrantCodesSidebar } from './sidebar.component.js';
 import { restoreNested } from '../../lib/restore-nested.js';
 import '../menu-toggle/menu-toggle.js';

@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * An indeterminate progress bar with a `status` role. Text inside is visually hidden and names

@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
+import { type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { ChevronDown } from '../../icons.js';
 import { generateId } from '../../lib/generate-id.js';
 import { restoreNested } from '../../lib/restore-nested.js';

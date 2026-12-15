@@ -1,4 +1,4 @@
-import { Elena } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * One row of a grantcodes-list. Content without a slot is the title; put a link there to make

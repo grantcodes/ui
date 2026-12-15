@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
+import { type ElenaPropObject, html, nothing, unsafeHTML } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 import { CircleAlert, CircleCheck, CircleX, Info, X } from '../../icons.js';
 import '../button/button.js';
 import '../icon/icon.js';

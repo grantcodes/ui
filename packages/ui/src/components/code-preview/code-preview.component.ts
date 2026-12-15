@@ -1,4 +1,5 @@
-import { Elena, type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { type ElenaPropObject, html, unsafeHTML } from '@elenajs/core';
+import { Elena } from '../../lib/elena.js';
 
 /**
  * A highlighted code sample. The code is the element's text; it shows as plain preformatted
