@@ -1,8 +1,10 @@
 import { html } from 'lit';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import type { GrantCodesDropdown } from './dropdown.component.js';
+import type { GrantCodesPopover } from '../popover/popover.component.js';
 import './dropdown.js';
 import '../button/button.js';
+import '../popover/popover.js';
 
 const meta = {
   title: 'Components/Dropdown',
@@ -138,4 +140,29 @@ export const ManyItems = {
       ])}
     </grantcodes-dropdown>
   `,
+};
+
+/** The menu and a popover panel share the md shadow. */
+export const MatchesPopoverShadow = {
+  render: () => html`
+    <grantcodes-popover>
+      <button slot="trigger" type="button">Popover</button>
+      <div slot="panel">Panel</div>
+    </grantcodes-popover>
+    <grantcodes-dropdown>
+      <grantcodes-button slot="trigger"><button type="button">Open menu</button></grantcodes-button>
+      ${menu(['Profile', 'Settings'])}
+    </grantcodes-dropdown>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const popover = canvasElement.querySelector<GrantCodesPopover>('grantcodes-popover')!;
+    const dropdown = canvasElement.querySelector<GrantCodesDropdown>('grantcodes-dropdown')!;
+    popover.open = true;
+    await waitFor(() => expect(popover.panel!.matches(':popover-open')).toBe(true));
+    const panelShadow = getComputedStyle(popover.panel!).boxShadow;
+    dropdown.open = true;
+    await waitFor(() => expect(dropdown.menu!.matches(':popover-open')).toBe(true));
+    await expect(panelShadow).not.toBe('none');
+    await expect(getComputedStyle(dropdown.menu!).boxShadow).toBe(panelShadow);
+  },
 };
