@@ -233,6 +233,12 @@ pre {
   cursor: not-allowed;
 }
 
+/* Components set their own display, which would beat the browser's [hidden] rule. Important in
+   the first layer, so it outranks every layer and unlayered normal declarations. */
+:where([hidden]:not([hidden="until-found" i], [aria-hidden="false" i])) {
+  display: none !important;
+}
+
 :where([aria-hidden="false" i][hidden]) {
   display: initial;
 }
