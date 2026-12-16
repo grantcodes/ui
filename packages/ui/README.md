@@ -53,7 +53,7 @@ declare module 'react' {
 }
 ```
 
-Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not JSON strings. A map also takes rich markers as children: `<div slot="marker" data-lat={lat} data-lng={lng}>…</div>`.
+Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not JSON strings. A map takes rich markers as children: `<grantcodes-map-marker lat={lat} lng={lng}>…</grantcodes-map-marker>`.
 
 ### Buttons and groups
 

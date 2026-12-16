@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 import { cleanup } from '../../test-utils/index.js';
-import { GrantCodesMap } from './map.js';
+import { GrantCodesMap, type GrantCodesMapMarker } from './map.js';
 
 
 class FakeObserver {
@@ -130,11 +130,10 @@ function mount(attributes: Record<string, string>) {
   return element;
 }
 
-function markerElement(lat: number | string, lng: number | string) {
-  const marker = document.createElement('div');
-  marker.slot = 'marker';
-  marker.dataset.lat = String(lat);
-  marker.dataset.lng = String(lng);
+function markerElement(lat: number, lng: number) {
+  const marker = document.createElement('grantcodes-map-marker') as GrantCodesMapMarker;
+  marker.setAttribute('lat', String(lat));
+  marker.setAttribute('lng', String(lng));
   marker.append(document.createElement('button'));
   return marker;
 }
@@ -250,15 +249,18 @@ describe('grantcodes-map', () => {
     ]);
   });
 
-  it('keeps marker elements written before it renders and places them over the map', async () => {
+  it('keeps markers written before it renders and places them over the map', async () => {
     element = document.createElement('grantcodes-map') as GrantCodesMap;
-    const first = markerElement(41, 2);
+    // Set as properties before connecting, as React does.
+    const first = document.createElement('grantcodes-map-marker') as GrantCodesMapMarker;
+    first.lat = 41;
+    first.lng = 2;
     const second = markerElement(42.05, 3.04);
     element.append(first, second);
     document.body.append(element);
     assert.deepEqual(
-      [...element.children].map((child) => child.className || child.getAttribute('slot')),
-      ['canvas', 'marker', 'marker', 'directions'],
+      [...element.children].map((child) => child.className || child.localName),
+      ['canvas', 'grantcodes-map-marker', 'grantcodes-map-marker', 'directions'],
     );
     const map = await showMap();
     assert.deepEqual(map?.options.bounds, [
@@ -268,7 +270,7 @@ describe('grantcodes-map', () => {
     assert.equal(first.style.translate, '20px 410px');
     assert.equal(second.style.translate, '30px 421px');
     assert.equal(first.parentNode, element);
-    // The elements mark the map, so MapLibre adds no marker of its own.
+    // The tags mark the map, so MapLibre adds no marker of its own.
     assert.equal(map?.canvasContainer.querySelectorAll('.maplibregl-marker').length, 0);
 
     map!.shift = 0.4;
@@ -278,7 +280,7 @@ describe('grantcodes-map', () => {
     assert.equal(first.style.translate, '20px 410px');
   });
 
-  it('follows marker elements as the page adds, moves and removes them', async () => {
+  it('follows markers as the page adds, moves and removes them', async () => {
     element = mount({});
     const first = markerElement(41, 2);
     element.append(first);
@@ -300,18 +302,18 @@ describe('grantcodes-map', () => {
       { padding: 48, maxZoom: 12 },
     ]);
 
-    second.dataset.lat = '44';
+    second.lat = 44;
     await tick();
     assert.equal(second.style.translate, '40px 440px');
 
     second.remove();
-    first.removeAttribute('slot');
+    first.removeAttribute('lat');
     await tick();
     assert.equal(first.style.translate, '');
     assert.equal(FakeMap.instances.length, 1);
   });
 
-  it('keeps the centre marker off a centred map that has marker elements', async () => {
+  it('keeps the centre marker off a centred map that has marker tags', async () => {
     element = mount({ lat: '41.6', lng: '2.2' });
     element.append(markerElement(41.6, 2.2));
     const map = await showMap();

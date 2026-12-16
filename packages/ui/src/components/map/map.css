@@ -48,26 +48,26 @@
     }
   }
 
-  /* The map sets each marker element's `translate` to its point, in physical pixels from the
-     top left; `transform` sets the anchor. */
-  :scope > [slot="marker"] {
+  /* The map sets each marker's `translate` to its point, in physical pixels from the top left;
+     `transform` sets the anchor. */
+  :scope > grantcodes-map-marker {
     position: absolute;
     top: 0;
     left: 0;
     transform: translate(-50%, -50%);
   }
 
-  :scope > [slot="marker"]:focus-within {
+  :scope > grantcodes-map-marker:focus-within {
     z-index: 1;
   }
 
-  /* Until the map is live a marker element has no position. */
-  :scope:not(:state(live)) > [slot="marker"] {
+  /* Until the map is live a marker has no position. */
+  :scope:not(:state(live)) > grantcodes-map-marker {
     display: none;
   }
 
   .directions {
-    /* Above marker elements that stray past the bottom of the canvas. */
+    /* Above markers that stray past the bottom of the canvas. */
     position: relative;
     z-index: 2;
     display: block;

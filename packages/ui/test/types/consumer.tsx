@@ -74,6 +74,13 @@ export function Consumer() {
           void item;
         }}
       />
+      <grantcodes-map label="Check-ins">
+        <grantcodes-map-marker lat={41.39} lng="2.17">
+          <button type="button">Ada</button>
+        </grantcodes-map-marker>
+        {/* @ts-expect-error markers take lat and lng */}
+        <grantcodes-map-marker latitude={41.39} />
+      </grantcodes-map>
       <Reply size="1em" role="img" aria-label="Reply" />
       {/* @ts-expect-error icon props retain Lucide types */}
       <Reply strokeWidth={{ invalid: true }} />

@@ -118,15 +118,15 @@ const people = [
 ];
 
 /**
- * `slot="marker"` children with `data-lat`/`data-lng` are your own markup, placed on the map: here an
+ * `grantcodes-map-marker` children hold your own markup, placed at their `lat`/`lng`: here an
  * avatar button that opens a popover. They stay in the page's tab order, after the map.
  */
-export const MarkerElements = {
+export const CustomMarkers = {
   render: () => html`
     <grantcodes-map label="Recent check-ins" height="24rem">
       ${people.map(
         ({ name, place, lat, lng }) => html`
-          <div slot="marker" data-lat=${lat} data-lng=${lng}>
+          <grantcodes-map-marker lat=${lat} lng=${lng}>
             <grantcodes-popover>
               <button
                 slot="trigger"
@@ -141,14 +141,14 @@ export const MarkerElements = {
                 <p>Checked in at ${place}.</p>
               </div>
             </grantcodes-popover>
-          </div>
+          </grantcodes-map-marker>
         `,
       )}
     </grantcodes-map>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const map = canvasElement.querySelector<GrantCodesMap>('grantcodes-map')!;
-    const markers = [...map.querySelectorAll<HTMLElement>(':scope > [slot="marker"]')];
+    const markers = [...map.querySelectorAll<HTMLElement>(':scope > grantcodes-map-marker')];
     await expect(markers).toHaveLength(3);
     await waitFor(() => expect(markers[0]).toBeVisible(), { timeout: 10000 });
     const canvas = map.querySelector('.canvas')!.getBoundingClientRect();

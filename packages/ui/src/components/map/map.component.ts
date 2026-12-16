@@ -4,6 +4,7 @@ import type { FitBoundsOptions, LngLatBoundsLike, Map as MapLibreMap, Marker, St
 
 type MapLibreBundle = typeof import('./maplibre.js');
 type LngLat = [lng: number, lat: number];
+type MarkerElement = HTMLElement & { lat?: unknown; lng?: unknown };
 
 export interface MapMarker {
   lat: number;
@@ -57,21 +58,11 @@ function boundsOf(points: LngLat[]): [LngLat, LngLat] | undefined {
  *
  * Without `lat`/`lng` the view fits the markers; with neither it renders nothing.
  *
- * For richer markers, mark any child `slot="marker"` with `data-lat` and `data-lng`: the map
- * centres it on that point and keeps it in place as the map moves. It stays your element, so its
- * styles, event handlers and controls (a `grantcodes-popover`, say) keep working.
- *
- * ```html
- * <grantcodes-map label="Check-ins">
- *   <div slot="marker" data-lat="41.39" data-lng="2.17">
- *     <button type="button" aria-label="Ada in Barcelona">…</button>
- *   </div>
- * </grantcodes-map>
- * ```
+ * For markers with your own markup, put `grantcodes-map-marker` children in it.
  *
  * @displayName Map
  * @status beta
- * @slot marker - An element shown at its `data-lat`/`data-lng`, centred on the point; set its `transform` to move the anchor.
+ * @slot - `grantcodes-map-marker` elements, placed at their `lat`/`lng`.
  * @cssprop [--g-map-filter] - Filter on the map tiles, dimmed by default in dark mode.
  * @cssprop [--g-map-height=21rem] - Height of the map; the `height` property sets it.
  */
@@ -150,7 +141,7 @@ export class GrantCodesMap extends Elena(HTMLElement) {
 
   private _placed: Marker[] = [];
 
-  /** @internal Marker elements the map has positioned. */
+  /** @internal Marker tags the map has positioned. */
   _positioned = new Set<HTMLElement>();
 
   /** @internal */
@@ -169,8 +160,8 @@ export class GrantCodesMap extends Elena(HTMLElement) {
   _applied: { center?: string; pins?: string; points?: string; label?: string; cooperative?: boolean } = {};
 
   connectedCallback() {
-    // Elena's first render replaces the children, so the marker elements go back in after it.
-    const elements = [...this.querySelectorAll<HTMLElement>(':scope > [slot="marker"]')];
+    // Elena's first render replaces the children, so the marker tags go back in after it.
+    const elements = [...this.querySelectorAll<HTMLElement>(':scope > grantcodes-map-marker')];
     super.connectedCallback();
     const directions = this.querySelector(':scope > .directions');
     for (const element of elements) {
@@ -181,7 +172,7 @@ export class GrantCodesMap extends Elena(HTMLElement) {
         type === 'childList' ? target === this : target.parentNode === this;
       if (records.some(relevant)) this._refresh();
     });
-    children.observe(this, { childList: true, subtree: true, attributeFilter: ['slot', 'data-lat', 'data-lng'] });
+    children.observe(this, { childList: true, subtree: true, attributeFilter: ['lat', 'lng'] });
     // The map is a WebGL context and browsers cap live ones (about 16), so only keep it near the viewport.
     const near = new IntersectionObserver(
       (entries) => {
@@ -224,15 +215,19 @@ export class GrantCodesMap extends Elena(HTMLElement) {
     });
   }
 
-  /** @internal `slot="marker"` children with valid coordinates. */
+  /** @internal `grantcodes-map-marker` children with valid coordinates. */
   get _elements() {
-    return [...this.querySelectorAll<HTMLElement>(':scope > [slot="marker"]')].flatMap((element) => {
-      const position = toLngLat(element.dataset.lat, element.dataset.lng);
+    return [...this.querySelectorAll<MarkerElement>(':scope > grantcodes-map-marker')].flatMap((element) => {
+      // The property holds a value set before the tag reflects it; the attribute, one set before the tag loads.
+      const position = toLngLat(
+        element.lat ?? element.getAttribute('lat'),
+        element.lng ?? element.getAttribute('lng'),
+      );
       return position ? [{ element, position }] : [];
     });
   }
 
-  /** @internal Every marked point, from `markers` and the marker elements. */
+  /** @internal Every marked point, from `markers` and the marker tags. */
   get _points(): LngLat[] {
     return [...this._markers, ...this._elements].map(({ position }) => position);
   }
@@ -267,10 +262,10 @@ export class GrantCodesMap extends Elena(HTMLElement) {
     this._refresh();
   }
 
-  /** @internal Brings the map up to date with the props and the marker elements. */
+  /** @internal Brings the map up to date with the props and the marker tags. */
   _refresh() {
     this._setState('empty', !this._center && this._points.length === 0);
-    // After the marker elements, which the page may append later, to keep them before it in tab order.
+    // After the marker tags, which the page may append later, to keep them before it in tab order.
     const directions = this.querySelector(':scope > .directions');
     if (directions?.nextElementSibling) this.append(directions);
 
@@ -329,7 +324,7 @@ export class GrantCodesMap extends Elena(HTMLElement) {
     });
   }
 
-  /** @internal Moves each marker element to its point on the map, and releases former ones. */
+  /** @internal Moves each marker tag to its point on the map, and releases former ones. */
   _positionElements = (event?: { type: string }) => {
     const map = this._map;
     if (!map) return;
