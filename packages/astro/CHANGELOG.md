@@ -1,5 +1,116 @@
 # Changelog
 
+## [3.0.0](https://github.com/grantcodes/ui/compare/astro-v2.0.0...astro-v3.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **astro:** Hero and the section blocks, and their schemas, take
+* **astro:** importing UI component classes as Astro components, and client:* directives on them, are no longer supported; write the tags and register them with a page script. The @grantcodes/astro/server, /client, /hydration-support and /elena-shim entries, the injected component prop typings and the lit peer dependency are removed.
+* **astro:** Post markup no longer contains grantcodes-post-* elements or declarative shadow DOM; style it through the grantcodes-post classes.
+* **astro:** these blocks and their schemas take heading instead of title and a center boolean instead of align; Newsletter's buttonLabel is now button.
+* **ui:** dialog wraps your own <dialog> and drops dismissible (write a command="close" button); dropdown-item is gone (menu items are buttons and links in slot="menu"); popover content goes in a slot="panel" element; tooltip's label and description props become a slot="tooltip" element and kind="label|description". The DropdownItem React wrapper is removed.
+* **astro:** the accordion block renders native details/summary (text content becomes a paragraph) and is no longer hydrated.
+* **astro:** the cta block takes heading, text, actions and center instead of title, primaryAction, secondaryAction and align.
+* **ui, astro:** `tone` is now `variant` on section blocks and Hero.
+* **style-dictionary:** the todomap JS export `GRefTypographyFontFamilyQuicksand` is now `GRefTypographyFontFamilyAllo`, and todomap text renders in Allo.
+* **astro:** the Cta block and `ctaBlock` schema no longer have `eyebrow`, and Cta defaults to start alignment instead of centre.
+* **ui:** Sidebar drops `collapsed`, `collapsible`, `position`, `width`, the built-in toggle buttons, desktop collapsing and the `toggle` event. Only the `header`, `content` and `footer` slots render, so unslotted children must move to `slot="content"`. Width and breakpoint are configured with `--sidebar-width` and `--sidebar-breakpoint` instead of attributes.
+
+### Features
+
+* **astro:** add a background shape option to the hero block ([c65674d](https://github.com/grantcodes/ui/commit/c65674d45634c523abb969bf2873503068973da7))
+* **astro:** add mf2 Post renderers at @grantcodes/astro/post ([8f144bf](https://github.com/grantcodes/ui/commit/8f144bf2b525f4beb41fad68efd8f5cf26de0270))
+* **astro:** block align and tone props, hero image in the media slot ([eaecfe7](https://github.com/grantcodes/ui/commit/eaecfe7010cc8924b05cdf8c9d38b762f6685d68))
+* **astro:** drop the Lit renderer, hydration support and generated typings ([5a02032](https://github.com/grantcodes/ui/commit/5a020326558c0a77b5367c35981507563c705f9f))
+* **astro:** EntryHeader renders its default slot as the header meta line ([73162c1](https://github.com/grantcodes/ui/commit/73162c16dfedc259c8af9b1ee03f416bd1872014))
+* **astro:** export the block schemas on their own as @grantcodes/astro/schemas ([b5e1620](https://github.com/grantcodes/ui/commit/b5e162062586c9de40e056128a6745c0536e7048))
+* **astro:** load component scripts automatically with the ui() autoloader ([c5729ee](https://github.com/grantcodes/ui/commit/c5729eea2fe18fbd587721202f2593495e0befad))
+* **astro:** load light-DOM component styles on every page ([b0fba2a](https://github.com/grantcodes/ui/commit/b0fba2aa049fdf505408fef2002e2dab69a2a5fb))
+* **astro:** preview block pages in Sveltia CMS ([0fe420a](https://github.com/grantcodes/ui/commit/0fe420aaaaacf76d4ce2e266796b10e0210740f5))
+* **astro:** server-render Elena blocks with @elenajs/ssr ([a15e43d](https://github.com/grantcodes/ui/commit/a15e43d67b8fc5083f00a85e29053815b915d76d))
+* **astro:** server-render the section blocks through Elena SSR ([981a40c](https://github.com/grantcodes/ui/commit/981a40cd0c8fc333750ebc9d3fba172dad42c443))
+* **astro:** write the light-DOM container, accordion and nav links as plain tags ([fff273a](https://github.com/grantcodes/ui/commit/fff273ab71c3232b6547b1f96e29c1cacb7bcf28))
+* **astro:** write the media-text block as composite markup ([e4ed9a6](https://github.com/grantcodes/ui/commit/e4ed9a61d56901733f2f0a857cdb24cd589fcab2))
+* **astro:** write the post renderer as plain markup in grantcodes-post ([5e00339](https://github.com/grantcodes/ui/commit/5e00339a0f3ca593b1a80812e5eda57f4adc0159))
+* **astro:** write the section blocks as markup and take align ([3d90c71](https://github.com/grantcodes/ui/commit/3d90c71ce3682d7f866d860f5978ee73580b35fe))
+* autoload component scripts in Astro ([649c20b](https://github.com/grantcodes/ui/commit/649c20bbc347f921afd9684d17349d86688df3cc))
+* EntryHeader meta line; fix empty content and header author u-url ([a5aa635](https://github.com/grantcodes/ui/commit/a5aa635488ac69a105083fc24dd385fad91501dd))
+* mf2 post components and renderers ([1785c21](https://github.com/grantcodes/ui/commit/1785c219ba02e853e91c0831bb22161efe3060f3))
+* **skills:** add installable design-system consumer skill ([5308028](https://github.com/grantcodes/ui/commit/5308028e767917fc3f37a3561c87ad221e012481))
+* **skills:** add installable design-system consumer skill ([927013b](https://github.com/grantcodes/ui/commit/927013baf6f6f284fe274e5aafd5e6859efa1c7e))
+* **style-dictionary:** todomap Allo at roundness 65, body 500 and headings 800 ([d57c699](https://github.com/grantcodes/ui/commit/d57c6995e08e0cad51ee14e90e57e997d67eb982))
+* **style-dictionary:** todomap uses Allo at roundness 75 ([f2c976a](https://github.com/grantcodes/ui/commit/f2c976a30eea4d61bf0687de012696a1f3fcd756))
+* **ui, astro:** rename the section and hero `tone` option to `variant` ([9c21d11](https://github.com/grantcodes/ui/commit/9c21d11fa638f40749677407ae57094023397c68))
+* **ui, style-dictionary:** hr divider, generated Blob and animatable topography ([11ef9ce](https://github.com/grantcodes/ui/commit/11ef9cefb3061451c4f8275d6548a11a7d76e634))
+* **ui:** add an anchored popover ([#193](https://github.com/grantcodes/ui/issues/193)) ([099f435](https://github.com/grantcodes/ui/commit/099f435c5927bd393c2f8ffa3bd549b9e45c072c))
+* **ui:** add chat components and @grantcodes/ui/chat ([c79386f](https://github.com/grantcodes/ui/commit/c79386f4c61aa95a0ec0e5e587a3bf0165eed233))
+* **ui:** add chat components and @grantcodes/ui/chat ([7746af3](https://github.com/grantcodes/ui/commit/7746af3e6257acf6048e7c67f04922dddfeac1b3)), closes [#172](https://github.com/grantcodes/ui/issues/172)
+* **ui:** add hideAuthor post option ([df7a40c](https://github.com/grantcodes/ui/commit/df7a40ce3a6c76f12a2cc107207fe28ed63dfddf))
+* **ui:** add hideAuthor post option ([a4c2d4e](https://github.com/grantcodes/ui/commit/a4c2d4e677a9fd5c154193ad9b30c8840e3158b8))
+* **ui:** add inherit colour to button ([1133073](https://github.com/grantcodes/ui/commit/1133073cea08beb768b3dd4af99001f91f4ca2cb))
+* **ui:** add list component and base table, dl and kbd styles ([48a0231](https://github.com/grantcodes/ui/commit/48a0231d8afce82a2bf6c29197f924307158b640))
+* **ui:** add list component and base table, dl and kbd styles ([5d0e210](https://github.com/grantcodes/ui/commit/5d0e210686e6059bc1dc71e81fa029460ea09357))
+* **ui:** animate overlay enter and exit ([f1025a4](https://github.com/grantcodes/ui/commit/f1025a4335741b09765634978499c744289d9c4b))
+* **ui:** badge size option ([c9a0679](https://github.com/grantcodes/ui/commit/c9a067956537ff2a471b0b9d08ec5f26cd283f52))
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([68e482a](https://github.com/grantcodes/ui/commit/68e482a3b2a17843dd2754d530af7b7b7cbd18b1))
+* **ui:** button implicit submission, dropdown trigger sync, block buttons ([8abaa90](https://github.com/grantcodes/ui/commit/8abaa90cf751b0a342dad061c2e207a84f5c9dea))
+* **ui:** declare button size, color and variant as properties ([d48eb61](https://github.com/grantcodes/ui/commit/d48eb6113065c97726be47de55ce1fc7ddbc10ec))
+* **ui:** dialog toggle event, inline size and fullscreen ([02bfff7](https://github.com/grantcodes/ui/commit/02bfff7f012cb32cf52142296db91a5370e6afd0))
+* **ui:** dialog toggle event, inline size and fullscreen ([c9f65d8](https://github.com/grantcodes/ui/commit/c9f65d8da38e2e7d759300eb232e13878703c195))
+* **ui:** divider, crop and shape signature components ([cd4fef3](https://github.com/grantcodes/ui/commit/cd4fef389090697b105fbf9d1197943be3e62930))
+* **ui:** extend button group layouts and accessible grouping ([47204ae](https://github.com/grantcodes/ui/commit/47204aed45a4c8c88f7a3ebf16a98037986d6e99))
+* **ui:** primary app bar colour and round buttons ([babc56c](https://github.com/grantcodes/ui/commit/babc56cb58ceff3cef40661680b49bce6ed1999f))
+* **ui:** primary app bar, round buttons; fix dialog scroll and select arrow ([466ebbd](https://github.com/grantcodes/ui/commit/466ebbd95fc5544e03a19c6ca372e6352f06f4eb))
+* **ui:** rebuild dialog, dropdown, popover and tooltip on native platform features ([83a9db2](https://github.com/grantcodes/ui/commit/83a9db278ad94088ca09ab43e00ae42e0452552a))
+* **ui:** render grantcodes-map with MapLibre, add cooperative gestures and markers ([69ee837](https://github.com/grantcodes/ui/commit/69ee83753c2d04c76f14eeed76875960e7962e35))
+* **ui:** render grantcodes-map with MapLibre, add cooperative gestures and markers ([1285290](https://github.com/grantcodes/ui/commit/128529035509f3e932e131c3327f0fb3a6ce091d))
+* **ui:** replace Sidebar with a responsive drawer and add SidebarToggle ([#200](https://github.com/grantcodes/ui/issues/200)) ([0b8a3f0](https://github.com/grantcodes/ui/commit/0b8a3f0c1e2cb6cc7ec8d657b1225fdeeb6dd85c))
+* **ui:** share animated menu toggle between app bar and sidebar ([#214](https://github.com/grantcodes/ui/issues/214)) ([9e900d7](https://github.com/grantcodes/ui/commit/9e900d7b964a355c5bb00282475e6e678940564b))
+* **ui:** size icon buttons automatically from their content ([d900c6e](https://github.com/grantcodes/ui/commit/d900c6ebf09d5eb684f36e5a927b9d3fc5159930))
+* **ui:** support target and rel on Button links ([7d0355e](https://github.com/grantcodes/ui/commit/7d0355e6c4f05895827d343d3f555baeb1ca76d5))
+* **ui:** support target and rel on Button links ([e771b7c](https://github.com/grantcodes/ui/commit/e771b7cc256ef703d9050f1c5ebae4474f5f7c84))
+
+
+### Bug Fixes
+
+* **astro:** accept numeric font-weight tokens in theme definitions ([732c681](https://github.com/grantcodes/ui/commit/732c681c96e89beee8569b87dee695f7938850f9))
+* **astro:** accept numeric font-weight tokens in theme definitions ([f709671](https://github.com/grantcodes/ui/commit/f7096714978ac2926c5506abceb23f1e249dddb1))
+* **astro:** correct OG image rendering ([b39cb6b](https://github.com/grantcodes/ui/commit/b39cb6bc25340a7713091b30c29b1328544906c0))
+* **astro:** forward gallery and hero block content ([3990307](https://github.com/grantcodes/ui/commit/39903073a1e9a36906de6ac6f03af7582da35d12))
+* **astro:** hero block passes media and background children through ([831b9b0](https://github.com/grantcodes/ui/commit/831b9b01bd6998242fc39007ce1d8188f4626940))
+* **astro:** include source files in published package ([7d8c507](https://github.com/grantcodes/ui/commit/7d8c507dceedd224ccd899051a817fe22c681f38))
+* **astro:** keep h-entry on Post when a page with scoped styles renders it ([22838fd](https://github.com/grantcodes/ui/commit/22838fd9ea1ec7f2863c41a066f4d94a7836c437))
+* **astro:** keep internal dependencies linked across releases ([0cd8cf8](https://github.com/grantcodes/ui/commit/0cd8cf8c405529df8cfe037fec27cf5b52b76ec4))
+* **astro:** keep internal dependencies linked across releases ([416a924](https://github.com/grantcodes/ui/commit/416a924208da197a76630d4d8b03245fd7a725be))
+* **astro:** keep the p-name of named responses and photo posts ([19bfc81](https://github.com/grantcodes/ui/commit/19bfc81f0f917dffd3ebf677f633e488a4fb5337))
+* **astro:** load hydration support for server-rendered elements on non-island pages ([0300b63](https://github.com/grantcodes/ui/commit/0300b639abdf654186d4afd3e1c6543f23f49dce))
+* **astro:** load hydration support for server-rendered elements on non-island pages ([8f671d4](https://github.com/grantcodes/ui/commit/8f671d45f1c53b71591ef8c45bef5dd863eacc88))
+* **astro:** render cards and footers as plain tags with a Lit-safe server shim ([625ff94](https://github.com/grantcodes/ui/commit/625ff943b0a60a804f072b2ca3daaab0a5bc3486))
+* **astro:** render the countdown block as a plain tag and server-render shape, split-bar and code-preview ([eca4266](https://github.com/grantcodes/ui/commit/eca42669daecc99f72104c5f8d1a14e265988ebc))
+* **astro:** render the map block as a plain tag that holds its height ([5648d44](https://github.com/grantcodes/ui/commit/5648d44ca69c46ca487ab57652c734910f0bce33))
+* **astro:** server-render avatar and post buttons through Elena SSR ([521634c](https://github.com/grantcodes/ui/commit/521634cbc4a8a2655f6897c02e48cb7ede22fbff))
+* **astro:** show the Post footer in server-rendered HTML and keep face u-urls ([91e0b03](https://github.com/grantcodes/ui/commit/91e0b03983ffd9033e3d940547260c491a0b78ff))
+* **astro:** stop server-rendering lowercase custom-element tags ([5b581c9](https://github.com/grantcodes/ui/commit/5b581c954379ebd3b42adcc1a723e4263264774d))
+* **astro:** stop server-rendering lowercase custom-element tags ([d90f84e](https://github.com/grantcodes/ui/commit/d90f84e0751272e9f465f0243fac57d770f75eee))
+* **astro:** union shared prop types in global IntrinsicAttributes ([49ccc40](https://github.com/grantcodes/ui/commit/49ccc40e410793f4f72c17a2016e1c2a665d195f))
+* **astro:** union shared prop types in global IntrinsicAttributes ([469982e](https://github.com/grantcodes/ui/commit/469982e06dfb0662311922aec91591ffff89f1f5)), closes [#231](https://github.com/grantcodes/ui/issues/231)
+* **astro:** write buttons as native controls inside grantcodes-button ([247af98](https://github.com/grantcodes/ui/commit/247af980d467d1d1147749e715fb1cf633f11ee5))
+* **astro:** write gallery and post media as light-DOM galleries ([8e4dd1b](https://github.com/grantcodes/ui/commit/8e4dd1bf0d2c3516e51210c3c1cefc59439dc5b2))
+* keep p-name on named responses and photo posts ([a26a5c2](https://github.com/grantcodes/ui/commit/a26a5c2bea9f38960272ec675b59ff445bd85055))
+* post renderer footer without hydration, face u-urls, post-type discovery ([33b99ed](https://github.com/grantcodes/ui/commit/33b99ed6e945a4cc6d6eca805d1e14ec423af2f9))
+* **ui:** cap media width in the reset and render grantcodes-dialog under SSR ([f0392c0](https://github.com/grantcodes/ui/commit/f0392c0affb8f46c2d921dd43c1da5d3d953cbb9))
+* **ui:** forward ARIA state from grantcodes-button host to its native control ([a3a02b2](https://github.com/grantcodes/ui/commit/a3a02b25c0b55784e626d823e093ddd8315fbb17))
+* **ui:** forward ARIA state from grantcodes-button host to its native control ([73a44ce](https://github.com/grantcodes/ui/commit/73a44ceb00108ce5a4ae5778731d75016bc57b16))
+* **ui:** improve CEM publishing and component tooling ([a182641](https://github.com/grantcodes/ui/commit/a1826418dd5be5e301d4bb4a8f63d16e59014d90))
+* **ui:** let list items open links in new tabs and take focus ([a85bf3d](https://github.com/grantcodes/ui/commit/a85bf3df319a4a1fa5aea999cc0e93f759f6cf7e))
+* **ui:** let list items open links in new tabs and take focus ([6e5ee31](https://github.com/grantcodes/ui/commit/6e5ee3150381dae33de2afc314ad6793711be41e))
+* **ui:** page chrome shares content edges and nothing scrolls sideways on phones ([cc7dedd](https://github.com/grantcodes/ui/commit/cc7dedd240b7c061dcfb535000d4075ef26b79e9))
+* **ui:** publish usable component manifests and verify browser interactions ([d02a2d7](https://github.com/grantcodes/ui/commit/d02a2d73b228bf26ac2dbbc4750174c6fb89653a))
+* **ui:** restore native newsletter submission ([#195](https://github.com/grantcodes/ui/issues/195)) ([5f14383](https://github.com/grantcodes/ui/commit/5f14383b8bba80c6966a679588c1a9446a5d8673))
+* **ui:** show avatar initials when the image fails to load ([9e844c0](https://github.com/grantcodes/ui/commit/9e844c04c0b2194fe09c9d98a612816ca523b848))
+* **ui:** show avatar initials when the image fails to load ([4e295c2](https://github.com/grantcodes/ui/commit/4e295c20510d115e7be0b93f22a325c329585fbc))
+
 ## [2.0.0](https://github.com/grantcodes/ui/compare/astro-v1.13.0...astro-v2.0.0) (2026-12-15)
 
 
