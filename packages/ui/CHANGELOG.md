@@ -1,5 +1,21 @@
 # Changelog
 
+## [6.1.0](https://github.com/grantcodes/ui/compare/ui-v6.0.0...ui-v6.1.0) (2026-12-16)
+
+
+### Features
+
+* **ui:** custom marker elements on grantcodes-map ([26804f3](https://github.com/grantcodes/ui/commit/26804f365e6d6d8e84ee36fe220c93e81033b8a0))
+* **ui:** custom marker elements on grantcodes-map ([1ebd522](https://github.com/grantcodes/ui/commit/1ebd5226a6bf51ade1d4cc340a51dde9cfd19ab1))
+* **ui:** grantcodes-map-marker for custom map markers ([4b0a056](https://github.com/grantcodes/ui/commit/4b0a0564d6f4252f565d675d4b55cb7a08fa184e))
+* **ui:** make a button holding only an avatar square ([70c732b](https://github.com/grantcodes/ui/commit/70c732b1deafd14a1083a857fc926945079fd57d))
+* **ui:** make a button holding only an avatar square ([a8ff570](https://github.com/grantcodes/ui/commit/a8ff57078ae36d5d9e3b553dab987ff47947058d))
+
+
+### Bug Fixes
+
+* **ui:** type custom event details and role in the JSX map ([661325f](https://github.com/grantcodes/ui/commit/661325f7977d4f3307b15e55333d2c644b96ba9b))
+
 ## [6.0.0](https://github.com/grantcodes/ui/compare/ui-v5.0.0...ui-v6.0.0) (2026-12-16)
 
 
