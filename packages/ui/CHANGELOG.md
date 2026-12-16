@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.0.0](https://github.com/grantcodes/ui/compare/ui-v5.0.0...ui-v6.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** grantcodes-pagination no longer reads `previous`/`next`. Write `<grantcodes-button slot="previous"><a href rel="prev">` and `<grantcodes-button slot="next"><a href rel="next">` children instead.
+
+### Features
+
+* **ui:** write pagination links as region-marked children ([0536938](https://github.com/grantcodes/ui/commit/053693887792c51646d0655697c76320b770ea60))
+
 ## [5.0.0](https://github.com/grantcodes/ui/compare/ui-v4.14.0...ui-v5.0.0) (2026-12-15)
 
 
