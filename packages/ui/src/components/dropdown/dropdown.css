@@ -119,8 +119,9 @@
     transition: background-color 0.15s ease;
   }
 
+  /* The same tint as a ghost button, so items hover no heavier than the buttons beside the trigger. */
   [role="menuitem"]:is(:hover, :focus-visible) {
-    background-color: var(--g-color-background-subtle-hover);
+    background-color: var(--g-color-background-tint-hover);
   }
 
   [role="menuitem"]:focus-visible {
@@ -129,7 +130,7 @@
   }
 
   [role="menuitem"]:active {
-    background-color: var(--g-color-background-subtle);
+    background-color: var(--g-color-background-tint-active);
   }
 
   [role="menuitem"]:is(:disabled, [aria-disabled="true"]) {

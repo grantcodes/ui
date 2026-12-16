@@ -166,3 +166,32 @@ export const MatchesPopoverShadow = {
     await expect(getComputedStyle(dropdown.menu!).boxShadow).toBe(panelShadow);
   },
 };
+
+const styleRules = (rules: CSSRuleList): CSSStyleRule[] =>
+  [...rules].flatMap((rule) => {
+    if (rule instanceof CSSStyleRule) return [rule];
+    if (rule instanceof CSSImportRule) return rule.styleSheet ? styleRules(rule.styleSheet.cssRules) : [];
+    return rule instanceof CSSGroupingRule ? styleRules(rule.cssRules) : [];
+  });
+
+/** Items hover and press with the same tint as the ghost buttons beside the trigger. */
+export const MatchesGhostButtonHover = {
+  render: () => html`
+    <grantcodes-button variant="ghost" color="neutral"><button type="button">Reply</button></grantcodes-button>
+    <grantcodes-dropdown open>
+      <grantcodes-button slot="trigger" variant="ghost" color="neutral"><button type="button">More</button></grantcodes-button>
+      ${menu(['Edit', 'Delete'])}
+    </grantcodes-dropdown>
+  `,
+  play: async () => {
+    // A play function can't force :hover or :active, so check the item state rules.
+    const fillOf = (state: RegExp) =>
+      [...document.styleSheets]
+        .flatMap((sheet) => styleRules(sheet.cssRules))
+        .filter(({ selectorText }) => /\[role="menuitem"\]/.test(selectorText) && state.test(selectorText))
+        .map(({ style }) => style.backgroundColor)
+        .filter(Boolean);
+    await expect(fillOf(/:hover/)).toEqual(['var(--g-color-background-tint-hover)']);
+    await expect(fillOf(/:active/)).toEqual(['var(--g-color-background-tint-active)']);
+  },
+};
