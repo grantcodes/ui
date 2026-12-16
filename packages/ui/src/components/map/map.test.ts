@@ -67,11 +67,23 @@ class FakeMap {
     disable: () => this.calls.push(['cooperativeGestures', false]),
   };
   options: Record<string, unknown> & { container: HTMLElement };
+  listeners: Record<string, ((event: { type: string }) => void)[]> = {};
+  /** Offsets every projected point, as if the map moved. */
+  shift = 0;
   constructor(options: Record<string, unknown> & { container: HTMLElement }) {
     this.options = options;
     FakeMap.instances.push(this);
     this.canvasContainer.append(this.canvas);
     options.container.append(this.canvasContainer);
+  }
+  on(type: string, listener: (event: { type: string }) => void) {
+    this.listeners[type] = [...(this.listeners[type] ?? []), listener];
+  }
+  emit(type: string) {
+    for (const listener of this.listeners[type] ?? []) listener({ type });
+  }
+  project([lng, lat]: [number, number]) {
+    return { x: lng * 10 + this.shift, y: lat * 10 };
   }
   addControl(control: unknown) {
     this.controls.push(control);
@@ -116,6 +128,15 @@ function mount(attributes: Record<string, string>) {
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
   document.body.append(element);
   return element;
+}
+
+function markerElement(lat: number | string, lng: number | string) {
+  const marker = document.createElement('div');
+  marker.slot = 'marker';
+  marker.dataset.lat = String(lat);
+  marker.dataset.lng = String(lng);
+  marker.append(document.createElement('button'));
+  return marker;
 }
 
 const markers = (...points: [number, number, string?][]) =>
@@ -227,6 +248,75 @@ describe('grantcodes-map', () => {
       ],
       { padding: 48, maxZoom: 12 },
     ]);
+  });
+
+  it('keeps marker elements written before it renders and places them over the map', async () => {
+    element = document.createElement('grantcodes-map') as GrantCodesMap;
+    const first = markerElement(41, 2);
+    const second = markerElement(42.05, 3.04);
+    element.append(first, second);
+    document.body.append(element);
+    assert.deepEqual(
+      [...element.children].map((child) => child.className || child.getAttribute('slot')),
+      ['canvas', 'marker', 'marker', 'directions'],
+    );
+    const map = await showMap();
+    assert.deepEqual(map?.options.bounds, [
+      [2, 41],
+      [3.04, 42.05],
+    ]);
+    assert.equal(first.style.translate, '20px 410px');
+    assert.equal(second.style.translate, '30px 421px');
+    assert.equal(first.parentNode, element);
+    // The elements mark the map, so MapLibre adds no marker of its own.
+    assert.equal(map?.canvasContainer.querySelectorAll('.maplibregl-marker').length, 0);
+
+    map!.shift = 0.4;
+    map?.emit('move');
+    assert.equal(first.style.translate, '20.4px 410px');
+    map?.emit('moveend');
+    assert.equal(first.style.translate, '20px 410px');
+  });
+
+  it('follows marker elements as the page adds, moves and removes them', async () => {
+    element = mount({});
+    const first = markerElement(41, 2);
+    element.append(first);
+    const map = await showMap();
+    assert.ok(map);
+    assert.equal(first.style.translate, '20px 410px');
+
+    const second = markerElement(43, 4);
+    element.append(second);
+    await tick();
+    assert.equal(second.style.translate, '40px 430px');
+    assert.equal(element.lastElementChild?.className, 'directions');
+    assert.deepEqual(map.calls.at(-1), [
+      'fitBounds',
+      [
+        [2, 41],
+        [4, 43],
+      ],
+      { padding: 48, maxZoom: 12 },
+    ]);
+
+    second.dataset.lat = '44';
+    await tick();
+    assert.equal(second.style.translate, '40px 440px');
+
+    second.remove();
+    first.removeAttribute('slot');
+    await tick();
+    assert.equal(first.style.translate, '');
+    assert.equal(FakeMap.instances.length, 1);
+  });
+
+  it('keeps the centre marker off a centred map that has marker elements', async () => {
+    element = mount({ lat: '41.6', lng: '2.2' });
+    element.append(markerElement(41.6, 2.2));
+    const map = await showMap();
+    assert.equal(map?.canvasContainer.querySelectorAll('.maplibregl-marker').length, 0);
+    assert.equal(map?.calls.some(([name]) => name === 'fitBounds'), false);
   });
 
   it('skips markers without valid coordinates and waits for any location', async () => {

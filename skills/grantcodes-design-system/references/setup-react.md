@@ -32,7 +32,7 @@ The example prevents submission only to demonstrate wiring; connect the consumer
 
 - **Props:** React 19 sets a prop as a property when the element has one, so pass booleans, arrays and objects as real values (`markers={[…]}`, `entry={item}`, `disabled={false}`). Primitives take changing text through `text`, not children: children are read once.
 - **Events:** custom events are `on<event-name>` props in React 19 (`onmenu-toggle`, `ondrawer-toggle`, `onchat-submit`), or `addEventListener` in an effect. Read `event.detail` after narrowing to `CustomEvent`.
-- **Light DOM:** components keep their regions as real children (`slot="header"` and so on are markers in light DOM, not shadow slots), so React owns them; composites only add attributes. CSS-only tags such as button and cta take your children as normal. Do not render children into a primitive (avatar, person, map, post, chat, …): set its props.
+- **Light DOM:** components keep their regions as real children (`slot="header"` and so on are markers in light DOM, not shadow slots), so React owns them; composites only add attributes. CSS-only tags such as button and cta take your children as normal. Do not render children into a primitive (avatar, person, map, post, chat, …): set its props. The one exception is a map's `slot="marker"` children, which React keeps owning.
 - **Types:** extend JSX with the generated map:
 
 ```ts

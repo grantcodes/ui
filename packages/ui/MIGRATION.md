@@ -63,7 +63,7 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 | `grantcodes-dropdown-item` | `<button>`s (or `<a>`s) in the dropdown's `slot="menu"` element |
 | `grantcodes-gallery-image` | `<figure><img>…</figure>` (optionally wrapped in a link to the full image) inside `grantcodes-gallery` |
 | `grantcodes-tab`, `grantcodes-tabs-button` | A `slot="tabs"` element of `<button>`s, then one panel element per button, inside `grantcodes-tabs` |
-| `grantcodes-map-marker` | The map's `markers` prop: `[{ lat, lng, label }]` |
+| `grantcodes-map-marker` | The map's `markers` prop (`[{ lat, lng, label }]`), or for rich content a child `<div slot="marker" data-lat="…" data-lng="…">` holding your markup |
 | `grantcodes-post-header`, `-content`, `-context`, `-footer`, `-responses`, `-title` | One `grantcodes-post` with an `entry` (or `@grantcodes/astro`'s `Post`) |
 
 ### Component changes
@@ -97,7 +97,7 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 | `loading` | — | Label from its text (default "Loading"). |
 | `dropzone` | `fullscreenOnDrag` | `fullscreen`; wraps your file input. |
 | `countdown` | `days-label`, `hours-label`, `minutes-label`, `seconds-label`, `past-message`, `show-seconds` | `labels` (`{ days, hours, minutes, seconds }`), `ended`, `seconds`. |
-| `map` | `cooperative-gestures`, `directions-url`, `map-marker` children | `cooperative`, `directions`, `markers`. |
+| `map` | `cooperative-gestures`, `directions-url`, `map-marker` children | `cooperative`, `directions`, `markers`; `slot="marker"` children with `data-lat`/`data-lng` for rich markers. |
 | `pagination` | `previous-href`, `next-href`, `page`, `pages` | `previous`, `next` (`page`/`pages` were unused). |
 | `person` | `role`, `description` slot | `job`, `description` prop. |
 | `chat-message`, `chat-thread` | `assistant-name`; thread `empty` slot | `assistant`; thread `empty` prop. |

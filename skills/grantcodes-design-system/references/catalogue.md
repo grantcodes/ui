@@ -41,7 +41,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | Light DOM; start/description/end regions; link title |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Light DOM; busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | CSS only; your list of logos |
-| `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `markers` array; edge to edge in a card |
+| `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `markers` array or `slot="marker"` children; edge to edge in a card |
 | `grantcodes-menu-toggle` | `components/menu-toggle/menu-toggle.js` | [Navigation](ui-navigation.md) | Controlled animated menu button |
 | `grantcodes-media-text` | `components/media-text/media-text.js` | [Content](ui-content.md) | Light DOM; your media and text |
 | `grantcodes-newsletter` | `components/newsletter/newsletter.js` | [Content](ui-content.md) | CSS only; your native email form |
