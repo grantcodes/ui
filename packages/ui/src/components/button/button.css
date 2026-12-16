@@ -208,9 +208,13 @@
     --_button-padding-end: var(--_button-padding-icon);
   }
 
-  /* A lone labelled icon: square (a circle with round). The label tells it from icon + bare text. */
+  /* A lone labelled icon or an avatar: square (a circle with round). The label tells an icon from
+     icon + bare text; an avatar is labelled by its name. */
   :scope > :is(button, a):has(
-      > :is(grantcodes-icon, svg):is([aria-label], [aria-labelledby]):only-child
+      > :is(
+        :is(grantcodes-icon, svg):is([aria-label], [aria-labelledby]),
+        grantcodes-avatar
+      ):only-child
     ) {
     --_button-padding-start: var(--_button-padding-block);
     --_button-padding-end: var(--_button-padding-block);
