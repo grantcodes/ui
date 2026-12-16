@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.1.2](https://github.com/grantcodes/ui/compare/ui-v6.1.1...ui-v6.1.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ui:** tint hover on dropdown menu items ([41a7774](https://github.com/grantcodes/ui/commit/41a77747165239a0695a0fe3fd99a57b442c20b7))
+* **ui:** tint hover on dropdown menu items ([46245a5](https://github.com/grantcodes/ui/commit/46245a5afb973211f39f0d94252875f67bf9f41f))
+
 ## [6.1.1](https://github.com/grantcodes/ui/compare/ui-v6.1.0...ui-v6.1.1) (2026-12-16)
 
 
