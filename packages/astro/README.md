@@ -63,7 +63,7 @@ Do not render the component classes as Astro components or add `client:*` direct
 
 ### Server rendering
 
-Elena components need `HTMLElement` when their modules load. The integration bundles `@grantcodes/ui` on the server and imports a DOM shim into each component module, so importing a component class in frontmatter works. The blocks and `Post` server-render the avatars, people and seeded hero shapes inside them; other components that draw their own markup (map, chat, pagination, split-bar, code-preview, …) render in the browser, with reserved space until then.
+Elena components need `HTMLElement` when their modules load. The integration bundles `@grantcodes/ui` on the server and imports a DOM shim into each component module, so importing a component class in frontmatter works. The blocks and `Post` server-render the avatars, people and seeded hero shapes inside them; other components that draw their own markup (map, chat, split-bar, code-preview, …) render in the browser, with reserved space until then.
 
 ### OG Images
 

@@ -8,7 +8,7 @@ Every component is one of three kinds. Pick the lightest that works.
 
 - **CSS-only tag**: no JS needed to look right. Styling comes from `@scope` and attribute selectors, and any default role from `ElementInternals`, so nothing is added to the host. Examples: button, badge, container, card, the section blocks (cta, stats, pricing, …).
 - **Composite**: the consumer writes all the markup (including every control and close button); JS only sets attributes on it (roles, ARIA, `id`s, `popover`, `hidden`, `tabindex`). A composite never inserts, moves or removes its children. Examples: dialog, dropdown, tabs, form-field, app-bar.
-- **Primitive**: `render()` owns the inner markup, from props and the built-in `text`. Use it only when the component must own its DOM (map, chat, post, avatar, pagination). Pre-hydration CSS (`:scope:not([hydrated])`) gives the host the same box it will have once rendered.
+- **Primitive**: `render()` owns the inner markup, from props and the built-in `text`. Use it only when the component must own its DOM (map, chat, post, avatar). Pre-hydration CSS (`:scope:not([hydrated])`) gives the host the same box it will have once rendered.
 
 Region markers are `slot="…"` attributes on the consumer's children, styled with `:scope > [slot=x]`. There are no `<slot>` elements, parts or controllers.
 

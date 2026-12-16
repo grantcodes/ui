@@ -1,8 +1,25 @@
-# Migrating from 4.x to 5.0
+# Migrating
+
+## 5.x to 6.0
+
+`grantcodes-pagination` no longer draws its links from `previous` and `next`, so it renders on the server and without JavaScript. Write the links yourself, leaving out the one a page does not have:
+
+```html
+<!-- 5.x -->
+<grantcodes-pagination previous="/page/1" next="/page/3"></grantcodes-pagination>
+
+<!-- 6.0 -->
+<grantcodes-pagination>
+  <grantcodes-button slot="previous"><a href="/page/1" rel="prev">Previous</a></grantcodes-button>
+  <grantcodes-button slot="next"><a href="/page/3" rel="next">Next</a></grantcodes-button>
+</grantcodes-pagination>
+```
+
+## 4.x to 5.0
 
 5.0 rebuilds every component as an [Elena](https://elenajs.com) light-DOM custom element. There is no shadow DOM: you write native HTML inside the tags, and they style it and add behaviour. Most components now work before or without JavaScript, and your own CSS reaches everything inside them.
 
-## Setup
+### Setup
 
 | 4.x | 5.0 |
 | --- | --- |
@@ -29,7 +46,7 @@ declare module 'react' {
 
 In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as properties; a JSON string set as a property stays a string.
 
-## Patterns that changed everywhere
+### Patterns that changed everywhere
 
 - **Slots are attributes on your elements.** `slot="header"` and the rest still mark regions, but there are no `<slot>`s, so content without a `slot` goes where you write it. Styling hooks are the tags' attributes and `--g-*` tokens; `::part()` is gone.
 - **You write the controls.** Buttons, close buttons, links, form controls and labels are your own native elements. Props that generated them (`title`, `href`, `dismissible`, `label`, …) are removed.
@@ -37,7 +54,7 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 - **Colours:** `error` variants are `danger` (badge, notice, toast).
 - **Arrays and objects** take JSON in attributes (`markers='[…]'`) or real values as properties.
 
-## Removed tags
+### Removed tags
 
 | Tag | Use instead |
 | --- | --- |
@@ -49,7 +66,7 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 | `grantcodes-map-marker` | The map's `markers` prop: `[{ lat, lng, label }]` |
 | `grantcodes-post-header`, `-content`, `-context`, `-footer`, `-responses`, `-title` | One `grantcodes-post` with an `entry` (or `@grantcodes/astro`'s `Post`) |
 
-## Component changes
+### Component changes
 
 | Tag | 4.x | 5.0 |
 | --- | --- | --- |
@@ -87,13 +104,13 @@ In React, pass arrays and objects (`markers`, `segments`, `entry`, `labels`) as 
 | `chat-markdown`, `chat-reasoning` | `text` prop | Elena's built-in `text` (same attribute and property). |
 | `post` (new) | `post-*` tags, React `Post` | `grantcodes-post` with `entry` and `options` properties (`sanitize`, `collapsible`, `compact`, `headingLevel`, …); `flat`. |
 
-## CSS
+### CSS
 
 - Styles are in cascade layers `reset, base, utilities, components`; component CSS is `@scope`d to its tag. Unlayered page CSS wins over all of it.
 - Tokens keep their `--g-*` names. The focus ring now applies to every focusable element from the reset layer.
 - `styles/focus-ring.css` keeps the `.focus-ring` class, to restore the ring where your CSS removes it.
 
-### Your CSS reaches the component's markup
+#### Your CSS reaches the component's markup
 
 Unlayered page CSS beats the layered component CSS, and the regions are your elements, so page rules now apply to them:
 
@@ -101,7 +118,7 @@ Unlayered page CSS beats the layered component CSS, and the regions are your ele
 - **Keep element resets off region markers.** `h2 { margin: 0 }` or `header { display: grid }` undoes card and dialog regions (`slot="header"` uses negative margins and flex). Scope them: `h2:not([slot])`, `main > header`.
 - **Don't override a component's own `display` or `gap`** (`grantcodes-card { display: block }`, `grantcodes-accordion { gap: 0 }`): its spacing comes from them.
 
-### Custom properties
+#### Custom properties
 
 Component hooks moved to the `--g-` prefix; the rest are private (`--_*`).
 
@@ -116,6 +133,6 @@ Component hooks moved to the `--g-` prefix; the rest are private (`--_*`).
 | `--columns` (feature-list, stats), `--footer-columns` | The tag's `columns` attribute. |
 | `--height`, `--inner-width` (loading), `--border-width` (tabs), `--toast-offset` | Private; style the element itself (`grantcodes-loading { block-size: 1rem }`). |
 
-## Server rendering
+### Server rendering
 
 Components need a DOM shim on the server (`@elenajs/ssr/shim`) before their modules load. With Astro, use `@grantcodes/astro` 2.0, which handles it; see its MIGRATION.md.

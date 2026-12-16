@@ -1,50 +1,32 @@
-import { type ElenaPropObject, html, nothing } from '@elenajs/core';
 import { Elena } from '../../lib/elena.js';
-import '../button/button.js';
 
 /**
- * Previous and next links between pages of a list.
+ * Previous and next links between pages of a list: a navigation landmark named "Pagination".
+ * Leave out the link a page does not have; the next link stays at the end.
  *
  * ```html
- * <grantcodes-pagination previous="/blog/page/1" next="/blog/page/3"></grantcodes-pagination>
+ * <grantcodes-pagination>
+ *   <grantcodes-button slot="previous"><a href="/blog/page/1" rel="prev">Previous</a></grantcodes-button>
+ *   <grantcodes-button slot="next"><a href="/blog/page/3" rel="next">Next</a></grantcodes-button>
+ * </grantcodes-pagination>
  * ```
  *
  * @displayName Pagination
  * @status beta
+ * @slot previous - The link to the previous page, at the start.
+ * @slot next - The link to the next page, at the end.
  */
 export class GrantCodesPagination extends Elena(HTMLElement) {
   static tagName = 'grantcodes-pagination';
-  static props: (string | ElenaPropObject)[] = ['previous', 'next'];
 
-  /**
-   * URL of the previous page; no link without it.
-   * @property
-   */
-  previous = '';
-
-  /**
-   * URL of the next page; no link without it.
-   * @property
-   */
-  next = '';
-
+  // Defaults on internals, so a consumer's own role or aria-label still wins.
   /** @internal */
   _internals: ElementInternals | undefined = this.attachInternals?.();
 
   connectedCallback() {
     super.connectedCallback();
-    if (this._internals) {
-      this._internals.role = 'navigation';
-      this._internals.ariaLabel = 'Pagination';
-    }
-  }
-
-
-  // Not @internal: the Elena MCP calls a component a primitive only when render() is in the manifest.
-  render() {
-    return html`
-      ${this.previous ? html`<grantcodes-button class="previous"><a href="${this.previous}" rel="prev">Previous</a></grantcodes-button>` : nothing}
-      ${this.next ? html`<grantcodes-button class="next"><a href="${this.next}" rel="next">Next</a></grantcodes-button>` : nothing}
-    `;
+    if (!this._internals) return;
+    this._internals.role = 'navigation';
+    this._internals.ariaLabel = 'Pagination';
   }
 }

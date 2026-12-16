@@ -7,7 +7,6 @@ import { DomUtils, parseDocument } from 'htmlparser2';
 const components = await Promise.all([
   import('@grantcodes/ui/components/avatar/avatar.component.js').then((m) => m.GrantCodesAvatar),
   import('@grantcodes/ui/components/code-preview/code-preview.component.js').then((m) => m.GrantCodesCodePreview),
-  import('@grantcodes/ui/components/pagination/pagination.component.js').then((m) => m.GrantCodesPagination),
   import('@grantcodes/ui/components/person/person.component.js').then((m) => m.GrantCodesPerson),
   import('@grantcodes/ui/components/shape/shape.component.js').then((m) => m.GrantCodesShape),
   import('@grantcodes/ui/components/split-bar/split-bar.component.js').then((m) => m.GrantCodesSplitBar),
