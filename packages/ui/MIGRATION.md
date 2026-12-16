@@ -1,5 +1,23 @@
 # Migrating
 
+## 6.x to 7.0
+
+`grantcodes-list` wraps a native `<ol>` or `<ul>`, and each `grantcodes-list-item` goes in an `<li>`. The list semantics now come from those elements, so they work without JavaScript and a list can be ordered; List and ListItem no longer set `list`/`listitem` roles. The dividers moved from the rows to the `<li>`s. A list-item directly inside the list is no longer styled or announced as a list.
+
+```html
+<!-- 6.x -->
+<grantcodes-list>
+  <grantcodes-list-item><a href="/inbox">Inbox</a></grantcodes-list-item>
+</grantcodes-list>
+
+<!-- 7.0 -->
+<grantcodes-list>
+  <ul>
+    <li><grantcodes-list-item><a href="/inbox">Inbox</a></grantcodes-list-item></li>
+  </ul>
+</grantcodes-list>
+```
+
 ## 5.x to 6.0
 
 `grantcodes-pagination` no longer draws its links from `previous` and `next`, so it renders on the server and without JavaScript. Write the links yourself, leaving out the one a page does not have:

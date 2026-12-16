@@ -2,11 +2,21 @@ import type { ElenaPropObject } from '@elenajs/core';
 import { Elena } from '../../lib/elena.js';
 
 /**
- * A list of rows, divided by lines. Its children are grantcodes-list-items.
+ * A list of rows, divided by lines. Write one `<ol>` or `<ul>` inside it; each `<li>` holds a
+ * grantcodes-list-item. The native list gives the semantics, so they work without JavaScript.
+ *
+ * ```html
+ * <grantcodes-list>
+ *   <ul>
+ *     <li><grantcodes-list-item><a href="/inbox">Inbox</a></grantcodes-list-item></li>
+ *     <li><grantcodes-list-item><a href="/archive">Archive</a></grantcodes-list-item></li>
+ *   </ul>
+ * </grantcodes-list>
+ * ```
  *
  * @displayName List
  * @status beta
- * @slot - grantcodes-list-item rows.
+ * @slot - One `<ol>` or `<ul>` of `<li>` items, each holding a grantcodes-list-item.
  */
 export class GrantCodesList extends Elena(HTMLElement) {
   static tagName = 'grantcodes-list';
@@ -17,13 +27,4 @@ export class GrantCodesList extends Elena(HTMLElement) {
    * @property
    */
   plain = false;
-
-  // A default on internals, so a consumer's own role still wins.
-  /** @internal */
-  _internals: ElementInternals | undefined = this.attachInternals?.();
-
-  connectedCallback() {
-    super.connectedCallback();
-    if (this._internals) this._internals.role = 'list';
-  }
 }
