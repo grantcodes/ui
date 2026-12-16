@@ -57,6 +57,27 @@ function componentLoadersPlugin() {
   };
 }
 
+/**
+ * The JSX plugin wraps each event's type in `CustomEvent<…>`, so it gets the detail type; the
+ * manifest keeps the full event type (`CustomEvent<{ open: boolean }>`) for other readers.
+ */
+function jsxPlugin(options) {
+  const plugin = customElementJsxPlugin(options);
+  return {
+    ...plugin,
+    packageLinkPhase({ customElementsManifest, ...rest }) {
+      const manifest = structuredClone(customElementsManifest);
+      for (const declaration of manifest.modules.flatMap((module) => module.declarations ?? [])) {
+        for (const event of declaration.events ?? []) {
+          const detail = event.type?.text.match(/^CustomEvent<(.*)>$/s)?.[1];
+          if (detail) event.type.text = detail;
+        }
+      }
+      plugin.packageLinkPhase({ customElementsManifest: manifest, ...rest });
+    },
+  };
+}
+
 /** @type {import('@custom-elements-manifest/analyzer').AnalyzerConfig} */
 export default {
   globs: ['src/components/**/*.component.ts', 'src/components/**/*.ts'],
@@ -94,12 +115,14 @@ export default {
       },
     }),
     componentLoadersPlugin(),
-    customElementJsxPlugin({
+    jsxPlugin({
       outdir: 'dist',
       fileName: 'custom-elements.d.ts',
       componentTypePath: (_name, tag) => modules.get(tag) ?? '',
-      // Elena's built-in body-copy property, on every element.
-      globalEvents: '/** Body copy, for elements that show text (Elena\'s built-in `text`). */\n  text?: string;',
+      // Elena's built-in body-copy property, and `role`, which the plugin's BaseProps lacks
+      // (hyphenated `aria-*` attributes already type-check), on every element.
+      globalEvents:
+        "/** Body copy, for elements that show text (Elena's built-in `text`). */\n  text?: string;\n  /** ARIA role of the element. */\n  role?: string;",
     }),
   ],
 };

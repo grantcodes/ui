@@ -35,6 +35,7 @@ export const loaders: Record<string, () => Promise<unknown>> = {
   'grantcodes-loading': () => import('../components/loading/loading.js'),
   'grantcodes-logo-cloud': () => import('../components/logo-cloud/logo-cloud.js'),
   'grantcodes-map': () => import('../components/map/map.js'),
+  'grantcodes-map-marker': () => import('../components/map/map.js'),
   'grantcodes-media-text': () => import('../components/media-text/media-text.js'),
   'grantcodes-menu-toggle': () => import('../components/menu-toggle/menu-toggle.js'),
   'grantcodes-nav-link': () => import('../components/app-bar/nav-link.js'),

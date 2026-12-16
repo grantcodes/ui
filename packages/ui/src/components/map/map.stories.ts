@@ -1,9 +1,12 @@
 import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, nothing } from 'lit';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
+import type { GrantCodesPopover } from '../popover/popover.component.js';
 import type { GrantCodesMap } from './map.component.js';
 import './map.js';
+import '../avatar/avatar.js';
 import '../card/card.js';
+import '../popover/popover.js';
 
 const { events, args, argTypes } = getStorybookHelpers('grantcodes-map');
 
@@ -105,6 +108,71 @@ export const Markers = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     await waitFor(() => expect(canvasElement.querySelectorAll('.maplibregl-marker')).toHaveLength(6), { timeout: 10000 });
     await expect(canvasElement.querySelector('.maplibregl-marker')).toHaveAttribute('aria-label', checkins[0]!.label);
+  },
+};
+
+const people = [
+  { name: 'Ada Lovelace', place: 'Granollers', lat: 41.6083, lng: 2.2875 },
+  { name: 'Grace Hopper', place: 'Barcelona', lat: 41.3874, lng: 2.1686 },
+  { name: 'Alan Turing', place: 'Girona', lat: 41.9794, lng: 2.8214 },
+];
+
+/**
+ * `grantcodes-map-marker` children hold your own markup, placed at their `lat`/`lng`: here an
+ * avatar button that opens a popover. They stay in the page's tab order, after the map.
+ */
+export const CustomMarkers = {
+  render: () => html`
+    <grantcodes-map label="Recent check-ins" height="24rem">
+      ${people.map(
+        ({ name, place, lat, lng }) => html`
+          <grantcodes-map-marker lat=${lat} lng=${lng}>
+            <grantcodes-popover>
+              <button
+                slot="trigger"
+                type="button"
+                aria-label="Check-in by ${name}"
+                style="padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;"
+              >
+                <grantcodes-avatar name=${name} size="small"></grantcodes-avatar>
+              </button>
+              <div slot="panel">
+                <strong>${name}</strong>
+                <p>Checked in at ${place}.</p>
+              </div>
+            </grantcodes-popover>
+          </grantcodes-map-marker>
+        `,
+      )}
+    </grantcodes-map>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const map = canvasElement.querySelector<GrantCodesMap>('grantcodes-map')!;
+    const markers = [...map.querySelectorAll<HTMLElement>(':scope > grantcodes-map-marker')];
+    await expect(markers).toHaveLength(3);
+    await waitFor(() => expect(markers[0]).toBeVisible(), { timeout: 10000 });
+    const canvas = map.querySelector('.canvas')!.getBoundingClientRect();
+    for (const marker of markers) {
+      const { x, y } = marker.getBoundingClientRect();
+      await expect(x).toBeGreaterThan(canvas.left);
+      await expect(y).toBeGreaterThan(canvas.top);
+    }
+
+    const buttons = markers.map((marker) => marker.querySelector('button')!);
+    buttons[0]!.focus();
+    await userEvent.tab();
+    await expect(document.activeElement).toBe(buttons[1]);
+    // Focusing a marker never scrolls the map's contents.
+    await expect(map.scrollTop).toBe(0);
+
+    await userEvent.click(buttons[1]!);
+    const popover = markers[1]!.querySelector<GrantCodesPopover>('grantcodes-popover')!;
+    await waitFor(() => expect(popover.open).toBe(true));
+    // The panel is in the top layer, so the map does not clip it.
+    const panel = popover.panel!.getBoundingClientRect();
+    const hit = document.elementFromPoint(panel.left + panel.width / 2, panel.top + panel.height / 2);
+    await expect(popover.panel!.contains(hit)).toBe(true);
+    popover.panel!.hidePopover();
   },
 };
 

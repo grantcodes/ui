@@ -27,8 +27,8 @@ const hasModifier = (event: KeyboardEvent) =>
  * @status beta
  * @slot trigger - The button that toggles the menu.
  * @slot menu - The menu: its direct button and link children are the items.
- * @event toggle - When the menu opens or closes; `detail.open` is the new state.
- * @event select - When an item is chosen; `detail.item` is the item.
+ * @event {CustomEvent<{ open: boolean }>} toggle - When the menu opens or closes; `detail.open` is the new state.
+ * @event {CustomEvent<{ item: HTMLElement }>} select - When an item is chosen; `detail.item` is the item.
  */
 export class GrantCodesDropdown extends Elena(HTMLElement) {
   static tagName = 'grantcodes-dropdown';
