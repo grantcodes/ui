@@ -37,8 +37,8 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-gallery` | `components/gallery/gallery.js` | [Media](ui-media.md) | Light DOM; figures or plain media; optional lightbox dialog |
 | `grantcodes-hero` | `components/hero/hero.js` | [Content](ui-content.md) | Light DOM; you write the h1 |
 | `grantcodes-icon` | `components/icon/icon.js` | [Media](ui-media.md) | Light DOM; one SVG child |
-| `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | Rows with dividers; `plain` |
-| `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | Light DOM; start/description/end regions; link title |
+| `grantcodes-list` | `components/list/list.js` | [List](ui-list.md) | CSS only; wraps your `<ol>`/`<ul>`; dividers on the `<li>`s; `plain` |
+| `grantcodes-list-item` | `components/list/list.js` | [List](ui-list.md) | CSS only; the row inside an `<li>`; start/description/end regions; link title |
 | `grantcodes-loading` | `components/loading/loading.js` | [Feedback](ui-feedback.md) | Light DOM; busy indicator |
 | `grantcodes-logo-cloud` | `components/logo-cloud/logo-cloud.js` | [Content](ui-content.md) | CSS only; your list of logos |
 | `grantcodes-map` | `components/map/map.js` | [Content](ui-content.md) | Lazy MapLibre OSM map; `markers` array or marker children; edge to edge in a card |

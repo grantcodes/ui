@@ -1,14 +1,26 @@
 @scope (grantcodes-list) {
   :scope {
-    display: flex;
-    flex-direction: column;
+    display: block;
   }
 
-  :scope:not([plain]) > :not(:last-child) {
+  :scope > :is(ol, ul) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :scope > :is(ol, ul) > li {
+    margin: 0;
+  }
+
+  /* The divider sits on the square <li>, not on the row's rounded fill. */
+  :scope:not([plain]) > :is(ol, ul) > li:not(:last-child) {
     border-block-end: var(--g-border-width-sm) solid var(--g-color-border-subtle);
   }
 
-  :scope[plain] {
+  :scope[plain] > :is(ol, ul) {
     gap: var(--g-spacing-2xs);
   }
 }
