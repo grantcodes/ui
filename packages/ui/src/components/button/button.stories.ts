@@ -3,6 +3,7 @@ import { html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent } from 'storybook/test';
 import { ArrowLeft, Heart, Menu, X } from '../../icons.js';
+import '../avatar/avatar.js';
 import type { GrantCodesButton } from './button.component.js';
 import './button.js';
 
@@ -56,7 +57,7 @@ export const Button = {
 /**
  * An icon beside text keeps the button's height and trims the padding on its end (both ends
  * beside bare text; wrap the text in a `<span>` to trim one). A button whose only child is a
- * labelled icon is square, or a circle with `round`.
+ * labelled icon or an avatar is square, or a circle with `round`.
  */
 export const Icon = {
   render: () => html`
@@ -65,10 +66,11 @@ export const Icon = {
       <grantcodes-button><button type="button"><grantcodes-icon aria-hidden="true">${heart}</grantcodes-icon><span>Like</span></button></grantcodes-button>
       <grantcodes-button><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
       <grantcodes-button round variant="outline"><button type="button"><grantcodes-icon role="img" aria-label="Like">${heart}</grantcodes-icon></button></grantcodes-button>
+      <grantcodes-button round variant="ghost"><button type="button"><grantcodes-avatar name="Ada Lovelace"></grantcodes-avatar></button></grantcodes-button>
     </div>
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
-    const [text, withIcon, iconOnly, round] = [0, 1, 2, 3].map((index) => control(canvasElement, index));
+    const [text, withIcon, iconOnly, round, avatar] = [0, 1, 2, 3, 4].map((index) => control(canvasElement, index));
     await expect(withIcon.offsetWidth).toBeGreaterThan(withIcon.offsetHeight);
     await expect(withIcon.offsetHeight).toBe(text.offsetHeight);
     await expect(getComputedStyle(withIcon).paddingInlineEnd).toBe(getComputedStyle(text).paddingInlineEnd);
@@ -76,6 +78,7 @@ export const Icon = {
       await expect(square).toHaveAccessibleName('Like');
       await expect(square.offsetWidth).toBe(square.offsetHeight);
     }
+    await expect(avatar.offsetWidth).toBe(avatar.offsetHeight);
   },
 };
 
