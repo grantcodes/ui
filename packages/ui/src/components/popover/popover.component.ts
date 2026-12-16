@@ -18,7 +18,7 @@ import { firstFocusable, isOpen, linkPopover, syncPopover } from '../../lib/anch
  * @status beta
  * @slot trigger - The button that toggles the panel.
  * @slot panel - The panel; focus moves to its first control when it opens.
- * @event toggle - When the panel opens or closes; `detail.open` is the new state.
+ * @event {CustomEvent<{ open: boolean }>} toggle - When the panel opens or closes; `detail.open` is the new state.
  * @cssprop [--g-popover-inline-size=auto] - Inline size of the panel.
  * @cssprop [--g-popover-max-inline-size] - Largest inline size of the panel.
  */

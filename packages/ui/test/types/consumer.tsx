@@ -47,7 +47,14 @@ export function Consumer() {
       <grantcodes-dialog ref={dialogRef} fullscreen>
         <dialog>Dialog content</dialog>
       </grantcodes-dialog>
-      <grantcodes-popover ref={popoverRef} placement="top-end">
+      <grantcodes-popover
+        ref={popoverRef}
+        placement="top-end"
+        ontoggle={(event) => {
+          const open: boolean = event.detail.open;
+          void open;
+        }}
+      >
         <button slot="trigger" type="button">
           Open
         </button>
@@ -58,6 +65,15 @@ export function Consumer() {
       <grantcodes-icon>
         <Reply {...iconProps} aria-hidden="true" />
       </grantcodes-icon>
+      <grantcodes-icon role="img" aria-label="Reply">
+        <Reply {...iconProps} />
+      </grantcodes-icon>
+      <grantcodes-dropdown
+        onselect={(event) => {
+          const item: HTMLElement = event.detail.item;
+          void item;
+        }}
+      />
       <Reply size="1em" role="img" aria-label="Reply" />
       {/* @ts-expect-error icon props retain Lucide types */}
       <Reply strokeWidth={{ invalid: true }} />
