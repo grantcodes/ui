@@ -1,5 +1,5 @@
 {
-	"packages/ui": "4.14.0",
-	"packages/style-dictionary": "2.0.0",
-	"packages/astro": "1.13.0"
+	"packages/ui": "5.0.0",
+	"packages/style-dictionary": "3.0.0",
+	"packages/astro": "2.0.0"
 }
