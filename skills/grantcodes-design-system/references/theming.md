@@ -58,7 +58,7 @@ grantcodes-popover {
 }
 ```
 
-`--g-color-background-tint-hover` and `-active` are the hover and pressed fills for buttons and links with no resting background (ghost and outline buttons, menu toggle, nav links, list row links, chat thread links). They tint from `currentColor` where they are used, so use them on an element whose text colour is the tint you want.
+`--g-color-background-tint-hover` and `-active` are the hover and pressed fills for buttons and links with no resting background (ghost and outline buttons, menu toggle, nav links, list row links, chat thread links, dropdown menu items). They tint from `currentColor` where they are used, so use them on an element whose text colour is the tint you want.
 
 Choose paired foreground/background roles and check contrast in both schemes. Scoped semantic overrides inherit into descendants. Generated theme rules may set component tokens on hosts, so put targeted component overrides on that host after theme CSS. Token-authoring layer restrictions are maintainer rules; consumer overrides may supply their own brand values.
 
