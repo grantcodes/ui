@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0](https://github.com/grantcodes/ui/compare/ui-v6.1.2...ui-v7.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **ui:** write <grantcodes-list><ul><li><grantcodes-list-item>… instead of grantcodes-list-item directly inside grantcodes-list. The direct form is no longer styled or announced as a list.
+
+### Features
+
+* **ui:** grantcodes-list wraps a native ol or ul ([29516bf](https://github.com/grantcodes/ui/commit/29516bfb4bd2f05c443f1fa535ce27436d164678))
+
 ## [6.1.2](https://github.com/grantcodes/ui/compare/ui-v6.1.1...ui-v6.1.2) (2026-12-16)
 
 
