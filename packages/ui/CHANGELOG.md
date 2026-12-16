@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.1.1](https://github.com/grantcodes/ui/compare/ui-v6.1.0...ui-v6.1.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ui:** soften the light-theme hover on ghost buttons, toggles and links ([2d6ec15](https://github.com/grantcodes/ui/commit/2d6ec152416ace74275a454874000ef4c2e681e9))
+* **ui:** soften the light-theme hover on ghost buttons, toggles and links ([aab6125](https://github.com/grantcodes/ui/commit/aab61250010c127f800a0fd2cb384b197e6b6852))
+
 ## [6.1.0](https://github.com/grantcodes/ui/compare/ui-v6.0.0...ui-v6.1.0) (2026-12-16)
 
 
