@@ -98,6 +98,7 @@ import '@grantcodes/ui/styles/themes/grantcodes.css';
 
 - CSS-only tags and composites render as plain HTML; nothing runs on the server.
 - Primitives render on the client, with pre-hydration CSS until then. `@grantcodes/astro` expands some of them on the server with `@elenajs/ssr` (see `packages/astro/AGENTS.md`); pass a server-rendered primitive's body copy as the `text` attribute, not a child.
+- When a primitive's markup must exist without JS (SEO, no-JS pages), first try making it a CSS-only tag or composite with region markers; add `renderTag` or an Astro wrapper only for markup the consumer cannot write (initials, generated SVG).
 - Component modules extend `HTMLElement` when they load: on a server, load them after a DOM shim (`@elenajs/ssr/shim`).
 
 ## Theming
