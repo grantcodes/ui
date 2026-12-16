@@ -11,9 +11,8 @@
     list-style: none;
   }
 
-  /* The neutral ghost-button recipe as a full-width, start-aligned two-line row. */
+  /* A ghost button as a full-width, start-aligned two-line row. */
   a {
-    --_tint: var(--g-button-neutral-color-background);
     display: grid;
     gap: var(--g-spacing-2xs);
     padding: var(--g-spacing-sm);
@@ -25,11 +24,11 @@
 
   a:hover,
   a:focus-visible {
-    background: rgb(from var(--_tint) r g b / 0.2);
+    background: var(--g-color-background-tint-hover);
   }
 
   a:active {
-    background: rgb(from var(--_tint) r g b / 0.25);
+    background: var(--g-color-background-tint-active);
   }
 
   a:focus-visible {

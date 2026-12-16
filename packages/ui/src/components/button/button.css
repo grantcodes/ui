@@ -65,8 +65,6 @@
   :scope[variant="outline"] {
     --_button-color: var(--_button-base);
     --_button-background: transparent;
-    --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
-    --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
   }
 
   :scope[variant="ghost"] {
@@ -75,8 +73,12 @@
     --_button-border: transparent;
     --_button-border-hover: transparent;
     --_button-border-active: transparent;
-    --_button-background-hover: rgb(from var(--_button-base) r g b / 0.2);
-    --_button-background-active: rgb(from var(--_button-base) r g b / 0.25);
+  }
+
+  /* The tokens tint from currentColor, which is the base for these variants. */
+  :scope:is([variant="outline"], [variant="ghost"]) {
+    --_button-background-hover: var(--g-color-background-tint-hover);
+    --_button-background-active: var(--g-color-background-tint-active);
   }
 
   :scope[round] {
