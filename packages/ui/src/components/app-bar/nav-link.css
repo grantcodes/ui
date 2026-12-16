@@ -4,12 +4,14 @@
     --_nav-link-color: var(--_surface-content, var(--g-color-content-default));
 
     display: inline-flex;
+    /* The hover fill tints from currentColor. */
+    color: var(--_nav-link-color);
     border-radius: var(--g-border-radius-md);
     transition: background-color 0.15s ease;
   }
 
   :scope:hover {
-    background-color: color-mix(in srgb, var(--_nav-link-color) 8%, transparent);
+    background-color: var(--g-color-background-tint-hover);
   }
 
   :scope > a {

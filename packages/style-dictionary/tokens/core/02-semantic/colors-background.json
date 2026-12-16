@@ -6,6 +6,14 @@
       },
       "highlight": {
         "value": "{ref.color.neutral.300}"
+      },
+      "tint-hover": {
+        "comment": "Hover fill for buttons and links with a transparent resting background, tinted from their text colour. Lighter and more saturated in light schemes so dark text does not turn it grey.",
+        "value": "light-dark(oklch(from currentColor max(l, 0.6) min(c * 6, max(c, 0.16)) h / calc(0.08 + 0.4 * max(0, l - 0.7))), rgb(from currentColor r g b / 0.2))"
+      },
+      "tint-active": {
+        "comment": "Pressed fill to pair with tint-hover.",
+        "value": "light-dark(oklch(from currentColor max(l, 0.6) min(c * 6, max(c, 0.16)) h / calc(0.12 + 0.4 * max(0, l - 0.7))), rgb(from currentColor r g b / 0.25))"
       }
     }
   }

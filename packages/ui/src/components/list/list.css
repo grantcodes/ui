@@ -81,7 +81,7 @@
   }
 
   :scope:has(> a:not([slot])):hover {
-    background-color: color-mix(in srgb, var(--g-color-content-default) 8%, transparent);
+    background-color: var(--g-color-background-tint-hover);
   }
 
   /* Inset so a scrolling list (e.g. a sidebar) does not clip the ring. */

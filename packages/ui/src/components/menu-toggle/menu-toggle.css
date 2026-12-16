@@ -38,7 +38,7 @@
   }
 
   .menu-toggle:hover {
-    background-color: color-mix(in srgb, currentColor 10%, transparent);
+    background-color: var(--g-color-background-tint-hover);
   }
 
   .icon {
