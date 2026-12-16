@@ -4,7 +4,8 @@ import { Elena } from '../../lib/elena.js';
 /**
  * Your own markup shown on a grantcodes-map at `lat`/`lng`, centred on the point and kept there
  * as the map moves. It stays your element, so its styles, event handlers and controls (a
- * `grantcodes-popover`, say) keep working; give it a control with an accessible name.
+ * `grantcodes-popover`, say) keep working; give it a control with an accessible name. It has no
+ * look of its own: for MapLibre's standard pin, use the map's `markers` instead.
  *
  * ```html
  * <grantcodes-map label="Check-ins">

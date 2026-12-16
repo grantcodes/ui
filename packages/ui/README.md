@@ -53,7 +53,7 @@ declare module 'react' {
 }
 ```
 
-Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not JSON strings. A map takes rich markers as children: `<grantcodes-map-marker lat={lat} lng={lng}>…</grantcodes-map-marker>`.
+Pass arrays and objects (a map's `markers`, a post's `entry`) as properties, not JSON strings. A map's `markers` show MapLibre's standard pin; for your own markup, use `<grantcodes-map-marker lat={lat} lng={lng}>…</grantcodes-map-marker>` children.
 
 ### Buttons and groups
 

@@ -56,9 +56,13 @@ function boundsOf(points: LngLat[]): [LngLat, LngLat] | undefined {
  * <grantcodes-map label="Our office" markers='[{"lat":41.39,"lng":2.17,"label":"Office"}]'></grantcodes-map>
  * ```
  *
- * Without `lat`/`lng` the view fits the markers; with neither it renders nothing.
+ * Two kinds of marker, which can be mixed:
+ * - `markers`: MapLibre's standard pin at each point. A `label` names the pin and opens as a text
+ *   popup when it is clicked.
+ * - `grantcodes-map-marker` children: your own markup (an avatar button, a popover) at each point.
  *
- * For markers with your own markup, put `grantcodes-map-marker` children in it.
+ * Without `lat`/`lng` the view fits both kinds; with `lat`/`lng` and no markers of either kind, a
+ * standard pin marks the centre; with neither it renders nothing.
  *
  * @displayName Map
  * @status beta
@@ -126,7 +130,8 @@ export class GrantCodesMap extends Elena(HTMLElement) {
   cooperative = false;
 
   /**
-   * Places to mark, as JSON in the attribute: `[{"lat":41.39,"lng":2.17,"label":"Office"}]`.
+   * Places to mark with MapLibre's standard pin, as JSON in the attribute:
+   * `[{"lat":41.39,"lng":2.17,"label":"Office"}]`. For your own markup, use `grantcodes-map-marker`.
    * @property
    */
   markers: MapMarker[] = [];
