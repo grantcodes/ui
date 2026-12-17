@@ -46,6 +46,7 @@ export const loaders: Record<string, () => Promise<unknown>> = {
   'grantcodes-popover': () => import('../components/popover/popover.js'),
   'grantcodes-post': () => import('../components/post/post.js'),
   'grantcodes-pricing': () => import('../components/pricing/pricing.js'),
+  'grantcodes-scroll-fade': () => import('../components/scroll-fade/scroll-fade.js'),
   'grantcodes-shape': () => import('../components/shape/shape.js'),
   'grantcodes-sidebar': () => import('../components/sidebar/sidebar.js'),
   'grantcodes-sidebar-toggle': () => import('../components/sidebar/sidebar.js'),

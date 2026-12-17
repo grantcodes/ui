@@ -40,6 +40,7 @@ export * from './components/popover/index.js';
 export * from './components/person/index.js';
 export * from './components/post/index.js';
 export * from './components/pricing/index.js';
+export * from './components/scroll-fade/index.js';
 export * from './components/stats/index.js';
 export * from './components/shape/index.js';
 export * from './components/sidebar/index.js';
