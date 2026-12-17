@@ -1,0 +1,87 @@
+/* Registered so the fade lengths interpolate along the scroll timeline. */
+@property --_scroll-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --_scroll-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@scope (grantcodes-scroll-fade) {
+  :scope {
+    --_scroll-fade-size: var(--g-scroll-fade-size, var(--g-spacing-lg));
+
+    display: block;
+    overflow-block: auto;
+    overflow-inline: hidden;
+  }
+
+  :scope[axis="x"] {
+    overflow-block: hidden;
+    overflow-inline: auto;
+  }
+
+  /* The scroll timeline is inactive when nothing overflows, so the fades stay at 0px. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :scope {
+        --_scroll-fade-direction: to bottom;
+
+        /* An opaque layer minus the edge fades, so a focus outline outside the host stays visible. */
+        mask:
+          linear-gradient(#000, #000) no-clip subtract,
+          linear-gradient(
+              var(--_scroll-fade-direction),
+              #000,
+              transparent var(--_scroll-fade-start) calc(100% - var(--_scroll-fade-end)),
+              #000
+            )
+            no-repeat;
+        scroll-padding-block: var(--_scroll-fade-size);
+        animation:
+          scroll-fade-start linear both,
+          scroll-fade-end linear both;
+        animation-timeline: scroll(self block);
+        /* Each fade grows over its own length of scrolling, so it eases in instead of popping. */
+        animation-range:
+          0 var(--_scroll-fade-size),
+          calc(100% - var(--_scroll-fade-size)) 100%;
+      }
+
+      /* Gradient directions are physical; the inline scroll timeline follows `dir`. */
+      :scope[axis="x"] {
+        --_scroll-fade-direction: to right;
+
+        scroll-padding-block: 0;
+        scroll-padding-inline: var(--_scroll-fade-size);
+        animation-timeline: scroll(self inline);
+      }
+
+      :scope[axis="x"]:dir(rtl) {
+        --_scroll-fade-direction: to left;
+      }
+    }
+  }
+}
+
+@keyframes scroll-fade-start {
+  from {
+    --_scroll-fade-start: 0px;
+  }
+  to {
+    --_scroll-fade-start: var(--_scroll-fade-size);
+  }
+}
+
+@keyframes scroll-fade-end {
+  from {
+    --_scroll-fade-end: var(--_scroll-fade-size);
+  }
+  to {
+    --_scroll-fade-end: 0px;
+  }
+}
