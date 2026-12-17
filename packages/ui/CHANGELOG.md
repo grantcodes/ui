@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.0](https://github.com/grantcodes/ui/compare/ui-v7.0.0...ui-v7.1.0) (2026-12-17)
+
+
+### Features
+
+* **ui:** add scroll fade component ([183cb4b](https://github.com/grantcodes/ui/commit/183cb4be3c5dd25b65bbde68fab8edcade018c3e))
+* **ui:** add scroll fade component ([d554082](https://github.com/grantcodes/ui/commit/d554082390f225498a5c6ab08799db9590e4e95e)), closes [#345](https://github.com/grantcodes/ui/issues/345)
+
 ## [7.0.0](https://github.com/grantcodes/ui/compare/ui-v6.1.2...ui-v7.0.0) (2026-12-16)
 
 
