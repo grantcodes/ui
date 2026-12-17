@@ -24,6 +24,21 @@ export default defineConfig({
           },
         },
       },
+      // Stories tagged `motion` run again with motion allowed, so their animated states are tested too.
+      {
+        extends: true,
+        plugins: [storybookTest({ configDir: path.join(dirname, '.storybook'), tags: { include: ['motion'] } })],
+        test: {
+          name: 'storybook-motion',
+          deps: { optimizer: { client: { enabled: false } } },
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({ contextOptions: { reducedMotion: 'no-preference' } }),
+            instances: [{ browser: 'chromium' }],
+          },
+        },
+      },
     ],
   },
 });
