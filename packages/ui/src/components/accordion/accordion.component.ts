@@ -16,6 +16,7 @@ import { Elena } from '../../lib/elena.js';
  * @displayName Accordion
  * @status beta
  * @slot - `<details>` elements, each starting with a `<summary>`.
+ * @cssprop [--g-accordion-content-padding=var(--g-spacing-md)] - Padding around each disclosure's content; `0` lets content such as a scroll fade fill it and pad itself.
  */
 export class GrantCodesAccordion extends Elena(HTMLElement) {
   static tagName = 'grantcodes-accordion';
