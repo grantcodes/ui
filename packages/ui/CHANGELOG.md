@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.1](https://github.com/grantcodes/ui/compare/ui-v7.2.0...ui-v7.2.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ui:** keep the scroll fade under reduced motion and vertical scroll on axis="x" ([16926ca](https://github.com/grantcodes/ui/commit/16926ca242a23b31b425e2fb6852a8c8d36369f1))
+* **ui:** keep the scroll fade under reduced motion and vertical scroll on axis="x" ([f04b92c](https://github.com/grantcodes/ui/commit/f04b92c530991ae9997c3cfb78f5fa98cbdbb9b9))
+
 ## [7.2.0](https://github.com/grantcodes/ui/compare/ui-v7.1.1...ui-v7.2.0) (2026-12-18)
 
 
