@@ -1,5 +1,18 @@
 # Changelog
 
+## [7.2.0](https://github.com/grantcodes/ui/compare/ui-v7.1.1...ui-v7.2.0) (2026-12-18)
+
+
+### Features
+
+* **ui:** fade the chat thread's edges while it scrolls ([ba06af4](https://github.com/grantcodes/ui/commit/ba06af4014b3730f405bfc3e84dd846b58c3c765))
+* **ui:** let the accordion's content padding be set ([9aaad60](https://github.com/grantcodes/ui/commit/9aaad60ec7608c6cad2bedecd0c58ee71bd32154))
+
+
+### Bug Fixes
+
+* **ui:** make the scroll fade follow the scroll position ([7bf9ba9](https://github.com/grantcodes/ui/commit/7bf9ba9866a17e92106edde1760817ecb852ab80))
+
 ## [7.1.1](https://github.com/grantcodes/ui/compare/ui-v7.1.0...ui-v7.1.1) (2026-12-18)
 
 
