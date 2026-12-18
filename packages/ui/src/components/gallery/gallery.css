@@ -95,6 +95,8 @@
     @media (prefers-reduced-motion: no-preference) {
       :scope[variant="filmstrip"] > :not([slot]) {
         animation: gallery-filmstrip-reveal linear both;
+        /* A longhand, so a minifier that expands the shorthand cannot turn it into 0s. */
+        animation-duration: auto;
         animation-timeline: view(inline);
         animation-range: entry 0% entry 60%;
       }

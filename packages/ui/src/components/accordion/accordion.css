@@ -14,7 +14,7 @@
   :scope > details::details-content {
     block-size: 0;
     overflow: clip;
-    padding-inline: var(--g-spacing-md);
+    padding-inline: var(--g-accordion-content-padding, var(--g-spacing-md));
     transition:
       block-size 0.25s ease,
       padding-block 0.25s ease,
@@ -24,7 +24,7 @@
 
   :scope > details[open]::details-content {
     block-size: auto;
-    padding-block: var(--g-spacing-md);
+    padding-block: var(--g-accordion-content-padding, var(--g-spacing-md));
   }
 
   /* Content children keep their own spacing inside the padded box. */

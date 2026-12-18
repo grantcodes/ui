@@ -13,4 +13,4 @@
 - `empty` is the text shown while there are no messages.
 - In `error` or `stopped` state a Retry button fires a bubbling, composed `chat-retry` (React `onChatRetry`).
 - Only scrolling up leaves the bottom; a Jump to latest button returns to it, and your own new message always does. A `ResizeObserver` keeps the view at the bottom while Markdown lays out or a closed popover opens.
-- Give it a block size (for example a grid row); it scrolls internally.
+- Give it a block size (for example a grid row); it scrolls internally in a `grantcodes-scroll-fade`, so its edges fade while there is more to scroll (the bottom one only once you scroll up).

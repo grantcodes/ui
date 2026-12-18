@@ -440,6 +440,9 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      lightningcss:
+        specifier: ^1.33.0
+        version: 1.33.0
       lit:
         specifier: ^3.3.3
         version: 3.3.3

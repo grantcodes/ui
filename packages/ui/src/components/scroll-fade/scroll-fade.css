@@ -45,6 +45,8 @@
         animation:
           scroll-fade-start linear both,
           scroll-fade-end linear both;
+        /* A longhand, so a minifier that expands the shorthand cannot turn it into 0s and freeze the fades. */
+        animation-duration: auto;
         animation-timeline: scroll(self block);
         /* Each fade grows over its own length of scrolling, so it eases in instead of popping. */
         animation-range:

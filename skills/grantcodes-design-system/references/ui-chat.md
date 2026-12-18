@@ -19,7 +19,7 @@ A transport is `{ send(request, signal): AsyncIterable<ChatEvent>, load?(threadI
 
 Components:
 
-- `grantcodes-chat-thread`: `messages`, `state`, `assistant` (default `Assistant`), `empty` (text shown without messages), `renderPart`; fires `chat-retry`. Follows the bottom unless the reader scrolls up; shows Jump to latest. Give it a block size.
+- `grantcodes-chat-thread`: `messages`, `state`, `assistant` (default `Assistant`), `empty` (text shown without messages), `renderPart`; fires `chat-retry`. Follows the bottom unless the reader scrolls up; shows Jump to latest. Its edges fade while it scrolls (a `grantcodes-scroll-fade` inside). Give it a block size.
 - `grantcodes-chat-composer`: `busy`, `placeholder`; fires `chat-submit` (`detail.content`) and `chat-stop`. Enter sends, Shift+Enter is a newline, IME composition is respected.
 - `grantcodes-chat-thread-list`: `threads` (`ChatThreadSummary[]`), `selected`, `href(id)`; links only, no events.
 - `grantcodes-chat-message`, `grantcodes-chat-markdown`, `grantcodes-chat-reasoning`, `grantcodes-chat-tool`: rendered by the thread; use directly only for custom layouts.

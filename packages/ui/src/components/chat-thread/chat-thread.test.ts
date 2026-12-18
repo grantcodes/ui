@@ -27,6 +27,15 @@ describe('ChatThread Component', () => {
     assert.equal(element.querySelector<HTMLElement>('.latest')?.hidden, true);
   });
 
+  it('scrolls the conversation in a scroll fade', async () => {
+    element = await fixture('grantcodes-chat-thread', { messages: [user] });
+    const scroller = element.querySelector(':scope > .thread');
+    assert.equal(scroller?.localName, 'grantcodes-scroll-fade');
+    assert.equal(scroller?.getAttribute('role'), 'region');
+    assert.equal(scroller?.getAttribute('aria-label'), 'Conversation');
+    assert.ok(scroller?.querySelector(':scope > .items > grantcodes-chat-message'));
+  });
+
   it('renders each message with the assistant name', async () => {
     element = await fixture('grantcodes-chat-thread', {
       messages: [user],
@@ -47,6 +56,7 @@ describe('ChatThread Component', () => {
 
   it('keeps message and Retry nodes in place across message updates', async () => {
     element = await fixture('grantcodes-chat-thread', { messages: [user], state: 'error' });
+    const thread = element.querySelector('.thread');
     const message = element.querySelector('grantcodes-chat-message');
     const retry = element.querySelector('.retry');
     const removed: Node[] = [];
@@ -63,6 +73,8 @@ describe('ChatThread Component', () => {
     observer.disconnect();
 
     assert.ok(!removed.some((node) => node.nodeName === 'GRANTCODES-CHAT-MESSAGE'));
+    assert.equal(element.querySelector('.thread'), thread);
+    assert.equal(thread?.getAttribute('axis'), 'y');
     assert.equal(element.querySelector('grantcodes-chat-message'), message);
     assert.equal(element.querySelector('.retry'), retry);
   });

@@ -5,9 +5,9 @@
     min-block-size: 0;
   }
 
+  /* A grantcodes-scroll-fade, which makes it the scroller. */
   .thread {
     block-size: 100%;
-    overflow: auto;
     padding: var(--g-spacing-md);
     box-sizing: border-box;
   }
