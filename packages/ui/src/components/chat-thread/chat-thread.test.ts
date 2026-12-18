@@ -45,6 +45,28 @@ describe('ChatThread Component', () => {
     assert.equal(retries, 1);
   });
 
+  it('keeps message and Retry nodes in place across message updates', async () => {
+    element = await fixture('grantcodes-chat-thread', { messages: [user], state: 'error' });
+    const message = element.querySelector('grantcodes-chat-message');
+    const retry = element.querySelector('.retry');
+    const removed: Node[] = [];
+    const observer = new MutationObserver((records) => {
+      for (const record of records) removed.push(...record.removedNodes);
+    });
+    observer.observe(element, { childList: true, subtree: true });
+
+    element.messages = [{ ...user, parts: [{ type: 'text', id: 't', text: 'Hi there' }] }];
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    element.messages = [...element.messages, { ...user, id: 'u2' }];
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    removed.push(...observer.takeRecords().flatMap((record) => [...record.removedNodes]));
+    observer.disconnect();
+
+    assert.ok(!removed.some((node) => node.nodeName === 'GRANTCODES-CHAT-MESSAGE'));
+    assert.equal(element.querySelector('grantcodes-chat-message'), message);
+    assert.equal(element.querySelector('.retry'), retry);
+  });
+
   it('shows Jump to latest only after scrolling up, and a new user message returns to the bottom', async () => {
     element = await fixture('grantcodes-chat-thread', { messages: [user] });
     const scroller = element.querySelector('.thread') as HTMLElement;
