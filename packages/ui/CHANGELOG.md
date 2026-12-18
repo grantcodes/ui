@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.1](https://github.com/grantcodes/ui/compare/ui-v7.1.0...ui-v7.1.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **ui:** keep chat messages in place when the thread updates ([66088bd](https://github.com/grantcodes/ui/commit/66088bdc81bcb3e1f0d4297247b05525f3d6b28f))
+* **ui:** keep chat messages in place when the thread updates ([0a5eedb](https://github.com/grantcodes/ui/commit/0a5eedb1f952bafbc069f5e0d6f096d607549687))
+
 ## [7.1.0](https://github.com/grantcodes/ui/compare/ui-v7.0.0...ui-v7.1.0) (2026-12-17)
 
 
