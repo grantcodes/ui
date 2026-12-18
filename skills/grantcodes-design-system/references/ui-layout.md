@@ -42,9 +42,9 @@ import '@grantcodes/ui/components/scroll-fade/scroll-fade.js';
 </grantcodes-scroll-fade>
 ```
 
-- `axis` = `y` (default; scrolls the block axis) or `x` (scrolls the inline axis; the fades follow `dir`, so they flip in RTL). CSS cannot tell which axis overflows, so set `axis` yourself.
+- `axis` = `y` (default; scrolls the block axis) or `x` (scrolls the inline axis; the fades follow `dir`, so they flip in RTL). CSS cannot tell which axis overflows, so set `axis` yourself. `x` leaves block overflow alone, so a scroller with a `max-block-size` still scrolls vertically (only the inline edges fade).
 - Give it a bounded size (`max-block-size` for `y`); for `x` the row's layout (flex/grid, item sizes) is yours.
 - Each fade is `--g-spacing-lg` long and grows in over that much scrolling; `--g-scroll-fade-size` sets another length.
-- Without scroll-driven animations, or under `prefers-reduced-motion: reduce`, it scrolls with no fade. The mask also fades the ends of a classic (space-taking) scrollbar.
+- Without scroll-driven animations it scrolls with no fade. It still fades under `prefers-reduced-motion: reduce`, since the fade moves only as the user scrolls. The mask also fades the ends of a classic (space-taking) scrollbar and the host's own border, so put a border that should stay whole on a wrapper.
 - If the content has nothing focusable, add `tabindex="0"`, `role="region"` and an `aria-label` so keyboard users can scroll it.
 - Don't set your own `mask` or `animation` on the host; they replace the fade. No parts or events. In React write the tag directly.

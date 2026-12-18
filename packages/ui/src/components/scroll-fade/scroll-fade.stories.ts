@@ -13,9 +13,7 @@ export default meta;
 
 type Story = { canvasElement: HTMLElement };
 
-// `test:storybook` runs every story under reduced motion, and the `motion` tag again without it.
-const fades = () =>
-  window.matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline', 'scroll()');
+const fades = () => CSS.supports('animation-timeline', 'scroll()');
 
 const fadeLengths = (element: Element) => {
   const style = getComputedStyle(element);
@@ -54,7 +52,6 @@ const cards = (count: number) =>
  * away as you reach the end.
  */
 export const ScrollFade = {
-  tags: ['motion'],
   render: () => html`
     <grantcodes-scroll-fade style="max-block-size: 16rem">
       <grantcodes-list>
@@ -67,11 +64,7 @@ export const ScrollFade = {
   play: async ({ canvasElement }: Story) => {
     const scroller = canvasElement.querySelector('grantcodes-scroll-fade')!;
     await expect(scroller.scrollHeight).toBeGreaterThan(scroller.clientHeight);
-    if (!fades()) {
-      // Reduced motion: plain scrolling, no mask.
-      await expect(getComputedStyle(scroller).maskImage).toBe('none');
-      return;
-    }
+    if (!fades()) return;
     const size = await expectStart(scroller);
     // The top fade grows with the first fade length of scrolling.
     scroller.scrollTop = Math.round(Number.parseFloat(size) / 2);
@@ -87,7 +80,6 @@ export const ScrollFade = {
 
 /** `axis="x"` scrolls the inline axis. The row's layout is yours: here a flex row of cards. */
 export const Horizontal = {
-  tags: ['motion'],
   render: () => html`
     <grantcodes-scroll-fade axis="x" style="display: flex; gap: var(--g-spacing-md); max-inline-size: 32rem">
       ${cards(6)}
@@ -111,7 +103,6 @@ export const Horizontal = {
 
 /** In right-to-left content the fades follow the scroll start and end, so the start is on the right. */
 export const RightToLeft = {
-  tags: ['motion'],
   render: () => html`
     <div dir="rtl">
       <grantcodes-scroll-fade axis="x" style="display: flex; gap: var(--g-spacing-md); max-inline-size: 32rem">
@@ -132,7 +123,6 @@ export const RightToLeft = {
 
 /** Content that fits does not scroll, so neither edge fades. */
 export const ShortContent = {
-  tags: ['motion'],
   render: () => html`
     <grantcodes-scroll-fade style="max-block-size: 16rem">
       <grantcodes-list>
@@ -152,7 +142,6 @@ export const ShortContent = {
 
 /** `--g-scroll-fade-size` sets a longer or shorter fade than the default. */
 export const CustomSize = {
-  tags: ['motion'],
   render: () => html`
     <grantcodes-scroll-fade style="max-block-size: 16rem; --g-scroll-fade-size: 6rem">
       ${items.map((item) => html`<p>${item}</p>`)}

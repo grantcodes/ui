@@ -250,12 +250,18 @@ pre {
 
 /* Reduced motion — !important is required here to override any animation/transition regardless of specificity */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  /* The scroll fade's scroll-driven animation moves only as the user scrolls, so it keeps running. */
+  :not(grantcodes-scroll-fade),
   ::before,
   ::after {
     animation-delay: -1ms !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  *,
+  ::before,
+  ::after {
     background-attachment: initial !important;
     scroll-behavior: auto !important;
     transition-delay: 0s !important;
