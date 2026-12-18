@@ -99,6 +99,11 @@ export const Horizontal = {
     await expect(scroller.scrollHeight).toBe(scroller.clientHeight);
     if (!fades()) return;
     const size = await expectStart(scroller);
+    // The start fade grows with the first fade length of scrolling.
+    scroller.scrollLeft = Math.round(Number.parseFloat(size) / 2);
+    await waitFor(() =>
+      expect(Number.parseFloat(fadeLengths(scroller)[0]!)).toBeCloseTo(scroller.scrollLeft, 0),
+    );
     scroller.scrollLeft = scroller.scrollWidth;
     await expectFades(scroller, size, '0px');
   },
