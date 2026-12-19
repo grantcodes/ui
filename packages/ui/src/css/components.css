@@ -48,6 +48,7 @@
 @import "../components/pricing/pricing.css" layer(components);
 @import "../components/scroll-fade/scroll-fade.css" layer(components);
 @import "../components/shape/shape.css" layer(components);
+@import "../components/sheet/sheet.css" layer(components);
 @import "../components/sidebar/sidebar.css" layer(components);
 @import "../components/split-bar/split-bar.css" layer(components);
 @import "../components/stats/stats.css" layer(components);

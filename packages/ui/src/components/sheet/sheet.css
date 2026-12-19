@@ -1,0 +1,167 @@
+@scope (grantcodes-sheet) {
+  :scope {
+    --_sheet-radius: var(--g-sheet-radius, var(--g-border-radius-lg));
+    --_sheet-padding: var(--g-sheet-padding, var(--g-spacing-sm));
+    /* Nested corners: anything inset by the padding gets the outer radius minus the padding. */
+    --_sheet-inner-radius: max(0px, var(--_sheet-radius) - var(--_sheet-padding));
+    --_sheet-duration: var(--g-animation-move-quick);
+    --_sheet-peek: var(--g-sheet-peek-size, auto);
+    --_sheet-half: var(--g-sheet-half-size, 50%);
+    --_sheet-full: var(--g-sheet-full-size, calc(100% - var(--g-spacing-lg)));
+
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    color: var(--g-color-content-default);
+    background: var(--g-color-background-default);
+    border: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+    border-radius: var(--_sheet-radius);
+    box-shadow: var(--g-box-shadow-lg);
+  }
+
+  /* A sheet along the bottom of its parent, lifted above an on-screen keyboard (the JS sets
+     --_sheet-keyboard from visualViewport; env() covers pages that opt in to overlaysContent). */
+  :scope:not([static]) {
+    --_sheet-lift: max(var(--_sheet-keyboard, 0px), env(keyboard-inset-height, 0px));
+
+    position: absolute;
+    inset-block: auto var(--_sheet-lift);
+    inset-inline: 0;
+    block-size: var(--_sheet-half);
+    max-block-size: calc(100% - var(--_sheet-lift));
+    border-block-end-width: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    interpolate-size: allow-keywords;
+    transition: block-size var(--_sheet-duration) var(--g-animation-ease);
+  }
+
+  :scope[snap="peek"]:not([static]) {
+    block-size: var(--_sheet-peek);
+  }
+
+  :scope[snap="full"]:not([static]) {
+    block-size: var(--_sheet-full);
+  }
+
+  /* The JS measures each stop under these states when a drag starts; they come after [snap] to win. */
+  :scope:not([static]):state(measure-peek) {
+    block-size: var(--_sheet-peek);
+  }
+
+  :scope:not([static]):state(measure-half) {
+    block-size: var(--_sheet-half);
+  }
+
+  :scope:not([static]):state(measure-full) {
+    block-size: var(--_sheet-full);
+  }
+
+  /* Follows the finger while dragged; the snap afterwards animates. */
+  :scope:not([static]):state(dragging) {
+    cursor: grabbing;
+    transition: none;
+    user-select: none;
+  }
+
+  /* A tall, full-width strip, so it is easy to grab; only the bar shows. */
+  :scope > [slot="handle"] {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: 100%;
+    min-block-size: 2rem;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: 0;
+    /* With the inset ring below, the ring's corners follow the sheet's. */
+    border-radius: var(--_sheet-radius);
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :scope > [slot="handle"]::before {
+    content: "";
+    inline-size: 2.75rem;
+    block-size: 0.3125rem;
+    /* Strong, so the bar keeps 3:1 against the sheet in both colour schemes. */
+    background: var(--g-color-border-strong);
+    border-radius: 999px;
+  }
+
+  /* Inset, so the sheet's own clipping cannot cut the ring off. */
+  :scope > [slot="handle"]:focus-visible {
+    outline-offset: calc(-1 * var(--_sheet-padding));
+  }
+
+  :scope > [slot="header"],
+  :scope > [slot="footer"] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--_sheet-padding);
+    margin: 0;
+    padding: var(--_sheet-padding);
+  }
+
+  :scope > [slot="header"] {
+    border-block-end: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
+
+  :scope > [slot="header"] :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font: var(--g-typography-h5-font);
+  }
+
+  :scope > [slot="footer"] {
+    border-block-start: var(--g-border-width-sm) solid var(--g-color-border-subtle);
+  }
+
+  :scope:not([static]) > [slot="header"],
+  :scope:not([static]) [data-sheet-drag] {
+    touch-action: none;
+  }
+
+  /* Only the content scrolls. */
+  :scope > :not([slot]) {
+    flex: 1 1 0;
+    min-block-size: 0;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Sized by the sheet, so the auto peek height is the handle and header alone. */
+  :scope:not([static]) > :not([slot]) {
+    contain: size;
+  }
+
+  :scope[static] > :not([slot]) {
+    flex-basis: auto;
+  }
+
+  /* At peek the content leaves the tab order once the sheet has shrunk; a drag shows it again. */
+  :scope[snap="peek"]:not([static], :state(dragging)) > :not([slot]) {
+    visibility: hidden;
+    transition: visibility 0s var(--_sheet-duration);
+  }
+
+  :scope[snap="peek"]:not([static], :state(dragging)) > [slot="footer"],
+  :scope:not([static]):state(measure-peek) > [slot="footer"] {
+    display: none;
+  }
+
+  :scope[static] > [slot="handle"] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :scope {
+      --_sheet-duration: 0s;
+    }
+  }
+}
