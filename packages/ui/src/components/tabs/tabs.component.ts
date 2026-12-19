@@ -20,21 +20,46 @@ import { generateId } from '../../lib/generate-id.js';
  * The component sets the tab roles, ids and ARIA links. Arrow keys, Home and End move focus
  * between tabs; Enter, Space or a click selects one. Without JS the panels show stacked.
  *
+ * For routed views, where each tab is its own page, make the `slot="tabs"` element a `<nav>` of
+ * links and mark the current one with `aria-current="page"`. The component then adds no roles and
+ * no keyboard handling: it is a styled nav, the links keep the normal Tab order, and the other
+ * children are the page content.
+ *
+ * ```html
+ * <grantcodes-tabs>
+ *   <nav slot="tabs" aria-label="Account settings">
+ *     <a href="/account" aria-current="page">Profile</a>
+ *     <a href="/account/security">Security</a>
+ *   </nav>
+ *   <section>Profile settings</section>
+ * </grantcodes-tabs>
+ * ```
+ *
  * @displayName Tabs
  * @status beta
- * @slot - The panels, one per tab button, in order.
- * @slot tabs - An element holding one `<button>` per panel.
+ * @slot - The panels, one per tab button, in order; or the page content after a `<nav>`.
+ * @slot tabs - An element holding one `<button>` per panel, or a `<nav>` of links.
  * @event change - When a tab is selected by the user; `detail.selected` is its index.
  */
 export class GrantCodesTabs extends Elena(HTMLElement) {
   static tagName = 'grantcodes-tabs';
-  static props: (string | ElenaPropObject)[] = ['label', { name: 'selected', reflect: false }];
+  static props: (string | ElenaPropObject)[] = [
+    'label',
+    'variant',
+    { name: 'selected', reflect: false },
+  ];
 
   /**
-   * Names the tab list.
+   * Names the tab list. A `<nav>` is named by its own `aria-label`.
    * @property
    */
   label = '';
+
+  /**
+   * `underline` marks the selected tab with a line; `segmented` raises it in a padded track.
+   * @property
+   */
+  variant: 'underline' | 'segmented' = 'underline';
 
   /**
    * Index of the selected tab.
@@ -45,14 +70,17 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
   /** @internal */
   _observer?: MutationObserver;
 
-  /** The tab buttons, in order. */
+  /** The tab buttons, in order; empty when the tabs are a `<nav>` of links. */
   get tabs(): HTMLElement[] {
     const row = this.querySelector(':scope > [slot="tabs"]');
-    return row ? Array.from(row.children).filter((el): el is HTMLElement => el instanceof HTMLElement) : [];
+    return row && row.localName !== 'nav'
+      ? Array.from(row.children).filter((el): el is HTMLElement => el instanceof HTMLElement)
+      : [];
   }
 
-  /** The panels, in order. */
+  /** The panels, in order; empty when the tabs are a `<nav>` of links. */
   get panels(): HTMLElement[] {
+    if (this.querySelector(':scope > nav[slot="tabs"]')) return [];
     return Array.from(this.children).filter(
       (el): el is HTMLElement => el instanceof HTMLElement && el.getAttribute('slot') !== 'tabs',
     );
@@ -86,7 +114,7 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
     const tabs = this.tabs;
     const panels = this.panels;
     const row = this.querySelector<HTMLElement>(':scope > [slot="tabs"]');
-    if (!row) return;
+    if (!row || row.localName === 'nav') return;
     const selected = Math.min(Math.max(this.selected, 0), Math.max(tabs.length - 1, 0));
     set(row, 'role', 'tablist');
     set(row, 'aria-label', this.label || null);
@@ -118,7 +146,8 @@ export class GrantCodesTabs extends Elena(HTMLElement) {
   /** @internal Leaving the tab list puts the Tab stop back on the selected tab. */
   _onFocusout = (event: FocusEvent) => {
     const row = this.querySelector(':scope > [slot="tabs"]');
-    if (this._indexOf(event.target) >= 0 && !row?.contains(event.relatedTarget as Node | null)) this._link();
+    if (this._indexOf(event.target) >= 0 && !row?.contains(event.relatedTarget as Node | null))
+      this._link();
   };
 
   /**

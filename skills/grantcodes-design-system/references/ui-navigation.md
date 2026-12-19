@@ -1,6 +1,6 @@
 # AppBar, MenuToggle, NavLink, Breadcrumb, Pagination, Footer
 
-Use AppBar for primary navigation, Breadcrumb for hierarchy, Pagination for previous/next links, Footer for grouped page-end links. Use native nav/anchors for custom routing; none of these supplies a router.
+Use AppBar for primary navigation, Breadcrumb for hierarchy, Pagination for previous/next links, Footer for grouped page-end links. Use native nav/anchors for custom routing; none of these supplies a router. For tab-styled section links (each tab its own URL), use [Tabs](ui-disclosure.md) with a `<nav>` of links.
 
 ```js
 import '@grantcodes/ui/components/app-bar/app-bar.js';
