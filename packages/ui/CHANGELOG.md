@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.2](https://github.com/grantcodes/ui/compare/ui-v7.2.1...ui-v7.2.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ui:** keep app bar on one row and let the logo slot shrink ([7c9de72](https://github.com/grantcodes/ui/commit/7c9de728717867d9e9ed3138ecfe8ff921b20360))
+* **ui:** keep app bar on one row and let the logo slot shrink ([9208d87](https://github.com/grantcodes/ui/commit/9208d87c8a36ee7fde4a6c490ec8f9238fe16291))
+
 ## [7.2.1](https://github.com/grantcodes/ui/compare/ui-v7.2.0...ui-v7.2.1) (2026-12-18)
 
 
