@@ -2,7 +2,7 @@
 
 Every public component and content block in this snapshot. Import the exact register file shown; extensionless component-directory imports are not supported. Load only the family guide you need. Tags marked **internal** are implementation details even where an export exists.
 
-## UI components (57 public)
+## UI components (58 public)
 
 | Element | Import | Family guide | Notes |
 | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-post` | `components/post/post.js` | [Posts](ui-post.md) | mf2 entry as a card; `entry`, `options` |
 | `grantcodes-pricing` | `components/pricing/pricing.js` | [Content](ui-content.md) | CSS only; your list of tiers |
 | `grantcodes-scroll-fade` | `components/scroll-fade/scroll-fade.js` | [Layout](ui-layout.md) | CSS only; the scroller, fades its edges |
+| `grantcodes-sheet` | `components/sheet/sheet.js` | [Sheet](ui-sheet.md) | Light DOM; non-modal bottom sheet, peek/half/full, reports covered area |
 | `grantcodes-shape` | `components/shape/shape.js` | [Signatures](ui-signatures.md) | Theme background shape, decorative |
 | `grantcodes-sidebar` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Light DOM; your dialog, responsive drawer |
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |

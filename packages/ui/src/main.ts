@@ -43,6 +43,7 @@ export * from './components/pricing/index.js';
 export * from './components/scroll-fade/index.js';
 export * from './components/stats/index.js';
 export * from './components/shape/index.js';
+export * from './components/sheet/index.js';
 export * from './components/sidebar/index.js';
 export * from './components/split-bar/index.js';
 export * from './components/tabs/index.js';

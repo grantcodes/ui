@@ -31,6 +31,7 @@ These references describe UI 5.0.0, style-dictionary 3.0.0, and Astro integratio
 | Brief explanation | Tooltip | No interactive content; use Popover instead | [Tooltip](references/ui-tooltip.md) |
 | Interactive anchored panel | Popover | Dropdown for action menus; Dialog for modal tasks | [Popover](references/ui-popover.md) |
 | Action menu | Dropdown + DropdownItem | Not a select/combobox or general form panel | [Dropdown](references/ui-dropdown.md) |
+| Panel over a map or canvas on phones | Sheet | Non-modal; `static` for a wide-screen card; Dialog for a modal task | [Sheet](references/ui-sheet.md) |
 | Modal confirmation / task | Dialog | Native dialog if its richer lifecycle is needed | [Dialog](references/ui-dialog.md) |
 | Persistent / transient / compact feedback | Notice / Toast / Badge | Loading for in-progress work; not interchangeable live regions | [Feedback](references/ui-feedback.md) |
 | Switch panels / disclose content | Tabs + Tab / Accordion + item | Native details for one disclosure | [Disclosure](references/ui-disclosure.md) |
