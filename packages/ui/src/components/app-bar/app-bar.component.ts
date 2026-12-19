@@ -9,9 +9,10 @@ const DESKTOP = 768;
 /**
  * The top bar of a page. You write a `slot="logo"` link, a `slot="nav"` list or `<nav>` of
  * links, `slot="actions"` and, for narrow screens, a `slot="toggle"` button (usually a
- * grantcodes-menu-toggle). Below 768px the toggle opens the nav as a panel under the bar;
- * without JS the nav stays visible and wraps. Write the toggle before the nav, so Tab goes from
- * it into the open menu; the bar places it at the end either way.
+ * grantcodes-menu-toggle). The bar stays on one row: a long logo shrinks so its content can
+ * truncate, and a nav in the row scrolls sideways. Below 768px the toggle opens the nav as a panel
+ * under the bar; without JS the nav stays visible, on its own row below 480px. Write the toggle
+ * before the nav, so Tab goes from it into the open menu; the bar places it at the end either way.
  *
  * @displayName App bar
  * @status beta

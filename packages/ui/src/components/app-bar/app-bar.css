@@ -6,7 +6,6 @@
     position: relative;
     z-index: 1000;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     column-gap: var(--g-spacing-lg);
     row-gap: var(--g-spacing-sm);
@@ -37,10 +36,12 @@
     border-block-end-color: transparent;
   }
 
+  /* The bar stays on one row: the logo keeps its size while there is room and shrinks first, so
+     content inside it can truncate. */
   :scope > [slot="logo"] {
     display: flex;
     align-items: center;
-    flex-shrink: 0;
+    min-inline-size: 0;
   }
 
   :scope > a[slot="logo"] {
@@ -53,7 +54,6 @@
   :scope > [slot="nav"]:not(:has(> ul)),
   :scope > [slot="nav"] > ul {
     display: flex;
-    flex-wrap: wrap;
     gap: var(--g-spacing-xs);
     margin: 0;
     padding: 0;
@@ -64,6 +64,7 @@
     display: flex;
     align-items: center;
     gap: var(--g-spacing-sm);
+    flex-shrink: 0;
     margin-inline-start: auto;
     order: 3;
   }
@@ -72,31 +73,38 @@
     order: 4;
   }
 
-  /* Wide: the nav sits inline and scrolls if it is long; no toggle. */
+  /* In the row (wide, or narrow without a working toggle) the nav scrolls if it is long. */
+  :scope > [slot="nav"] {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-x: auto;
+    mask-image: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-color-border-default) transparent;
+  }
+
+  /* A scroller clips at its padding box, so leave room for the links' focus rings. Listed with
+     the list reset's selector so it outranks that rule's padding: 0. */
+  :scope > [slot="nav"],
+  :scope > [slot="nav"]:not(:has(> ul)) {
+    --_ring-room: calc(var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default));
+    padding: var(--_ring-room);
+    margin: calc(-1 * var(--_ring-room));
+  }
+
+  /* The phone menu puts the nav and actions on rows of their own, open or without JS. A container
+     query cannot style the bar itself, so these states wrap at every width; the logo's zero basis
+     keeps a long logo from pushing the toggle off its row. */
+  :scope:has(> [slot="toggle"]):is(:not([hydrated]), :state(menu-open)) {
+    flex-wrap: wrap;
+  }
+
+  :scope:has(> [slot="toggle"]):is(:not([hydrated]), :state(menu-open)) > [slot="logo"] {
+    flex: 1 1 0;
+    max-inline-size: max-content;
+  }
+
   @container (width >= 768px) {
-    :scope > [slot="nav"] {
-      flex: 1;
-      min-inline-size: 0;
-      overflow-x: auto;
-      mask-image: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
-      scrollbar-width: thin;
-      scrollbar-color: var(--g-color-border-default) transparent;
-    }
-
-    :scope > [slot="nav"]:not(:has(> ul)),
-    :scope > [slot="nav"] > ul {
-      flex-wrap: nowrap;
-    }
-
-    /* A scroller clips at its padding box, so leave room for the links' focus rings. Listed with
-       the list reset's selector so it outranks that rule's padding: 0. */
-    :scope > [slot="nav"],
-    :scope > [slot="nav"]:not(:has(> ul)) {
-      --_ring-room: calc(var(--g-focus-ring-width-default) + var(--g-focus-ring-offset-default));
-      padding: var(--_ring-room);
-      margin: calc(-1 * var(--_ring-room));
-    }
-
     :scope > [slot="toggle"] {
       display: none;
     }
@@ -114,7 +122,10 @@
       inset-block-start: 100%;
       z-index: 99;
       display: flex;
+      margin: 0;
       padding: var(--g-spacing-md);
+      overflow: visible;
+      mask-image: none;
       background-color: var(--_app-bar-surface);
       border-block-end: 1px solid var(--_app-bar-border);
       box-shadow: var(--g-box-shadow-lg);
@@ -151,8 +162,8 @@
   }
 
   /* Phones: one row of logo and toggle. Once the toggle works the actions join the menu, which
-     opens inside the bar: the nav, then the actions, each a full row. Without a toggle there is
-     no menu, so the bar keeps its wide layout and wraps only when it runs out of room. */
+     opens inside the bar: the nav, then the actions, each a full row (as they are without JS).
+     Without a toggle there is no menu, so the bar keeps its one-row layout. */
   @container (width < 480px) {
     :scope > [slot="toggle"] {
       order: 2;
@@ -161,6 +172,7 @@
 
     :scope:has(> [slot="toggle"]) > [slot="nav"] {
       order: 3;
+      flex-basis: 100%;
     }
 
     :scope:has(> [slot="toggle"]) > [slot="actions"] {
@@ -175,7 +187,6 @@
 
     :scope:state(menu-open) > [slot="nav"] {
       position: static;
-      flex-basis: 100%;
       padding: 0;
       background: none;
       border: 0;
