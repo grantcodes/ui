@@ -4,11 +4,6 @@
     display: block;
   }
 
-  /* Without JS the buttons do nothing, so the panels show stacked instead. */
-  :scope:not([hydrated]) > [slot="tabs"] {
-    display: none;
-  }
-
   :scope > [slot="tabs"] {
     display: flex;
     flex-wrap: nowrap;
@@ -22,7 +17,7 @@
     background-repeat: repeat-x;
   }
 
-  [role="tab"] {
+  :is([role="tab"], :scope > nav[slot="tabs"] > a) {
     padding: 0.6em 1.2em;
     font: inherit;
     line-height: 1;
@@ -33,6 +28,7 @@
     background-color: transparent;
     color: var(--g-color-content-default);
     opacity: 0.7;
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition:
@@ -42,29 +38,73 @@
   }
 
   @media (min-width: 40em) {
-    [role="tab"] {
+    :is([role="tab"], :scope > nav[slot="tabs"] > a) {
       padding-inline: var(--g-spacing-md);
     }
   }
 
-  [role="tab"]:hover,
-  [role="tab"]:focus-visible {
+  :is([role="tab"], :scope > nav[slot="tabs"] > a):is(:hover, :focus-visible) {
     opacity: 1;
     border-block-end-color: var(--g-color-border-default, var(--g-color-primary-200));
   }
 
   /* Inset, so the scrolling tab row doesn't clip it. */
-  [role="tab"]:focus-visible {
+  :is([role="tab"], :scope > nav[slot="tabs"] > a):focus-visible {
     outline: var(--g-focus-ring-width-default) solid var(--g-focus-ring-color-default);
     outline-offset: calc(-1 * var(--g-focus-ring-width-default));
   }
 
-  [role="tab"][aria-selected="true"] {
+  @media (prefers-contrast: more) {
+    :is([role="tab"], :scope > nav[slot="tabs"] > a):focus-visible {
+      outline-color: var(--g-focus-ring-color-contrast);
+    }
+  }
+
+  :is(
+    [role="tab"][aria-selected="true"],
+    :scope > nav[slot="tabs"] > a[aria-current]:not([aria-current="false"])
+  ) {
     position: relative;
     z-index: 1;
     border-block-end-color: var(--g-color-border-primary, var(--g-color-primary-500));
     background-color: var(--g-color-background-subtle);
     opacity: 1;
+  }
+
+  /* Equal columns as wide as the widest item; the inner radius nests inside the track's. */
+  :scope[variant="segmented"] > [slot="tabs"] {
+    --_tabs-track-padding: var(--g-spacing-xs);
+    --_tabs-track-radius: var(--g-border-radius-md);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: var(--_tabs-track-padding);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--_tabs-track-padding);
+    border-radius: var(--_tabs-track-radius);
+    /* A tint, so the track shows on any surface, including a page that is already subtle. */
+    background: color-mix(in oklab, var(--g-color-content-default) 8%, transparent);
+  }
+
+  :scope[variant="segmented"] :is([role="tab"], :scope > nav[slot="tabs"] > a) {
+    border: none;
+    border-radius: max(0px, calc(var(--_tabs-track-radius) - var(--_tabs-track-padding)));
+    text-align: center;
+  }
+
+  :scope[variant="segmented"]
+    :is(
+      [role="tab"][aria-selected="true"],
+      :scope > nav[slot="tabs"] > a[aria-current]:not([aria-current="false"])
+    ) {
+    background-color: var(--g-color-background-default);
+    box-shadow: var(--g-box-shadow-sm);
+  }
+
+  /* Without JS the buttons do nothing, so the panels show stacked instead. A nav of links works as is. */
+  :scope:not([hydrated]) > [slot="tabs"]:not(nav) {
+    display: none;
   }
 
   :scope > [role="tabpanel"] {
@@ -73,8 +113,13 @@
     outline-offset: 1rem;
   }
 
+  /* A nav's page content gets the same gap a panel does. */
+  :scope > nav[slot="tabs"] + * {
+    margin-block-start: var(--g-spacing-md);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    [role="tab"] {
+    :is([role="tab"], :scope > nav[slot="tabs"] > a) {
       transition: none;
     }
   }

@@ -82,3 +82,62 @@ describe('grantcodes-tabs', () => {
     assert.equal(panel.hasAttribute('hidden'), true);
   });
 });
+
+describe('grantcodes-tabs with a nav of links', () => {
+  let container: HTMLElement;
+
+  afterEach(() => container?.remove());
+
+  const nav = `<grantcodes-tabs label="Plans" variant="segmented">
+  <nav slot="tabs" aria-label="Account settings"><a href="/account" aria-current="page">Profile</a><a href="/account/security">Security</a></nav>
+  <section>Profile settings</section>
+</grantcodes-tabs>`;
+
+  it('adds no tab roles, selection or panel hiding', async () => {
+    const mounted = mount(nav);
+    container = mounted.container;
+    await settle();
+    const row = mounted.tabs.querySelector('nav');
+    const links = Array.from(mounted.tabs.querySelectorAll('a'));
+    const page = mounted.tabs.querySelector('section');
+
+    assert.deepEqual(mounted.tabs.tabs, []);
+    assert.deepEqual(mounted.tabs.panels, []);
+    assert.equal(row?.hasAttribute('role'), false);
+    assert.equal(row?.getAttribute('aria-label'), 'Account settings');
+    for (const link of links) {
+      for (const name of ['role', 'aria-selected', 'aria-controls', 'tabindex', 'id']) {
+        assert.equal(link.hasAttribute(name), false, `${name} on ${link.textContent}`);
+      }
+    }
+    assert.equal(links[0]?.getAttribute('aria-current'), 'page');
+    assert.equal(page?.hasAttribute('role'), false);
+    assert.equal(page?.hasAttribute('hidden'), false);
+  });
+
+  it('ignores clicks and arrow keys', async () => {
+    const mounted = mount(nav);
+    container = mounted.container;
+    const changes: Event[] = [];
+    mounted.tabs.addEventListener('change', (event) => changes.push(event));
+    const link = mounted.tabs.querySelector('a');
+    link?.addEventListener('click', (event) => event.preventDefault());
+    link?.click();
+    const key = new window.KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      bubbles: true,
+      cancelable: true,
+    });
+    link?.dispatchEvent(key);
+    await settle();
+
+    assert.equal(changes.length, 0);
+    assert.equal(key.defaultPrevented, false);
+  });
+
+  it('reflects the variant', () => {
+    const mounted = mount(nav);
+    container = mounted.container;
+    assert.equal(mounted.tabs.getAttribute('variant'), 'segmented');
+  });
+});

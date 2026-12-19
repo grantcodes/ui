@@ -58,7 +58,7 @@ Every public component and content block in this snapshot. Import the exact regi
 | `grantcodes-sidebar-toggle` | `components/sidebar/sidebar.js` | [Sidebar](ui-sidebar.md) | Links by `for` |
 | `grantcodes-split-bar` | `components/split-bar/split-bar.js` | [SplitBar](ui-split-bar.md) | Array segments |
 | `grantcodes-stats` | `components/stats/stats.js` | [Content](ui-content.md) | CSS only; your `<dl>` of stats |
-| `grantcodes-tabs` | `components/tabs/tabs.js` | [Disclosure](ui-disclosure.md) | Light DOM; your button row and panels |
+| `grantcodes-tabs` | `components/tabs/tabs.js` | [Disclosure](ui-disclosure.md) | Light DOM; your button row and panels, or a `<nav>` of links for routed views |
 | `grantcodes-testimonials` | `components/testimonials/testimonials.js` | [Content](ui-content.md) | CSS only; your list of quotes |
 | `grantcodes-toast` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Transient; removes itself |
 | `grantcodes-toast-container` | `components/toast/toast.js` | [Feedback](ui-feedback.md) | Positioning wrapper |
@@ -106,4 +106,4 @@ There is no `Cards items` prop despite stale README text; use `cards`. There is 
 
 ## Choosing beyond this catalogue
 
-No Input, Select, Checkbox, Radio, Switch, Combobox, Menu (standalone), Slider, Table, or Tabs navigation wrapper exists; native tables, `<dl>` and `<kbd>` are styled by base.css (see [List](ui-list.md)). Use native HTML with FormField and semantic tokens. For no-fit custom UI, compose primitives rather than assuming an icon or property name.
+No Input, Select, Checkbox, Radio, Switch, Combobox, Menu (standalone), Slider, or Table exists (for tab-styled page links, use Tabs with a `<nav>`); native tables, `<dl>` and `<kbd>` are styled by base.css (see [List](ui-list.md)). Use native HTML with FormField and semantic tokens. For no-fit custom UI, compose primitives rather than assuming an icon or property name.
