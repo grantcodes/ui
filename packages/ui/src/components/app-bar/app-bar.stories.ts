@@ -1,11 +1,12 @@
 import { html, nothing } from 'lit';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { Sparkles, User } from '../../icons.js';
+import { Bell, House, Search, Settings, Sparkles, User } from '../../icons.js';
 import type { GrantCodesAppBar } from './app-bar.component.js';
 import type { GrantCodesDropdown } from '../dropdown/dropdown.component.js';
 import './app-bar.js';
 import './nav-link.js';
+import '../avatar/avatar.js';
 import '../button/button.js';
 import '../dropdown/dropdown.js';
 import '../menu-toggle/menu-toggle.js';
@@ -114,12 +115,16 @@ export const PhoneMenu = {
   },
 };
 
-/** Without a toggle there is no menu, so on phones the actions stay on the logo's row, at the end. */
+/**
+ * Without a toggle there is no menu, so on phones the bar stays on one row: the actions at the
+ * end, and the nav between them, scrolling sideways when it is long.
+ */
 export const PhoneWithoutToggle = {
   render: () => html`
     <div style="inline-size: 360px">
       <grantcodes-app-bar>
         <a slot="logo" href="/">MyApp</a>
+        <nav slot="nav" aria-label="Main"><ul>${links(['Home', 'About', 'Features', 'Pricing'])}</ul></nav>
         <div slot="actions">
           <grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label="Account">${unsafeSVG(User)}</grantcodes-icon></button></grantcodes-button>
         </div>
@@ -128,6 +133,7 @@ export const PhoneWithoutToggle = {
   `,
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const nav = appBar.querySelector('[slot="nav"]')!;
     const logo = appBar.querySelector('[slot="logo"]')!.getBoundingClientRect();
     const actions = appBar.querySelector('[slot="actions"]')!.getBoundingClientRect();
     const bar = appBar.getBoundingClientRect();
@@ -136,6 +142,46 @@ export const PhoneWithoutToggle = {
     await expect(actions.top).toBeLessThan(logo.bottom);
     await expect(actions.bottom).toBeGreaterThan(logo.top);
     await expect(actions.right).toBeCloseTo(bar.right - padding, 0);
+    await expect(nav.getBoundingClientRect().left).toBeGreaterThanOrEqual(logo.right);
+    await expect(nav.getBoundingClientRect().right).toBeLessThanOrEqual(actions.left);
+    await expect(nav.scrollWidth).toBeGreaterThan(nav.clientWidth);
+  },
+};
+
+const iconButton = (icon: string, label: string) =>
+  html`<grantcodes-button variant="ghost" color="neutral"><button type="button"><grantcodes-icon role="img" aria-label=${label}>${unsafeSVG(icon)}</grantcodes-icon></button></grantcodes-button>`;
+
+/** A long logo shrinks before anything else: the bar stays on one row and the title truncates. */
+export const LongLogo = {
+  render: () => html`
+    <div style="inline-size: 360px">
+      <grantcodes-app-bar sticky>
+        <div slot="logo" style="gap: var(--g-spacing-xs)">
+          <grantcodes-menu-toggle flush="start"></grantcodes-menu-toggle>
+          <a href="/"><grantcodes-icon role="img" aria-label="Home">${unsafeSVG(House)}</grantcodes-icon></a>
+          <h1 style="margin: 0; min-inline-size: 0; font: inherit; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap">
+            IndieWeb People (2)
+          </h1>
+        </div>
+        <div slot="actions">
+          ${iconButton(Search, 'Search')} ${iconButton(Bell, 'Notifications')} ${iconButton(Settings, 'Settings')}
+          <grantcodes-avatar name="Tommy Tobasco" initials="TT" size="small"></grantcodes-avatar>
+        </div>
+      </grantcodes-app-bar>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const title = appBar.querySelector('h1')!;
+    const logo = appBar.querySelector('[slot="logo"]')!.getBoundingClientRect();
+    const actions = appBar.querySelector('[slot="actions"]')!.getBoundingClientRect();
+    const bar = appBar.getBoundingClientRect();
+    const padding = Number.parseFloat(getComputedStyle(appBar).paddingInlineEnd);
+
+    await expect(actions.top).toBeLessThan(logo.bottom);
+    await expect(actions.right).toBeCloseTo(bar.right - padding, 0);
+    await expect(logo.right).toBeLessThanOrEqual(actions.left);
+    await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth);
   },
 };
 
