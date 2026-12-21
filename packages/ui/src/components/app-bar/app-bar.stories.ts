@@ -313,26 +313,29 @@ export const WithMultipleActions = {
     }),
 };
 
+/** A notched phone's insets, which desktop browsers never report, shaded over the story. */
+const notched = (content: unknown, style = '') => html`
+  <div
+    class="device"
+    style="position: relative; --g-safe-area-inset-top: 47px; --g-safe-area-inset-left: 44px; --g-safe-area-inset-right: 44px; ${style}"
+  >
+    ${content}
+    <div
+      aria-hidden="true"
+      style="position: absolute; inset: 0; z-index: 1001; pointer-events: none;
+        border-style: solid; border-color: rgb(0 0 0 / 0.25);
+        border-width: var(--g-safe-area-inset-top) var(--g-safe-area-inset-right) 0 var(--g-safe-area-inset-left)"
+    ></div>
+  </div>
+`;
+
 /**
  * On a `viewport-fit=cover` page the bar pads its content clear of the notch and status bar, and
- * its background fills the area behind them. Desktop browsers report no insets, so the story sets
- * `--g-safe-area-inset-*` to a notched phone's (the shaded bands); `0px` turns one off.
+ * its background fills the area behind them. The story sets `--g-safe-area-inset-*` to a notched
+ * phone's (the shaded bands); `0px` turns one off.
  */
 export const AppBarSafeArea = {
-  render: () => html`
-    <div
-      class="device"
-      style="position: relative; --g-safe-area-inset-top: 47px; --g-safe-area-inset-left: 44px; --g-safe-area-inset-right: 44px"
-    >
-      ${bar({ color: 'primary', labels: ['Home', 'About'] })}
-      <div
-        aria-hidden="true"
-        style="position: absolute; inset: 0; z-index: 1001; pointer-events: none;
-          border-style: solid; border-color: rgb(0 0 0 / 0.25);
-          border-width: var(--g-safe-area-inset-top) var(--g-safe-area-inset-right) 0 var(--g-safe-area-inset-left)"
-      ></div>
-    </div>
-  `,
+  render: () => notched(bar({ color: 'primary', labels: ['Home', 'About'] })),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const device = canvasElement.querySelector<HTMLElement>('.device')!.getBoundingClientRect();
     const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
@@ -354,5 +357,26 @@ export const AppBarSafeArea = {
     appBar.style.setProperty('--g-safe-area-inset-top', '0px');
     await expect(Number.parseFloat(getComputedStyle(appBar).paddingTop)).toBeCloseTo(padded - 47, 0);
     appBar.style.removeProperty('--g-safe-area-inset-top');
+  },
+};
+
+/**
+ * A slim, full-width bar: set `--g-app-bar-padding-block`, `--g-app-bar-padding-inline` and
+ * `--g-app-bar-max-inline-size` instead of `padding`, so the insets still apply.
+ */
+export const AppBarSlimSafeArea = {
+  render: () =>
+    notched(
+      bar({ labels: ['Home', 'About'] }),
+      '--g-app-bar-padding-block: var(--g-spacing-xs); --g-app-bar-padding-inline: var(--g-spacing-md); --g-app-bar-max-inline-size: 100%',
+    ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const box = appBar.getBoundingClientRect();
+    const { paddingTop, paddingBottom } = getComputedStyle(appBar);
+
+    // The slim padding with the top inset on top, and the logo at the side inset at any width.
+    await expect(Number.parseFloat(paddingTop) - Number.parseFloat(paddingBottom)).toBeCloseTo(47, 0);
+    await expect(appBar.querySelector('[slot="logo"]')!.getBoundingClientRect().left).toBeCloseTo(box.left + 44, 0);
   },
 };
