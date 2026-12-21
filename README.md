@@ -6,6 +6,7 @@ Monorepo for grantcodes UI packages and tools.
 
 - [`packages/ui`](./packages/ui) - Light-DOM web components built with Elena
 - [`packages/style-dictionary`](./packages/style-dictionary) - Design tokens and style dictionary
+- [`packages/logger`](./packages/logger) - Framework-neutral pino logger for OpenObserve
 
 ## Getting Started
 

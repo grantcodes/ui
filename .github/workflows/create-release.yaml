@@ -15,6 +15,7 @@ on:
           - style-dictionary
           - ui
           - astro
+          - logger
 
 concurrency:
   group: create-release
@@ -139,4 +140,14 @@ jobs:
               inputs.package == 'astro')
           }}
         working-directory: packages/astro
+        run: pnpm publish  --provenance --access public
+
+      - name: Publish @grantcodes/logger
+        if: >-
+          ${{
+            steps.release.outputs['packages/logger--release_created'] ||
+            (github.event_name == 'workflow_dispatch' &&
+              inputs.package == 'logger')
+          }}
+        working-directory: packages/logger
         run: pnpm publish  --provenance --access public

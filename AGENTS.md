@@ -8,6 +8,7 @@ Monorepo for UI packages using pnpm workspaces and Turbo.
 - `@grantcodes/style-dictionary` - Design tokens and theming - [See AGENTS.md](packages/style-dictionary/AGENTS.md)
 - `@grantcodes/astro` - Astro integration (includes reusable Astro content blocks) - [See AGENTS.md](packages/astro/AGENTS.md)
 - `@grantcodes/astro-og-images` - Standalone OpenGraph image integration - [See AGENTS.md](packages/astro-og-images/AGENTS.md)
+- `@grantcodes/logger` - Framework-neutral pino logger for OpenObserve via Vector - [See AGENTS.md](packages/logger/AGENTS.md)
 - `@grantcodes/astro-starter` - Personal website - [See AGENTS.md](apps/astro/AGENTS.md)
 
 ## Commands
