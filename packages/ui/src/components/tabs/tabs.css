@@ -99,7 +99,7 @@
       :scope > nav[slot="tabs"] > a[aria-current]:not([aria-current="false"])
     ) {
     background-color: var(--g-color-background-default);
-    box-shadow: var(--g-box-shadow-sm);
+    box-shadow: var(--g-box-shadow-md);
   }
 
   /* Without JS the buttons do nothing, so the panels show stacked instead. A nav of links works as is. */
