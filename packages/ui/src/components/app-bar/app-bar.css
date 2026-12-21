@@ -2,6 +2,11 @@
   :scope {
     --_app-bar-surface: var(--g-color-background-default);
     --_app-bar-border: var(--g-color-border-subtle);
+    /* env() is 0 unless the page sets viewport-fit=cover. Insets are physical, so the padding is too. */
+    --_app-bar-safe-top: var(--g-safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --_app-bar-safe-left: var(--g-safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --_app-bar-safe-right: var(--g-safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --_app-bar-gutter: calc((100% - 1200px) / 2 + var(--g-spacing-md));
 
     position: relative;
     z-index: 1000;
@@ -9,8 +14,9 @@
     align-items: center;
     column-gap: var(--g-spacing-lg);
     row-gap: var(--g-spacing-sm);
-    padding-block: var(--g-spacing-md);
-    padding-inline: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
+    padding-block: calc(var(--g-spacing-md) + var(--_app-bar-safe-top)) var(--g-spacing-md);
+    padding-left: max(var(--g-spacing-md), var(--_app-bar-safe-left), var(--_app-bar-gutter));
+    padding-right: max(var(--g-spacing-md), var(--_app-bar-safe-right), var(--_app-bar-gutter));
     container-type: inline-size;
     background-color: var(--_app-bar-surface);
     border-block-end: 1px solid var(--_app-bar-border);
@@ -124,6 +130,8 @@
       display: flex;
       margin: 0;
       padding: var(--g-spacing-md);
+      padding-left: max(var(--g-spacing-md), var(--_app-bar-safe-left));
+      padding-right: max(var(--g-spacing-md), var(--_app-bar-safe-right));
       overflow: visible;
       mask-image: none;
       background-color: var(--_app-bar-surface);
