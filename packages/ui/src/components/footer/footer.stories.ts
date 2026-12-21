@@ -150,3 +150,49 @@ export const WithDescription = {
 		</grantcodes-footer>
 	`,
 };
+
+/**
+ * On a `viewport-fit=cover` page the footer pads its content clear of the home indicator and, in
+ * landscape, the notch, and its background fills the area behind them. Desktop browsers report
+ * no insets, so the story sets `--g-safe-area-inset-*` to a notched phone's (the shaded bands);
+ * `0px` turns one off.
+ */
+export const FooterSafeArea = {
+  parameters: { layout: 'fullscreen' },
+  render: () => html`
+    <div
+      class="device"
+      style="position: relative; --g-safe-area-inset-bottom: 21px; --g-safe-area-inset-left: 47px; --g-safe-area-inset-right: 47px"
+    >
+      <grantcodes-footer>
+        ${columns}
+        <div slot="bottom"><p>&copy; 2024 MyCompany. All rights reserved.</p></div>
+      </grantcodes-footer>
+      <div
+        aria-hidden="true"
+        style="position: absolute; inset: 0; pointer-events: none; border-style: solid; border-color: rgb(0 0 0 / 0.25);
+          border-width: 0 var(--g-safe-area-inset-right) var(--g-safe-area-inset-bottom) var(--g-safe-area-inset-left)"
+      ></div>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const device = canvasElement.querySelector<HTMLElement>('.device')!.getBoundingClientRect();
+    const footer = canvasElement.querySelector<HTMLElement>('grantcodes-footer')!;
+    const box = footer.getBoundingClientRect();
+    const bottom = footer.querySelector('[slot="bottom"]')!.getBoundingClientRect();
+    const first = footer.querySelector('grantcodes-footer-column')!.getBoundingClientRect();
+
+    // Full bleed, with the content inside the safe area.
+    await expect(box.bottom).toBeCloseTo(device.bottom, 0);
+    await expect(box.width).toBeCloseTo(device.width, 0);
+    await expect(bottom.bottom).toBeLessThanOrEqual(box.bottom - 21);
+    await expect(first.left).toBeGreaterThanOrEqual(box.left + 47);
+    await expect(bottom.right).toBeLessThanOrEqual(box.right - 47);
+
+    // A footer that is not at the bottom edge opts out.
+    const padded = Number.parseFloat(getComputedStyle(footer).paddingBottom);
+    footer.style.setProperty('--g-safe-area-inset-bottom', '0px');
+    await expect(Number.parseFloat(getComputedStyle(footer).paddingBottom)).toBeCloseTo(padded - 21, 0);
+    footer.style.removeProperty('--g-safe-area-inset-bottom');
+  },
+};

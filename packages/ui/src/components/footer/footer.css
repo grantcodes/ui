@@ -3,6 +3,11 @@
   :scope {
     --_footer-columns: 3;
     --_footer-gap: var(--g-spacing-xl);
+    /* env() is 0 unless the page sets viewport-fit=cover. Insets are physical, so the padding is too. */
+    --_footer-safe-bottom: var(--g-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --_footer-safe-left: var(--g-safe-area-inset-left, env(safe-area-inset-left, 0px));
+    --_footer-safe-right: var(--g-safe-area-inset-right, env(safe-area-inset-right, 0px));
+    --_footer-gutter: calc((100% - 1200px) / 2 + var(--g-spacing-md));
 
     display: grid;
     grid-template-columns: repeat(
@@ -14,8 +19,9 @@
     );
     gap: var(--_footer-gap);
     margin-block-start: auto;
-    padding-block: var(--g-spacing-2xl) var(--g-spacing-xl);
-    padding-inline: max(var(--g-spacing-md), (100% - 1200px) / 2 + var(--g-spacing-md));
+    padding-block: var(--g-spacing-2xl) calc(var(--g-spacing-xl) + var(--_footer-safe-bottom));
+    padding-left: max(var(--g-spacing-md), var(--_footer-safe-left), var(--_footer-gutter));
+    padding-right: max(var(--g-spacing-md), var(--_footer-safe-right), var(--_footer-gutter));
     border-block-start: 1px solid var(--g-color-border-subtle);
     background-color: var(--g-color-background-subtle);
     font: var(--g-typography-body-sm-font);
