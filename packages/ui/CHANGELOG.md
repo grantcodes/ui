@@ -1,5 +1,22 @@
 # Changelog
 
+## [7.4.0](https://github.com/grantcodes/ui/compare/ui-v7.3.0...ui-v7.4.0) (2026-12-21)
+
+
+### Features
+
+* **ui:** add app-bar padding and width custom properties ([504cf43](https://github.com/grantcodes/ui/commit/504cf43071a52b692735a74ae9ffd31053bc470d))
+* **ui:** respect safe-area insets in app-bar and sheet ([15bc115](https://github.com/grantcodes/ui/commit/15bc1152f8af96eda930356d08eff2b74d946b13))
+* **ui:** respect safe-area insets in app-bar and sheet ([ad49e6d](https://github.com/grantcodes/ui/commit/ad49e6d2469bae9d0624f2d224a227cc2b347c30))
+* **ui:** respect safe-area insets in footer ([0fce56b](https://github.com/grantcodes/ui/commit/0fce56b593a01f8b9452154d858dacd4f95c75b4))
+* **ui:** safe-area insets in footer and app-bar padding properties ([149feae](https://github.com/grantcodes/ui/commit/149feaed39a582671e10538cc84d1795f907da3b))
+
+
+### Bug Fixes
+
+* soften the segmented tabs and sm shadows ([a970662](https://github.com/grantcodes/ui/commit/a9706623e3e36cfe5f833cdb80f27a63aa14d060))
+* **ui:** soften segmented tabs shadow ([129a476](https://github.com/grantcodes/ui/commit/129a4769fe8827459dd5bcb59879ee535371a538))
+
 ## [7.3.0](https://github.com/grantcodes/ui/compare/ui-v7.2.2...ui-v7.3.0) (2026-12-19)
 
 
