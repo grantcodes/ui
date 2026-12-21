@@ -75,6 +75,9 @@ type Drag = {
  * @cssprop [--g-sheet-full-size=calc(100% - var(--g-spacing-lg))] - Height at `full`, of the parent.
  * @cssprop [--g-sheet-radius=var(--g-border-radius-lg)] - Outer corner radius; inset parts use it minus the padding.
  * @cssprop [--g-sheet-padding=var(--g-spacing-sm)] - Padding of the header and footer.
+ * @cssprop [--g-safe-area-inset-bottom=env(safe-area-inset-bottom)] - Bottom padding, so the regions clear the home indicator on a `viewport-fit=cover` page; a keyboard lift counts towards it. Set `0px` when the parent does not reach the bottom of the screen. Not with `static`.
+ * @cssprop [--g-safe-area-inset-left=env(safe-area-inset-left)] - Left padding, for a notch in landscape. Not with `static`.
+ * @cssprop [--g-safe-area-inset-right=env(safe-area-inset-right)] - Right padding. Not with `static`.
  * @cssprop --g-sheet-inset-block-end - Set by the sheet on its parent: the covered height from the bottom, in px, once settled.
  */
 export class GrantCodesSheet extends Elena(HTMLElement) {

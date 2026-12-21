@@ -380,3 +380,42 @@ export const SheetSettles = {
     await expect(reports).toEqual([[Math.round(height(el)), 0]]);
   },
 };
+
+/**
+ * On a `viewport-fit=cover` page the sheet pads its regions clear of the home indicator and, in
+ * landscape, the notch, while its background still reaches the edges. A keyboard lift counts
+ * towards the bottom inset. Desktop browsers report no insets, so the story sets
+ * `--g-safe-area-inset-*` to a notched phone's in landscape (the shaded bands).
+ */
+export const SheetSafeArea = {
+  render: () => html`
+    <div style="position: relative; --g-safe-area-inset-bottom: 21px; --g-safe-area-inset-left: 47px; --g-safe-area-inset-right: 47px">
+      ${area(sheet())}
+      <div
+        aria-hidden="true"
+        style="position: absolute; inset: 0; pointer-events: none; border-style: solid; border-color: rgb(0 0 0 / 0.25);
+          border-width: 0 var(--g-safe-area-inset-right) var(--g-safe-area-inset-bottom) var(--g-safe-area-inset-left)"
+      ></div>
+    </div>
+  `,
+  play: async ({ canvasElement }: Story) => {
+    const { sheet: el, area: parent, header, footer } = parts(canvasElement);
+    await settled(el);
+    const box = el.getBoundingClientRect();
+    await expect(box.bottom).toBeCloseTo(parent.getBoundingClientRect().bottom, 0);
+    await expect(box.width).toBeCloseTo(parent.getBoundingClientRect().width, 0);
+    await expect(footer.getBoundingClientRect().bottom).toBeCloseTo(box.bottom - 21, 0);
+    // Inside the sheet's side borders.
+    await expect(header.getBoundingClientRect().left).toBeCloseTo(box.left + el.clientLeft + 47, 0);
+    await expect(header.getBoundingClientRect().right).toBeCloseTo(box.right - el.clientLeft - 47, 0);
+
+    // Lifted above a keyboard, the inset is not added on top of the lift.
+    const padding = () => Number.parseFloat(getComputedStyle(el).paddingBottom);
+    el.style.setProperty('--_sheet-keyboard', '15px');
+    await expect(padding()).toBeCloseTo(6, 0);
+    el.style.setProperty('--_sheet-keyboard', '300px');
+    await expect(padding()).toBe(0);
+    el.style.removeProperty('--_sheet-keyboard');
+    await expect(padding()).toBeCloseTo(21, 0);
+  },
+};

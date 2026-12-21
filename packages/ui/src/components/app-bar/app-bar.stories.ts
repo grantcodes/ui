@@ -312,3 +312,47 @@ export const WithMultipleActions = {
       `,
     }),
 };
+
+/**
+ * On a `viewport-fit=cover` page the bar pads its content clear of the notch and status bar, and
+ * its background fills the area behind them. Desktop browsers report no insets, so the story sets
+ * `--g-safe-area-inset-*` to a notched phone's (the shaded bands); `0px` turns one off.
+ */
+export const AppBarSafeArea = {
+  render: () => html`
+    <div
+      class="device"
+      style="position: relative; --g-safe-area-inset-top: 47px; --g-safe-area-inset-left: 44px; --g-safe-area-inset-right: 44px"
+    >
+      ${bar({ color: 'primary', labels: ['Home', 'About'] })}
+      <div
+        aria-hidden="true"
+        style="position: absolute; inset: 0; z-index: 1001; pointer-events: none;
+          border-style: solid; border-color: rgb(0 0 0 / 0.25);
+          border-width: var(--g-safe-area-inset-top) var(--g-safe-area-inset-right) 0 var(--g-safe-area-inset-left)"
+      ></div>
+    </div>
+  `,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const device = canvasElement.querySelector<HTMLElement>('.device')!.getBoundingClientRect();
+    const appBar = canvasElement.querySelector<GrantCodesAppBar>('grantcodes-app-bar')!;
+    const box = appBar.getBoundingClientRect();
+    const logo = appBar.querySelector('[slot="logo"]')!.getBoundingClientRect();
+    const toggle = appBar.querySelector('[slot="toggle"]')!;
+    const end = (getComputedStyle(toggle).display === 'none' ? appBar.querySelector('[slot="actions"]')! : toggle)
+      .getBoundingClientRect();
+
+    // Full bleed, with the content inside the safe area.
+    await expect(box.top).toBeCloseTo(device.top, 0);
+    await expect(box.width).toBeCloseTo(device.width, 0);
+    await expect(logo.top).toBeGreaterThanOrEqual(box.top + 47);
+    await expect(logo.left).toBeGreaterThanOrEqual(box.left + 44);
+    await expect(end.right).toBeLessThanOrEqual(box.right - 44);
+
+    // A bar that is not at the top edge opts out.
+    const padded = Number.parseFloat(getComputedStyle(appBar).paddingTop);
+    appBar.style.setProperty('--g-safe-area-inset-top', '0px');
+    await expect(Number.parseFloat(getComputedStyle(appBar).paddingTop)).toBeCloseTo(padded - 47, 0);
+    appBar.style.removeProperty('--g-safe-area-inset-top');
+  },
+};

@@ -21,9 +21,16 @@
   }
 
   /* A sheet along the bottom of its parent, lifted above an on-screen keyboard (the JS sets
-     --_sheet-keyboard from visualViewport; env() covers pages that opt in to overlaysContent). */
+     --_sheet-keyboard from visualViewport; env() covers pages that opt in to overlaysContent).
+     Its padding keeps the regions out of the safe-area insets (0 unless the page sets
+     viewport-fit=cover); a keyboard covers the home indicator, so the lift counts towards it. */
   :scope:not([static]) {
     --_sheet-lift: max(var(--_sheet-keyboard, 0px), env(keyboard-inset-height, 0px));
+    --_sheet-safe-bottom: var(--g-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+    padding-bottom: max(0px, var(--_sheet-safe-bottom) - var(--_sheet-lift));
+    padding-left: var(--g-safe-area-inset-left, env(safe-area-inset-left, 0px));
+    padding-right: var(--g-safe-area-inset-right, env(safe-area-inset-right, 0px));
 
     position: absolute;
     inset-block: auto var(--_sheet-lift);
