@@ -11,6 +11,9 @@
 		},
 		"packages/astro": {
 			"package-name": "@grantcodes/astro"
+		},
+		"packages/logger": {
+			"package-name": "@grantcodes/logger"
 		}
 	}
 }
