@@ -6,7 +6,9 @@
     --_app-bar-safe-top: var(--g-safe-area-inset-top, env(safe-area-inset-top, 0px));
     --_app-bar-safe-left: var(--g-safe-area-inset-left, env(safe-area-inset-left, 0px));
     --_app-bar-safe-right: var(--g-safe-area-inset-right, env(safe-area-inset-right, 0px));
-    --_app-bar-gutter: calc((100% - 1200px) / 2 + var(--g-spacing-md));
+    --_app-bar-padding-block: var(--g-app-bar-padding-block, var(--g-spacing-md));
+    --_app-bar-padding-inline: var(--g-app-bar-padding-inline, var(--g-spacing-md));
+    --_app-bar-gutter: calc((100% - var(--g-app-bar-max-inline-size, 1200px)) / 2 + var(--_app-bar-padding-inline));
 
     position: relative;
     z-index: 1000;
@@ -14,9 +16,9 @@
     align-items: center;
     column-gap: var(--g-spacing-lg);
     row-gap: var(--g-spacing-sm);
-    padding-block: calc(var(--g-spacing-md) + var(--_app-bar-safe-top)) var(--g-spacing-md);
-    padding-left: max(var(--g-spacing-md), var(--_app-bar-safe-left), var(--_app-bar-gutter));
-    padding-right: max(var(--g-spacing-md), var(--_app-bar-safe-right), var(--_app-bar-gutter));
+    padding-block: calc(var(--_app-bar-padding-block) + var(--_app-bar-safe-top)) var(--_app-bar-padding-block);
+    padding-left: max(var(--_app-bar-padding-inline), var(--_app-bar-safe-left), var(--_app-bar-gutter));
+    padding-right: max(var(--_app-bar-padding-inline), var(--_app-bar-safe-right), var(--_app-bar-gutter));
     container-type: inline-size;
     background-color: var(--_app-bar-surface);
     border-block-end: 1px solid var(--_app-bar-border);

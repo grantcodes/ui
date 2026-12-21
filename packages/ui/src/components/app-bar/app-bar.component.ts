@@ -21,6 +21,9 @@ const DESKTOP = 768;
  * @slot actions - Buttons at the end of the bar.
  * @slot toggle - The button that opens the nav on narrow screens.
  * @event {CustomEvent<{ open: boolean }>} menu-toggle - When the narrow-screen nav opens or closes; `detail.open` is the new state.
+ * @cssprop [--g-app-bar-padding-block=var(--g-spacing-md)] - Top and bottom padding; set it instead of `padding` so the top inset is still added.
+ * @cssprop [--g-app-bar-padding-inline=var(--g-spacing-md)] - Least side padding; set it instead of `padding` so the side insets still apply.
+ * @cssprop [--g-app-bar-max-inline-size=1200px] - Width the content is centred in; `100%` for a full-width bar.
  * @cssprop [--g-safe-area-inset-top=env(safe-area-inset-top)] - Added to the top padding, so a bar at the top of a `viewport-fit=cover` page clears the notch. Set `0px` on a bar that is not at the top edge.
  * @cssprop [--g-safe-area-inset-left=env(safe-area-inset-left)] - Minimum left padding.
  * @cssprop [--g-safe-area-inset-right=env(safe-area-inset-right)] - Minimum right padding.
