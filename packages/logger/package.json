@@ -1,6 +1,6 @@
 {
   "name": "@grantcodes/logger",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Framework-neutral pino logger that writes one redacted JSON line per event for log shippers such as Vector and OpenObserve",
   "exports": {

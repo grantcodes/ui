@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.1](https://github.com/grantcodes/ui/compare/style-dictionary-v3.1.0...style-dictionary-v3.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* soften the segmented tabs and sm shadows ([a970662](https://github.com/grantcodes/ui/commit/a9706623e3e36cfe5f833cdb80f27a63aa14d060))
+* **style-dictionary:** lighten the sm shadow ([3272ce2](https://github.com/grantcodes/ui/commit/3272ce28c7ae3ecb1421809f996b11d66af32985))
+
 ## [3.1.0](https://github.com/grantcodes/ui/compare/style-dictionary-v3.0.0...style-dictionary-v3.1.0) (2026-12-16)
 
 
