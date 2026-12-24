@@ -9,6 +9,10 @@
       },
       "border": {
         "value": "{button.color.background}"
+      },
+      "outline": {
+        "comment": "Text and border of outline buttons and text of ghost buttons. A content colour, so it keeps AA contrast on the page surface where the brand fill would not.",
+        "value": "{color.content.primary}"
       }
     },
     "secondary": {
@@ -18,6 +22,9 @@
         },
         "border": {
           "value": "{button.secondary.color.background}"
+        },
+        "outline": {
+          "value": "{color.content.secondary}"
         }
       }
     },
@@ -27,6 +34,9 @@
           "value": "{color.content.subtle}"
         },
         "border": {
+          "value": "{button.neutral.color.background}"
+        },
+        "outline": {
           "value": "{button.neutral.color.background}"
         }
       }
@@ -38,6 +48,9 @@
         },
         "border": {
           "value": "{button.danger.color.background}"
+        },
+        "outline": {
+          "value": "{color.content.utility.error}"
         }
       }
     }

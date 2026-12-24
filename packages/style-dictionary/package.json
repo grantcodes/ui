@@ -39,7 +39,7 @@
 		"prepublishOnly": "npm run clean && npm run build",
 		"fix": "run-s fix:lint",
 		"fix:lint": "npx @biomejs/biome format --write tokens build.js",
-		"test": "run-s lint",
+		"test": "run-s lint test:unit",
 		"lint": "npx @biomejs/biome lint tokens build.js lib",
 		"test:unit": "node --test --test-concurrency=1"
 	},
