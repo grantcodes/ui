@@ -19,7 +19,7 @@
     "@sveltia/cms": "^0.267.1",
     "astro": "^7.5.3",
     "astro-seo": "^1.2.0",
-    "marked": "^18.4.1"
+    "marked": "^18.4.4"
   },
   "devDependencies": {
     "@grantcodes/commit": "^2.0.0"
