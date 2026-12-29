@@ -4,6 +4,8 @@
   :scope {
     --_button-base: var(--_surface-action, var(--g-button-color-background));
     --_button-border: var(--_surface-action, var(--g-button-color-border));
+    /* Outline and ghost sit on the page, so they take a content colour that keeps AA contrast. */
+    --_button-outline: var(--_surface-action, var(--g-button-color-outline));
 
     /* Flex, not inline-block, so the host is exactly the control's height rather than a line box. */
     display: inline-flex;
@@ -13,23 +15,27 @@
   :scope[color="secondary"] {
     --_button-base: var(--g-button-secondary-color-background);
     --_button-border: var(--g-button-secondary-color-border);
+    --_button-outline: var(--g-button-secondary-color-outline);
   }
 
   /* A coloured surface such as a primary app bar sets --_surface-content. */
   :scope[color="neutral"] {
     --_button-base: var(--_surface-content, var(--g-button-neutral-color-background));
     --_button-border: var(--_surface-content, var(--g-button-neutral-color-border));
+    --_button-outline: var(--_surface-content, var(--g-button-neutral-color-outline));
   }
 
   :scope[color="danger"] {
     --_button-base: var(--g-button-danger-color-background);
     --_button-border: var(--g-button-danger-color-border);
+    --_button-outline: var(--g-button-danger-color-outline);
   }
 
   /* Follows the surrounding text colour, for buttons on coloured surfaces such as toasts. */
   :scope[color="inherit"] {
     --_button-base: currentColor;
     --_button-border: currentColor;
+    --_button-outline: currentColor;
   }
 
   /* Fill */
@@ -63,19 +69,20 @@
   }
 
   :scope[variant="outline"] {
-    --_button-color: var(--_button-base);
+    --_button-color: var(--_button-outline);
     --_button-background: transparent;
+    --_button-border: var(--_button-outline);
   }
 
   :scope[variant="ghost"] {
-    --_button-color: var(--_button-base);
+    --_button-color: var(--_button-outline);
     --_button-background: transparent;
     --_button-border: transparent;
     --_button-border-hover: transparent;
     --_button-border-active: transparent;
   }
 
-  /* The tokens tint from currentColor, which is the base for these variants. */
+  /* The tokens tint from currentColor, which is the outline colour for these variants. */
   :scope:is([variant="outline"], [variant="ghost"]) {
     --_button-background-hover: var(--g-color-background-tint-hover);
     --_button-background-active: var(--g-color-background-tint-active);

@@ -1,5 +1,11 @@
-.screen-reader-text {
-  display: none !important;
+/* Hidden visually but still announced. Shown again while focused, so it works for skip links. */
+.screen-reader-text:not(:focus, :focus-within) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
 }
 
 .hide-print {

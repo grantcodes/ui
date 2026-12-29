@@ -13,6 +13,9 @@
       "primary-hover": {
         "value": "light-dark({color.primary.900}, {color.primary.100})"
       },
+      "secondary": {
+        "value": "light-dark({color.secondary.900}, {color.secondary.400})"
+      },
       "primary-knockout": {
         "value": "light-dark({ref.color.cream.100}, {ref.color.cream.100})"
       },

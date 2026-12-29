@@ -158,7 +158,20 @@ export const Large = { args: { size: 'lg', text: 'Large' } };
 
 export const Ghost = { args: { variant: 'ghost', color: 'neutral' } };
 
-export const OutlineDanger = { args: { variant: 'outline', color: 'danger', text: 'Delete' } };
+/** Outline and ghost text uses the content-tier outline token, not the fill, to keep AA contrast. */
+export const OutlineDanger = {
+  args: { variant: 'outline', color: 'danger', text: 'Delete' },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const button = control(canvasElement);
+    const probe = document.createElement('span');
+    probe.style.color = 'var(--g-button-danger-color-outline)';
+    canvasElement.append(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    await expect(getComputedStyle(button).color).toBe(expected);
+    await expect(getComputedStyle(button).borderTopColor).toBe(expected);
+  },
+};
 
 /** A disabled button, and a disabled link (no `href`, `aria-disabled`). */
 export const Disabled = {
